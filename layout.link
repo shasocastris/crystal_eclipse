@@ -49,7 +49,6 @@ ROMX $05
 ROMX $06
 	"Tileset Data 1"
 	"Prism tilemap copy functions"
-	"Trade Animation"
 ROMX $07
 	"Roofs"
 	"Tileset Data 2"
@@ -203,6 +202,7 @@ ROMX $44
 	"Mon Icons 2"
 ROMX $47
 	"Battle Tower"
+	"Trade Animation"
 ROMX $48
 	"Pic Pointers"
 	"Pics 1"
