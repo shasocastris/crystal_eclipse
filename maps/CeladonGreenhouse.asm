@@ -649,7 +649,7 @@ CeladonGreenhouse_MapEvents:
 
 	def_warp_events
 	warp_event  2, 13, CELADON_CITY, 10
-	warp_event  3, 13, CELADON_CITY, 10
+	warp_event  3, 13, CELADON_CITY, 11
 
 	def_coord_events
 
