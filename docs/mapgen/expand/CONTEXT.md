@@ -2,7 +2,7 @@
 
 This document is self-contained: it lets a fresh session continue the "expanded Johto" map work without the old conversation. It covers the goal, the method that worked, every draft so far and how to rebuild it, the tools, what the drafts mean for the real build, and the open questions. A ready-made prompt for the next session is at the end (§12).
 
-Everything here is in `docs/mapgen/expand/`, which is **untracked on purpose**. Never `git add -A`, never commit the helper scripts, and nothing is in the build yet. Wider map-making context (the earlier batches of new maps, tileset knowledge, the steps for adding a map to the build) is in `docs/mapgen/CONTEXT.md`. This file covers the `expand/` work only.
+Everything here is in `docs/mapgen/expand/`. Sources (builders, `.amap`, `.ablk`, headers) are tracked; renders (`*.png`) are gitignored. Never `git add -A`, and nothing is in the build yet. Wider map-making context (the earlier batches of new maps, tileset knowledge, the steps for adding a map to the build) is in `docs/mapgen/CONTEXT.md`. This file covers the `expand/` work only.
 
 ---
 
@@ -38,9 +38,11 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Union Cave 1F | 10x20 | 18x24 | 2.2x | 720 | `unioncave/uc1f.amap` | yes (south ladder needs Surf, as in vanilla) |
 | Union Cave B1F | 10x18 | 18x24 | 2.4x | 720 | `unioncave/ucb1f.amap` | vanilla's Surf/Strength gates kept (see §6) |
 | Union Cave B2F | 10x18 | 18x24 | 2.4x | 720 | `unioncave/ucb2f.amap` | all Surf, as in vanilla |
+| Route 33 | 10x9 | 20x15 | 3.3x | 546 | `azalea/route33.amap` | yes |
+| Azalea Town | 20x9 | 32x18 | 3.2x | 912 | `azalea/azalea.amap` | yes (Gym and Well behind vanilla's flagged Rockets) |
 
-- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 7, section "Expanded Johto", Union Cave under `#union-cave`), with side-by-side comparisons of all eleven.
-- Union Cave was added 2026-11-23.
+- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 8, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 and Azalea under `#azalea`), with side-by-side comparisons of all thirteen.
+- Union Cave was added 2026-11-23; Route 33 and Azalea the same day (section `#azalea`).
 - Comparison images: `compare/<map>.png` (vanilla vs expanded) and `compare/pf_*.png` (Crystal Eclipse vs pokefollow).
 - shasocastris's verdict: "excellent". He wants to come back to this soon.
 
@@ -89,6 +91,7 @@ Shifting vanilla data after inserting bands: if N block rows are inserted above 
 | `meta.py NAME` | After `rough.py`: wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt` (it strips old `#` and `obj` lines first, so it can be rerun). |
 | `violet_meta.py` | The Violet-only predecessor of `meta.py`. |
 | `unioncave/cgrid.py` | Cave counterpart of `jgrid.py` for TILESET_CAVE. Terrain chars `H L W ?` plus features (`o` boulder, `O` pile 2e, `M` mat 24/23, `D` ladder 1f, `U` ladder 07, `S` stairs 12, `C` mouth 13, `v` ledge 39, `b` one-step lane 1e, `F` waterfall 2c). `paste()` keeps vanilla blocks; `build()` re-autotiles only rock/water whose neighbourhood changed (rules from `../caves/cavelib.py`); `thin()` flags one-block rock; `emit()` writes a `tileset cave` `.amap`. |
+| `azalea/mgrid.py` | johto_modern counterpart of `jgrid.py` (Azalea, Route 33; reusable for Routes 34/35, Goldenrod). Own legend: `T , . " * o`, tree fringes `Y` 2f (trees over grass), `y` 3b, `Z` 3f (headbutt cluster), pond `( ^ ) [ ~ ]` (54 76 55 58 35 59, no bottom shore), `=` 57 grass ledge, `g` 47 sign, mountain `A N` (6a 70 top), `M` 71 floor, `m` 72 bottom, `L R` 68 69 sides, `b n` 6c 6d bottom corners, `1 2` 14 15 one-row house (door = right half of 14), `q w p` 48–4a fence. `emit()` writes every key and `tileset johto_modern`. **rough.py does not work here** (its keys are johto blocks; 3c is a sign in johto_modern), so roughen by hand with `Y` and `Z`. |
 | `render_other.py REPO OUTDIR Map... [--grid]` | Renders named maps from another pret hack with that hack's tiles. Used for `ref/` (pokefollow) and `ref/vanilla/` (this repo). |
 
 `jgrid.CH` legend (also the de-facto Johto block vocabulary):
@@ -180,6 +183,19 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - Warps to re-point when built: Route 33 → 1F (17,43); 1F south ladder ↔ B1F (3,41); B1F ↔ B2F (17,39). Ruins of Alph Outside and Route 32 warps are unchanged.
 - amap labels the B1F Dig Site "needs Surf" because it models the boulders as blocking; in play it needs Strength (or Surf from the B2F side).
 
+### Route 33: `azalea/build33.py` → `azalea/route33.amap` (20x15, johto_modern)
+- Kept: all of vanilla at cols 8–17: the mountain and Union Cave's mouth, the ledged grass room with the sign, Hiker Anthony, the Lass and her fruit tree, the road west.
+- Added: an 8-col west woodland with a rain pond, a Fisherman and a hidden REVIVE (the mountain runs on west overhead, matching Azalea's); a 6-row south band with a rest hut (door (5,21)), a tall-grass meadow split by a grass ledge (walk round the west end to come back), a Picnicker, a Camper, a DAMP ROCK and a small pond.
+- Shift: x +16 steps, y +0. Cave warp (11,9)→(27,9); sign (27,11); Anthony (22,13); Lass (29,16); fruit tree (30,16).
+- Exits: W (0,14) on row 7; Cave (27,9); Hut (5,21). 8 object_events.
+
+### Azalea Town: `azalea/buildazalea.py` → `azalea/azalea.amap` (32x18, johto_modern)
+- Kept: all of vanilla, split at the forest divide east of the Lumber Yard (vanilla cols 0–11 in place, 12–19 → 18–25). Two vanilla edits: blocks (3,0),(4,0) `2f`→grass to open Kurt's pocket north; (12–14,7) → path so the main road runs straight to Route 33.
+- Added: a 4-row top band with **Kurt's Apricorn Grove** (RED/BLU/YLW/GRN trees beside vanilla's WHT, hidden MIRACLE SEED); the **Slowpoke Pond** strip (cols 12–17) between a lane and the main road; the mountain capped with a top edge (6a/70) instead of an unreachable plateau; a small grove behind the Well; a 5-row south band with a lane from the Gym lot to the Route 33 road, two houses (doors (25,27), (39,27)), a pond meadow and headbutt woodlots with a **Charcoal apprentice** and a hidden ETHER.
+- Shift: y +8 steps; x +12 for vanilla x ≥ 24. Warps: Center (15,17), Kiln (21,21), Lumber Yard (21,13), Kurt (9,13), Gym (10,23), Well (43,15), Ilex gate (2,18)/(2,19). Coord events: rival (5,18)/(5,19), Celebi (9,14). Hidden Full Heal (43,14), in the Well's rock as in vanilla.
+- **17 object_events, the cap.** More Slowpokes or a visible item means a vanilla object goes.
+- amap shows the Gym and Well doors gated: the flagged Rockets stand in them, as in vanilla.
+
 ## 7. How the maps join (connection offsets for implementation)
 
 | Pair | Expanded geometry | Note |
@@ -193,6 +209,8 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 | Violet W ↔ Route 36 E | row 4 against row 6 | offset −2 |
 | Route 36 N ↔ Route 37 | col 7 | was +4; recheck |
 | Route 32 S ↔ Route 33 | rock edge | visual only |
+| Route 33 W ↔ Azalea E | row 7 against row 11 | offset +4 (Azalea side −4); the mountain rows line up too |
+| Azalea W ↔ Route 34 | was −18 | now −14; Ilex gate warps (2,18)/(2,19) |
 | New Bark E, Route 29 N (gate), Route 27, Route 46 | | not checked yet |
 
 ## 8. Cost of putting these in the build
@@ -241,7 +259,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **Shell:** chained `&&` steps can silently stop. Keep rebuilds as one script each, or the documented one-liners.
 - **Gallery publishing:**
   - `docs/mapgen/gallery/index.html` is a **fragment**. Prepend line 1 of the live skeleton (saved at `/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/7590a4e3-899a-4d0c-95ff-1d9edb945fbc/scratchpad/pub/index.html`; it may be gone, so otherwise read the live artifact and take everything up to `<body>`) and append `</body></html>`.
-  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after the Union Cave update: `1795470747-82b3`.
+  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after the Azalea update: `1795477188-cb28`.
 
 ## 11. Rebuild everything
 
@@ -260,6 +278,9 @@ for n in 31:4:0.6:0.04 32:6:0.55:0.03 36:7:0.55:0.03; do IFS=: read r s p c <<<"
   && python3 meta.py route$r && python3 amap.py route$r.amap && python3 amap.py route$r.amap --time nite --suffix _nite; done
 # Union Cave (caves use the fixed nite palette, so no night renders)
 for f in uc1f ucb1f ucb2f; do python3 unioncave/build_$f.py && python3 amap.py $PWD/unioncave/$f.amap; done
+# Route 33 / Azalea (johto_modern, no rough.py)
+for f in 33:route33 azalea:azalea; do IFS=: read b n <<<"$f"; python3 azalea/build$b.py && python3 amap.py $PWD/azalea/$n.amap \
+  && python3 amap.py $PWD/azalea/$n.amap --time nite --suffix _nite; done
 ```
 
 Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid`. To dump a vanilla grid as hex, read `maps/<Map>.ablk` with the width from `constants/map_constants.asm`.
@@ -268,12 +289,12 @@ Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid
 
 Paste this to start:
 
-> We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Everything in `docs/` is untracked: don't commit it, and never `git add -A`.
+> We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Commit only what I ask for, and never `git add -A`.
 >
-> So far there are eleven drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36 and Union Cave 1F/B1F/B2F (in `unioncave/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
+> So far there are thirteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33 and Azalea (in `azalea/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
 >
 > Today I want to: **[pick one]**
-> - (a) expand the next maps the same way: **[e.g. Route 37 and Ecruteak City / Routes 33–34 and Azalea / Goldenrod]**;
+> - (a) expand the next maps the same way: **[e.g. Route 37 and Ecruteak City / Route 34 and Ilex Forest / Goldenrod]**;
 > - (b) revise drafts: **[notes]**;
 > - (c) draft side maps (pokefollow's Pallet Lake / Oak Corral idea) for **[areas]**;
 > - (d) plan or start implementing a draft in the build, beginning with Route 31 on a new branch.

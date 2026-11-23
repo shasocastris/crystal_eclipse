@@ -1,0 +1,30 @@
+# ============================================================================
+# AZALEA TOWN, expanded  (32x18 blocks, buffer 912/1300; vanilla 20x9)
+# Source: buildazalea.py (mgrid.py, tileset johto_modern)
+# ============================================================================
+# KEPT: all of vanilla, block for block, split at the forest divide east of
+#   the Lumber Yard (between vanilla cols 11 and 12): the Ilex Forest gate on
+#   the W edge, Kurt's house with its ledged pocket and White Apricorn, the
+#   Center, the Lumber Yard, the Gym, the Charcoal Kiln, the Slowpoke Well
+#   under the NE mountain, the road east to Route 33; the full cast (Kurt,
+#   Rockets, rival, Slowpokes, Gramps, Teacher, Youngster).
+# ADDED:
+#   Kurt's Apricorn Grove: a 4-row band on top, opened north of Kurt's
+#     pocket, with RED/BLU/YLW/GRN apricorn trees beside vanilla's WHT.
+#   The Slowpoke Pond: a 6-col strip between the halves, a lane over a pond
+#     with the main road below it. The road (vanilla row 7) now runs straight
+#     through to Route 33 (vanilla blocks 12-14,7 turned to path).
+#   East: the mountain runs on; a small grove behind the Well area.
+#   South band: a lane from the Gym lot to the Route 33 road, two new houses,
+#     a pond meadow and two headbutt woodlots (the kiln's wood), with the
+#     Charcoal apprentice.
+# SHIFT for vanilla data: y +8 steps; x +12 steps for vanilla x >= 24.
+#   Warps: Center (15,17), Kiln (21,21), Lumber Yard (21,13), Kurt (9,13),
+#   Gym (10,23), Well (43,15), Ilex gate (2,18)/(2,19).
+#   Coord events: rival (5,18)/(5,19); Celebi (9,14).
+# CONNECTIONS: E row 11 (steps 22-23) -> Route 33 W row 7: offset -4.
+#   W gate stays on the W edge; Route 34 west connection was -18, now -18+4
+#   = -14 (recheck against an expanded Route 34).
+# NOTE: 16 object_events + 1 new = 17, the cap; extra Slowpokes or visible
+#   items need a vanilla object to go.
+# ============================================================================
