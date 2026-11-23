@@ -1,0 +1,79 @@
+# Union Cave B1F, expanded: 18x24 (vanilla 10x18, 2.4x). TILESET_CAVE, ref UnionCave1F.
+# BUILD: python3 build_ucb1f.py && python3 ../amap.py $PWD/ucb1f.amap
+# KEPT: vanilla rows 0-11 in place (both Ruins of Alph mats, the hikers' room, the Strength
+#   boulder to the south Ruins mat, the ladder plateau, the Swift pocket, the lake channel) and
+#   rows 14-17 (the south strip with its pool and both ladders). Vanilla gates are unchanged:
+#   from the Ruins the north room is a dead end without Surf or Strength.
+# ADDED:
+#   Boulder Hall (cols 10-17, rows 0-11): off the hikers' room (opened at block 9,4). A Hiker
+#     trainer, hidden SMOOTH ROCK. A second Strength boulder at (28,14) plugs a one-step lane
+#     (blocks 1e) south to the Dig Site.
+#   Dig Site (new rows 12-17, where vanilla had solid rock): Ruins researchers tunnelling under
+#     the cave. A Scientist (lore: the Ruins chambers run under Union Cave), a Hiker trainer,
+#     rubble (2e), THICK CLUB in the west pocket (unplaced anywhere today), hidden NUGGET.
+#   Underground river (cols 10-17, rows 18-23): the Dig Site's floor ends at water; Surf west to
+#     the B2F ladder strip (opened at block 9,19) or south to a beach with a STAR PIECE. A Swimmer.
+#   Result: one loop Ruins -> Boulder Hall -> (Strength) Dig Site -> (Surf) river -> B2F ladder.
+# SHIFT: vanilla rows 0-11 +0; rows 14-17 +4 blocks (+8 steps). So the 1F ladder (3,33) -> (3,41),
+#   the B2F ladder (17,31) -> (17,39), Andrew (5,32) -> (5,40), Calvin (17,30) -> (17,38).
+# WARPS: (3,3)/(3,11) Ruins of Alph Outside 7/8 (unchanged); (7,19) 1F (5,3); (3,41) 1F (3,45);
+#   (17,39) B2F (5,3).
+# OBJECTS: 15 object_events (limit 17), 2 hidden. Boulders are listed as npc so amap blocks them.
+tileset cave
+ref UnionCave1F
+key .=02 0=04 1=05 2=06 3=08 #=09 4=0a 5=0c 6=0d 7=0e
+key ~=0f 8=10 9=11 a=12 b=14 c=19 d=1a e=1b f=1c g=1d
+key h=1e i=1f j=20 k=23 l=24 m=25 n=26 p=27 o=28 q=29
+key r=2a s=2b t=2e u=31 v=3c
+grid:
+8666669#####866669
+4lro.d5669#87....3
+#k12..r.d387..s..3
+869#2f02.57...02.3
+4g567.57......57.3
+4lsqr.v..02......3
+#k111112.3#2.r..r3
+86666667p3##12h01#
+4hu~~~~~~3#867h569
+4h0b2~011##4.....3
+4q5a7.5669#4t...q3
+4jq...rcc3##2....3
+#11111111###4....3
+##86666698667.s..3
+#87..o..57.....r.3
+#4..........t....3
+##2.s..012..tt...3
+###1111###112....3
+8666666666667pppp3
+4.n~~~m.i....n~~~3
+4e.n~0111112p~m..3
+#1111#####87~~m..3
+##########4~~~~pp3
+###########111111#
+end
+exit RuinsN 3 3
+exit RuinsS 3 11
+exit Up1F_N 7 19
+exit Up1F_S 3 41
+exit DownB2F 17 39
+# vanilla cast (rows 14-17 moved +8 steps)
+obj trainer 9 4 TrainerHikerPhillip
+obj trainer 16 7 TrainerHikerLeonard down 3
+obj trainer 5 40 TrainerPokemaniacAndrew left 3
+obj trainer 17 38 TrainerPokemaniacCalvin left 3
+obj trainer 5 23 TrainerSuperNerdGregg up 1
+obj item 2 16 UnionCaveB1FTMSwift
+obj npc 7 10 UnionCaveB1FBoulder
+obj item 17 23 UnionCaveB1FXDefend
+# Boulder Hall
+obj trainer 27 5 TrainerHikerNewHall down 3
+obj hidden 32 2 UnionCaveB1FHiddenSmoothRock
+obj npc 28 14 UnionCaveB1FBoulder2
+# Dig Site
+obj npc 8 28 UnionCaveB1FDigScientistScript down
+obj trainer 22 30 TrainerHikerNewDig left 4
+obj item 4 30 UnionCaveB1FThickClub
+obj hidden 33 33 UnionCaveB1FHiddenNugget
+# Underground river
+obj item 32 42 UnionCaveB1FStarPiece
+obj trainer 24 44 TrainerSwimmermNewRiver up 3

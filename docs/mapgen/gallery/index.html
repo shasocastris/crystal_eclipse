@@ -107,7 +107,7 @@ ul.tight li { margin: 4px 0; }
 		</table>
 	</div>
 
-	<h2 id="expanded">Expanded Johto · New Bark to Violet City and its routes</h2>
+	<h2 id="expanded">Expanded Johto · New Bark to Violet City, its routes and Union Cave</h2>
 	<div class="prose">
 		<p>The goal behind all of this: Johto's own maps, still recognisable but larger and with more to explore. Pokefollow's expanded Kanto was the model. Sources and the full analysis are in <code>docs/mapgen/expand/</code>.</p>
 		<h3 style="margin-top:20px">What pokefollow does</h3>
@@ -184,7 +184,29 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Route 36</b>, 24×9 → 34×14. Vanilla is kept whole but split at its forest divide: the National Park gate, Suicune's spot and the Route 37 path on the west; the meadow, the road to Violet and the Ruins of Alph gate on the east. New: an 8-column woodland between them (a pond, a straight road and a ledge over a tall-grass dell), and a southern band with a second meadow and pond.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All eight pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<h3 id="union-cave" style="margin-top:40px">Union Cave, all three floors</h3>
+	<div class="prose">
+		<p>Caves use TILESET_CAVE, whose rock rims must match their neighbours, so a new helper (<code>expand/unioncave/cgrid.py</code>) pastes vanilla blocks unchanged and re-autotiles only the rock and water whose surroundings changed. Each floor keeps every vanilla room, item and trainer, and keeps vanilla's gates: 1F is the walk-through, B1F and B2F stay Surf and Strength country. Each grows from 10 columns to 18.</p>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/uc1f.png" alt="Vanilla Union Cave 1F beside the expanded 18 by 24 draft with a large chamber east of the entrance, a cross-cave hall and a pool with an islet" width="916" height="782">
+			<figcaption><b>1F</b>, 10×20 → 18×24. New: the <b>Hikers' Rest</b> beside the Route 32 entrance, where a Hiker heals your party; a <b>Gallery</b> hall where vanilla had solid rock, with a ledge drop from the Rest; and the <b>Echo Pool</b> off the Firebreathers' corridor, with an old Fisher who hints at the Friday Lapras and an islet item for later. Everything new is reachable on foot except that islet.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ucb1f.png" alt="Vanilla Union Cave B1F beside the expanded draft with a boulder hall, a dig site band and an underground river" width="916" height="782">
+			<figcaption><b>B1F</b>, 10×18 → 18×24. New: a <b>Boulder Hall</b> off the Ruins-side room; a second Strength boulder plugging a boulder-lined lane to the <b>Dig Site</b>, where Ruins researchers are tunnelling under the cave (with a Thick Club, which no map places today); and an <b>underground river</b> that Surfs west to the B2F ladder, closing a loop from the Ruins to the deep lake.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ucb2f.png" alt="Vanilla Union Cave B2F beside the expanded draft with a second lake, a waterfall alcove and a wide southern lake" width="916" height="782">
+			<figcaption><b>B2F</b>, 10×18 → 18×24. All of vanilla stays in place, so no event moves. Its lake channels open east into a <b>Pillar Lake</b> with two beaches, a cave <b>waterfall</b> climbs to an alcove with a Water Stone (a Waterfall-era return), and the Lapras's lake opens south into a wide underground sea with an islet.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All eleven pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -456,6 +478,7 @@ ul.tight li { margin: 4px 0; }
   batch2/    a_routes, b_lakes_coast, c_urban, d_estate_wilds,
              e_mansion_western, f_manor_traditional      12 outdoor maps + 2 mansions
   batch3/    a, b, c                                     6 Johto Modern cities
-  expand/    newbark, route29, cherrygrove, compare/      expanded vanilla maps + pokefollow study</div>
+  expand/    newbark, route29, cherrygrove, compare/      expanded vanilla maps + pokefollow study
+    unioncave/ cgrid.py, build_uc*.py, uc*.amap         Union Cave 1F/B1F/B2F</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

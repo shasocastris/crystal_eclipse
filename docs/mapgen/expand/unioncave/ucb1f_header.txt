@@ -1,0 +1,21 @@
+# Union Cave B1F, expanded: 18x24 (vanilla 10x18, 2.4x). TILESET_CAVE, ref UnionCave1F.
+# BUILD: python3 build_ucb1f.py && python3 ../amap.py $PWD/ucb1f.amap
+# KEPT: vanilla rows 0-11 in place (both Ruins of Alph mats, the hikers' room, the Strength
+#   boulder to the south Ruins mat, the ladder plateau, the Swift pocket, the lake channel) and
+#   rows 14-17 (the south strip with its pool and both ladders). Vanilla gates are unchanged:
+#   from the Ruins the north room is a dead end without Surf or Strength.
+# ADDED:
+#   Boulder Hall (cols 10-17, rows 0-11): off the hikers' room (opened at block 9,4). A Hiker
+#     trainer, hidden SMOOTH ROCK. A second Strength boulder at (28,14) plugs a one-step lane
+#     (blocks 1e) south to the Dig Site.
+#   Dig Site (new rows 12-17, where vanilla had solid rock): Ruins researchers tunnelling under
+#     the cave. A Scientist (lore: the Ruins chambers run under Union Cave), a Hiker trainer,
+#     rubble (2e), THICK CLUB in the west pocket (unplaced anywhere today), hidden NUGGET.
+#   Underground river (cols 10-17, rows 18-23): the Dig Site's floor ends at water; Surf west to
+#     the B2F ladder strip (opened at block 9,19) or south to a beach with a STAR PIECE. A Swimmer.
+#   Result: one loop Ruins -> Boulder Hall -> (Strength) Dig Site -> (Surf) river -> B2F ladder.
+# SHIFT: vanilla rows 0-11 +0; rows 14-17 +4 blocks (+8 steps). So the 1F ladder (3,33) -> (3,41),
+#   the B2F ladder (17,31) -> (17,39), Andrew (5,32) -> (5,40), Calvin (17,30) -> (17,38).
+# WARPS: (3,3)/(3,11) Ruins of Alph Outside 7/8 (unchanged); (7,19) 1F (5,3); (3,41) 1F (3,45);
+#   (17,39) B2F (5,3).
+# OBJECTS: 15 object_events (limit 17), 2 hidden. Boulders are listed as npc so amap blocks them.
