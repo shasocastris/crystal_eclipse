@@ -107,7 +107,7 @@ ul.tight li { margin: 4px 0; }
 		</table>
 	</div>
 
-	<h2 id="expanded">Expanded Johto · New Bark to Violet City, its routes and Union Cave</h2>
+	<h2 id="expanded">Expanded Johto · New Bark to Azalea Town, by way of Violet and Union Cave</h2>
 	<div class="prose">
 		<p>The goal behind all of this: Johto's own maps, still recognisable but larger and with more to explore. Pokefollow's expanded Kanto was the model. Sources and the full analysis are in <code>docs/mapgen/expand/</code>.</p>
 		<h3 style="margin-top:20px">What pokefollow does</h3>
@@ -206,7 +206,23 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>B2F</b>, 10×18 → 18×24. All of vanilla stays in place, so no event moves. Its lake channels open east into a <b>Pillar Lake</b> with two beaches, a cave <b>waterfall</b> climbs to an alcove with a Water Stone (a Waterfall-era return), and the Lapras's lake opens south into a wide underground sea with an islet.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All eleven pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<h3 id="azalea" style="margin-top:40px">Route 33 and Azalea Town</h3>
+	<div class="prose">
+		<p>Both use the Johto Modern tileset, so they get their own small helper (<code>expand/azalea/mgrid.py</code>) and hand-placed tree fringes instead of <code>rough.py</code>. As before, all of vanilla is pasted in block for block and the new space goes around it.</p>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/route33.png" alt="Vanilla Route 33 beside the expanded 20 by 15 draft with a rain pond in a west woodland, a rest hut and a ledged meadow to the south" width="980" height="494">
+			<figcaption><b>Route 33</b>, 10×9 → 20×15. Union Cave's mouth, the ledged sign room, Hiker Anthony and the Lass by her fruit tree sit exactly as before. New: a west woodland with a <b>rain pond</b> and a Fisherman (this is the route where it always rains), with the mountain running on overhead to meet Azalea's; and a southern band with a <b>rest hut</b> between Union Cave and Azalea, a tall-grass meadow split by a ledge, a Picnicker, a Camper and a Damp Rock.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/azalea.png" alt="Vanilla Azalea Town beside the expanded 32 by 18 draft with an apricorn grove, a Slowpoke pond, a straight road east and a southern lane of houses and woodlots" width="1684" height="590">
+			<figcaption><b>Azalea Town</b>, 20×9 → 32×18. Vanilla is split east of the Lumber Yard: Kurt's house, the Center, the Gym, the Kiln and the Ilex Forest gate on the left, the Slowpoke Well under its mountain on the right. New: <b>Kurt's Apricorn Grove</b> opening north of his yard, with four more apricorn colours beside his White tree; the <b>Slowpoke Pond</b> between the halves; the main road straightened through to Route 33; and a southern lane with two houses, a pond meadow and headbutt woodlots where the Kiln's apprentice gathers wood. Azalea is now at the 17-object limit.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All thirteen pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -479,6 +495,7 @@ ul.tight li { margin: 4px 0; }
              e_mansion_western, f_manor_traditional      12 outdoor maps + 2 mansions
   batch3/    a, b, c                                     6 Johto Modern cities
   expand/    newbark, route29, cherrygrove, compare/      expanded vanilla maps + pokefollow study
-    unioncave/ cgrid.py, build_uc*.py, uc*.amap         Union Cave 1F/B1F/B2F</div>
+    unioncave/ cgrid.py, build_uc*.py, uc*.amap         Union Cave 1F/B1F/B2F
+    azalea/    mgrid.py, build33.py, buildazalea.py     Route 33 + Azalea (Johto Modern)</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

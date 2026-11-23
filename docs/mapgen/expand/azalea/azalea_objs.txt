@@ -1,0 +1,37 @@
+exit W 2 18
+exit E 63 22
+exit Center 15 17
+exit Kiln 21 21
+exit LumberYard 21 13
+exit Kurt 9 13
+exit Gym 10 23
+exit Well 43 15
+exit HouseA 25 27
+exit HouseB 39 27
+obj npc 43 17 Rocket1 down
+obj npc 21 17 Gramps down
+obj npc 15 21 Teacher down
+obj npc 7 17 Youngster down
+obj npc 8 25 Slowpoke down
+obj npc 18 17 Slowpoke down
+obj npc 41 17 Slowpoke down
+obj npc 15 23 Slowpoke down
+obj fruit 8 10 WhiteApricornTree
+obj npc 11 18 Rival left
+obj npc 10 24 Rocket2 down
+obj npc 6 13 Kurt left
+obj fruit 4 4 RedApricornTree
+obj fruit 8 4 BluApricornTree
+obj fruit 12 4 YlwApricornTree
+obj fruit 16 4 GrnApricornTree
+obj npc 52 30 CharcoalApprentice down
+obj hidden 6 6 GroveHiddenMiracleSeed
+obj hidden 46 30 WoodlotHiddenEther
+obj hidden 43 14 HiddenFullHeal
+obj sign 19 17 AzaleaTownSign
+obj sign 10 17 KurtsHouseSign
+obj sign 14 23 AzaleaGymSign
+obj sign 41 15 SlowpokeWellSign
+obj sign 19 21 CharcoalKilnSign
+obj sign 16 17 PokecenterSign
+obj sign 3 17 IlexForestSign

@@ -39,6 +39,8 @@ The rules this suggests:
 | Union Cave 1F | 10x20 | 18x24 (2.2x) | 720 | `unioncave/uc1f.amap` (`unioncave/build_uc1f.py`) |
 | Union Cave B1F | 10x18 | 18x24 (2.4x) | 720 | `unioncave/ucb1f.amap` (`unioncave/build_ucb1f.py`) |
 | Union Cave B2F | 10x18 | 18x24 (2.4x) | 720 | `unioncave/ucb2f.amap` (`unioncave/build_ucb2f.py`) |
+| Route 33 | 10x9 | 20x15 (3.3x) | 546 | `azalea/route33.amap` (`azalea/build33.py`) |
+| Azalea Town | 20x9 | 32x18 (3.2x) | 912 | `azalea/azalea.amap` (`azalea/buildazalea.py`) |
 
 Each `.amap` header lists what was kept, what was added, the connections and any TODOs. The `obj` lines place the vanilla NPC cast plus new items. All drafts pass the walkability check: every exit and door can be reached on foot.
 
@@ -100,6 +102,10 @@ Each `.amap` header lists what was kept, what was added, the connections and any
   - B1F added: a Boulder Hall off the Ruins-side room, a second Strength boulder to a Dig Site band (Ruins researchers, THICK CLUB), and an underground river that Surfs to the B2F ladder strip.
   - B2F added: a Pillar Lake east with two beaches, a cave waterfall up to a WATER STONE alcove, and the Lapras lake opened south into a wide sea. No B2F event moves.
   - Shifts: 1F rows 9–19 +8 steps (Route 33 mat → (17,43), south ladder → (3,45)); B1F rows 14–17 +8 steps (1F ladder → (3,41), B2F ladder → (17,39)). Details in each `.amap` header.
+- **Route 33 and Azalea Town** (TILESET_JOHTO_MODERN, so they use `azalea/mgrid.py` and no `rough.py`):
+  - Route 33 kept: all of vanilla at cols 8–17 (Union Cave's mouth, the ledged sign room, Anthony, the Lass and her fruit tree). Added: a west woodland with a rain pond and Fisherman; a southern band with a rest hut, a ledged tall-grass meadow, a Picnicker, a Camper and a DAMP ROCK. Vanilla shifts x +16 steps.
+  - Azalea kept: all of vanilla, split east of the Lumber Yard. Added: Kurt's Apricorn Grove north of his pocket (four more apricorn trees), the Slowpoke Pond between the halves, the main road straightened through to Route 33, a south lane with two houses, a pond meadow and headbutt woodlots with a Charcoal apprentice. Vanilla shifts y +8 steps, x +12 for vanilla x ≥ 24.
+  - Azalea is at the 17-object cap; the Gym and Well doors read as gated only because vanilla's flagged Rockets stand in them.
 
 ## Tools added here
 - `render_other.py REPO OUTDIR Map... [--grid]` renders named maps from another pret hack, with that hack's own tiles. It's used for `ref/` (pokefollow) and `ref/vanilla/`.
@@ -107,6 +113,7 @@ Each `.amap` header lists what was kept, what was added, the connections and any
 - `amap.py` is a copy of `handmade/amap.py`.
 - `jgrid.py` is shared by `build31/32/36.py`. It mixes hand-written rows with vanilla `.ablk` rows and assigns key characters that avoid `rough.py`'s tree keys.
 - `meta.py NAME` wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt`; run it after `rough.py`.
+- `azalea/mgrid.py` is the johto_modern counterpart of `jgrid.py`: its own `CH` legend (`T , . " * o`, tree fringes `Y`=2f `y`=3b `Z`=3f, pond `( ^ ) [ ~ ]`, ledge `=`, mountain `A N M m L R b n`, house `1 2`), and an `emit()` that writes the full key plus `tileset johto_modern`. Edges are roughened by hand with `Y`/`Z`.
 - `unioncave/cgrid.py` is the cave counterpart of `jgrid.py`. Design rows use terrain chars (`H` rock, `L` floor, `W` water, `?` vanilla, plus `o O M D U S C v b F` features). `Map.paste` copies vanilla blocks with their surroundings; `build()` keeps a vanilla block unless a neighbour's terrain changed, then re-autotiles rock and water with `caves/cavelib.py`. `thin()` flags rock one block thick. `emit()` writes a `tileset cave` `.amap`.
 
 ## Open points

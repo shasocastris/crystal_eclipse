@@ -1,0 +1,93 @@
+# ============================================================================
+# AZALEA TOWN, expanded  (32x18 blocks, buffer 912/1300; vanilla 20x9)
+# Source: buildazalea.py (mgrid.py, tileset johto_modern)
+# ============================================================================
+# KEPT: all of vanilla, block for block, split at the forest divide east of
+#   the Lumber Yard (between vanilla cols 11 and 12): the Ilex Forest gate on
+#   the W edge, Kurt's house with its ledged pocket and White Apricorn, the
+#   Center, the Lumber Yard, the Gym, the Charcoal Kiln, the Slowpoke Well
+#   under the NE mountain, the road east to Route 33; the full cast (Kurt,
+#   Rockets, rival, Slowpokes, Gramps, Teacher, Youngster).
+# ADDED:
+#   Kurt's Apricorn Grove: a 4-row band on top, opened north of Kurt's
+#     pocket, with RED/BLU/YLW/GRN apricorn trees beside vanilla's WHT.
+#   The Slowpoke Pond: a 6-col strip between the halves, a lane over a pond
+#     with the main road below it. The road (vanilla row 7) now runs straight
+#     through to Route 33 (vanilla blocks 12-14,7 turned to path).
+#   East: the mountain runs on; a small grove behind the Well area.
+#   South band: a lane from the Gym lot to the Route 33 road, two new houses,
+#     a pond meadow and two headbutt woodlots (the kiln's wood), with the
+#     Charcoal apprentice.
+# SHIFT for vanilla data: y +8 steps; x +12 steps for vanilla x >= 24.
+#   Warps: Center (15,17), Kiln (21,21), Lumber Yard (21,13), Kurt (9,13),
+#   Gym (10,23), Well (43,15), Ilex gate (2,18)/(2,19).
+#   Coord events: rival (5,18)/(5,19); Celebi (9,14).
+# CONNECTIONS: E row 11 (steps 22-23) -> Route 33 W row 7: offset -4.
+#   W gate stays on the W edge; Route 34 west connection was -18, now -18+4
+#   = -14 (recheck against an expanded Route 34).
+# NOTE: 16 object_events + 1 new = 17, the cap; extra Slowpokes or visible
+#   items need a vanilla object to go.
+# ============================================================================
+ref AzaleaTown
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 B=09 o=0a C=0b 1=14 2=15 D=16 E=18
+key F=19 G=1a H=1b I=1c J=1d K=1e O=1f Y=2f ~=35 y=3b P=3c Z=3f
+key g=47 p=4a Q=4b (=54 )=55 ==57 [=58 ]=59 S=5a U=5b V=5c W=5d
+key X=5e L=68 A=6a b=6c N=70 M=71 m=72 ^=76 a=78
+grid:
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTY,,*,,YTTTTTTTTTTTTTTTTTTTTTTT
+TY,,,,,,,,TTTTTTTToTTTTTTTTTTTTT
+TT,,,,,,,,TTTTTTTTTTTANNNNNNNNNN
+TTT,,TTTTTTTTTTTTToTTLMMMMMMMMMM
+TTT,,ToTToEFTTTTTTTTTbmmmmmmmmmm
+TTT,12TTTTDKTTTTTTToYYYTToTTTTTT
+ToT=S=TEFT..TYYYYTTTgUVTTTTY,,YT
+Bap,.PTGHg........,,,WXToTT,,*,T
+KC..........,(^^),yy=Q=TTTTT,,TT
+TTT.EOF,.g12,[~~],TT,,,YYY,,,,,T
+TTT.IJKP........................
+TTT......,ToTTTTTTTTTTTTTTTTT.TT
+TTT.,*,,,YTT12YYYYY12YTTTTTTT.TT
+TT,...........................TT
+TT,,ZZ,ZZ,,,(^^),,""""",ZZ,ZZ,TT
+TT*,ZZ,ZZ,""[~~],,""""",ZZ,ZZ*TT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+exit W 2 18
+exit E 63 22
+exit Center 15 17
+exit Kiln 21 21
+exit LumberYard 21 13
+exit Kurt 9 13
+exit Gym 10 23
+exit Well 43 15
+exit HouseA 25 27
+exit HouseB 39 27
+obj npc 43 17 Rocket1 down
+obj npc 21 17 Gramps down
+obj npc 15 21 Teacher down
+obj npc 7 17 Youngster down
+obj npc 8 25 Slowpoke down
+obj npc 18 17 Slowpoke down
+obj npc 41 17 Slowpoke down
+obj npc 15 23 Slowpoke down
+obj fruit 8 10 WhiteApricornTree
+obj npc 11 18 Rival left
+obj npc 10 24 Rocket2 down
+obj npc 6 13 Kurt left
+obj fruit 4 4 RedApricornTree
+obj fruit 8 4 BluApricornTree
+obj fruit 12 4 YlwApricornTree
+obj fruit 16 4 GrnApricornTree
+obj npc 52 30 CharcoalApprentice down
+obj hidden 6 6 GroveHiddenMiracleSeed
+obj hidden 46 30 WoodlotHiddenEther
+obj hidden 43 14 HiddenFullHeal
+obj sign 19 17 AzaleaTownSign
+obj sign 10 17 KurtsHouseSign
+obj sign 14 23 AzaleaGymSign
+obj sign 41 15 SlowpokeWellSign
+obj sign 19 21 CharcoalKilnSign
+obj sign 16 17 PokecenterSign
+obj sign 3 17 IlexForestSign

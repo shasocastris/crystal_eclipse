@@ -1,0 +1,12 @@
+exit W 0 14
+exit Cave 27 9
+exit Hut 5 21
+obj trainer 22 13 HikerAnthony down 2
+obj npc 29 16 Lass down
+obj fruit 30 16 FruitTree
+obj sign 27 11 Route33Sign
+obj trainer 9 10 FishermanNewRain up 3
+obj hidden 2 10 Route33HiddenRevive
+obj item 6 24 Route33DampRock
+obj trainer 24 20 PicnickerNew33 down 3
+obj trainer 20 26 CamperNew33 left 3

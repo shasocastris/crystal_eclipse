@@ -1,0 +1,54 @@
+# ============================================================================
+# ROUTE 33, expanded  (20x15 blocks, buffer 546/1300; vanilla 10x9)
+# Source: build33.py (mgrid.py, tileset johto_modern)
+# ============================================================================
+# KEPT: all of vanilla, block for block, at cols 8-17: the mountain with
+#   Union Cave's mouth, the ledged grass room with the route sign, Hiker
+#   Anthony, the Lass and her fruit tree, the road west to Azalea.
+# ADDED:
+#   An 8-col west woodland: a rain pond (Route 33 is the rainy route) with
+#     a Fisherman and a hidden REVIVE; the mountain runs on west overhead.
+#   A 6-row southern band below vanilla's tall grass: a rest hut (no-Center
+#     waypoint between Union Cave and Azalea), a tall-grass meadow split by
+#     a grass ledge (hop south, walk round the west end to come back), a
+#     Picnicker and a Camper, a DAMP ROCK, a small pond.
+# SHIFT for vanilla data: x +16 steps, y +0.
+#   Cave warp (11,9)->(27,9); sign (11,11)->(27,11); Anthony (6,13)->(22,13);
+#   Lass (13,16)->(29,16); fruit tree (14,16)->(30,16).
+# CONNECTIONS: W row 7 (steps 14-15) -> Azalea E road row 11: offset +4.
+#   N edge mountain (visual, to Route 32's rock wall).
+# ============================================================================
+ref Route33
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 o=0a 1=14 2=15 Y=2f ~=35 g=47 A=4b
+key B=4e C=52 (=54 )=55 ==57 [=58 ]=59 L=68 R=69 D=6a E=6b b=6c
+key n=6d F=6e G=70 M=71 m=72 H=73 ^=76
+grid:
+MMMMMMMMMMMMMMMRTTTT
+mmmmmmmmmmmmFMMRTTTT
+TTTTTTTTTTTTLMMRTTTT
+TTY(^^)ToTTTLMMRTTTT
+TY,[~~]TTTTTbHmnoTTT
+T,,,,,*TTTY,Bg,DGETT
+TY,*,,,,To,,C=AbFRTT
+.............,,,LRTT
+TTT,,.,,TTT""",,bnTT
+TT,,,.,,,TT"""",,,TT
+T,12,.,,,""""",*,,TT
+TT....,,=====,,,,,TT
+TT*,,"""""""",,(^)TT
+TTTYY,,"""",,,,[~]TT
+TTTTTTTTTTTTTTTTTTTT
+end
+exit W 0 14
+exit Cave 27 9
+exit Hut 5 21
+obj trainer 22 13 HikerAnthony down 2
+obj npc 29 16 Lass down
+obj fruit 30 16 FruitTree
+obj sign 27 11 Route33Sign
+obj trainer 9 10 FishermanNewRain up 3
+obj hidden 2 10 Route33HiddenRevive
+obj item 6 24 Route33DampRock
+obj trainer 24 20 PicnickerNew33 down 3
+obj trainer 20 26 CamperNew33 left 3
