@@ -36,6 +36,9 @@ The rules this suggests:
 | Route 31 | 20x9 | 30x14 (2.3x) | 720 | `route31.amap` (`build31.py`, `rough.py --seed 4 --p 0.6 --scatter 0.04`, `meta.py route31`) |
 | Route 32 | 10x45 | 14x58 (1.8x) | 1280 | `route32.amap` (`build32.py`, `rough.py --seed 6 --p 0.55 --scatter 0.03`, `meta.py route32`) |
 | Route 36 | 24x9 | 34x14 (2.2x) | 800 | `route36.amap` (`build36.py`, `rough.py --seed 7 --p 0.55 --scatter 0.03`, `meta.py route36`) |
+| Union Cave 1F | 10x20 | 18x24 (2.2x) | 720 | `unioncave/uc1f.amap` (`unioncave/build_uc1f.py`) |
+| Union Cave B1F | 10x18 | 18x24 (2.4x) | 720 | `unioncave/ucb1f.amap` (`unioncave/build_ucb1f.py`) |
+| Union Cave B2F | 10x18 | 18x24 (2.4x) | 720 | `unioncave/ucb2f.amap` (`unioncave/build_ucb2f.py`) |
 
 Each `.amap` header lists what was kept, what was added, the connections and any TODOs. The `obj` lines place the vanilla NPC cast plus new items. All drafts pass the walkability check: every exit and door can be reached on foot.
 
@@ -91,6 +94,12 @@ Each `.amap` header lists what was kept, what was added, the connections and any
   - Kept: all of vanilla, block for block, split at its forest divide. That's the National Park gate, Suicune's spot, the path to Route 37, the meadow, the road to Violet and the Ruins of Alph gate in its rock ledge.
   - Added: an 8-column woodland between the halves (pond, a straight road, a ledge over a tall-grass dell), a southern band with a second meadow and pond, and two more rows north for the Route 37 path.
   - The Ranger still plugs the west-half choke, as in vanilla; amap only reports the north exit as gated because of him.
+- **Union Cave (all three floors):**
+  - Kept: every vanilla room, item and trainer, block for block in cols 0–9, and vanilla's gates. 1F is the on-foot walk-through; B1F and B2F stay behind Surf and Strength.
+  - 1F added: the Hikers' Rest beside the Route 32 entrance (a healer Hiker), a Gallery hall in vanilla's solid middle with a ledge drop from the Rest, and the Echo Pool (an old Fisher's Lapras hint, an islet item for Surf).
+  - B1F added: a Boulder Hall off the Ruins-side room, a second Strength boulder to a Dig Site band (Ruins researchers, THICK CLUB), and an underground river that Surfs to the B2F ladder strip.
+  - B2F added: a Pillar Lake east with two beaches, a cave waterfall up to a WATER STONE alcove, and the Lapras lake opened south into a wide sea. No B2F event moves.
+  - Shifts: 1F rows 9–19 +8 steps (Route 33 mat → (17,43), south ladder → (3,45)); B1F rows 14–17 +8 steps (1F ladder → (3,41), B2F ladder → (17,39)). Details in each `.amap` header.
 
 ## Tools added here
 - `render_other.py REPO OUTDIR Map... [--grid]` renders named maps from another pret hack, with that hack's own tiles. It's used for `ref/` (pokefollow) and `ref/vanilla/`.
@@ -98,6 +107,7 @@ Each `.amap` header lists what was kept, what was added, the connections and any
 - `amap.py` is a copy of `handmade/amap.py`.
 - `jgrid.py` is shared by `build31/32/36.py`. It mixes hand-written rows with vanilla `.ablk` rows and assigns key characters that avoid `rough.py`'s tree keys.
 - `meta.py NAME` wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt`; run it after `rough.py`.
+- `unioncave/cgrid.py` is the cave counterpart of `jgrid.py`. Design rows use terrain chars (`H` rock, `L` floor, `W` water, `?` vanilla, plus `o O M D U S C v b F` features). `Map.paste` copies vanilla blocks with their surroundings; `build()` keeps a vanilla block unless a neighbour's terrain changed, then re-autotiles rock and water with `caves/cavelib.py`. `thin()` flags rock one block thick. `emit()` writes a `tileset cave` `.amap`.
 
 ## Open points
 - **Route 30 / Violet:** Route 30's south exit is now col 3 and Cherrygrove's north avenue is cols 13–14, so the offset changes. Route 31 (not expanded) sits between Route 30's north exit (col 3) and Violet's east gate. Violet's gate warps move to (55,24/25), its Route 32 exit to cols 13–14 and its Route 36 exit stays on row 4.

@@ -1,0 +1,21 @@
+exit UpB1F 5 3
+# vanilla cast (unchanged positions)
+obj trainer 15 19 TrainerCooltrainermNick down 3
+obj trainer 5 13 TrainerCooltrainerfGwen
+obj trainer 3 30 TrainerCooltrainerfEmma up 3
+obj item 16 2 UnionCaveB2FElixer
+obj item 12 19 UnionCaveB2FHyperPotion
+obj npc 11 31 UnionCaveLapras
+obj item 3 11 UnionCaveB2FDampRock
+obj trainer 17 10 TrainerSwimmermLewis left 4
+obj trainer 6 7 TrainerSwimmermJames
+obj trainer 8 20 TrainerSwimmerfLisa up 5
+obj hidden 17 16 UnionCaveB2FHiddenFullRestore
+# Waterfall alcove (WATERFALL to reach)
+obj item 28 3 UnionCaveB2FWaterStone
+# Pillar Lake beaches
+obj trainer 30 21 TrainerFishermanNewLake left 1
+obj item 32 31 UnionCaveB2FNugget
+# Lapras lake
+obj trainer 18 40 TrainerSwimmerfNewLake right 4
+obj hidden 11 39 UnionCaveB2FHiddenUltraBall

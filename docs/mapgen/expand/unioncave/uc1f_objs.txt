@@ -1,0 +1,27 @@
+exit R32 17 7
+exit R33 17 43
+exit LadderN 5 3
+exit LadderS 3 45
+# vanilla cast (rows 9-19 moved +8 steps)
+obj trainer 3 10 TrainerHikerDaniel right 2
+obj trainer 4 33 TrainerPokemaniacLarry
+obj trainer 11 12 TrainerHikerRussell
+obj trainer 15 39 TrainerFirebreatherRay left 4
+obj trainer 14 31 TrainerFirebreatherBill up 4
+obj item 17 33 UnionCave1FGreatBall
+obj item 7 4 UnionCave1FXAttack
+obj item 12 45 UnionCave1FPotion
+obj item 5 31 UnionCave1FAwakening
+obj hidden 4 29 UnionCave1FHiddenHyperPotion
+# Hikers' Rest
+obj npc 25 9 UnionCave1FRestHikerScript down
+obj trainer 33 11 TrainerHikerNewRest down 4
+obj hidden 27 2 UnionCave1FHiddenHardStone
+# Gallery
+obj trainer 20 21 TrainerFirebreatherNewGallery left 3
+obj item 6 22 UnionCave1FEscapeRope
+# Echo Pool
+obj npc 27 28 UnionCave1FOldFisherScript down
+obj trainer 22 41 TrainerFishermanNewEcho up 4
+obj item 29 34 UnionCave1FBigPearl
+obj hidden 31 43 UnionCave1FHiddenStardust

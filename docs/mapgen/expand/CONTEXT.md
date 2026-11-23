@@ -35,8 +35,12 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Route 31 | 20x9 | 30x14 | 2.3x | 720 | `route31.amap` | yes |
 | Route 32 | 10x45 | 14x58 | 1.8x | 1280 | `route32.amap` | yes (two vanilla-style warnings, see §6) |
 | Route 36 | 24x9 | 34x14 | 2.2x | 800 | `route36.amap` | yes, once the Ranger's event hides him (see §6) |
+| Union Cave 1F | 10x20 | 18x24 | 2.2x | 720 | `unioncave/uc1f.amap` | yes (south ladder needs Surf, as in vanilla) |
+| Union Cave B1F | 10x18 | 18x24 | 2.4x | 720 | `unioncave/ucb1f.amap` | vanilla's Surf/Strength gates kept (see §6) |
+| Union Cave B2F | 10x18 | 18x24 | 2.4x | 720 | `unioncave/ucb2f.amap` | all Surf, as in vanilla |
 
-- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 6, section "Expanded Johto"), with side-by-side comparisons of all eight.
+- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 7, section "Expanded Johto", Union Cave under `#union-cave`), with side-by-side comparisons of all eleven.
+- Union Cave was added 2026-11-23.
 - Comparison images: `compare/<map>.png` (vanilla vs expanded) and `compare/pf_*.png` (Crystal Eclipse vs pokefollow).
 - shasocastris's verdict: "excellent". He wants to come back to this soon.
 
@@ -84,6 +88,7 @@ Shifting vanilla data after inserting bands: if N block rows are inserted above 
 | `jgrid.py` | Shared helper for the route builders. `vanilla(name, w)` returns the vanilla `.ablk` as lists of block bytes; `row(str)` converts a hand row via the `CH` legend; `emit(fn, rows, W, head, tail)` asserts widths, assigns key characters to any unknown blocks (avoiding the rough.py characters) and writes the `.amap`. |
 | `meta.py NAME` | After `rough.py`: wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt` (it strips old `#` and `obj` lines first, so it can be rerun). |
 | `violet_meta.py` | The Violet-only predecessor of `meta.py`. |
+| `unioncave/cgrid.py` | Cave counterpart of `jgrid.py` for TILESET_CAVE. Terrain chars `H L W ?` plus features (`o` boulder, `O` pile 2e, `M` mat 24/23, `D` ladder 1f, `U` ladder 07, `S` stairs 12, `C` mouth 13, `v` ledge 39, `b` one-step lane 1e, `F` waterfall 2c). `paste()` keeps vanilla blocks; `build()` re-autotiles only rock/water whose neighbourhood changed (rules from `../caves/cavelib.py`); `thin()` flags one-block rock; `emit()` writes a `tileset cave` `.amap`. |
 | `render_other.py REPO OUTDIR Map... [--grid]` | Renders named maps from another pret hack with that hack's tiles. Used for `ref/` (pokefollow) and `ref/vanilla/` (this repo). |
 
 `jgrid.CH` legend (also the de-facto Johto block vocabulary):
@@ -166,6 +171,15 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - The Ranger at (23,13) plugs the west-half choke exactly as in vanilla, where an event flag hides him. Because of him, amap reports the north exit and the TrainerTips2 sign as gated. There's no real problem.
 - Sudowoodo is not an object on Route 36 in this repo.
 
+### Union Cave 1F / B1F / B2F: `unioncave/build_uc1f.py`, `build_ucb1f.py`, `build_ucb2f.py` (each 18x24)
+- Method: `unioncave/cgrid.py` (§5). No `rough.py`: cave edges come from the autotiler. Each builder reads `<name>_header.txt` and `<name>_objs.txt` and writes `<name>.amap`; then run `amap.py` on it with an **absolute path** (`render_ablk` chdirs to the repo root, so relative paths land there).
+- Vanilla gates, which the drafts keep: 1F is walkable from Route 32 to Route 33; its south ladder needs Surf. B1F from the Ruins is a dead end without Surf (to the 1F ladder plateau) or Strength (the boulder to the south Ruins mat). All of B2F needs Surf.
+- **1F:** vanilla rows 0–8 and 9–19 in cols 0–9 with a 4-row **Gallery** band between them (rows 9–12) and an 8-col east strip: the **Hikers' Rest** (opened at block 9,6–7; healer Hiker, Hiker trainer, hidden HARD STONE) and the **Echo Pool** (opened at 9,19; old Fisher with the Friday Lapras hint, Fisherman trainer, BIG PEARL on a Surf islet, hidden STARDUST). The Gallery has a ledge (39) dropping in from the Rest, a Firebreather and an ESCAPE ROPE. Shift: vanilla rows 9–19 +8 steps, so Route 33 mat (17,35)→(17,43), south ladder (3,37)→(3,45), hidden Hyper Potion (4,21)→(4,29). 16 object_events.
+- **B1F:** vanilla rows 0–11 in place, rows 14–17 moved +4 blocks; the solid rows 12–13 became the 6-row **Dig Site** band. East strip: the **Boulder Hall** (opened at 9,4; Hiker, hidden SMOOTH ROCK) and a second Strength boulder at (28,14) in a one-step lane (`1e` blocks) down to the Dig Site (Scientist, Hiker, THICK CLUB, hidden NUGGET), whose floor ends at an **underground river** (Surf; opened at 9,19 into the B2F ladder strip; STAR PIECE beach, a Swimmer). Shift: 1F ladder (3,33)→(3,41), B2F ladder (17,31)→(17,39), Andrew (5,32)→(5,40), Calvin (17,30)→(17,38). 15 object_events.
+- **B2F:** all vanilla in place, nothing moves. Lake channels opened east at 9,4–5 and 9,14–15 into the **Pillar Lake** (Fisherman, NUGGET); a two-block cave waterfall (`2c`) to a WATER STONE alcove; vanilla's south shore (row 17, cols 3–7) opened into the **Lapras lake** (islet with hidden ULTRA BALL, Swimmer). 13 object_events.
+- Warps to re-point when built: Route 33 → 1F (17,43); 1F south ladder ↔ B1F (3,41); B1F ↔ B2F (17,39). Ruins of Alph Outside and Route 32 warps are unchanged.
+- amap labels the B1F Dig Site "needs Surf" because it models the boulders as blocking; in play it needs Strength (or Surf from the B2F side).
+
 ## 7. How the maps join (connection offsets for implementation)
 
 | Pair | Expanded geometry | Note |
@@ -187,6 +201,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
   - Map Blocks 1 holds Routes 29, 30, 31, 32 and 36: about +1.66 KB of 3,382 B free (+346, +449, +240, +362, +260).
   - Map Blocks 2 holds New Bark, Cherrygrove and Violet: +730 B of 2,206 B free for New Bark and Cherrygrove. Violet (also in Map Blocks 2) adds another +312 B (672 against 360), for about +1,042 B in total. Recheck before implementing.
   - Map sizes go in `constants/map_constants.asm`.
+  - Since branch 92 the `.ablk` files are LZ-compressed (`tools/lzcomp`), so the raw figures above overstate the cost. Union Cave, measured compressed: 1F 170→324, B1F 135→293, B2F 139→259, so +432 B in Map Blocks 2 (about 6 KB free on 2026-11-23).
 - **The real work is re-pointing:**
   - every warp *into* these maps (interiors, gates, caves);
   - every `coord_event`, `bg_event` and `object_event` (use the shift tables in §6);
@@ -213,6 +228,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 ## 10. Lessons and gotchas
 
 - **Assert every row width.** Mis-counted rows were the most common error.
+- **Items must exist in this hack.** CSE and Eclipse removed items (EVERSTONE, X SPECIAL, TOWN MAP, several TMs such as TM ROCK SMASH, now an HM). Run `python3 utils/item_lint.py` (from the repo root) after placing items; name each item in the label (`Route32GreatBall`) or with a trailing `# CONST` comment. `--strict` also lists placeholder labels that name no item.
 - **Never use rough.py's tree characters** (`! ? @ $ & + | < > % /`) for other blocks. `jgrid.emit` avoids them automatically.
 - **Objects:**
   - After roughening, NPCs or items can land on trees. Run `amap.py`, then move them to a nearby `,` cell.
@@ -225,7 +241,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **Shell:** chained `&&` steps can silently stop. Keep rebuilds as one script each, or the documented one-liners.
 - **Gallery publishing:**
   - `docs/mapgen/gallery/index.html` is a **fragment**. Prepend line 1 of the live skeleton (saved at `/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/7590a4e3-899a-4d0c-95ff-1d9edb945fbc/scratchpad/pub/index.html`; it may be gone, so otherwise read the live artifact and take everything up to `<body>`) and append `</body></html>`.
-  - Publish with `publish_files`: slug `80029bf2-a4f2-42d3-845b-c41a072f2e2f`, `base_version` = the live version (currently `1793858217-5fc0`; use `get_artifact` to confirm), plus the new `img/*.png`.
+  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after the Union Cave update: `1795470747-82b3`.
 
 ## 11. Rebuild everything
 
@@ -242,6 +258,8 @@ python3 buildviolet.py && python3 rough.py violet_base.amap violet.amap --seed 2
 for n in 31:4:0.6:0.04 32:6:0.55:0.03 36:7:0.55:0.03; do IFS=: read r s p c <<<"$n"
   python3 build$r.py && python3 rough.py route${r}_base.amap route$r.amap --seed $s --p $p --scatter $c \
   && python3 meta.py route$r && python3 amap.py route$r.amap && python3 amap.py route$r.amap --time nite --suffix _nite; done
+# Union Cave (caves use the fixed nite palette, so no night renders)
+for f in uc1f ucb1f ucb2f; do python3 unioncave/build_$f.py && python3 amap.py $PWD/unioncave/$f.amap; done
 ```
 
 Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid`. To dump a vanilla grid as hex, read `maps/<Map>.ablk` with the width from `constants/map_constants.asm`.
@@ -252,7 +270,7 @@ Paste this to start:
 
 > We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Everything in `docs/` is untracked: don't commit it, and never `git add -A`.
 >
-> So far there are eight drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32 and Route 36. They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
+> So far there are eleven drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36 and Union Cave 1F/B1F/B2F (in `unioncave/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
 >
 > Today I want to: **[pick one]**
 > - (a) expand the next maps the same way: **[e.g. Route 37 and Ecruteak City / Routes 33–34 and Azalea / Goldenrod]**;

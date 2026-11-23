@@ -1,0 +1,20 @@
+# Union Cave 1F, expanded: 18x24 (vanilla 10x20, 2.2x). TILESET_CAVE, ref UnionCave1F.
+# BUILD: python3 build_uc1f.py && python3 ../amap.py $PWD/uc1f.amap
+# KEPT: all 20 vanilla rows block for block in cols 0-9: the Route 32 mat (NE), the north ladder,
+#   both pools, the stair plateau, the Route 33 mat, the Surf-only south ladder. Hiker Daniel's
+#   and Russell's room, the Firebreathers' crossroads, the four items, the hidden Hyper Potion.
+# ADDED:
+#   Hikers' Rest (cols 10-17, rows 0-8): a big chamber off the entrance through vanilla's east wall
+#     (opened at block 9,6-7). A rest Hiker heals the party (fits the no-Center direction), a
+#     Hiker trainer watches the east lane, a still pool, hidden HARD STONE.
+#   Gallery (new rows 9-12): a cross-cave hall where vanilla had solid rock. The vanilla col-8
+#     passage runs straight through it; a ledge (39) drops into it from the Hikers' Rest, so the
+#     Rest is a loop going south and a dead end coming north. Firebreather; ESCAPE ROPE in the west pocket.
+#   Echo Pool (cols 10-17, rows 13-23): off the Firebreathers' corridor (opened at block 9,19).
+#     A pool with an islet (BIG PEARL, Surf later), an old Fisher who tells about the Friday
+#     LAPRAS below, a Fisherman trainer on the shore lane, hidden STARDUST in the SE corner.
+# SHIFT: vanilla rows 0-8 +0; rows 9-19 +4 blocks (+8 steps). So the Route 33 mat (17,35) -> (17,43),
+#   the south ladder (3,37) -> (3,45), the hidden Hyper Potion (4,21) -> (4,29).
+# WARPS: (17,7) Route 32 [Route 32 draft: mouth at (6,105)]; (17,43) Route 33; (5,3) B1F (7,19);
+#   (3,45) B1F (3,41). Route 33's warp into 1F must be re-pointed to (17,43).
+# OBJECTS: 16 object_events (limit 17), 3 hidden.

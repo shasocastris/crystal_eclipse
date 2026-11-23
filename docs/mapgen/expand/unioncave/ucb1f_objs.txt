@@ -1,0 +1,26 @@
+exit RuinsN 3 3
+exit RuinsS 3 11
+exit Up1F_N 7 19
+exit Up1F_S 3 41
+exit DownB2F 17 39
+# vanilla cast (rows 14-17 moved +8 steps)
+obj trainer 9 4 TrainerHikerPhillip
+obj trainer 16 7 TrainerHikerLeonard down 3
+obj trainer 5 40 TrainerPokemaniacAndrew left 3
+obj trainer 17 38 TrainerPokemaniacCalvin left 3
+obj trainer 5 23 TrainerSuperNerdGregg up 1
+obj item 2 16 UnionCaveB1FTMSwift
+obj npc 7 10 UnionCaveB1FBoulder
+obj item 17 23 UnionCaveB1FXDefend
+# Boulder Hall
+obj trainer 27 5 TrainerHikerNewHall down 3
+obj hidden 32 2 UnionCaveB1FHiddenSmoothRock
+obj npc 28 14 UnionCaveB1FBoulder2
+# Dig Site
+obj npc 8 28 UnionCaveB1FDigScientistScript down
+obj trainer 22 30 TrainerHikerNewDig left 4
+obj item 4 30 UnionCaveB1FThickClub
+obj hidden 33 33 UnionCaveB1FHiddenNugget
+# Underground river
+obj item 32 42 UnionCaveB1FStarPiece
+obj trainer 24 44 TrainerSwimmermNewRiver up 3

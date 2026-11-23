@@ -1,0 +1,69 @@
+# Union Cave B2F, expanded: 18x24 (vanilla 10x18, 2.4x). TILESET_CAVE, ref UnionCave1F.
+# BUILD: python3 build_ucb2f.py && python3 ../amap.py $PWD/ucb2f.amap
+# KEPT: all 18 vanilla rows block for block in cols 0-9, so every vanilla event keeps its
+#   coordinates: the ladder room, the cooltrainers' ledges and stairs, the swimmers, the Lapras
+#   at (11,31), the Damp Rock, the hidden Full Restore.
+# ADDED:
+#   Pillar Lake (cols 10-17): vanilla's lake channels open east (blocks 9,4-5 and 9,14-15) into a
+#     second lake with a rock pillar and two beaches: a Fisherman trainer, a NUGGET.
+#   Waterfall alcove (NE): a two-block cave waterfall (2c) up to a pool and a ledge with a
+#     WATER STONE. Needs WATERFALL, so it is a late return visit.
+#   Lapras lake (new rows 18-23): vanilla's south shore (row 17, cols 3-7) is opened, so the
+#     Lapras's lake becomes a wide underground sea with an islet (hidden ULTRA BALL), a rock
+#     pillar, a south-east beach and a new Swimmer.
+#   Optional: move the Friday Lapras from (11,31) onto the open lake beside the islet.
+# SHIFT: none.
+# WARPS: (5,3) B1F (17,39).
+# OBJECTS: 13 object_events (limit 17), 2 hidden. Everything here needs Surf, as in vanilla.
+tileset cave
+ref UnionCave1F
+key .=02 0=04 1=05 2=06 3=08 #=09 4=0a 5=0c 6=0d 7=0e
+key ~=0f 8=10 9=11 a=12 b=1b c=1c d=1d e=21 f=25 g=26
+key h=27 o=28 i=29 j=2a k=2c l=31 m=36 n=3e
+grid:
+866669#869###86669
+4dbil3#4.3###4...3
+4o.o.3#4.3###4.n.3
+4hhhh594.566692k0#
+4~~~~~57h~~~~57k59
+402d~~~~~~~~~~~~~3
+43#12~01112~~~~~~3
+45a67~56734~~02~~3
+4c.g~~f.e34~~57~~3
+4c02~011234~~~~~~3
+4o34~56am3#2~~f..3
+4.34~fi.j3#4~~f..3
+4c3#120123##2~~hh3
+4.38675666667~~~~3
+4.57~~~~~~~~~~~~~3
+4.g~~~~~~~~~~~f..3
+#12~~~~~012~~~f..3
+#87~~~~~567~~~~hh3
+#4~~~~~~~~~~~~~~~3
+#4~~f..g~~~02~~~~3
+#4~~f..g~~~57~f..3
+##2~~hh~~~~~~~f..3
+###2~~~~~~~~~~011#
+####1111111111####
+end
+exit UpB1F 5 3
+# vanilla cast (unchanged positions)
+obj trainer 15 19 TrainerCooltrainermNick down 3
+obj trainer 5 13 TrainerCooltrainerfGwen
+obj trainer 3 30 TrainerCooltrainerfEmma up 3
+obj item 16 2 UnionCaveB2FElixer
+obj item 12 19 UnionCaveB2FHyperPotion
+obj npc 11 31 UnionCaveLapras
+obj item 3 11 UnionCaveB2FDampRock
+obj trainer 17 10 TrainerSwimmermLewis left 4
+obj trainer 6 7 TrainerSwimmermJames
+obj trainer 8 20 TrainerSwimmerfLisa up 5
+obj hidden 17 16 UnionCaveB2FHiddenFullRestore
+# Waterfall alcove (WATERFALL to reach)
+obj item 28 3 UnionCaveB2FWaterStone
+# Pillar Lake beaches
+obj trainer 30 21 TrainerFishermanNewLake left 1
+obj item 32 31 UnionCaveB2FNugget
+# Lapras lake
+obj trainer 18 40 TrainerSwimmerfNewLake right 4
+obj hidden 11 39 UnionCaveB2FHiddenUltraBall

@@ -1,0 +1,17 @@
+# Union Cave B2F, expanded: 18x24 (vanilla 10x18, 2.4x). TILESET_CAVE, ref UnionCave1F.
+# BUILD: python3 build_ucb2f.py && python3 ../amap.py $PWD/ucb2f.amap
+# KEPT: all 18 vanilla rows block for block in cols 0-9, so every vanilla event keeps its
+#   coordinates: the ladder room, the cooltrainers' ledges and stairs, the swimmers, the Lapras
+#   at (11,31), the Damp Rock, the hidden Full Restore.
+# ADDED:
+#   Pillar Lake (cols 10-17): vanilla's lake channels open east (blocks 9,4-5 and 9,14-15) into a
+#     second lake with a rock pillar and two beaches: a Fisherman trainer, a NUGGET.
+#   Waterfall alcove (NE): a two-block cave waterfall (2c) up to a pool and a ledge with a
+#     WATER STONE. Needs WATERFALL, so it is a late return visit.
+#   Lapras lake (new rows 18-23): vanilla's south shore (row 17, cols 3-7) is opened, so the
+#     Lapras's lake becomes a wide underground sea with an islet (hidden ULTRA BALL), a rock
+#     pillar, a south-east beach and a new Swimmer.
+#   Optional: move the Friday Lapras from (11,31) onto the open lake beside the islet.
+# SHIFT: none.
+# WARPS: (5,3) B1F (17,39).
+# OBJECTS: 13 object_events (limit 17), 2 hidden. Everything here needs Surf, as in vanilla.
