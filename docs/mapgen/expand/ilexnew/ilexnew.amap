@@ -1,0 +1,87 @@
+# ============================================================================
+# ILEX FOREST, new layout  (22x30 blocks, buffer 1008/1300; vanilla 15x27)
+# Source: buildilexnew.py + ilexnew_grid.txt (tileset forest)
+# An alternative to expand/azalea/ilex.amap: drawn from scratch instead of
+#   expanding vanilla. Same story beats, new geography.
+# ============================================================================
+# GATES: Route 34 gate top-left (door (1,5)), Azalea gate bottom-right on the
+#   Azalea side, mat on its W side (warps (37,56)/(37,57)).
+# NORTH HALF (Route 34 side):
+#   The old road east from the gate, with Wayne's clearing above it, the
+#   Mossy Pond in the NE (Harvey), a ledge you can hop down from the road
+#   into the West Hollow (Dale, the signpost, Silverpowder), and the
+#   Headbutt Glade (the Headbutt tutor, X Attack).
+# THE CUT TREE at (13,13) is the only link between the halves (checked:
+#   walk N->S no, +cut yes; no block is reached from both gates on foot).
+# SOUTH HALF (Azalea side, where the story starts):
+#   The Shrine Glade under the Cut tree (shrine, Lass), the shrine pond with
+#   a hidden Mist Stone below it, the Charcoal Camp (Master, apprentice,
+#   Kurt), the Farfetch'd Thicket: a 3x3 lattice of paths round four thick
+#   tree masses, and a dead-end lane with the Revive. The road from the
+#   glade runs down the east side to the Azalea gate.
+# FARFETCH'D CHASE: IlexForest.asm's 10 moveobject spots must be rewritten.
+#   Proposed, lattice crossings: (12,40) (22,40) (32,40) (12,46) (22,46)
+#   (32,46) (12,52) (22,52) (32,52), plus the camp (6,40) as the finish.
+# NEW: an old woodsman on the gate road and a BIG MUSHROOM in the thicket.
+#   15 object_events.
+# ============================================================================
+ref IlexForest
+tileset forest
+key .=01 ~=02 ^=03 *=04 T=05 M=06 (=07 u=09 [=0a ]=0b <=0c )=0d
+key >=0e c=0f n=11 s=13 ==1a B=1d C=1e D=1f S=20 E=21 F=22 G=23
+key H=24 I=25 J=26 K=27
+grid:
+BCDTTTTTTTTTTTTTTTTTTT
+EFGTTTTTT*uuTTTTTTTTTT
+HJKTTTTTTn.nTTTT(^^)TT
+.TTTTTTTTT.TTTT<[~~]uT
+.u...uu.uu.....*[~~].T
+T.TTT=====TTTTTn..n.>T
+T.TT<.n....*TTTTTTTT.T
+T<u>TTT.TTT.TT<u..uT.T
+TT.TTTT.TTT.TT.*...T.T
+TT<..s..TTTn...n..T<>T
+TTT..TTTTTTT..*T<.TTTT
+TTT.TTTTTTTTn...n.TTTT
+TTT.TTTTTTTTT.TTTTTTTT
+TTT*TTTTTTTTTcTTTTTTTT
+TTTTTTTTTTTTT.TTTTTTTT
+TT(^^^)TTT<.S.uTTTTTTT
+TT[~~~]>T<.....*uuTTTT
+TT[~~~]n..*.n.n..nTTTT
+TTTT.TTTTTTTTTTT.TT.TT
+T....*TTTTTTTTTT.TT.TT
+T<..nn.....u.....TT.TT
+T.n.TT.TTTT.TTTT.TT.TT
+TTTTTT.TTTT.TTTT.TT.TT
+TTTTTT.....*.......>TT
+TTTTTT.TTTT.TTTT.TTTTT
+TTTTTT.TTTT.TTTT.TTTTT
+TT.........n.....T.BCD
+TTTT*TTTTTTTTTTT<u.EFG
+TTTTTTTTTTTTTTTT.nMIJK
+TTTTTTTTTTTTTTTTTTTTTT
+end
+exit GateN 1 5
+exit GateS 37 56
+obj trainer 20 4 BugCatcherWayne down 2
+obj item 18 2 IlexForestEther
+obj trainer 40 8 CamperHarvey down 2
+obj item 22 12 IlexForestSilverpowder
+obj trainer 6 18 CamperDale right 4
+obj npc 32 16 HeadbuttGuy left
+obj item 34 18 IlexForestXAttack
+obj hidden 29 22 IlexForestHiddenSuperPotion
+obj hidden 6 26 IlexForestHiddenFullHeal
+obj hidden 14 8 IlexForestHiddenEther
+obj sign 11 19 IlexForestSignpost
+obj sign 24 30 Shrine
+obj npc 28 32 Lass left
+obj npc 6 40 Kurt up
+obj npc 2 38 CharcoalMaster right
+obj npc 4 38 CharcoalApprentice down
+obj npc 22 46 Farfetchd down
+obj item 38 36 IlexForestRevive
+obj hidden 8 36 IlexForestHiddenMistStone
+obj npc 36 52 OldWoodsman left
+obj item 4 52 IlexForestBigMushroom

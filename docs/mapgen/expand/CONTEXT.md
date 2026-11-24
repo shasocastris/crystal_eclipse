@@ -41,6 +41,10 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Route 33 | 10x9 | 20x15 | 3.3x | 546 | `azalea/route33.amap` | yes |
 | Azalea Town | 20x9 | 32x18 | 3.2x | 912 | `azalea/azalea.amap` | yes (Gym and Well behind vanilla's flagged Rockets) |
 | Route 34 | 10x27 | 16x31 | 1.8x | 814 | `azalea/route34.amap` | yes (Day Care yard via the building, beach via Surf, as in vanilla) |
+| Ilex Forest | 15x27 | 22x30 | 1.6x | 1008 | `azalea/ilex.amap` | N→S needs Cut, as in vanilla; Azalea gate moved to the SE corner |
+| Ilex Forest (new layout) | 15x27 | 22x30 | 1.6x | 1008 | `ilexnew/ilexnew.amap` | N→S needs Cut; drawn from scratch, an alternative to the row above |
+| Ilex Forest, 3 maps | 15x27 | 29x29 + 29x29 + 17x17 | 7.5x | 1225/1225/529 | `ilex3/ilex_{s,n,shrine}.amap` | S→N needs Cut; shrine needs Cut then Surf; a third alternative |
+| Ilex Forest, 3 maps, iteration 2 | 15x27 | 29x29 + 29x29 + 21x21 | 8.0x | 1225/1225/729 | `ilex3b/ilex_{s,n,shrine}.amap` | same gating; shrine EAST of the south map |
 | Route 34 North / South | 10x27 | 16x15 + 16x22 | 2.2x | 462/616 | `greenfield/route34{n,s}.amap` | yes (Day Care yard via the building, beach via Surf, as in vanilla) |
 | Greenfield (new city) | - | 32x22 | new | 1064 | `greenfield/greenfield.amap` | yes, every door and the mansion |
 | Route 34 N/S, iteration 2 | 10x27 | 20x18 + 20x20 | 2.8x | 624/676 | `greenfield2/route34{n,s}.amap` | yes; links only Goldenrod, the Ilex gate and Greenfield |
@@ -48,8 +52,8 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Route 34 N/S + Greenfield, Kanto | 10x27 | 20x18 + 20x20, 34x24 | - | 624/676/1200 | `greenfield3/*.amap` | yes; TILESET_KANTO |
 | Route 34 N/S + Greenfield, iteration 3 | 10x27 | 20x18 + 20x20, 36x24 | - | 624/676/1260 | `greenfield4/*.amap` | yes; johto_modern |
 
-- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 17, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 to Greenfield under `#azalea`), with side-by-side comparisons of all fifteen.
-- Union Cave was added 2026-11-23; Route 33, Azalea, Route 34 and Greenfield the same day (section `#azalea`).
+- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 17, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 to Ilex Forest and Greenfield under `#azalea`), with side-by-side comparisons of all fifteen.
+- Union Cave was added 2026-11-23; Route 33, Azalea, Route 34, Ilex Forest and Greenfield the same day (section `#azalea`).
 - Comparison images: `compare/<map>.png` (vanilla vs expanded) and `compare/pf_*.png` (Crystal Eclipse vs pokefollow).
 - shasocastris's verdict: "excellent". He wants to come back to this soon.
 
@@ -209,6 +213,39 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - Shift: y +8 steps for vanilla y ≥ 8; x +12 for vanilla x ≥ 18. Gate warps (13,45)/(14,45); Day Care (11,22)/(11,23)/(13,23); Brandon (30,36); Day Care Pokémon (14,26)/(17,27); Cooltrainers (11,56)/(3,56)/(6,59).
 - As in vanilla, amap reports the Day Care yard (Pokémon, hidden Super Potion) as unreachable (you go through the building) and the hidden Rare Candy as sitting in a tree. 16 object_events (12 vanilla + Fisherman, Lass, 2 fruit trees).
 
+### Ilex Forest: `azalea/buildilex.py` → `azalea/ilex.amap` (22x30, TILESET_FOREST)
+- Tileset forest (40 blocks, fixed nite palette): `05` big tree, `01` floor, `04` flowers, pond `07 03 0d / 0a 02 0b`, small-tree edges `09` top, `11` bottom, `0c` left, `0e` right (and corners `08 10 12 14–17`), `0f` Cut tree, `13` sign, `20` shrine, ledges `18–1c`.
+- Kept: vanilla rows 0–21 in cols 0–14; every event keeps its coordinates except the Azalea gate. Edits: vanilla col 5 rows 18–21 opened to floor (a path south from the clearing at (4–6,17)).
+- **Moved (shasocastris's call, 2026-11-23):** the Azalea gate building goes from the SW corner to the SE corner (cols 19–21, rows 26–28) so it reads as the way in from Azalea, which lies east; its mat is on its W side at (18,28). Warps (3,42)/(3,43) → (37,56)/(37,57). `IlexForestAzaleaGate` points at ILEX_FOREST warps 2/3 by index, so nothing else changes. The old SW corner is now a clearing joining the west-edge path to the Hollow.
+- Play-test the Farfetch'd chase: its spots are all in vanilla rows, but the new openings beside them may give it extra escape routes.
+- Added: an east strip with the **Glade** (a second pond off the north half, Bug Catcher, hidden TINYMUSHROOM) and lanes off the Farfetch'd half (BIG MUSHROOM); the **Woodcutters' Hollow** where vanilla's bottom five rows were solid (spring pond, hidden LEAF STONE, two felled Cut trees, an old woodsman), running east to the moved Azalea gate.
+- Gates: N reaches S only with Cut, and only once the flag-hidden Lass / Charcoal Master / Kurt are gone, exactly as vanilla. Checked with every NPC removed: walk no, +cut yes. The Glade pond touches the south lanes, so Surf would bypass the Cut tree, but Surf comes after Cut.
+- `fringe()` adds small-tree edges to new floor and keeps each only if no block changes which gate reaches it. 16 object_events.
+
+### Ilex Forest, new layout: `ilexnew/buildilexnew.py` + `ilexnew/ilexnew_grid.txt` → `ilexnew/ilexnew.amap` (22x30, TILESET_FOREST)
+- Asked for 2026-11-23 as an **alternative** to the expanded Ilex: a new forest rather than vanilla with space added. Both drafts are kept; pick one.
+- The design grid is a plain text file (`ilexnew_grid.txt`: `T . * ( ^ ) [ ~ ] c S s = M`, `G` for the gate buildings, which the builder fills in). The builder adds small-tree edges with the same reachability-checked `fringe()` and never puts one on a block holding an object or exit.
+- North half (Route 34 side): the old road east from the gate, Wayne's clearing, the Mossy Pond (Harvey), a ledge hop from the road into the West Hollow (Dale, signpost, Silverpowder), the Headbutt Glade (tutor, X Attack).
+- The **Cut tree at (13,13)** is the only link; `python3 buildilexnew.py --map` prints which gate reaches each block (no `B` = no shortcut).
+- South half (Azalea side, where the story starts): the Shrine Glade under the Cut tree, the shrine pond (hidden Mist Stone), the Charcoal Camp (Master, apprentice, Kurt), the **Farfetch'd Thicket** (a 3x3 lattice of paths round four tree masses) and a dead-end lane with the Revive; the road runs down the east side to the Azalea gate in the SE corner (mat at (18,28), warps (37,56)/(37,57)).
+- Implementation cost is higher than the expanded draft: every Ilex event is new, and the Farfetch'd chase's 10 `moveobject` spots must be rewritten (proposed spots are in the header). Compressed blocks 215→260 (+45, Map Blocks 3), much cheaper than the expanded draft's +147.
+- 15 object_events (the 13 vanilla ones plus an old woodsman and a BIG MUSHROOM).
+
+### Ilex Forest, three maps: `ilex3/build.py` (+ `mazegen.py`, `*.spec`) → `ilex3/ilex_s.amap`, `ilex_n.amap`, `ilex_shrine.amap` (TILESET_FOREST)
+- Asked for 2026-11-23: a much larger Ilex, closer to the anime, split into three maps and drawn as a maze in the style of Gen 1 Rock Tunnel. Third alternative; the other two Ilex drafts are kept.
+- `mazegen.py` reads a `.spec`: a (2n+1)² grid of 3x3-block rooms, 1-block walls and pillars (legend in its docstring: `d` gap, `c` Cut tree, `=` ledge, `w`/`l` water, `e` edge opening, `H`/`G` gate buildings, `S` shrine). Then `bump()` drops big trees into rooms and `fringe()` adds small-tree edges; both keep a block only if no block changes which exit reaches it (walk and +cut).
+- **ILEX_FOREST** (south, 29x29): the Farfetch'd rescue. Azalea gate in the SE corner (warps (49,54)/(49,55)), Charcoal Master and apprentice beside it. A Cut tree at block (10,4) is the only way to the north opening at block column 6. A second Cut tree at (2,12) guards the west lake, which runs off the west edge (block rows 13–15).
+- **ILEX_SHRINE** (17x17): the Celebi shrine, Kurt, the hidden Mist Stone and a MIRACLE SEED. Reached only by Cut then Surf: its lake leaves through the east edge at rows 9–11, so the west connection to ILEX_FOREST has offset 4. No warps.
+- **ILEX_FOREST_NORTH** (29x29): the Route 34 gate in the NW corner, Wayne, Harvey and Dale plus four new trainers (parties to be written), the Headbutt tutor, the signpost, Silverpowder, the Ether ball and the hidden Ether, and a MAX ETHER. The south opening at block column 6 joins ILEX_FOREST (offset 0). Walkable throughout; the maze is the route.
+- Implementation: two new maps and their constants, edge connections between the three maps, the shrine script and Kurt moved to ILEX_SHRINE, and all 10 Farfetch'd `moveobject` spots rewritten. Four new trainers need event flags (not scarce). Compressed blocks 215→918 (+703: south 393, north 380, shrine 145).
+
+### Ilex Forest, three maps, iteration 2: `ilex3b/build.py` + `ilex3b/*.spec` (uses `ilex3/mazegen.py`)
+- Asked for 2026-11-23: the hidden shrine moves to the **right** of the Azalea-side map, and all three mazes are redrawn so the two iterations can be compared. `ilex3/` is kept unchanged.
+- **ILEX_FOREST** (29x29): Azalea gate SE (warps (49,54)/(49,55)), Charcoal Camp in the room beside it, Farfetch'd mid-west. The north opening moves to block column 18; a Cut tree at block (6,8) is the only way there, so the Lass and the Big Mushroom are behind it. The lake sits on the east wall (blocks 25–28, rows 9–11) behind a Cut tree at (26,12).
+- **ILEX_SHRINE** (21x21, up from 17x17): you Surf in through its west edge at rows 9–11, so the east connection from ILEX_FOREST has offset 0. A short channel leads to a landing; the shrine stands in a grove at the top centre with Kurt below it; Mist Stone NW, Miracle Seed SE.
+- **ILEX_FOREST_NORTH** (29x29): Route 34 gate NW, south opening at block column 18 (offset 0), seven trainers, the Headbutt tutor in the east, and two one-way ledges.
+- Compressed blocks 215→952 (+737: south 380, north 360, shrine 212).
+
 ### Route 34 North/South + Greenfield: `greenfield/build.py` → `route34n.amap`, `route34s.amap`, `greenfield.amap` (johto_modern)
 - Asked for 2026-11-23: split Route 34 so a new city, GREENFIELD (from the anime: flower-filled valleys, windmills, a Pokémon Center, a play park where Lisa battled, and the Hale mansion), can sit east of Route 34 South. The Day Care stays on Route 34 North.
 - **Route 34 North** (16x15) is rows 0–14 of `azalea/route34.ablk`, unchanged: Goldenrod down to the Day Care yard fence. S connection offset 0.
@@ -327,10 +364,14 @@ for f in uc1f ucb1f ucb2f; do python3 unioncave/build_$f.py && python3 amap.py $
 # Route 33 / Azalea (johto_modern, no rough.py)
 for f in 33:route33 azalea:azalea 34:route34; do IFS=: read b n <<<"$f"; python3 azalea/build$b.py && python3 amap.py $PWD/azalea/$n.amap \
   && python3 amap.py $PWD/azalea/$n.amap --time nite --suffix _nite; done
+python3 azalea/buildilex.py && python3 amap.py $PWD/azalea/ilex.amap   # forest: fixed nite palette
+python3 ilexnew/buildilexnew.py && python3 amap.py $PWD/ilexnew/ilexnew.amap
+python3 ilex3/build.py && for n in ilex_s ilex_n ilex_shrine; do python3 amap.py $PWD/ilex3/$n.amap; done
 python3 greenfield/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield/$n.amap; done
 python3 greenfield2/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield2/$n.amap; done
 python3 greenfield3/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield3/$n.amap; done
 python3 greenfield4/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield4/$n.amap; done
+python3 ilex3b/build.py && for n in ilex_s ilex_n ilex_shrine; do python3 amap.py $PWD/ilex3b/$n.amap; done   # --map prints regions
 ```
 
 Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid`. To dump a vanilla grid as hex, read `maps/<Map>.ablk` with the width from `constants/map_constants.asm`.
@@ -341,7 +382,7 @@ Paste this to start:
 
 > We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Commit only what I ask for, and never `git add -A`.
 >
-> So far there are fifteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33, Azalea and Route 34 (in `azalea/`), plus Route 34 split North/South with the new city Greenfield in four tries (`greenfield/`, `greenfield2/`, `greenfield3/` on the Kanto tileset, `greenfield4/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
+> So far there are fifteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33, Azalea, Route 34 and Ilex Forest (in `azalea/`), plus a from-scratch Ilex alternative (in `ilexnew/`) and a three-map maze Ilex in two iterations (`ilex3/` shrine west, `ilex3b/` shrine east), and Route 34 split North/South with the new city Greenfield in four tries (`greenfield/`, `greenfield2/`, `greenfield3/` on the Kanto tileset, `greenfield4/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
 >
 > Today I want to: **[pick one]**
 > - (a) expand the next maps the same way: **[e.g. Goldenrod City / Route 35 and the National Park / Route 37 and Ecruteak]**;

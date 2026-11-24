@@ -1,0 +1,89 @@
+# ============================================================================
+# ILEX FOREST, expanded  (22x30 blocks, buffer 1008/1300; vanilla 15x27)
+# Source: buildilex.py (mgrid.emit, tileset forest, own legend F)
+# ============================================================================
+# KEPT: all of vanilla rows 0-21, block for block, in cols 0-14: both gates,
+#   the pond, the shrine, the Cut tree that gates north from south, the
+#   Farfetch'd grove, the Headbutt tutor, and every item and NPC. NOTHING
+#   MOVES: all vanilla warps and events keep their coordinates.
+# ADDED:
+#   East strip (cols 15-21): the GLADE, a second pond off the north half
+#     (reached before the Cut tree) with a Bug Catcher and a hidden TINY
+#     MUSHROOM; and south of it, lanes off the Farfetch'd half with a BIG
+#     MUSHROOM. Water separates the two, so only Surf links them, and
+#     Surf comes after Cut.
+#   South band (rows 22-27, where vanilla was solid trees): the WOODCUTTERS'
+#     HOLLOW, reached by a new path down from the clearing at vanilla
+#     (4-6,17) and from the east lanes: a spring pond with a hidden LEAF
+#     STONE, two felled (Cut) trees and an old woodsman.
+#   New floor gets small-tree edges (fringe() in buildilex.py); each one is
+#     kept only if no block changes which gate reaches it.
+# GATES: as vanilla, the N gate reaches the S gate only with Cut, and only
+#   once the flag-hidden Lass / Charcoal Master / Kurt are gone. Checked
+#   with all NPCs removed: walk N->S no, +cut yes.
+# CONNECTIONS: none (Ilex is warp-only). 16 object_events (13 vanilla + 3).
+# ============================================================================
+ref IlexForest
+tileset forest
+key .=01 ~=02 ^=03 *=04 T=05 B=06 (=07 8=08 u=09 [=0a ]=0b <=0c
+key )=0d >=0e c=0f 0=10 n=11 2=12 s=13 a=14 d=16 e=17 C=18 D=19
+key E=1a F=1b G=1c H=1d I=1e J=1f K=20 O=21 P=22 Q=23 S=24 U=25
+key V=26 W=27
+grid:
+HIJTTTuannn.*uTTTTTTTT
+OPQTTTT>TTTGETTTTTTTTT
+SVWTT.n2TTT.nn..uuuuTT
+..uu..TT8TT>TT<.<..*TT
+**(^)TTT0*u>TT<..(^^)T
+TT[~]..enn2TTTan.[~~]T
+TT[].2<TTTTTTa>T>[~~]T
+Ta..2T<CaTT.nnTTT<.*.T
+8sT*uTTT0nn2TTTTTT.>TT
+.eTTTTTTTTTTTTTTTTT.TT
+>TTTTTTTTTTTTTTTTTT.TT
+>TT<KTT8uu.DGF.TTTT.TT
+nnnncTT<TTnnnndTT...TT
+TTTT>TT*TTTTTT<TT.T.TT
+T.**>TT**..>TT....T..T
+T.TT>TT.TTT.uu.>TTT*>T
+u.TT>TT>TT.>TT.n....TT
+.TTT...>TT.uuu>TTTT.TT
+.TTTT.TTTTTTTTTTTTT.TT
+<>T.*>TTTTTTTTTTTTT.TT
+<*u...TTTTTTTTTTTTT.TT
+<..nn>TTTTTTTTTTTTT.TT
+T.>TT.TTTTTTTTTTTTT.TT
+TT<uu.u**...TTTTTT<>TT
+TT.(^^).nTn...cu..>TTT
+TT*[~~].TTT.T.c>TT..TT
+TTT<n*...>Tn....*..HIJ
+TTTTTnnnTTTT<...>T<OPQ
+TTTTTTTTTTTTnn.n..BUVW
+TTTTTTTTTTTTTTTTTTTTTT
+end
+exit GateN 1 5
+exit GateS 37 56
+obj npc 14 31 Farfetchd down
+obj npc 7 28 CharcoalApprentice down
+obj npc 5 28 CharcoalMaster right
+obj npc 15 14 HeadbuttGuy right
+obj item 20 32 IlexForestRevive
+obj npc 8 29 Kurt up
+obj npc 3 24 Lass right
+obj trainer 12 1 BugCatcherWayne up 0
+obj item 9 17 IlexForestXAttack
+obj item 17 7 IlexForestSilverpowder
+obj item 27 1 IlexForestEther
+obj trainer 3 14 CamperDale right 4
+obj trainer 29 4 CamperHarvey left 1
+obj sign 3 17 IlexForestSignpost
+obj hidden 11 7 IlexForestHiddenEther
+obj hidden 22 14 IlexForestHiddenSuperPotion
+obj hidden 1 17 IlexForestHiddenFullHeal
+obj hidden 23 22 IlexForestHiddenMistStone
+obj sign 8 22 Shrine
+obj trainer 32 9 BugCatcherNewGlade down 3
+obj hidden 37 6 GladeHiddenTinyMushroom  # TINYMUSHROOM
+obj item 40 28 IlexForestBigMushroom
+obj npc 14 52 OldWoodsman down
+obj hidden 5 50 HollowHiddenLeafStone

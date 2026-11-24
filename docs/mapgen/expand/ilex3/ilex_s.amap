@@ -1,0 +1,55 @@
+# ILEX FOREST (south) - 29x29, the Farfetch'd rescue. Replaces IlexForest.
+# Azalea gate SE (mat (24,27), warps step (49,54)/(49,55)); north edge opening at block col 6 -> ILEX_FOREST_NORTH.
+# One Cut tree (block (10,4)) splits the Azalea side from the north opening; the north
+# side holds the Lass and the Big Mushroom. Second Cut tree (block (2,12)) guards the west lake;
+# Surf west off the map edge (block rows 13-15) into ILEX_SHRINE (its rows 9-11: connection offset 4).
+# Farfetch'd chase: all 10 moveobject spots need rewriting; the 7x7 room grid gives loops in every quarter.
+# Vanilla Kurt/Mist Stone/shrine move to ILEX_SHRINE; trainers and Headbutt tutor to ILEX_FOREST_NORTH.
+ref IlexForest
+tileset forest
+key .=01 ~=02 ^=03 *=04 T=05 M=06 (=07 u=09 [=0a ]=0b <=0c )=0d
+key >=0e c=0f n=11 ==1a B=1d C=1e D=1f E=21 F=22 G=23 H=25 I=26
+key J=27
+grid:
+TTTTTT.TTTTTTTTTTTTTTTTTTTTTT
+Tuu.T<.uT...T..uTT.>T(^)TuTTT
+T.........TTTT......T[~]T.TuT
+T<n.T..TT..TT.>TTT.TT[~]T...T
+TTTTTTTTTTcTTT.TTTTTTTTTTT.TT
+T<u>TT**Tu..T<.TTTuT...>TT<.T
+T......TT.......TT<..T.TT<.>T
+T<.>TTTTTn..T..>T<.T<.nTTn>TT
+TT.TTTTTTTTTTT.TTT.TTTTTTT.TT
+T<.>TuT.TTTuT..TTT<.Tu.uT*n.T
+TT<..>T...u...T<.u.TT.T<..T.T
+T..>T..>TTnTTT<.Tn..T.unT.T.T
+TTcTTT.TTTTTTT.TTTTTTT.TTTTTT
+^^^)TT<uTuTuT<..TTuTTT.TT<u>T
+~~~]TT<....n.**......u.>T<..T
+~~~]T..TTT.TT*..TTTTTnTTT<..T
+TTTTTT=TTT.TTT.TTT.TTTTTTT.TT
+T<u.T..>Tu>TT..uT...T.uuuT.TT
+TT.n..>TT.TT<.....>TT<...u.TT
+T<>TTnn>Tn.TT.TnT..TT......TT
+TT.TTTTTTT.TTTTTTT.TT....n.uT
+Tu.*T<.TT..>T(^)T.n>T.>T.T.>T
+T<.*TT<u.>TTT[~]TTT..n>T.T.TT
+T<*.T<..TnTTT[~]T<.>TTTT...TT
+TT.TTT.TTTTTTTTTTT.TTTTTTTTTT
+Tu..TT.>TT.TTu..T.>TT...TBCDT
+T..>Tu.n..n...TnT.n..>T.TEFGT
+Tn.>Tn>TTTT.Tn.TTnT.T.T<MHIJT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+exit AzaleaGate 49 54
+exit North 13 0
+obj npc 28 28 Farfetchd down
+obj npc 44 36 CharcoalApprentice down
+obj npc 48 38 CharcoalMaster left
+obj npc 20 12 Lass down
+obj item 52 28 IlexForestRevive
+obj item 4 44 IlexForestXAttack
+obj item 4 4 IlexForestBigMushroom # BIG_MUSHROOM
+obj hidden 4 12 IlexForestHiddenSuperPotion
+obj hidden 4 52 IlexForestHiddenFullHeal
+exit Lake 1 28

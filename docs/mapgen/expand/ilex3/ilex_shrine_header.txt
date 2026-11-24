@@ -1,0 +1,4 @@
+# ILEX SHRINE - 17x17, the Celebi shrine. New map, no warps.
+# Only way in: Cut the west-lake tree in ILEX_FOREST, then Surf west through the east edge (rows 9-11).
+# Shrine bg_event + IlexForestShrineScript move here; Kurt appears below the shrine and walks up.
+# Hidden Mist Stone (vanilla) and a Miracle Seed reward the trip.

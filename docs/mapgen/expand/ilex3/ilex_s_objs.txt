@@ -1,0 +1,12 @@
+exit AzaleaGate 49 54
+exit North 13 0
+obj npc 28 28 Farfetchd down
+obj npc 44 36 CharcoalApprentice down
+obj npc 48 38 CharcoalMaster left
+obj npc 20 12 Lass down
+obj item 52 28 IlexForestRevive
+obj item 4 44 IlexForestXAttack
+obj item 4 4 IlexForestBigMushroom # BIG_MUSHROOM
+obj hidden 4 12 IlexForestHiddenSuperPotion
+obj hidden 4 52 IlexForestHiddenFullHeal
+exit Lake 1 28

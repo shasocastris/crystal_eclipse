@@ -107,7 +107,7 @@ ul.tight li { margin: 4px 0; }
 		</table>
 	</div>
 
-	<h2 id="expanded">Expanded Johto · New Bark to Greenfield, by way of Violet, Union Cave and Azalea</h2>
+	<h2 id="expanded">Expanded Johto · New Bark to Ilex Forest and Greenfield, by way of Violet, Union Cave and Azalea</h2>
 	<div class="prose">
 		<p>The goal behind all of this: Johto's own maps, still recognisable but larger and with more to explore. Pokefollow's expanded Kanto was the model. Sources and the full analysis are in <code>docs/mapgen/expand/</code>.</p>
 		<h3 style="margin-top:20px">What pokefollow does</h3>
@@ -206,9 +206,9 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>B2F</b>, 10×18 → 18×24. All of vanilla stays in place, so no event moves. Its lake channels open east into a <b>Pillar Lake</b> with two beaches, a cave <b>waterfall</b> climbs to an alcove with a Water Stone (a Waterfall-era return), and the Lapras's lake opens south into a wide underground sea with an islet.</figcaption>
 		</figure>
 	</div>
-	<h3 id="azalea" style="margin-top:40px">Route 33, Azalea Town, Route 34 and Greenfield</h3>
+	<h3 id="azalea" style="margin-top:40px">Route 33, Azalea Town, Route 34, Greenfield and Ilex Forest</h3>
 	<div class="prose">
-		<p>Route 33, Azalea, Route 34 and Greenfield use the Johto Modern tileset, so they get their own small helper (<code>expand/azalea/mgrid.py</code>) and tree edges placed by hand or by a reachability-checked pass instead of <code>rough.py</code>. As before, all of vanilla is pasted in block for block and the new space goes around it.</p>
+		<p>Route 33, Azalea, Route 34 and Greenfield use the Johto Modern tileset and Ilex uses the Forest tileset, so they get their own small helper (<code>expand/azalea/mgrid.py</code>) and tree edges placed by hand or by a reachability-checked pass instead of <code>rough.py</code>. As before, all of vanilla is pasted in block for block and the new space goes around it.</p>
 	</div>
 	<div style="margin-top:20px">
 		<figure>
@@ -226,6 +226,30 @@ ul.tight li { margin: 4px 0; }
 		<figure>
 			<img src="img/route34.png" alt="Vanilla Route 34 beside the expanded 16 by 31 draft with a wider Day Care yard and pond, a pasture with a cottage, a shore meadow and a berry clearing" width="852" height="1006">
 			<figcaption><b>Route 34</b>, 10×27 → 16×31. The sea and its current, the road from Goldenrod, the Day Care, the Ilex gate and the Surf-only Cooltrainer beach are all as before. New: the Day Care's private yard and pond run on east, and below them its yard opens into a wide <b>pasture</b> with a breeder's cottage; under Goldenrod's fence a shore meadow with a Fisherman leads through a gap to a <b>berry clearing</b>. Azalea's gate stays on the east edge, so the two maps still meet at the same offset.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ilex.png" alt="Vanilla Ilex Forest beside the expanded 22 by 30 draft with a second pond glade to the east and a woodcutters' hollow along the bottom" width="1204" height="974">
+			<figcaption><b>Ilex Forest</b>, 15×27 → 22×30. The vanilla forest stays block for block and the Cut tree still divides north from south (checked with every NPC removed). The Azalea gate moves from the bottom-left to the <b>bottom-right corner</b>, the side Azalea is on, so you step out of the gate straight into the forest; its old corner becomes a clearing. New: the <b>Glade</b>, a second pond off the north half with a Bug Catcher; lanes off the Farfetch'd half with a Big Mushroom; and the <b>Woodcutters' Hollow</b>, a spring pond and felled trees where vanilla's bottom five rows were solid forest, which now leads to the gate. Small-tree edges on the new paths are placed one at a time and kept only if nothing changes which gate reaches it.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ilexnew.png" alt="Vanilla Ilex Forest, the expanded draft and a new from-scratch layout side by side; the new one has two ponds, a shrine glade below a single Cut tree and a lattice of paths in the south" width="1928" height="974">
+			<figcaption><b>Ilex Forest, new layout</b> (right), 22×30, an alternative to the expanded draft (middle). Drawn from scratch rather than grown from vanilla, keeping only the story beats. North of a single <b>Cut tree</b>: the road from the Route 34 gate, Wayne's clearing, the Mossy Pond, a ledge hop into the West Hollow, and the Headbutt Glade. South of it, on the Azalea side where the story starts: the <b>Shrine Glade</b>, the shrine pond, the <b>Charcoal Camp</b>, and the <b>Farfetch'd Thicket</b>, a lattice of paths round four tree masses built for the chase. The Azalea gate sits in the bottom-right corner. Every event is new, so the Farfetch'd script needs new spots.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ilex3.png" alt="Vanilla Ilex Forest beside a three-map maze version: a 29 by 29 trainers' forest on top, a 29 by 29 Farfetch'd forest below it, and a small shrine map joined by a lake on the west" width="1992" height="1900">
+			<figcaption><b>Ilex Forest as three maps</b>, a third alternative, drawn as a maze in the style of Gen 1 Rock Tunnel: rooms walled by trees, with gaps, dead ends and loops. <b>Ilex Forest</b> (bottom right, 29×29) is entered from the Azalea gate in its bottom-right corner and holds the Farfetch'd rescue and the Charcoal Camp; one Cut tree leads to the north edge. <b>Ilex Shrine</b> (left, 17×17) is hidden: Cut a second tree, then Surf the west lake off the map edge to reach Celebi's shrine, Kurt, the Mist Stone and a Miracle Seed. <b>Ilex Forest North</b> (top, 29×29) leads to the Route 34 gate and holds the trainers, Wayne, Harvey, Dale and four new ones, plus the Headbutt tutor. The three join by map edges, not warps.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/ilex3b.png" alt="Second iteration of the three-map Ilex: trainers' forest on top, Farfetch'd forest below it, and a larger shrine map to the east joined by a lake across the map edge" width="2120" height="1900">
+			<figcaption><b>Ilex Forest as three maps, iteration 2</b>. All three mazes are redrawn, and the hidden <b>Ilex Shrine</b> (21×21) now sits <b>east</b> of the Azalea-side forest. A Cut tree on the east wall opens a lake you Surf across, straight through the map edge to a landing below the shrine grove. In <b>Ilex Forest</b> the Charcoal Camp is beside the Azalea gate; the Farfetch'd room is mid-west; and a Cut tree in the north-west guards the way north, past the Lass. <b>Ilex Forest North</b> has seven trainers, the Headbutt tutor in the east and two one-way ledges.</figcaption>
 		</figure>
 	</div>
 	<div style="margin-top:20px">
@@ -252,7 +276,7 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Route 34 and Greenfield, iteration 3</b>, back on the Johto tileset and all redrawn. In <b>Route 34 North</b> the road jogs east and runs past the vanilla Day Care. <b>Route 34 South</b> forks east to Greenfield halfway down, past Brandon, and its main road bends to the Ilex gate. <b>Greenfield</b> (36×24) is laid out round a central <b>avenue</b> that climbs two ledge terraces, each with a pair of windmills, to the <b>Hale mansion</b>. The Pokémon Center, Mart and houses line the main street; the fenced <b>play park</b> and a pond meadow lie to the south.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All twenty-six pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<p class="prose" style="margin-top:12px">All thirty-four pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -526,8 +550,11 @@ ul.tight li { margin: 4px 0; }
   batch3/    a, b, c                                     6 Johto Modern cities
   expand/    newbark, route29, cherrygrove, compare/      expanded vanilla maps + pokefollow study
     unioncave/ cgrid.py, build_uc*.py, uc*.amap         Union Cave 1F/B1F/B2F
-    azalea/    mgrid.py, build33/34.py, buildazalea.py
-                                                         Route 33, Azalea, Route 34
+    azalea/    mgrid.py, build33/34.py, buildazalea.py, buildilex.py
+                                                         Route 33, Azalea, Route 34, Ilex Forest
+    ilexnew/   buildilexnew.py, ilexnew_grid.txt         Ilex Forest drawn from scratch
+    ilex3/     mazegen.py, build.py, *.spec              Ilex Forest as three maze maps
+    ilex3b/    build.py, *.spec                          the same, iteration 2 (shrine east)
     greenfield/ build.py                                 Route 34 North/South + Greenfield
     greenfield2/ build.py                                the same, iteration 2 (no Azalea link)
     greenfield3/ build.py                                iteration 2 on the Kanto tileset

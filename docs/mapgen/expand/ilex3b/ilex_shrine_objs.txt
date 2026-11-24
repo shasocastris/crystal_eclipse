@@ -1,0 +1,5 @@
+exit Lake 0 20
+obj sign 20 2 Shrine
+obj npc 20 8 Kurt up
+obj hidden 4 4 IlexForestHiddenMistStone
+obj item 36 36 ShrineMiracleSeed # MIRACLE_SEED

@@ -1,0 +1,32 @@
+# 22x30 design grid. G = gate building (filled by the builder), M = Azalea gate mat
+# T tree . floor * flowers ( ^ ) [ ~ ] pond c Cut tree S shrine s sign = ledge (hop down)
+GGGTTTTTTTTTTTTTTTTTTT
+GGGTTTTTT*..TTTTTTTTTT
+GGGTTTTTT...TTTT(^^)TT
+.TTTTTTTTT.TTTT.[~~].T
+...............*[~~].T
+T.TTT=====TTTTT......T
+T.TT.......*TTTTTTTT.T
+T...TTT.TTT.TT.....T.T
+TT.TTTT.TTT.TT.*...T.T
+TT...s..TTT.......T..T
+TTT..TTTTTTT..*T..TTTT
+TTT.TTTTTTTT......TTTT
+TTT.TTTTTTTTT.TTTTTTTT
+TTT*TTTTTTTTTcTTTTTTTT
+TTTTTTTTTTTTT.TTTTTTTT
+TT(^^^)TTT..S..TTTTTTT
+TT[~~~].T......*..TTTT
+TT[~~~]...*.......TTTT
+TTTT.TTTTTTTTTTT.TT.TT
+T....*TTTTTTTTTT.TT.TT
+T................TT.TT
+T...TT.TTTT.TTTT.TT.TT
+TTTTTT.TTTT.TTTT.TT.TT
+TTTTTT.....*........TT
+TTTTTT.TTTT.TTTT.TTTTT
+TTTTTT.TTTT.TTTT.TTTTT
+TT...............T.GGG
+TTTT*TTTTTTTTTTT...GGG
+TTTTTTTTTTTTTTTT..MGGG
+TTTTTTTTTTTTTTTTTTTTTT
