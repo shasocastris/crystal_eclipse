@@ -1,0 +1,84 @@
+# GOLDENROD CITY (SW) - "Old Town & the Wharf". 28x24, johto_modern.
+# KEPT: vanilla rows 9-17 / cols 0-10 at (11,4): Bill's family, Pokecom Center, Game Corner,
+#   Underground S, the move tutor. Vanilla's west shore (col 0) is now the Old Canal's east bank;
+#   the coves at vanilla (1-2,10-11) and (1,15-17) are filled in.
+# ADDED: the OLD CANAL (cols 10-11) from the bay to the Basin, bridged by HARBOR ROAD (rows 5-6),
+#   which runs west through THE WHARF to GOLDENROD HARBOR. Wharf: warehouse, sealed loading bay,
+#   Harbormaster's office, Fish Market stalls, Sailors' Hostel, net house, quays on both sides.
+#   THE BASIN (SW corner) opens south into Route 34's sea, with a railed fishing jetty. Old Town
+#   South: Fishing Club and a house by the Basin. Midway strip: Hotel Goldenrod (4-wide, 4 tall),
+#   stalls, Southside houses. Gold Pond's SW quarter.
+# SHIFT vs vanilla: +22,-10 steps. Bill's family (27,15), Game Corner (36,11), Underground S
+#   (33,19), Pokecom (37,17).
+# CONNECTIONS: N GOLDENROD_NW (0), E GOLDENROD_SE (0), S Route 34 North (its cols 0-5 = cols 16-21
+#   here: sea, shore, path, rail, road), W GOLDENROD_HARBOR on rows 5-6 (the Harbor Road).
+# HARBOR HOOK: a Customs Officer on Harbor Road at the west edge turns you back until the update.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 :=06 9=08 0=09 F=0f A=10 Z=11 3=12 2=13
+key 1=14 O=16 D=17 R=18 N=19 E=1e M=1f B=20 j=23 C=24 i=27 l=28
+key b=2b c=2c ~=35 4=40 5=41 6=42 n=43 <=44 s=45 >=46 g=47 q=48
+key w=49 )=55 [=58 ]=59 G=5f U=60 u=61 I=64 k=66 h=67 ^=76 v=79
+key z=7a 8=7b
+grid:
+::::::::::[]::::::::::,*[~~~
+9090.RMN..[]:k:**:k:::*,[~~~
+OEbc.ADZ..[]::::::::::,*[~~~
+..........[]........::*.Uuuu
+....s.....[]qw...RMN::.RMMN.
+::::::::::55..32hADZ::.ijjl.
+::::::::::ww.......s::.ijjl.
+.s........[]412.hRMN::.AFDZ.
+.h.h.h.h..[]<....BCG::......
+..........[]h32.12k:::::::::
+.980..RN..[].h...s32::.k..k.
+.ADZ..OE..[]..32hh.h::.h.hh.
+::::::::::[].h.I2556::......
+^^^^^^^^^^v]........::......
+~~~~~~~~~~~].RMN.RN.::.RMN..
+~~~~~~~~~~~].ADZ.OE.::.ADZ..
+~~~~~~~~~~~]........::......
+~~~~~~~~~~~]*,*,.,*,::.T*,T.
+~~~~~~~~~~~z^^^^^)..::.,*,,.
+~~~~~~~~~~~~~uuuuu..::.T,*T.
+~~~~~~~~~~~~~<::::..::......
+~~~~~~~~~~~~~<::::..::.RN.g.
+~~~~~~~~~~~~~nnnnn.>::<OE...
+~~~~~~~~~~~~~~~~~].>::<.....
+end
+exit N 41 0
+exit N2 27 0
+exit W 0 11
+exit S 41 47
+exit E 55 18
+exit Warehouse 1 5
+exit Harbormaster 12 5
+exit BillsFamily 27 15
+exit GameCorner 36 11
+exit UndergroundS 33 19
+exit Pokecom 37 17
+exit Hotel 50 15
+exit Hostel 4 23
+exit NetHouse 13 23
+exit FishingClub 28 31
+exit OldTownHouse 35 31
+exit SouthsideHouse 48 31
+exit SouthHouse 47 45
+obj npc 29 8 PokefanM down
+obj npc 42 16 CooltrainerF2 down
+obj npc 33 17 Gramps left
+obj npc 34 12 MoveTutor down
+obj npc 2 12 CustomsOfficer left
+obj npc 8 1 QuaySailor down
+obj npc 3 18 FishVendor1 up
+obj npc 11 18 FishVendor2 up
+obj npc 27 41 JettyFisherman left
+obj npc 46 18 HotelBellhop down
+obj sign 38 12 GameCornerSign
+obj sign 34 20 UndergroundSign
+obj sign 39 17 PokecomSign
+obj sign 9 9 WharfSign
+obj sign 3 15 HarborRoadSign
+obj sign 53 43 SouthsideSign
+obj hidden 27 43 JettyHiddenBigPearl # BIG_PEARL
+obj item 18 24 WharfMaxRepel # MAX_REPEL

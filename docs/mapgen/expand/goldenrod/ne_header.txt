@@ -1,0 +1,13 @@
+# GOLDENROD CITY (NE) - "Uptown & the Magnet Yard". 28x24, johto_modern.
+# KEPT: vanilla rows 0-8 / cols 11-20 at (0,11): Gym, Flower Shop, Underground E, Glitter & Grace,
+#   Magnet Ridge (vanilla's east mountain, now 3 wide, cols 8-10). The ridge's north lobe ends a row
+#   higher (row 14) so Gym Street (row 15) runs through Magnet Gap beside the tracks.
+# ADDED: Uptown Flower Gardens (fenced beds, NW) and two houses. East of the ridge, the MAGNET YARD:
+#   the main line runs on to the east cliff (the train portal), a siding (row 12) runs to a second
+#   portal, level crossings at col 15, the Depot (door 24,21) and a loading shed, rail cottages.
+#   MAGNET TUNNEL: cave mouth (15,7) in the north massif, warp (31,15), signed; an Engineer stands
+#   in front of it until the update that opens it.
+# SHIFT vs vanilla: -22,+22 steps. Gym (2,29), Flower Shop (7,27), Underground E (11,31),
+#   Glitter & Grace (4,37).
+# CONNECTIONS: W GOLDENROD_NW (0), S GOLDENROD_SE (0). N and E edges are mountain / trees.
+# ART: no tunnel-portal block; the tracks end on a 68 cliff face. The 73 mouth is small.

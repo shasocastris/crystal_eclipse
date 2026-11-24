@@ -1,0 +1,26 @@
+exit N 12 0
+exit N2 30 0
+exit W 0 30
+exit W2 0 18
+exit DeptStore 2 17
+exit HappinessRater 9 11
+exit BikeShop 7 19
+exit UndergroundSE 13 17
+exit PowerPlant 26 9
+exit DepotShed 36 17
+exit Dorm 26 23
+exit WorksHouse 35 23
+exit BazaarHall 14 37
+obj npc 24 10 PowerPlantScientist down
+obj npc 37 5 SubstationMagnemite down
+obj npc 6 31 BazaarVendor1 down
+obj npc 22 32 BazaarVendor2 up
+obj npc 30 30 BazaarShopper left
+obj npc 20 40 CanalKid down
+obj sign 4 17 DeptStoreSign
+obj sign 0 8 GoldenrodCitySign
+obj sign 6 20 BikeShopSign
+obj sign 12 19 UndergroundSign
+obj sign 29 11 PowerPlantSign
+obj item 50 40 CanalWalkThunderstone # THUNDERSTONE
+obj hidden 42 30 EastParkHiddenNugget # NUGGET

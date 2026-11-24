@@ -1,0 +1,70 @@
+# GOLDENROD CITY (SE) - "Market District & the Works". 28x24, johto_modern.
+# KEPT: vanilla rows 9-17 / cols 11-20 at (0,4): Dept Store, Happiness Rater, Bike Shop,
+#   Underground SE, the city sign, Magnet Ridge's south lobe and its gap at the bottom.
+# ADDED: GOLDENROD BAZAAR (rows 14-18): a brick market street lined with stalls and Bazaar Hall
+#   (door 14,37). Canal Walk and the SOUTH CANAL along the bottom edge (water runs off the S and E
+#   edges into the water border). East of the ridge, MAGNET WORKS: the Power Plant that feeds the
+#   Magnet Line (door 26,9), a fenced substation with a Magnemite, two depot sheds, an engineers'
+#   dorm and a house; the east massif ends at row 13 above East End Park.
+# SHIFT vs vanilla: -22,-10 steps. Dept Store (2,17), Happiness Rater (9,11), Bike Shop (7,19),
+#   Underground SE (13,17).
+# CONNECTIONS: N GOLDENROD_NE (0), W GOLDENROD_SW (0). S and E are canal / mountain.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 :=06 9=08 0=09 o=0a F=0f A=10 Z=11 3=12
+key 2=13 1=14 B=15 O=16 D=17 R=18 N=19 E=1e M=1f j=23 i=27 l=28
+key b=2b c=2c C=33 ~=35 4=40 5=41 6=42 n=43 <=44 s=45 >=46 q=48
+key w=49 p=4a [=58 ]=59 u=61 V=62 G=64 I=65 k=66 h=67 |=68 !=69
+key /=6c &=6d m=71 _=72 8=7b
+grid:
+~~~]....|m!.........|mommomm
+~~~].,*.|m!.RMN.4556|mmmmoom
+~~~].*,.|m!.ijl.<h.>|mmmmmmm
+uuuV....|m!.ijl.<.h>|mmmmmmm
+s32..hh.|m!.ADZ.qwwp|mmommmm
+RMN.12.h|m!...s.....|mmmmmmm
+ijl...32|m!.........|mommomo
+ijlhh.G2|m!9880.9880|mmmmmmm
+ADCRN.1B|m!bcbc.AFDZ|mmommmm
+:::OE.Ih|m!.........|mmmmmmm
+..hs.G2h|m!.RMN..RN.|mmmmmmm
+32G2h32./_&.ADZ..OE.|mmmmmmm
+455hG2.h............|mmmmmmm
+..................../_______
+.h.h.h.h..h.h.h.h...,,TTTTTT
+::::::::::::::::::::,*,TTTTT
+::::::::::::::::::::,,*,TTTT
+.h.h.RMMMN.h.h.h.h..*,,,,TTT
+.....AFDFZ..........,*,,TTTT
+.k..k.....k..k..k...,,,TTTTT
+............................
+nnnnnnnnnnnnnnnnnnnnnnnnnnnn
+[~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[~~~~~~~~~~~~~~~~~~~~~~~~~~~
+end
+exit N 12 0
+exit N2 30 0
+exit W 0 30
+exit W2 0 18
+exit DeptStore 2 17
+exit HappinessRater 9 11
+exit BikeShop 7 19
+exit UndergroundSE 13 17
+exit PowerPlant 26 9
+exit DepotShed 36 17
+exit Dorm 26 23
+exit WorksHouse 35 23
+exit BazaarHall 14 37
+obj npc 24 10 PowerPlantScientist down
+obj npc 37 5 SubstationMagnemite down
+obj npc 6 31 BazaarVendor1 down
+obj npc 22 32 BazaarVendor2 up
+obj npc 30 30 BazaarShopper left
+obj npc 20 40 CanalKid down
+obj sign 4 17 DeptStoreSign
+obj sign 0 8 GoldenrodCitySign
+obj sign 6 20 BikeShopSign
+obj sign 12 19 UndergroundSign
+obj sign 29 11 PowerPlantSign
+obj item 50 40 CanalWalkThunderstone # THUNDERSTONE
+obj hidden 42 30 EastParkHiddenNugget # NUGGET

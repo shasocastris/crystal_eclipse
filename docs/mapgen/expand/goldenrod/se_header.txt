@@ -1,0 +1,11 @@
+# GOLDENROD CITY (SE) - "Market District & the Works". 28x24, johto_modern.
+# KEPT: vanilla rows 9-17 / cols 11-20 at (0,4): Dept Store, Happiness Rater, Bike Shop,
+#   Underground SE, the city sign, Magnet Ridge's south lobe and its gap at the bottom.
+# ADDED: GOLDENROD BAZAAR (rows 14-18): a brick market street lined with stalls and Bazaar Hall
+#   (door 14,37). Canal Walk and the SOUTH CANAL along the bottom edge (water runs off the S and E
+#   edges into the water border). East of the ridge, MAGNET WORKS: the Power Plant that feeds the
+#   Magnet Line (door 26,9), a fenced substation with a Magnemite, two depot sheds, an engineers'
+#   dorm and a house; the east massif ends at row 13 above East End Park.
+# SHIFT vs vanilla: -22,-10 steps. Dept Store (2,17), Happiness Rater (9,11), Bike Shop (7,19),
+#   Underground SE (13,17).
+# CONNECTIONS: N GOLDENROD_NE (0), W GOLDENROD_SW (0). S and E are canal / mountain.
