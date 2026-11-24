@@ -1,0 +1,10 @@
+# GOLDENROD CITY EAST - "Masons' Row & the Old Quarry", 34x18, east of Downtown. johto_modern.
+# ADDED: Downtown's two ridge lobes end at col 2. Rail Lane (row 4) runs east past Masons' Row
+#   (sheds, the Masons' Guild, the Hikers' Lodge, a cottage, the Quarry Office). The Magnet line
+#   (rows 5-7) runs on east, crossing at col 8, into the East Massif (portal at col 30). South of
+#   it the OLD QUARRY: a U-shaped cut in its own rock block, opening south onto the Seawall Road
+#   (row 17); a walkway (row 8) and side lanes (cols 3-5, 27-29) loop round it. Rubble, the
+#   Stonecutter's hut, Strength boulders and Rock Smash rocks on the pit floor.
+# MAGNET TUNNEL: the cave mouth (73) in the quarry's back wall (16,11), warp (33,23) - blasting broke
+#   into the old service galleries beside the train tunnel. The Foreman stands in it until the update.
+# CONNECTIONS: W Downtown (offset 0). Border 35: sea cliffs N and S.

@@ -1,0 +1,61 @@
+# GOLDENROD CITY NORTH - "Park Avenue & Goldenrod Park", 28x22, north of Downtown. johto_modern.
+# KEPT: nothing from vanilla; the Route 35 gate block moves here (top edge, door 33,1) so Route 35
+#   itself only needs a new connection offset (12).
+# ADDED: Park Avenue, a 4-wide brick boulevard lined with flowering trees, from the gate down to
+#   Downtown's avenue. W: Goldenrod Park - the City Meadow (tall grass, wild city Pokemon, a ledge
+#   row), headbutt groves, the Goldenrod Bowl (open-air stage + flower-bed seats), a boathouse on
+#   the bay, rocks over Downtown's NW headland. E: Museum Row - Goldenrod Museum (6-wide), two Park
+#   Row apartment blocks, Library, Conservatory, a flower garden, houses; Downtown's NE ridge runs
+#   on up the east edge.
+# CONNECTIONS: N Route 35 (offset 12), S Downtown (offset 7). Border 35: the west edge is bay, the
+#   rest ends in trees or ridge.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 :=06 o=0a F=0f A=10 Z=11 3=12 2=13
+key 1=14 O=16 D=17 R=18 N=19 E=1e M=1f j=23 i=27 l=28 ~=35 K=3f
+key 4=40 5=41 6=42 <=44 s=45 >=46 )=55 L=57 ]=59 k=66 h=67 |=68
+key !=69 {=6a }=6b ^=76
+grid:
+TTTTTTTTTTTT...>OE<...TTTTTT
+TTTTTTTTTTT,...>::<...,TTTTT
+TTKKT,,,,,,,,Tk::::k.RMMMMNT
+TK""",K"""",,T.::::..ijjjjlT
+T,"""",""",,,,k::::k.AFFDFZT
+TK,,""",KK,,,T.::::....s...T
+TLLLLL,LLLL,,Tk::::kRMNRMN.T
+T,,*,*,,K,,,,T.::::.ijlijl.T
+TT,*,*,KK,TT,Tk::::kADZADZ.T
+^^^^),,,,,,,,,.::::.........
+~~~~],45556,,Tk::::kRMN.RMN.
+~~~~],<:::>,,T.::::.ADZ.ADZ.
+~~~~],<:::>,,,k::::k........
+~~~~],*,*,*,,T.::::.,******T
+~~~~],*,*,*,,Tk::::k,*,,*,*T
+~~~~].RMN....T.::::.......{}
+~~~~].ADZ.....k::::k.RN..k|!
+~~~~]........,.::::..OE...|!
+~~~~~^^^^^...Tk::::k......|!
+~~~~~~~~~~oo.T.::::..32.h.|!
+~~~~~~~~~~ooh..>::<..12...|!
+~~~~~~~~~~oo...>::<.......|!
+end
+exit N 33 1
+exit S 33 43
+exit Museum 48 9
+exit ParkRowEast 42 17
+exit ParkRowWest 48 17
+exit Library 42 23
+exit Conservatory 50 23
+exit Boathouse 14 33
+exit AvenueHouse 43 35
+exit HillHouse 43 41
+obj npc 8 8 MeadowBugCatcher down
+obj npc 17 23 BowlSinger down
+obj npc 15 27 BowlLass up
+obj npc 44 11 MuseumGuide down
+obj npc 11 34 BayFisherman left
+obj npc 34 20 AvenueGentleman down
+obj sign 47 11 MuseumSign
+obj sign 25 41 ParkSign
+obj item 24 7 ParkSunStone # SUN_STONE
+obj hidden 4 9 MeadowHiddenTinyMushroom # TINYMUSHROOM

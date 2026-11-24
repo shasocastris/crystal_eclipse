@@ -1,0 +1,6 @@
+# GOLDENROD CITY (Downtown) - vanilla 21x18, kept whole and in place. johto_modern.
+# EDITS: Route 35 gate block (9-10,0) -> avenue (the gate moves to the north map); Main Street opens
+#   west onto the Causeway (col 0 rows 7-10, col 1 rows 8-9); the NE ridge lobe ends a row higher so
+#   Rail Lane (row 4) runs east beside the line. No warp, object or sign moves.
+# CONNECTIONS: N Goldenrod North (offset -7), S Route 34 (5, as vanilla), W Goldenrod West (0),
+#   E Goldenrod East (0). Border 35.

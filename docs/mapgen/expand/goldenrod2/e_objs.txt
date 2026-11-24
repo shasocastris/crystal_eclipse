@@ -1,0 +1,19 @@
+exit W 0 9
+exit MagnetTunnel 33 23
+exit MasonsGuild 22 5
+exit HikersLodge 32 5
+exit Cottage 41 5
+exit QuarryOffice 48 5
+exit StonecuttersHut 32 29
+obj npc 33 24 TunnelForeman up
+obj npc 12 9 Mason down
+obj trainer 24 30 HikerQuarry1 right
+obj trainer 42 28 HikerQuarry2 left
+obj npc 26 26 StrengthBoulder1 down
+obj npc 38 32 StrengthBoulder2 down
+obj npc 20 32 SmashRock down
+obj npc 56 17 Surveyor down
+obj sign 15 7 QuarryRoadSign
+obj sign 27 23 BlastingSign
+obj item 46 32 QuarryHardStone # HARD_STONE
+obj hidden 24 24 PitHiddenNugget # NUGGET

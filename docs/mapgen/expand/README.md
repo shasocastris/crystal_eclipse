@@ -53,6 +53,7 @@ The rules this suggests:
 | Route 34 N/S + Greenfield, Kanto | 10x27 | 20x18 + 20x20, 34x24 | 624/676/1200 | `greenfield3/*.amap` (`greenfield3/build.py`, tileset kanto) |
 | Route 34 N/S + Greenfield, iteration 3 | 10x27 | 20x18 + 20x20, 36x24 | 624/676/1260 | `greenfield4/*.amap` (`greenfield4/build.py`) |
 | Goldenrod City, 4 maps | 21x18 | 4 × 28x24 (6.4x) | 1020 each | `goldenrod/gr_{nw,ne,sw,se}.amap` (`goldenrod/build.py`, `render.sh`; notes in `goldenrod/NOTES.md`) |
+| Goldenrod, pass 2 (the Cross) | 21x18 | vanilla + 28x22, 26x24, 34x18 (5.9x) | 952/960/648/960 | `goldenrod2/g2_{n,w,c,e}.amap` (`goldenrod2/build.py`, `render.sh`; notes in `goldenrod2/NOTES.md`) |
 
 Each `.amap` header lists what was kept, what was added, the connections and any TODOs. The `obj` lines place the vanilla NPC cast plus new items. All drafts pass the walkability check: every exit and door can be reached on foot.
 
@@ -130,6 +131,7 @@ Each `.amap` header lists what was kept, what was added, the connections and any
 - **Route 34 + Greenfield on the Kanto tileset** (`greenfield3/`): iteration 2's plan in Kanto blocks. Kanto and Johto maps can't share an edge, so Route 34 North reaches Goldenrod through a new gatehouse instead of a connection; the Day Care is redrawn with two front doors.
 - **Route 34 + Greenfield, iteration 3** (`greenfield4/`): back on johto_modern, all redrawn. Greenfield is laid out round a grand avenue climbing two terraces to the Hale mansion; Route 34 South forks to it halfway down.
 - **Goldenrod City as four maps** (`goldenrod/`): one 56x48 design cut into four 28x24 maps, each holding one unchanged vanilla quarter. NW: Tower Hill, Sunflower Boulevard, the bay and Lighthouse Pier. NE: Uptown gardens, Magnet Ridge and the rail yard with the **Magnet Tunnel** mouth. SW: the Old Canal and the Wharf, with Harbor Road west to the future **Goldenrod Harbor**. SE: the Bazaar, the South Canal and the Power Plant. Gold Pond sits on the four-map corner so the undrawn diagonal map reads as water. Full notes in `goldenrod/NOTES.md`.
+- **Goldenrod, pass 2: the Cross** (`goldenrod2/`): vanilla kept whole as Downtown, so nothing in it moves, with three districts round it. North: Park Avenue and Goldenrod Park (a tall-grass City Meadow, an open-air stage) and Museum Row. West: a causeway to Lantern Isle (Aquarium, Lantern Market, piers) and a raised drawbridge to the future Harbor. East: Masons' Row and the Old Quarry, with the Magnet Tunnel mouth in the quarry wall. Full notes in `goldenrod2/NOTES.md`.
 
 ## Tools added here
 - `render_other.py REPO OUTDIR Map... [--grid]` renders named maps from another pret hack, with that hack's own tiles. It's used for `ref/` (pokefollow) and `ref/vanilla/`.
@@ -138,6 +140,7 @@ Each `.amap` header lists what was kept, what was added, the connections and any
 - `jgrid.py` is shared by `build31/32/36.py`. It mixes hand-written rows with vanilla `.ablk` rows and assigns key characters that avoid `rough.py`'s tree keys.
 - `meta.py NAME` wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt`; run it after `rough.py`.
 - `azalea/mgrid.py` is the johto_modern counterpart of `jgrid.py`: its own `CH` legend (`T , . " * o`, tree fringes `Y`=2f `y`=3b `Z`=3f, pond `( ^ ) [ ~ ]`, ledge `=`, mountain `A N M m L R b n`, house `1 2`), and an `emit()` that writes the full key plus `tileset johto_modern`. Edges are roughened by hand with `Y`/`Z`.
+- `goldenrod2/check.py` walks a set of maps placed in world coordinates (seams cross only where connected) and simulates each map's 3-block padding against its real neighbours, so it catches the edge strips and corners connections don't draw.
 - `goldenrod/citywalk.py` joins the four Goldenrod maps into one grid and reports any exit or object that can't be reached on foot from the Route 35 gate (`--map` draws the result). `amap.py` alone only sees one map.
 - `unioncave/cgrid.py` is the cave counterpart of `jgrid.py`. Design rows use terrain chars (`H` rock, `L` floor, `W` water, `?` vanilla, plus `o O M D U S C v b F` features). `Map.paste` copies vanilla blocks with their surroundings; `build()` keeps a vanilla block unless a neighbour's terrain changed, then re-autotiles rock and water with `caves/cavelib.py`. `thin()` flags rock one block thick. `emit()` writes a `tileset cave` `.amap`.
 

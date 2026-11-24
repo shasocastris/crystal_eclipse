@@ -1,0 +1,18 @@
+exit E 51 17
+exit HarborLanding 0 17
+exit Aquarium 18 11
+exit BridgeHouse 9 15
+exit FisherHouse1 9 31
+exit FisherHouse2 15 31
+exit FisherHouse3 21 31
+exit NetLoft 28 31
+obj npc 7 17 BridgeKeeper left
+obj npc 12 22 LanternVendor1 down
+obj npc 22 26 LanternVendor2 down
+obj npc 11 41 PierFisherman1 down
+obj npc 19 41 PierFisherman2 down
+obj npc 40 17 CausewaySailor left
+obj sign 17 13 AquariumSign
+obj sign 11 21 LanternMarketSign
+obj item 28 24 MarketMysticWater # MYSTIC_WATER
+obj hidden 27 41 PierHiddenPearl # PEARL
