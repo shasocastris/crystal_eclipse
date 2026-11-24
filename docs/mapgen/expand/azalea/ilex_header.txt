@@ -1,0 +1,35 @@
+# ============================================================================
+# ILEX FOREST, expanded  (22x30 blocks, buffer 1008/1300; vanilla 15x27)
+# Source: buildilex.py (mgrid.emit, tileset forest, own legend F)
+# ============================================================================
+# KEPT: vanilla rows 0-21, block for block, in cols 0-14: the Route 34
+#   gate (NW), the pond, the shrine, the Cut tree that gates north from
+#   south, the Farfetch'd grove, the Headbutt tutor, every item and NPC.
+#   All vanilla events keep their coordinates except the Azalea gate.
+# MOVED: the Azalea gate building leaves the SW corner for the SE corner
+#   (cols 19-21, rows 26-28) so it sits on the Azalea side; its mat (06) is
+#   on its W side at (18,28). Warps (3,42)/(3,43) -> (37,56)/(37,57); the
+#   gate interior's warps to ILEX_FOREST 2/3 are by index and need no edit.
+#   The old SW corner (vanilla 0-4,19-21) is now a clearing that joins the
+#   west-edge path to the Hollow.
+# ADDED:
+#   East strip (cols 15-21): the GLADE, a second pond off the north half
+#     (reached before the Cut tree) with a Bug Catcher and a hidden TINY
+#     MUSHROOM; and south of it, lanes off the Farfetch'd half with a BIG
+#     MUSHROOM. Water separates the two, so only Surf links them, and
+#     Surf comes after Cut.
+#   South band (rows 22-28, where vanilla was solid trees): the WOODCUTTERS'
+#     HOLLOW, entered from the west-edge path, from a new path down from
+#     the clearing at vanilla (4-6,17), and from the east lanes; it runs
+#     east to the Azalea gate: a spring pond with a hidden LEAF STONE, two
+#     felled (Cut) trees and an old woodsman.
+#   New floor gets small-tree edges (fringe() in buildilex.py); each one is
+#     kept only if no block changes which gate reaches it.
+# GATES: as vanilla, the N gate reaches the S gate only with Cut, and only
+#   once the flag-hidden Lass / Charcoal Master / Kurt are gone. Checked
+#   with all NPCs removed: walk N->S no, +cut yes.
+# CHECK IN PLAY: the Farfetch'd chase (moveobject spots in IlexForest.asm)
+#   is all in vanilla rows, but new openings beside it (vanilla col 14 rows
+#   14-16, col 5 below row 17) may give it extra escape routes.
+# CONNECTIONS: none (Ilex is warp-only). 16 object_events (13 vanilla + 3).
+# ============================================================================

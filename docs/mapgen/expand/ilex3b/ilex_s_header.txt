@@ -1,0 +1,7 @@
+# ILEX FOREST (south) - 29x29, iteration 2. The Farfetch'd rescue. Replaces IlexForest.
+# Azalea gate SE (mat block (24,27), warps step (49,54)/(49,55)); Charcoal Camp in the room beside it.
+# North edge opening at block col 18 -> ILEX_FOREST_NORTH (offset 0). One Cut tree (block (6,8))
+# is the only way there; the Lass and the Big Mushroom wait on the north side.
+# Second Cut tree (block (26,12)) opens the EAST lake (blocks (25-28, 9-11)); Surf east off the edge
+# into ILEX_SHRINE (its rows 9-11: connection offset 0).
+# Farfetch'd chase: all 10 moveobject spots need rewriting.

@@ -1,0 +1,27 @@
+# ============================================================================
+# ILEX FOREST, new layout  (22x30 blocks, buffer 1008/1300; vanilla 15x27)
+# Source: buildilexnew.py + ilexnew_grid.txt (tileset forest)
+# An alternative to expand/azalea/ilex.amap: drawn from scratch instead of
+#   expanding vanilla. Same story beats, new geography.
+# ============================================================================
+# GATES: Route 34 gate top-left (door (1,5)), Azalea gate bottom-right on the
+#   Azalea side, mat on its W side (warps (37,56)/(37,57)).
+# NORTH HALF (Route 34 side):
+#   The old road east from the gate, with Wayne's clearing above it, the
+#   Mossy Pond in the NE (Harvey), a ledge you can hop down from the road
+#   into the West Hollow (Dale, the signpost, Silverpowder), and the
+#   Headbutt Glade (the Headbutt tutor, X Attack).
+# THE CUT TREE at (13,13) is the only link between the halves (checked:
+#   walk N->S no, +cut yes; no block is reached from both gates on foot).
+# SOUTH HALF (Azalea side, where the story starts):
+#   The Shrine Glade under the Cut tree (shrine, Lass), the shrine pond with
+#   a hidden Mist Stone below it, the Charcoal Camp (Master, apprentice,
+#   Kurt), the Farfetch'd Thicket: a 3x3 lattice of paths round four thick
+#   tree masses, and a dead-end lane with the Revive. The road from the
+#   glade runs down the east side to the Azalea gate.
+# FARFETCH'D CHASE: IlexForest.asm's 10 moveobject spots must be rewritten.
+#   Proposed, lattice crossings: (12,40) (22,40) (32,40) (12,46) (22,46)
+#   (32,46) (12,52) (22,52) (32,52), plus the camp (6,40) as the finish.
+# NEW: an old woodsman on the gate road and a BIG MUSHROOM in the thicket.
+#   15 object_events.
+# ============================================================================

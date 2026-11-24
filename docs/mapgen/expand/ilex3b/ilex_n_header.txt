@@ -1,0 +1,3 @@
+# ILEX FOREST NORTH - 29x29, iteration 2. The trainers' maze. New map.
+# Route 34 gate NW (door block (1,3)); south edge opening at block col 18 -> ILEX_FOREST.
+# Wayne, Harvey, Dale (vanilla) + 4 new trainers (parties TBD). Two one-way ledges.

@@ -1,0 +1,26 @@
+exit GateN 1 5
+exit GateS 37 56
+obj npc 14 31 Farfetchd down
+obj npc 7 28 CharcoalApprentice down
+obj npc 5 28 CharcoalMaster right
+obj npc 15 14 HeadbuttGuy right
+obj item 20 32 IlexForestRevive
+obj npc 8 29 Kurt up
+obj npc 3 24 Lass right
+obj trainer 12 1 BugCatcherWayne up 0
+obj item 9 17 IlexForestXAttack
+obj item 17 7 IlexForestSilverpowder
+obj item 27 1 IlexForestEther
+obj trainer 3 14 CamperDale right 4
+obj trainer 29 4 CamperHarvey left 1
+obj sign 3 17 IlexForestSignpost
+obj hidden 11 7 IlexForestHiddenEther
+obj hidden 22 14 IlexForestHiddenSuperPotion
+obj hidden 1 17 IlexForestHiddenFullHeal
+obj hidden 23 22 IlexForestHiddenMistStone
+obj sign 8 22 Shrine
+obj trainer 32 9 BugCatcherNewGlade down 3
+obj hidden 37 6 GladeHiddenTinyMushroom  # TINYMUSHROOM
+obj item 40 28 IlexForestBigMushroom
+obj npc 14 52 OldWoodsman down
+obj hidden 5 50 HollowHiddenLeafStone

@@ -1,0 +1,7 @@
+# ILEX FOREST (south) - 29x29, the Farfetch'd rescue. Replaces IlexForest.
+# Azalea gate SE (mat (24,27), warps step (49,54)/(49,55)); north edge opening at block col 6 -> ILEX_FOREST_NORTH.
+# One Cut tree (block (10,4)) splits the Azalea side from the north opening; the north
+# side holds the Lass and the Big Mushroom. Second Cut tree (block (2,12)) guards the west lake;
+# Surf west off the map edge (block rows 13-15) into ILEX_SHRINE (its rows 9-11: connection offset 4).
+# Farfetch'd chase: all 10 moveobject spots need rewriting; the 7x7 room grid gives loops in every quarter.
+# Vanilla Kurt/Mist Stone/shrine move to ILEX_SHRINE; trainers and Headbutt tutor to ILEX_FOREST_NORTH.

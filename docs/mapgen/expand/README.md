@@ -42,6 +42,10 @@ The rules this suggests:
 | Route 33 | 10x9 | 20x15 (3.3x) | 546 | `azalea/route33.amap` (`azalea/build33.py`) |
 | Azalea Town | 20x9 | 32x18 (3.2x) | 912 | `azalea/azalea.amap` (`azalea/buildazalea.py`) |
 | Route 34 | 10x27 | 16x31 (1.8x) | 814 | `azalea/route34.amap` (`azalea/build34.py`) |
+| Ilex Forest | 15x27 | 22x30 (1.6x) | 1008 | `azalea/ilex.amap` (`azalea/buildilex.py`, tileset forest) |
+| Ilex Forest, new layout | 15x27 | 22x30 (1.6x) | 1008 | `ilexnew/ilexnew.amap` (`ilexnew/buildilexnew.py` + `ilexnew_grid.txt`) |
+| Ilex Forest, 3 maps | 15x27 | 29x29 ×2 + 17x17 (7.5x) | 1225/1225/529 | `ilex3/ilex_s/n/shrine.amap` (`ilex3/build.py` + `*.spec`) |
+| Ilex Forest, 3 maps, iteration 2 | 15x27 | 29x29 ×2 + 21x21 (8.0x) | 1225/1225/729 | `ilex3b/ilex_s/n/shrine.amap` (`ilex3b/build.py` + `*.spec`) |
 | Route 34 North / South | 10x27 | 16x15 + 16x22 | 462/616 | `greenfield/route34{n,s}.amap` (`greenfield/build.py`) |
 | Greenfield (new city) | - | 32x22 | 1064 | `greenfield/greenfield.amap` (`greenfield/build.py`) |
 | Route 34 N/S, iteration 2 | 10x27 | 20x18 + 20x20 | 624/676 | `greenfield2/route34{n,s}.amap` (`greenfield2/build.py`) |
@@ -113,9 +117,13 @@ Each `.amap` header lists what was kept, what was added, the connections and any
   - Route 33 kept: all of vanilla at cols 8–17 (Union Cave's mouth, the ledged sign room, Anthony, the Lass and her fruit tree). Added: a west woodland with a rain pond and Fisherman; a southern band with a rest hut, a ledged tall-grass meadow, a Picnicker, a Camper and a DAMP ROCK. Vanilla shifts x +16 steps.
   - Azalea kept: all of vanilla, split east of the Lumber Yard. Added: Kurt's Apricorn Grove north of his pocket (four more apricorn trees), the Slowpoke Pond between the halves, the main road straightened through to Route 33, a south lane with two houses, a pond meadow and headbutt woodlots with a Charcoal apprentice. Vanilla shifts y +8 steps, x +12 for vanilla x ≥ 24.
   - Azalea is at the 17-object cap; the Gym and Well doors read as gated only because vanilla's flagged Rockets stand in them.
-- **Route 34:**
+- **Route 34 and Ilex Forest:**
   - Route 34 kept all of vanilla; a 6-col strip east of the Day Care stretches its private yard and pond and turns the yard below into a wide pasture with a breeder's cottage; a meadow band under Goldenrod's fence has a Fisherman and, through a gap, a berry clearing. The Azalea gate half stays on the E edge, so the Azalea offset stays 18. Vanilla shifts y +8 (y ≥ 8), x +12 (x ≥ 18).
+  - Ilex Forest (TILESET_FOREST) kept vanilla rows 0–21 in place. The Azalea gate moved from the SW to the SE corner so it faces Azalea (warps → (37,56)/(37,57)); nothing else moves. Added: an east Glade pond off the north half, east lanes off the Farfetch'd half, and the Woodcutters' Hollow where vanilla's bottom five rows were solid trees. The N→S Cut gate is unchanged (checked with every NPC removed). New floor gets small-tree edges from `fringe()`, which keeps a block only if no cell changes which gate reaches it.
 
+- **Ilex Forest, new layout** (`ilexnew/`): an alternative drawn from scratch instead of expanding vanilla. Same gates (Route 34 NW, Azalea SE), one Cut tree between a north half (road, ponds, West Hollow, Headbutt Glade) and a south half (Shrine Glade, Charcoal Camp, a lattice Farfetch'd Thicket). Every event is new, and the Farfetch'd script needs new spots.
+- **Ilex Forest, three maps** (`ilex3/`): a Rock Tunnel-style maze of tree-walled rooms, generated from `.spec` room grids. ILEX_FOREST (Azalea side) holds the Farfetch'd rescue and the Charcoal Camp, with one Cut tree to the north exit. ILEX_SHRINE sits off its west lake and is reached by Cut then Surf. ILEX_FOREST_NORTH (Route 34 side) holds the trainers, three vanilla and four new.
+- **Ilex Forest, three maps, iteration 2** (`ilex3b/`): all three mazes redrawn, and the shrine (now 21x21) moved to the east of the Azalea-side map, reached by Cut then Surf across an east-wall lake.
 - **Route 34 North / South + Greenfield** (`greenfield/`): Route 34 split below the Day Care yard. Route 34 South gains a road east to **Greenfield**, a new valley city of flower terraces, windmills (placeholder art), a play park and the Hale mansion. Its east connection replaces the cosmetic one to Azalea.
 - **Route 34 + Greenfield, iteration 2** (`greenfield2/`): all three redrawn. Route 34 links only Goldenrod, the Ilex gate and Greenfield, never Azalea. Built around the vanilla Day Care and Ilex gate chunks; Greenfield becomes an east–west valley with the mansion gated off the main street and the play park to the south.
 - **Route 34 + Greenfield on the Kanto tileset** (`greenfield3/`): iteration 2's plan in Kanto blocks. Kanto and Johto maps can't share an edge, so Route 34 North reaches Goldenrod through a new gatehouse instead of a connection; the Day Care is redrawn with two front doors.

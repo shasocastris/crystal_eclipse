@@ -1,0 +1,15 @@
+exit Route34Gate 3 7
+exit South 13 57
+obj trainer 30 12 BugCatcherWayne left 3
+obj trainer 44 28 CamperHarvey down 2
+obj trainer 36 44 CamperDale left 3
+obj trainer 20 20 BugCatcherNewA down 3
+obj trainer 22 52 PicnickerNew left 3
+obj trainer 46 36 CamperNew up 3
+obj trainer 44 4 BugCatcherNewB right 3
+obj npc 28 40 HeadbuttGuy down
+obj item 54 4 IlexForestEther
+obj item 4 20 IlexForestSilverpowder
+obj item 4 52 IlexForestNorthMaxEther # MAX_ETHER
+obj hidden 52 12 IlexForestHiddenEther
+obj sign 7 11 IlexForestSignpost

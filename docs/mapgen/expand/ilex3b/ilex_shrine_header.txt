@@ -1,0 +1,3 @@
+# ILEX SHRINE - 21x21, iteration 2. East of ILEX_FOREST, no warps.
+# Only way in: Cut the lake tree in ILEX_FOREST, Surf east through this map's west edge (rows 9-11).
+# Shrine bg_event + IlexForestShrineScript move here; Kurt appears below the shrine and walks up.

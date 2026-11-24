@@ -1,0 +1,34 @@
+# ILEX SHRINE - 21x21, iteration 2. East of ILEX_FOREST, no warps.
+# Only way in: Cut the lake tree in ILEX_FOREST, Surf east through this map's west edge (rows 9-11).
+# Shrine bg_event + IlexForestShrineScript move here; Kurt appears below the shrine and walks up.
+ref IlexForest
+tileset forest
+key .=01 ~=02 ^=03 *=04 T=05 u=09 ]=0b <=0c )=0d >=0e n=11
+grid:
+TTTTTTTTTTTTTTTTTTTTT
+Tu.*TT.TT...TT<.T*>TT
+T<*....u....TTT<>T.TT
+T..*TT.>T...T<..T.>TT
+TT.TTT.TT...T...TT.TT
+T<.TTT.>T......>T.>TT
+T.T.>T.TTT..>T.TTT.>T
+Tn..TTn>TT...TnTTT..T
+TTTTTTTTTT.TTTTTTT.TT
+^^^^^^^)T<n.T...TT.>T
+~~~~~~~~).T...>TT<..T
+~~~~~~~]Tn.TTT.TTT.nT
+TTTTTTTTTT.TTT.TTT.TT
+TT<*TuTTTT.TTu.TT<>TT
+T<...>T....>T.T<....T
+TT.TT..nTT.TT...T<.nT
+TT.TTTTTTT.TTT.TTTTTT
+T.>TT...Tu..TT<>T**>T
+T.Tu.*..T.T.>T....*>T
+Tn.nT.n*T.TnTTTnTnn>T
+TTTTTTTTTTTTTTTTTTTTT
+end
+exit Lake 0 20
+obj sign 20 2 Shrine
+obj npc 20 8 Kurt up
+obj hidden 4 4 IlexForestHiddenMistStone
+obj item 36 36 ShrineMiracleSeed # MIRACLE_SEED
