@@ -1,0 +1,22 @@
+exit E 63 21
+exit SeafarersInn 10 11
+exit Harbormaster 18 11
+exit CustomsHouse 28 11
+exit WarehouseOffice 46 9
+exit FerryTerminal 12 19
+exit HarborLight 41 43
+obj npc 14 22 FerryClerk down
+obj npc 11 39 PierSailor down
+obj npc 46 16 Dockworker left
+obj npc 42 10 ShadySailor right
+obj npc 38 44 LighthouseKeeper down
+obj npc 20 42 BreakwaterFisher down
+obj trainer 30 32 SwimmerBasin right
+obj trainer 50 34 SwimmerChannel left
+obj sign 7 13 InnSign
+obj sign 27 13 CustomsSign
+obj sign 27 17 FerryTicketSign
+obj sign 33 25 DrydockSign
+obj item 44 46 LightStarPiece # STAR_PIECE
+obj item 46 14 YardUltraBall # ULTRA_BALL
+obj hidden 6 42 BreakwaterHiddenBigPearl # BIG_PEARL

@@ -276,7 +276,7 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Route 34 and Greenfield, iteration 3</b>, back on the Johto tileset and all redrawn. In <b>Route 34 North</b> the road jogs east and runs past the vanilla Day Care. <b>Route 34 South</b> forks east to Greenfield halfway down, past Brandon, and its main road bends to the Ilex gate. <b>Greenfield</b> (36×24) is laid out round a central <b>avenue</b> that climbs two ledge terraces, each with a pair of windmills, to the <b>Hale mansion</b>. The Pokémon Center, Mart and houses line the main street; the fenced <b>play park</b> and a pond meadow lie to the south.</figcaption>
 		</figure>
 	</div>
-	<h3 id="goldenrod" style="margin-top:40px">Goldenrod City, as four maps (two passes)</h3>
+	<h3 id="goldenrod" style="margin-top:40px">Goldenrod City, as four maps (two passes), and the Harbor</h3>
 	<div class="prose">
 		<p>Goldenrod becomes four 28×24 maps cut from one 56×48 design, so every seam lines up: 6.4× vanilla's area. Vanilla is split into quarters along its own avenue and main street, and each quarter is pasted unchanged into one map with a new district drawn around it. Route 35 joins at the top, Route 34 at the bottom, the future <b>Goldenrod Harbor</b> to the west and the new <b>Magnet Tunnel</b> cave to the east. A city-wide walk over all four maps reaches every door, sign, item and exit, except a Magnemite fenced into a substation and the tunnel mouth, which an Engineer blocks on purpose.</p>
 	</div>
@@ -304,7 +304,19 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Pass 2 at night.</b> The three new maps add 683 bytes of compressed blocks (pass 1 added 984). A checker simulates what each map draws past its edges and compares it with the real neighbouring map; one fence post in the sea is the only visible mismatch left.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All forty-one pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/goldenrod_harbor.png" alt="Pass 2 Goldenrod with the new Harbor map joined on the far west: a quay of buildings along a road on a pier, a ferry pier and empty drydock below, and a breakwater curving round a basin to a lighthouse on its own platform" width="3616" height="1472">
+			<figcaption><b>Goldenrod Harbor</b> (32×26), joined west of pass 2's Lantern Isle and shown on <b>Harbor day</b>, when a script lowers the drawbridge so Harbor Road runs straight from the Harbor across the isle to Downtown. North of the road: the <b>Seafarers' Inn</b> (an inn with a PC, no Pokémon Center), the Harbormaster, the Customs House, the <b>Ferry Terminal</b> with its ticket plaza, and a fenced <b>Cargo Yard</b> with a Shady Sailor. South of it: the <b>Ferry Pier</b> and an empty <b>Drydock</b>, because the new ferry isn't built yet. A <b>breakwater</b> walks round the Basin to the <b>Harbor Light</b> (Radio Tower pieces) and its keeper. Buoys mark the Shipping Channel on both maps, and Swimmers in the Basin and channel need Surf. The checker walks all five maps with the bridge down and finds every Harbor door, sign and item reachable on foot, with no mismatches at the Harbor's edges.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/harbor_nite.png" alt="Goldenrod Harbor on its own at night" width="1024" height="832">
+			<figcaption><b>The Harbor at night.</b> 267 bytes of compressed blocks. The lowered bridge is a <code>changeblock</code> on the existing West map, not a second map. Art gaps: no ship, bridge deck, cranes or crates.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All forty-two pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -588,6 +600,7 @@ ul.tight li { margin: 4px 0; }
     greenfield3/ build.py                                iteration 2 on the Kanto tileset
     greenfield4/ build.py                                iteration 3, johto_modern
     goldenrod/ build.py, render.sh, citywalk.py          Goldenrod as four maps
-    goldenrod2/ build.py, render.sh, check.py            pass 2: vanilla Downtown + three districts</div>
+    goldenrod2/ build.py, render.sh, check.py            pass 2: vanilla Downtown + three districts
+    harbor/     build.py, render.sh, check.py            Goldenrod Harbor, west of pass 2</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

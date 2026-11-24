@@ -53,9 +53,10 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Route 34 N/S + Greenfield, iteration 3 | 10x27 | 20x18 + 20x20, 36x24 | - | 624/676/1260 | `greenfield4/*.amap` | yes; johto_modern |
 | Goldenrod City, 4 maps | 21x18 | 4 × 28x24 | 6.4x | 1020 each | `goldenrod/gr_{nw,ne,sw,se}.amap` | yes, city-wide (`citywalk.py`); only the fenced Magnemite and the Engineer-blocked Magnet Tunnel mouth are cut off, on purpose |
 | Goldenrod, pass 2 (the Cross) | 21x18 | vanilla + 28x22 N, 26x24 W, 34x18 E | 5.9x | 952/960/648/960 | `goldenrod2/g2_{n,w,c,e}.amap` | yes, city-wide (`check.py`); Harbor landing Surf-only (drawbridge up), tunnel mouth Foreman-blocked, on purpose |
+| Goldenrod Harbor (west of pass 2) | - | 32x26 | new | 1216 | `harbor/harbor.amap` (+ `w_harborday.amap`) | yes, all five maps on Harbor day (`harbor/check.py`); Swimmers need Surf; 0 padding mismatches |
 
-- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 20, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 to Ilex Forest and Greenfield under `#azalea`, Goldenrod under `#goldenrod`), with side-by-side comparisons of every draft.
-- Union Cave was added 2026-11-23; Route 33, Azalea, Route 34, Ilex Forest and Greenfield the same day (section `#azalea`); Goldenrod and its second pass 2026-11-24 (`#goldenrod`).
+- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 21, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 to Ilex Forest and Greenfield under `#azalea`, Goldenrod under `#goldenrod`), with side-by-side comparisons of every draft.
+- Union Cave was added 2026-11-23; Route 33, Azalea, Route 34, Ilex Forest and Greenfield the same day (section `#azalea`); Goldenrod, its second pass and Goldenrod Harbor 2026-11-24 (`#goldenrod`).
 - Comparison images: `compare/<map>.png` (vanilla vs expanded) and `compare/pf_*.png` (Crystal Eclipse vs pokefollow).
 - shasocastris's verdict: "excellent". He wants to come back to this soon.
 
@@ -298,6 +299,12 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **West** (26x24, offset 0): the Causeway to Lantern Isle (Aquarium, Lantern Market, Fishermen's Row, piers). The road ends at a raised **drawbridge** over a buoyed channel; the landing on the west edge is where Goldenrod Harbor joins, and a `changeblock` lowers the bridge on Harbor day.
 - **East** (34x18, offset 0): Rail Lane past Masons' Row; the Magnet line runs into the East Massif (col 30); the Old Quarry is a U-cut in its own rock block opening onto a seawall road. The **Magnet Tunnel** mouth is in the quarry's back wall (16,11), warp (33,23), with a Foreman in it.
 - Every map uses border `35`; the outer edges are sea, so the city reads as a peninsula. One cosmetic padding mismatch is left (a seawall end post seen from the north map's bay).
+
+### Goldenrod Harbor: `harbor/build.py` → `harbor.amap`, `w_harborday.amap` (johto_modern)
+- Full handoff in `harbor/NOTES.md`. Rebuild with `harbor/render.sh`. Drawn against pass 2; `build.py` imports pass 2's grids, and `check.py` calls pass 2's `check.run()` over all five maps with the drawbridge lowered.
+- 32x26 at world (−58, −2). Harbor Road (rows 10–11) arrives on a railed pier from Lantern Isle. North of it: the Seafarers' Inn (PC, no Center), Harbormaster, Customs House, Ferry Terminal and ticket plaza, and the fenced Cargo Yard (Warehouse Office, Shady Sailor). South: the Ferry Pier and an empty Drydock. A breakwater rings the Basin out to the Harbor Light (Radio Tower pieces). Buoys mark the Shipping Channel on the east edge; the west edge is open sea.
+- **Harbor day:** a `changeblock` on GOLDENROD_WEST lowers the bridge (rows 7–10, cols 0–3), the Bridge Keeper steps off, and the connections are added. `w_harborday.amap` is that state, for checking only.
+- 267 B compressed. Six interiors. Art gaps: ship, bridge deck, cranes, crates.
 - Compressed blocks: North 295, West 170, East 218, Downtown 318 (vanilla 319), so +683 B (pass 1: +984 B). About 16 new interiors.
 
 ## 7. How the maps join (connection offsets for implementation)
@@ -321,7 +328,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 | Goldenrod SW W ↔ Goldenrod Harbor | Harbor Road, SW rows 5–6 | Harbor not drawn yet |
 | Goldenrod NE ↔ Magnet Tunnel | cave warp at NE (31,15) | a warp, not a connection |
 | Pass 2: Downtown ↔ North / West / East | N −7, W 0, E 0 | Route 34 stays at 5 (vanilla); Route 35 joins North at 12 |
-| Pass 2: West ↔ Goldenrod Harbor | landing road, West rows 8–9 | added on Harbor day with the drawbridge |
+| Pass 2: West ↔ Goldenrod Harbor | Harbor rows 9–12 = West rows 7–10 | Harbor east → West at 2, West west → Harbor at −2; added on Harbor day |
 | New Bark E, Route 29 N (gate), Route 27, Route 46 | | not checked yet |
 
 ## 8. Cost of putting these in the build
@@ -371,7 +378,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **Shell:** chained `&&` steps can silently stop. Keep rebuilds as one script each, or the documented one-liners.
 - **Gallery publishing:**
   - `docs/mapgen/gallery/index.html` is a **fragment**. Prepend line 1 of the live skeleton (saved at `/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/7590a4e3-899a-4d0c-95ff-1d9edb945fbc/scratchpad/pub/index.html`; it may be gone, so otherwise read the live artifact and take everything up to `<body>`) and append `</body></html>`.
-  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after Goldenrod pass 2: `1795542481-804e`.
+  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after Goldenrod Harbor: `1795547972-e72d`.
 
 ## 11. Rebuild everything
 
@@ -403,6 +410,7 @@ python3 greenfield4/build.py && for n in route34n route34s greenfield; do python
 python3 ilex3b/build.py && for n in ilex_s ilex_n ilex_shrine; do python3 amap.py $PWD/ilex3b/$n.amap; done   # --map prints regions
 (cd goldenrod && ./render.sh && python3 citywalk.py)   # four maps, day + nite, stitched
 (cd goldenrod2 && ./render.sh)   # pass 2; check.py runs inside render.sh
+(cd harbor && ./render.sh)       # Harbor + Lantern Isle on Harbor day, checked with pass 2
 ```
 
 Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid`. To dump a vanilla grid as hex, read `maps/<Map>.ablk` with the width from `constants/map_constants.asm`.
@@ -413,7 +421,7 @@ Paste this to start:
 
 > We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Commit only what I ask for, and never `git add -A`.
 >
-> So far there are sixteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33, Azalea, Route 34 and Ilex Forest (in `azalea/`), plus a from-scratch Ilex alternative (in `ilexnew/`) and a three-map maze Ilex in two iterations (`ilex3/` shrine west, `ilex3b/` shrine east), Route 34 split North/South with the new city Greenfield in four tries (`greenfield/`, `greenfield2/`, `greenfield3/` on the Kanto tileset, `greenfield4/`), and Goldenrod as four maps in two passes (`goldenrod/` quartered vanilla; `goldenrod2/` vanilla whole with three districts in a cross; each has a `NOTES.md` handoff), with hooks for a new Goldenrod Harbor (west) and the Magnet Tunnel cave (east). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
+> So far there are sixteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33, Azalea, Route 34 and Ilex Forest (in `azalea/`), plus a from-scratch Ilex alternative (in `ilexnew/`) and a three-map maze Ilex in two iterations (`ilex3/` shrine west, `ilex3b/` shrine east), Route 34 split North/South with the new city Greenfield in four tries (`greenfield/`, `greenfield2/`, `greenfield3/` on the Kanto tileset, `greenfield4/`), and Goldenrod as four maps in two passes (`goldenrod/` quartered vanilla; `goldenrod2/` vanilla whole with three districts in a cross; each has a `NOTES.md` handoff), plus Goldenrod Harbor west of pass 2 (`harbor/`), with a hook for the Magnet Tunnel cave (east). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
 >
 > Today I want to: **[pick one]**
 > - (a) expand the next maps the same way: **[e.g. Goldenrod Harbor / the Magnet Tunnel / Route 35 and the National Park / Route 37 and Ecruteak]**;
