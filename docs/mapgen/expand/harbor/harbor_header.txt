@@ -1,0 +1,14 @@
+# GOLDENROD HARBOR - 32x26, west of Goldenrod West (pass 2, Lantern Isle). johto_modern. NEW MAP.
+# THE QUAY: Harbor Road (rows 10-11) comes in over the channel from the drawbridge. North side: the
+#   Seafarers' Inn (no Pokemon Center: an inn with a PC), the Harbormaster, the Customs House, the
+#   Ferry Terminal (7-wide) facing the ferry pier, a plaza with a ticket kiosk, and the fenced Cargo
+#   Yard (sheds, Warehouse Office). South side: the FERRY PIER (cols 5-6) runs out into the Basin
+#   (no ship art: the ferry docks alongside, or a scene fades it in), and the DRYDOCK slip (cols
+#   19-22), empty - the new ferry isn't built yet.
+# THE BASIN: closed by a breakwater (down col 2, then along row 21) to the HARBOR LIGHT on its own
+#   platform (Radio Tower pieces as the light tower, door 41,43). Swimmers in the Basin and the
+#   channel. West edge open sea: room for a future sea route (Surf).
+# CHANNEL: buoys at cols 29-30 face Lantern Isle's at its cols 1-2; Harbor Road's pier rows 9-12
+#   meet the isle's drawbridge rows 7-10.
+# CONNECTIONS: E GOLDENROD_WEST (offset 2; that map's W connection is -2, added on Harbor day with
+#   the bridge). Border 35.
