@@ -1,0 +1,14 @@
+# GOLDENROD CITY (NW) - "Tower Hill & the Bayfront", 28x24 of a 56x48 four-map city. johto_modern.
+# KEPT: vanilla rows 0-8 / cols 0-10 at (11,11): Radio Tower, Station, Name Rater, Underground N, the
+#   rail corridor (fence/track/fence on rows 16-18) and the main street (row 19). Old Route 35 gate
+#   block at (20,11) is avenue now; the gate moves to the top edge.
+# ADDED: Sunflower Boulevard (brick avenue cols 19-22 with flowering trees) from the Route 35 gate
+#   (door 41,1) down to Route 34. Radio Heights (4 houses, flower beds). Goldenrod Bay (sea W) with
+#   the Bay Promenade (col 10) and the Lighthouse Pier (rows 6-7). Goldenrod Post (4-wide) and Gate
+#   Park NE of the gate; the Goldenrod Times office on the Midway strip (cols 22-27). Station Square
+#   (rows 20-23, kiosks) runs on into SW. Gold Pond's NW quarter (24-27, 20-23).
+# SHIFT vs vanilla: +22,+22 steps. Station (31,35), Radio Tower (27,37), Underground N (31,27),
+#   Name Rater (37,29).
+# CONNECTIONS: N Route 35 (its cols 4-5 over cols 20-21), E GOLDENROD_NE (0), S GOLDENROD_SW (0).
+#   Border block 35 for all four maps: Gold Pond's 6x6 water core sits on the four-map corner, so
+#   the corner square that connections never draw is water anyway.

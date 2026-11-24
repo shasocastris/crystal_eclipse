@@ -1,0 +1,15 @@
+# GOLDENROD CITY (SW) - "Old Town & the Wharf". 28x24, johto_modern.
+# KEPT: vanilla rows 9-17 / cols 0-10 at (11,4): Bill's family, Pokecom Center, Game Corner,
+#   Underground S, the move tutor. Vanilla's west shore (col 0) is now the Old Canal's east bank;
+#   the coves at vanilla (1-2,10-11) and (1,15-17) are filled in.
+# ADDED: the OLD CANAL (cols 10-11) from the bay to the Basin, bridged by HARBOR ROAD (rows 5-6),
+#   which runs west through THE WHARF to GOLDENROD HARBOR. Wharf: warehouse, sealed loading bay,
+#   Harbormaster's office, Fish Market stalls, Sailors' Hostel, net house, quays on both sides.
+#   THE BASIN (SW corner) opens south into Route 34's sea, with a railed fishing jetty. Old Town
+#   South: Fishing Club and a house by the Basin. Midway strip: Hotel Goldenrod (4-wide, 4 tall),
+#   stalls, Southside houses. Gold Pond's SW quarter.
+# SHIFT vs vanilla: +22,-10 steps. Bill's family (27,15), Game Corner (36,11), Underground S
+#   (33,19), Pokecom (37,17).
+# CONNECTIONS: N GOLDENROD_NW (0), E GOLDENROD_SE (0), S Route 34 North (its cols 0-5 = cols 16-21
+#   here: sea, shore, path, rail, road), W GOLDENROD_HARBOR on rows 5-6 (the Harbor Road).
+# HARBOR HOOK: a Customs Officer on Harbor Road at the west edge turns you back until the update.

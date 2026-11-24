@@ -1,0 +1,80 @@
+# GOLDENROD CITY (NW) - "Tower Hill & the Bayfront", 28x24 of a 56x48 four-map city. johto_modern.
+# KEPT: vanilla rows 0-8 / cols 0-10 at (11,11): Radio Tower, Station, Name Rater, Underground N, the
+#   rail corridor (fence/track/fence on rows 16-18) and the main street (row 19). Old Route 35 gate
+#   block at (20,11) is avenue now; the gate moves to the top edge.
+# ADDED: Sunflower Boulevard (brick avenue cols 19-22 with flowering trees) from the Route 35 gate
+#   (door 41,1) down to Route 34. Radio Heights (4 houses, flower beds). Goldenrod Bay (sea W) with
+#   the Bay Promenade (col 10) and the Lighthouse Pier (rows 6-7). Goldenrod Post (4-wide) and Gate
+#   Park NE of the gate; the Goldenrod Times office on the Midway strip (cols 22-27). Station Square
+#   (rows 20-23, kiosks) runs on into SW. Gold Pond's NW quarter (24-27, 20-23).
+# SHIFT vs vanilla: +22,+22 steps. Station (31,35), Radio Tower (27,37), Underground N (31,27),
+#   Name Rater (37,29).
+# CONNECTIONS: N Route 35 (its cols 4-5 over cols 20-21), E GOLDENROD_NE (0), S GOLDENROD_SW (0).
+#   Border block 35 for all four maps: Gold Pond's 6x6 water core sits on the four-map corner, so
+#   the corner square that connections never draw is water anyway.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 :=06 o=0a F=0f A=10 Z=11 3=12 2=13 1=14
+key O=16 D=17 R=18 N=19 B=1a E=1e M=1f C=21 G=22 j=23 I=25 K=26
+key i=27 l=28 P=29 Q=2a W=2d X=2e ~=35 %=36 4=40 5=41 n=43 <=44
+key s=45 >=46 g=47 q=48 w=49 p=4a (=54 [=58 ]=59 u=61 a=65 k=66
+key h=67 ^=76 S=77 r=7e x=7f
+grid:
+~~~~~~~~~]:TTTTT...>OE<...TT
+~~~~~~~~~]:TT,,....>::<....,
+~~~~~~~~~]:RN,RMN..::::.RMMN
+~~~~~~~~~]:OE*ADZ..k::k.AFDZ
+~~~~~~~~~]:........::::..s..
+~~~uuuuuuu:**s,RN.Tk::k.,*,,
+~~~<:::::::qwp,OE.T::::,***,
+~~~<:::::::,*,*....k::k,*g*,
+~~~nnnnnnn:RMNT,32.::::,,*,,
+~~~~~~~~~]:ADZT,**.k::k.....
+~~~~~~~~~]:........::::.....
+~~~~~~~~~~~ooooh32.>::k.RMN.
+~~~~%~~~~~~ooo.h.32>:::.ijl.
+~~~~~~~~~~~ooCh12hRN::k.ADZ.
+~~%~~~~~~~~~oG.s.aOE:::.....
+~~~~~~~~~~~~oG.:::::::::::::
+~~~~~~%~~~~o~IKRMNww::wwwwww
+~~~~~~~~~~~~~PQBFZrrxxrrrrrr
+~~~~~~~~~~~]4WX.s555::555555
+~~~~~~~~~~~]<S::::::::::::::
+~~~~~~~~~~~]::::::::::,*(^^^
+~~~~~~~~~~~]:k::::k:::*,[~~~
+~~~~~~~~~~~]::h::h::::,*[~~~
+uuuuuuuuuu~]::::::::::*,[~~~
+end
+exit N 41 1
+exit E 55 38
+exit S 41 47
+exit Pier 7 13
+exit Station 31 35
+exit RadioTower 27 37
+exit UndergroundN 31 27
+exit NameRater 37 29
+exit HeightsHouse1 23 7
+exit HeightsHouse2 30 7
+exit HeightsHouse3 31 13
+exit HeightsHouse4 24 19
+exit PostOffice 52 7
+exit TimesOffice 50 27
+obj npc 34 38 CooltrainerF1 left
+obj npc 41 39 Youngster2 down
+obj npc 39 32 Lass left
+obj npc 9 12 PierFisherman left
+obj npc 20 8 BaySailor left
+obj npc 48 10 Reporter down
+obj npc 30 9 HeightsLady down
+obj npc 48 16 GateParkGentleman left
+obj npc 30 42 PlazaKid down
+obj sign 32 36 StationSign
+obj sign 26 39 RadioTowerSign
+obj sign 34 29 NameRaterSign
+obj sign 30 28 UndergroundSign
+obj sign 27 11 RadioHeightsSign
+obj sign 51 9 PostOfficeSign
+obj sign 51 15 GateParkSign
+obj hidden 7 14 PierTipHiddenPearl # PEARL
+obj hidden 23 11 HeightsHiddenStardust # STARDUST
+obj item 54 16 GateParkSuperPotion # SUPER_POTION

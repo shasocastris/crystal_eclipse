@@ -1,0 +1,36 @@
+exit N 41 0
+exit N2 27 0
+exit W 0 11
+exit S 41 47
+exit E 55 18
+exit Warehouse 1 5
+exit Harbormaster 12 5
+exit BillsFamily 27 15
+exit GameCorner 36 11
+exit UndergroundS 33 19
+exit Pokecom 37 17
+exit Hotel 50 15
+exit Hostel 4 23
+exit NetHouse 13 23
+exit FishingClub 28 31
+exit OldTownHouse 35 31
+exit SouthsideHouse 48 31
+exit SouthHouse 47 45
+obj npc 29 8 PokefanM down
+obj npc 42 16 CooltrainerF2 down
+obj npc 33 17 Gramps left
+obj npc 34 12 MoveTutor down
+obj npc 2 12 CustomsOfficer left
+obj npc 8 1 QuaySailor down
+obj npc 3 18 FishVendor1 up
+obj npc 11 18 FishVendor2 up
+obj npc 27 41 JettyFisherman left
+obj npc 46 18 HotelBellhop down
+obj sign 38 12 GameCornerSign
+obj sign 34 20 UndergroundSign
+obj sign 39 17 PokecomSign
+obj sign 9 9 WharfSign
+obj sign 3 15 HarborRoadSign
+obj sign 53 43 SouthsideSign
+obj hidden 27 43 JettyHiddenBigPearl # BIG_PEARL
+obj item 18 24 WharfMaxRepel # MAX_REPEL

@@ -76,7 +76,7 @@ ul.tight li { margin: 4px 0; }
 	<p class="eyebrow">Crystal Eclipse · map-making experiments · TILESET_JOHTO</p>
 	<h1>New Johto Maps</h1>
 	<p class="lede prose">Four ways to make new routes, towns and caves, each tried by its own agent, then a second batch of twelve outdoor maps and two mansions made the way that worked best, and a third batch of six Goldenrod-style cities. Every image below was drawn from real block data using the game's own tiles and palettes.</p>
-	<p class="prose"><a href="#expanded">Expanded Johto</a> · <a href="#batch-2">Jump to batch 2</a> · <a href="#batch-3">Jump to batch 3 (cities)</a></p>
+	<p class="prose"><a href="#expanded">Expanded Johto</a> · <a href="#goldenrod">Goldenrod</a> ·<a href="#batch-2">Jump to batch 2</a> · <a href="#batch-3">Jump to batch 3 (cities)</a></p>
 
 	<div class="verdict">
 		<div class="v"><span class="tag good">Best results</span><h3>Hand design in text</h3><p>One character per block in a text file, rendered in seconds. Gave the most characterful maps.</p></div>
@@ -107,7 +107,7 @@ ul.tight li { margin: 4px 0; }
 		</table>
 	</div>
 
-	<h2 id="expanded">Expanded Johto · New Bark to Ilex Forest and Greenfield, by way of Violet, Union Cave and Azalea</h2>
+	<h2 id="expanded">Expanded Johto · New Bark to Goldenrod, by way of Violet, Union Cave, Azalea and Ilex Forest</h2>
 	<div class="prose">
 		<p>The goal behind all of this: Johto's own maps, still recognisable but larger and with more to explore. Pokefollow's expanded Kanto was the model. Sources and the full analysis are in <code>docs/mapgen/expand/</code>.</p>
 		<h3 style="margin-top:20px">What pokefollow does</h3>
@@ -276,7 +276,23 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Route 34 and Greenfield, iteration 3</b>, back on the Johto tileset and all redrawn. In <b>Route 34 North</b> the road jogs east and runs past the vanilla Day Care. <b>Route 34 South</b> forks east to Greenfield halfway down, past Brandon, and its main road bends to the Ilex gate. <b>Greenfield</b> (36×24) is laid out round a central <b>avenue</b> that climbs two ledge terraces, each with a pair of windmills, to the <b>Hale mansion</b>. The Pokémon Center, Mart and houses line the main street; the fenced <b>play park</b> and a pond meadow lie to the south.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All thirty-four pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<h3 id="goldenrod" style="margin-top:40px">Goldenrod City, as four maps</h3>
+	<div class="prose">
+		<p>Goldenrod becomes four 28×24 maps cut from one 56×48 design, so every seam lines up: 6.4× vanilla's area. Vanilla is split into quarters along its own avenue and main street, and each quarter is pasted unchanged into one map with a new district drawn around it. Route 35 joins at the top, Route 34 at the bottom, the future <b>Goldenrod Harbor</b> to the west and the new <b>Magnet Tunnel</b> cave to the east. A city-wide walk over all four maps reaches every door, sign, item and exit, except a Magnemite fenced into a substation and the tunnel mouth, which an Engineer blocks on purpose.</p>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/goldenrod.png" alt="Vanilla Goldenrod City at the same scale beside the expanded four-map city, with red lines marking the map seams; a bay and pier in the north-west, a rail yard beyond a mountain ridge in the north-east, a canal and wharf in the south-west and a market street and power plant in the south-east" width="2484" height="1536">
+			<figcaption><b>Goldenrod City</b>, 21×18 → four maps of 28×24 (red lines are the seams). <b>NW, Tower Hill and the Bayfront:</b> the Radio Tower and station, Sunflower Boulevard running from the Route 35 gate down to Route 34, Goldenrod Bay with a promenade and the Lighthouse Pier, Radio Heights, the post office and the Times. <b>NE, Uptown and the Magnet Yard:</b> the Gym and Flower Shop with gardens behind, then through a gap in Magnet Ridge a rail yard where the line runs on into the cliff, with a depot, cottages and the <b>Magnet Tunnel</b> mouth above. <b>SW, Old Town and the Wharf:</b> vanilla's shore becomes the <b>Old Canal</b>; <b>Harbor Road</b> crosses it and runs west through warehouses, the Harbormaster's office and fish stalls to where the Harbor will join, past a Customs Officer; a basin with a jetty opens into Route 34's sea. <b>SE, Market District and the Works:</b> the Dept Store, the <b>Goldenrod Bazaar</b> market street and its hall, the South Canal, and the Power Plant that feeds the Magnet Train. <b>Gold Pond</b> sits exactly on the four-map corner: the game never draws the diagonal neighbour map, so it shows the border block there, and with a water border that gap just reads as more pond.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/goldenrod_nite.png" alt="The expanded four-map Goldenrod City at night" width="1792" height="1536">
+			<figcaption><b>Goldenrod at night.</b> Gaps in the art: no tunnel-portal block (the tracks end on a plain cliff face), a small cave mouth, and no dock crates or cranes. About 25 new buildings would need interiors, so some could stay doorless.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All thirty-eight pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -558,6 +574,7 @@ ul.tight li { margin: 4px 0; }
     greenfield/ build.py                                 Route 34 North/South + Greenfield
     greenfield2/ build.py                                the same, iteration 2 (no Azalea link)
     greenfield3/ build.py                                iteration 2 on the Kanto tileset
-    greenfield4/ build.py                                iteration 3, johto_modern</div>
+    greenfield4/ build.py                                iteration 3, johto_modern
+    goldenrod/ build.py, render.sh, citywalk.py          Goldenrod as four maps</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

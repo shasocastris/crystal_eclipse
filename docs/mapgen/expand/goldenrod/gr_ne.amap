@@ -1,0 +1,72 @@
+# GOLDENROD CITY (NE) - "Uptown & the Magnet Yard". 28x24, johto_modern.
+# KEPT: vanilla rows 0-8 / cols 11-20 at (0,11): Gym, Flower Shop, Underground E, Glitter & Grace,
+#   Magnet Ridge (vanilla's east mountain, now 3 wide, cols 8-10). The ridge's north lobe ends a row
+#   higher (row 14) so Gym Street (row 15) runs through Magnet Gap beside the tracks.
+# ADDED: Uptown Flower Gardens (fenced beds, NW) and two houses. East of the ridge, the MAGNET YARD:
+#   the main line runs on to the east cliff (the train portal), a siding (row 12) runs to a second
+#   portal, level crossings at col 15, the Depot (door 24,21) and a loading shed, rail cottages.
+#   MAGNET TUNNEL: cave mouth (15,7) in the north massif, warp (31,15), signed; an Engineer stands
+#   in front of it until the update that opens it.
+# SHIFT vs vanilla: -22,+22 steps. Gym (2,29), Flower Shop (7,27), Underground E (11,31),
+#   Glitter & Grace (4,37).
+# CONNECTIONS: W GOLDENROD_NW (0), S GOLDENROD_SE (0). N and E edges are mountain / trees.
+# ART: no tunnel-portal block; the tracks end on a 68 cliff face. The 73 mouth is small.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 :=06 9=08 0=09 o=0a A=10 Z=11 3=12 2=13
+key 1=14 O=16 D=17 R=18 N=19 B=1c C=1d E=1e M=1f b=2b c=2c ~=35
+key 4=40 5=41 6=42 <=44 s=45 >=46 q=48 w=49 p=4a )=55 ]=59 k=66
+key h=67 |=68 !=69 {=6a }=6b /=6c &=6d J=6e H=6f -=70 m=71 _=72
+key @=73 ^=76 S=77 8=7b r=7e x=7f G=80 I=81
+grid:
+TTTTTTTT|mmomommomomoommommm
+,**,**,T|mmmmommoommmmmmmoom
+4555556T|mmmmmmmmmmmmmmmmomm
+<*****>T|momommmmmmmmmmmmmom
+<*,*,*>T|mmmmmmmomooomommmom
+qww.wwpT|mmmmmmmmmmoommmmmom
+.......T|mmmmmmmmmmmmmmmmmmm
+RMN,RN,T|mJ____@____Hmommmmm
+ADZ,OE,.|m!...s.....|mmomoom
+........|m!980....90|momoooo
+........|m!ADZ....bc|mmommom
+...32h..|m!wwww.wwww|mmmommm
+..,***32|m!rrrrxrrrr|mmoommm
+RMN12**,|m!5555.5555|moommom
+BCEks56,/_&.........|mommmmm
+::S:.12.::::::::::::|mmommmm
+wwwwwwpwwwwwwww.wwww|mmmmmmm
+rRMNrrrrrrrrrrrxrrrr|mmmmmoo
+5ADZh5RN5555555.5555|mmmmmmm
+::IG::BE{-}.........|mmmmmmm
+^^^)....|m!.........|mmmmmmm
+~~~].*,.|m!.RN,*,RN.|mmommmm
+~~~].,*.|m!.OE*,*OE.|mmommmm
+~~~]....|m!.........|mmmmmoo
+end
+exit W 0 38
+exit W2 0 30
+exit S 14 47
+exit S2 30 47
+exit MagnetTunnel 31 15
+exit Gym 2 29
+exit FlowerShop 7 27
+exit UndergroundE 11 31
+exit GlitterGrace 4 37
+exit UptownHouse1 2 17
+exit UptownHouse2 9 17
+exit Depot 24 21
+exit Cottage1 25 45
+exit Cottage2 35 45
+obj npc 8 39 Youngster1 down
+obj npc 31 16 TunnelEngineer down
+obj npc 7 7 Florist down
+obj npc 36 28 RailWorker left
+obj npc 12 12 UptownLady down
+obj npc 22 28 YardMagnemite down
+obj sign 4 31 GymSign
+obj sign 8 28 FlowerShopSign
+obj sign 5 38 BeautySchoolSign
+obj sign 29 17 MagnetTunnelSign
+obj hidden 9 9 GardenHiddenRevive # REVIVE
+obj item 34 19 YardMetalCoat # METAL_COAT

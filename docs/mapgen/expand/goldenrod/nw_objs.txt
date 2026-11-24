@@ -1,0 +1,33 @@
+exit N 41 1
+exit E 55 38
+exit S 41 47
+exit Pier 7 13
+exit Station 31 35
+exit RadioTower 27 37
+exit UndergroundN 31 27
+exit NameRater 37 29
+exit HeightsHouse1 23 7
+exit HeightsHouse2 30 7
+exit HeightsHouse3 31 13
+exit HeightsHouse4 24 19
+exit PostOffice 52 7
+exit TimesOffice 50 27
+obj npc 34 38 CooltrainerF1 left
+obj npc 41 39 Youngster2 down
+obj npc 39 32 Lass left
+obj npc 9 12 PierFisherman left
+obj npc 20 8 BaySailor left
+obj npc 48 10 Reporter down
+obj npc 30 9 HeightsLady down
+obj npc 48 16 GateParkGentleman left
+obj npc 30 42 PlazaKid down
+obj sign 32 36 StationSign
+obj sign 26 39 RadioTowerSign
+obj sign 34 29 NameRaterSign
+obj sign 30 28 UndergroundSign
+obj sign 27 11 RadioHeightsSign
+obj sign 51 9 PostOfficeSign
+obj sign 51 15 GateParkSign
+obj hidden 7 14 PierTipHiddenPearl # PEARL
+obj hidden 23 11 HeightsHiddenStardust # STARDUST
+obj item 54 16 GateParkSuperPotion # SUPER_POTION
