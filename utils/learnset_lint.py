@@ -65,23 +65,28 @@ def main():
 		ancestors = dex.line_of(sp) - {sp}
 		if not ancestors or (wanted and sp not in wanted):
 			continue
+		# evolution moves (level 0) are ignored: None = known only on evolving
 		mine = {}
 		for lv, mv in dex.learnset[sp]:
-			mine.setdefault(mv, lv)
+			if lv:
+				mine[mv] = min(lv, mine.get(mv) or lv)
+			else:
+				mine.setdefault(mv, None)
 		other = dex.tmhm[sp] | dex.tutor.get(sp, set())
 
 		# move -> earliest (level, ancestor); nearest-to-earliest is what matters
 		pre = {}
 		for anc in ancestors:
 			for lv, mv in dex.learnset[anc]:
-				if mv not in pre or lv < pre[mv][0]:
+				if lv and (mv not in pre or lv < pre[mv][0]):
 					pre[mv] = (lv, anc)
 
 		out = []
 		for mv, (plv, anc) in sorted(pre.items(), key=lambda x: (x[1][0], x[0])):
 			if mv in mine:
-				# an evolution move (level 0) counts as Lv.1
-				delta = max(mine[mv], 1) - max(plv, 1)
+				if mine[mv] is None:
+					continue
+				delta = mine[mv] - plv
 				if delta >= opts.min_delta:
 					out.append(('later', f'{mv}: {anc} {lvl_str(plv)}, {sp} {lvl_str(mine[mv])} '
 					                     f'(+{delta})'))

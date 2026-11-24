@@ -77,6 +77,7 @@ AnnihilapeEvosAttacks:
 	dbw 9, KARATE_CHOP
 	dbw 17, MACH_PUNCH
 	dbw 25, SEISMIC_TOSS
+	dbw 33, SHADOW_CLAW
 	dbw 41, RAGE
 	dbw 49, CROSS_CHOP
 	dbw 57, SUBMISSION
@@ -127,11 +128,13 @@ LickilickyEvosAttacks:
 
 MamoswineEvosAttacks:
 	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, ANCIENTPOWER
 	dbw 1, HEADBUTT
 	dbw 1, POWDER_SNOW
 	dbw 10, MIST
 	dbw 15, ICE_SHARD
 	dbw 20, ICY_WIND
+	dbw 25, ANCIENTPOWER
 	dbw 30, ICICLE_CRASH
 	dbw 35, FURY_STRIKES
 	dbw 42, TAKE_DOWN
@@ -183,6 +186,7 @@ SylveonEvosAttacks:
 
 TogekissEvosAttacks:
 	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, AIR_SLASH
 	dbw 1, FURY_STRIKES
 	dbw 1, GROWL
 	dbw 9, ENCORE
@@ -254,15 +258,19 @@ GliscorEvosAttacks:
 
 MagnezoneEvosAttacks:
 	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, ZAP_CANNON
 	dbw 1, SCRATCH
 	dbw 1, THUNDERSHOCK
 	dbw 9, THUNDER_WAVE
 	dbw 17, SUPERSONIC
 	dbw 25, THUNDERBOLT
+	dbw 26, LOCK_ON
+	dbw 32, TRI_ATTACK
 	dbw 33, SCREECH
 	dbw 40, FLASH_CANNON
 	dbw 48, THUNDER
 	dbw 55, FLASH
+	dbw 70, ZAP_CANNON
 	dbw 80, HYPER_BEAM
 	db 0 ; no more level-up moves
 

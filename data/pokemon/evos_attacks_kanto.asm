@@ -1196,6 +1196,7 @@ MankeyEvosAttacks:
 	dbw 21, FURY_STRIKES
 	dbw 24, REVERSAL
 	dbw 27, FOCUS_ENERGY
+	dbw 27, RAGE
 	dbw 30, FORESIGHT
 	dbw 33, SEISMIC_TOSS
 	dbw 36, MEDITATE
@@ -1209,7 +1210,6 @@ MankeyEvosAttacks:
 PrimeapeEvosAttacks:
 	dbww EVOLVE_ITEM, MOON_STONE, ANNIHILAPE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, RAGE
 	dbw 1, SCRATCH
 	dbw 1, LEER
 	dbw 13, COUNTER
@@ -1322,7 +1322,6 @@ AbraEvosAttacks:
 KadabraEvosAttacks:
 	dbww EVOLVE_ITEM, MIST_STONE, ALAKAZAM
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, FLASH
 	dbw 1, TELEPORT
 	dbw 9, ENCORE
 	dbw 15, PSYWAVE
@@ -1537,12 +1536,14 @@ GravelerEvosAttacks:
 
 GolemEvosAttacks:
 	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, BODY_SLAM
 	dbw 1, SCRATCH
 	dbw 6, DEFENSE_CURL
 	dbw 11, ROCK_THROW
 	dbw 16, MAGNITUDE
 	dbw 21, SELFDESTRUCT
 	dbw 30, ROLLOUT
+	dbw 33, BODY_SLAM
 	dbw 36, EARTHQUAKE
 	dbw 43, ROCK_SLIDE
 	dbw 55, MEGA_PUNCH
@@ -1638,6 +1639,7 @@ MagnemiteEvosAttacks:
 	dbw 22, FLASH
 	dbw 26, LOCK_ON
 	dbw 30, FLASH_CANNON
+	dbw 30, TRI_ATTACK
 	dbw 34, SWIFT
 	dbw 38, SCREECH
 	dbw 43, SPIKE_CANNON
@@ -1647,7 +1649,6 @@ MagnemiteEvosAttacks:
 MagnetonEvosAttacks:
 	dbww EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, TRI_ATTACK
 	dbw 1, SCRATCH
 	dbw 5, SPARK
 	dbw 9, SUPERSONIC
@@ -1655,7 +1656,7 @@ MagnetonEvosAttacks:
 	dbw 17, THUNDER_WAVE
 	dbw 22, FLASH
 	dbw 26, LOCK_ON
-	dbw 29, TRI_ATTACK
+	dbw 31, TRI_ATTACK
 	dbw 33, FLASH_CANNON
 	dbw 38, SWIFT
 	dbw 43, SCREECH
