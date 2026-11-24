@@ -310,10 +310,10 @@ BirdKeeperRodAfterBattleText:
 	line "just because you"
 	cont "beat me!"
 
-	para "You can't switch"
-	line "out when a gym"
-	cont "leader sends in a"
-	cont "new #MON."
+	para "FALKNER has some"
+	line "tricks up his"
+	cont "sleeves like every"
+	cont "gym leader."
 
 	para "It makes the"
 	line "fight much harder!"
