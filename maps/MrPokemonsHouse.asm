@@ -395,16 +395,13 @@ MrPokemonsJournal3_Text:
 	text "A journal of Mr."
 	line "Pokemon's travels:"
 
-    para "#MON League"
-    line "rules enforce the"
-	cont "SET battle style"
-	cont "when fighting gym"
-	cont "leaders."
+    para "Nicknaming #MON"
+    line "makes them closer"
+	cont "to their trainer"
 
-	para "This also applies"
-	line "to battles with"
-	cont "the Elite Four"
-	cont "and the Champion."
+	para "and thus less"
+	line "likely to disobey"
+	cont "in battle."
 	done
 
 MrPokemonsJournal4_Text:
