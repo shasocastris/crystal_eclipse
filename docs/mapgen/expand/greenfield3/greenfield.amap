@@ -1,0 +1,53 @@
+# GREENFIELD - 34x24, TILESET_KANTO. Same plan as greenfield2/, Kanto blocks: Pokemon Center and Mart
+#   (2-wide), Pallet-style cottages, a 9-wide brick HALE MANSION (door (28,4)) over a pond garden,
+#   the fenced PLAY PARK, ledge row 7. WINDMILLS are placeholders (blocks 75/09); Kanto has no windmill art.
+ref Route1
+tileset kanto
+key .=01 ==07 B=09 ,=0a T=0f (=1d )=1e _=1f C=20 D=21 E=37 G=38
+key H=39 I=3a J=3c K=3d ~=43 O=54 g=56 ]=64 [=65 P=72 *=74 Q=75
+key f=77 S=7c U=7d V=7e W=7f X=81
+grid:
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T*,**,,,*,,Q*,,*,,**,*T,,,,,,,,,,T
+T,**Q,*,**,B,*,**,,*,,T,COOOOOOODT
+T*,,B*,,,*,**,,,*,Q**,T,EUUUUUUUVT
+T,*,,,**,,*,,,*,**B,*,T,EWWWIWWWVT
+T**,*,,,,*,**,,,,*,,**T,(_),.(_),T
+T,*,,**,*,,,*,,*,*,,*,T,[~],.[~],T
+T======.======.=======T,,,,,.,,,,T
+T,CD,,,,,CD,,,,GH,,GH,T,*,,g.,,*,T
+T,SP,,,,,SX,,,,JK,,JK,Tfffff.ffffT
+.................................T
+.................................T
+T,,g,,,,,,,,,,,,,.,,,,*,,,,,*,,,,T
+T,,fffff...fffff,.,,*,,,,,,*,,,,,T
+T,T.............T.,*,,(____),*,,,T
+T,T.............T.,,,,[~~~~],,*,,T
+T,T.............T.*,,,,,,,,,,,Q*,T
+T,T.............T.,,*,,,,*,,,,B,,T
+T,T.............T.,,,,,*,,,,*,,,,T
+T,TfffffffffffffT.,,,Q,,,,,,,,,,,T
+T,*,,*,,,*,,*,,*,,,,*B,,,*GH,,*,,T
+T*,,,*,,*,,,,*,,,*,,,*,,,,JK,,,,,T
+T,,*,,,,,*,,*,,,,,,*,,,,,,*,,,,,,T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+exit West 0 20
+exit PokeCenter 5 19
+exit Mart 19 19
+exit HouseA 31 19
+exit HouseB 39 19
+exit HouseS 53 43
+exit HaleMansion 56 9
+obj sign 7 25 GreenfieldSign
+obj sign 55 17 HaleMansionSign
+obj npc 54 14 Molly down
+obj npc 64 10 HaleGardener left
+obj trainer 18 32 Lisa left 3
+obj npc 10 30 ParkKid right
+obj npc 16 6 WindmillKeeper down
+obj npc 60 40 FlowerGirl left
+obj npc 36 30 Florist down
+obj npc 40 21 Hiker right
+obj hidden 2 2 GreenfieldHiddenSilverLeaf # SILVER_LEAF
+obj item 64 44 GreenfieldMiracleSeed # MIRACLE_SEED

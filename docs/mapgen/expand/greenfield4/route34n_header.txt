@@ -1,0 +1,4 @@
+# ROUTE 34 NORTH - 20x18, iteration 3. N: Goldenrod (-5, vanilla rows 0-1 kept). S: ROUTE_34_SOUTH (0),
+#   road cols 9-10. No east connection. The road jogs east at rows 5-6 and runs down cols 9-10.
+# Vanilla DAY CARE chunk at (11,8): side door (23,18)/(23,19) off the road, front door (25,19) into the yard
+#   (reached through the building, as vanilla). Meadow with berry trees NE; shore with a Fisherman W.

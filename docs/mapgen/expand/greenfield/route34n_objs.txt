@@ -1,0 +1,16 @@
+exit N 8 0
+exit S 9 29
+exit DayCareSide 11 22
+exit DayCare 13 23
+obj trainer 13 7 CamperTodd left 5
+obj trainer 11 28 YoungsterIan down 3
+obj npc 9 19 OfficerKeith down
+obj npc 14 26 DayCareMon1 down
+obj npc 17 27 DayCareMon2 down
+obj sign 12 6 Route34Sign
+obj sign 10 21 DayCareSign
+obj hidden 17 27 Route34HiddenSuperPotion
+obj npc 7 10 FishermanShore left
+obj hidden 24 12 ClearingHiddenGoldBerry  # GOLD_BERRY
+obj fruit 22 10 BerryTreeNorth
+obj fruit 26 10 BerryTreeEast

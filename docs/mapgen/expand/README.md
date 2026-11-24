@@ -41,6 +41,13 @@ The rules this suggests:
 | Union Cave B2F | 10x18 | 18x24 (2.4x) | 720 | `unioncave/ucb2f.amap` (`unioncave/build_ucb2f.py`) |
 | Route 33 | 10x9 | 20x15 (3.3x) | 546 | `azalea/route33.amap` (`azalea/build33.py`) |
 | Azalea Town | 20x9 | 32x18 (3.2x) | 912 | `azalea/azalea.amap` (`azalea/buildazalea.py`) |
+| Route 34 | 10x27 | 16x31 (1.8x) | 814 | `azalea/route34.amap` (`azalea/build34.py`) |
+| Route 34 North / South | 10x27 | 16x15 + 16x22 | 462/616 | `greenfield/route34{n,s}.amap` (`greenfield/build.py`) |
+| Greenfield (new city) | - | 32x22 | 1064 | `greenfield/greenfield.amap` (`greenfield/build.py`) |
+| Route 34 N/S, iteration 2 | 10x27 | 20x18 + 20x20 | 624/676 | `greenfield2/route34{n,s}.amap` (`greenfield2/build.py`) |
+| Greenfield, iteration 2 | - | 34x24 | 1200 | `greenfield2/greenfield.amap` (`greenfield2/build.py`) |
+| Route 34 N/S + Greenfield, Kanto | 10x27 | 20x18 + 20x20, 34x24 | 624/676/1200 | `greenfield3/*.amap` (`greenfield3/build.py`, tileset kanto) |
+| Route 34 N/S + Greenfield, iteration 3 | 10x27 | 20x18 + 20x20, 36x24 | 624/676/1260 | `greenfield4/*.amap` (`greenfield4/build.py`) |
 
 Each `.amap` header lists what was kept, what was added, the connections and any TODOs. The `obj` lines place the vanilla NPC cast plus new items. All drafts pass the walkability check: every exit and door can be reached on foot.
 
@@ -106,6 +113,13 @@ Each `.amap` header lists what was kept, what was added, the connections and any
   - Route 33 kept: all of vanilla at cols 8–17 (Union Cave's mouth, the ledged sign room, Anthony, the Lass and her fruit tree). Added: a west woodland with a rain pond and Fisherman; a southern band with a rest hut, a ledged tall-grass meadow, a Picnicker, a Camper and a DAMP ROCK. Vanilla shifts x +16 steps.
   - Azalea kept: all of vanilla, split east of the Lumber Yard. Added: Kurt's Apricorn Grove north of his pocket (four more apricorn trees), the Slowpoke Pond between the halves, the main road straightened through to Route 33, a south lane with two houses, a pond meadow and headbutt woodlots with a Charcoal apprentice. Vanilla shifts y +8 steps, x +12 for vanilla x ≥ 24.
   - Azalea is at the 17-object cap; the Gym and Well doors read as gated only because vanilla's flagged Rockets stand in them.
+- **Route 34:**
+  - Route 34 kept all of vanilla; a 6-col strip east of the Day Care stretches its private yard and pond and turns the yard below into a wide pasture with a breeder's cottage; a meadow band under Goldenrod's fence has a Fisherman and, through a gap, a berry clearing. The Azalea gate half stays on the E edge, so the Azalea offset stays 18. Vanilla shifts y +8 (y ≥ 8), x +12 (x ≥ 18).
+
+- **Route 34 North / South + Greenfield** (`greenfield/`): Route 34 split below the Day Care yard. Route 34 South gains a road east to **Greenfield**, a new valley city of flower terraces, windmills (placeholder art), a play park and the Hale mansion. Its east connection replaces the cosmetic one to Azalea.
+- **Route 34 + Greenfield, iteration 2** (`greenfield2/`): all three redrawn. Route 34 links only Goldenrod, the Ilex gate and Greenfield, never Azalea. Built around the vanilla Day Care and Ilex gate chunks; Greenfield becomes an east–west valley with the mansion gated off the main street and the play park to the south.
+- **Route 34 + Greenfield on the Kanto tileset** (`greenfield3/`): iteration 2's plan in Kanto blocks. Kanto and Johto maps can't share an edge, so Route 34 North reaches Goldenrod through a new gatehouse instead of a connection; the Day Care is redrawn with two front doors.
+- **Route 34 + Greenfield, iteration 3** (`greenfield4/`): back on johto_modern, all redrawn. Greenfield is laid out round a grand avenue climbing two terraces to the Hale mansion; Route 34 South forks to it halfway down.
 
 ## Tools added here
 - `render_other.py REPO OUTDIR Map... [--grid]` renders named maps from another pret hack, with that hack's own tiles. It's used for `ref/` (pokefollow) and `ref/vanilla/`.

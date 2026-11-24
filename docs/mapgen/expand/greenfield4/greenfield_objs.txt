@@ -1,0 +1,22 @@
+exit West 0 24
+exit HaleMansion 34 7
+exit PokeCenter 7 23
+exit Mart 14 23
+exit HouseW 22 23
+exit HouseE1 52 23
+exit HouseE2 60 23
+exit HouseTerrace 44 13
+exit HouseSW 6 31
+exit HouseSE 54 31
+obj sign 29 19 HaleMansionSign
+obj sign 41 19 GreenfieldSign
+obj npc 36 10 Molly left
+obj npc 44 4 HaleGardener left
+obj trainer 14 38 Lisa left 3
+obj npc 8 40 ParkKid right
+obj npc 16 12 WindmillKeeper down
+obj npc 48 30 FlowerGirl left
+obj npc 40 20 Florist down
+obj npc 50 25 Hiker left
+obj hidden 2 2 GreenfieldHiddenSilverLeaf # SILVER_LEAF
+obj item 66 44 GreenfieldMiracleSeed # MIRACLE_SEED

@@ -1,0 +1,27 @@
+exit N 8 0
+exit Gate 13 45
+exit DayCareSide 11 22
+exit DayCare 13 23
+exit Cottage 21 37
+obj trainer 13 7 CamperTodd left 5
+obj trainer 15 40 YoungsterSamuel down 3
+obj trainer 11 28 YoungsterIan down 3
+obj trainer 10 34 PicnickerGina right 3
+obj npc 9 19 OfficerKeith down
+obj trainer 30 36 PokefanmBrandon down 3
+obj npc 14 26 DayCareMon1 down
+obj npc 17 27 DayCareMon2 down
+obj trainer 11 56 CooltrainerfIrene left 5
+obj trainer 3 56 CooltrainerfJenn right 3
+obj trainer 6 59 CooltrainerfKate up 2
+obj item 7 38 Route34Nugget
+obj sign 12 6 Route34Sign
+obj sign 13 41 Route34TrainerTips
+obj sign 10 21 DayCareSign
+obj hidden 8 40 Route34HiddenRareCandy
+obj hidden 17 27 Route34HiddenSuperPotion
+obj npc 7 10 FishermanShore left
+obj hidden 24 12 ClearingHiddenGoldBerry  # GOLD_BERRY
+obj fruit 22 10 BerryTreeNorth
+obj fruit 26 10 BerryTreeEast
+obj npc 26 32 PastureLass down

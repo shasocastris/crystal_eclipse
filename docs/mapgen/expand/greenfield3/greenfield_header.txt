@@ -1,0 +1,3 @@
+# GREENFIELD - 34x24, TILESET_KANTO. Same plan as greenfield2/, Kanto blocks: Pokemon Center and Mart
+#   (2-wide), Pallet-style cottages, a 9-wide brick HALE MANSION (door (28,4)) over a pond garden,
+#   the fenced PLAY PARK, ledge row 7. WINDMILLS are placeholders (blocks 75/09); Kanto has no windmill art.

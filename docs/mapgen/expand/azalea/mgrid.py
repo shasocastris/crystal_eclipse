@@ -22,15 +22,16 @@ def row(s):
     return [CH[c] for c in s]
 
 
-def emit(fn, rows, W, head, tail):
+def emit(fn, rows, W, head, tail, tileset='johto_modern', ch=None):
+    ch = CH if ch is None else ch
     for i, r in enumerate(rows):
         assert len(r) == W, (i, len(r))
-    rev = {v: k for k, v in CH.items()}
-    pool = list(POOL)
+    rev = {v: k for k, v in ch.items()}
+    pool = [c for c in POOL if c not in ch]
     km = {b: rev[b] if b in rev else pool.pop(0) for b in sorted({b for r in rows for b in r})}
     keys = [f'{c}={b:02x}' for b, c in km.items()]
     keylines = ''.join('key ' + ' '.join(keys[i:i+12]) + '\n' for i in range(0, len(keys), 12))
     g = '\n'.join(''.join(km[b] for b in r) for r in rows)
     if not os.path.isabs(fn):
         fn = os.path.join(HERE, fn)
-    open(fn, 'w').write(head + 'tileset johto_modern\n' + keylines + f'grid:\n{g}\nend\n' + tail)
+    open(fn, 'w').write(head + f'tileset {tileset}\n' + keylines + f'grid:\n{g}\nend\n' + tail)

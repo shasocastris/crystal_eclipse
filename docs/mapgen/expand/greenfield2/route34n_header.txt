@@ -1,0 +1,5 @@
+# ROUTE 34 NORTH - 20x18, iteration 2, redrawn. Connections: N Goldenrod (-5, vanilla rows 0-1 kept) and
+#   S ROUTE_34_SOUTH (offset 0, road cols 4-5). No east connection.
+# The vanilla DAY CARE chunk (building, side door, yard, pond fence) is pasted at (6,7); the yard is reached
+#   through the building as in vanilla (amap's Surf notes are the yard pond). Warps: side (13,16)/(13,17),
+#   front (15,17). Meadow with two berry trees and a hidden Gold Berry; a railed pond with a Lass.

@@ -1,0 +1,6 @@
+# GREENFIELD - 34x24, iteration 2. An east-west valley; W edge rows 10-11 -> ROUTE_34_SOUTH (offset 6).
+# North side: ledge row 7 (gaps cols 7, 14) under a slope of flower fields with three WINDMILLS;
+#   the main street (rows 10-11) has the Pokemon Center, Mart and two houses on its north side.
+# NE: the HALE MANSION (9x3, door (28,4)) above a pond garden, gate (28,9) straight off the main street.
+# South side: the fenced PLAY PARK (Lisa) and a flower valley with a pond, two windmills and a house.
+# WINDMILLS are placeholders (blocks 26/2a); johto_modern needs windmill art. Border block: trees.

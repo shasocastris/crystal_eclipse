@@ -107,7 +107,7 @@ ul.tight li { margin: 4px 0; }
 		</table>
 	</div>
 
-	<h2 id="expanded">Expanded Johto · New Bark to Azalea Town, by way of Violet and Union Cave</h2>
+	<h2 id="expanded">Expanded Johto · New Bark to Greenfield, by way of Violet, Union Cave and Azalea</h2>
 	<div class="prose">
 		<p>The goal behind all of this: Johto's own maps, still recognisable but larger and with more to explore. Pokefollow's expanded Kanto was the model. Sources and the full analysis are in <code>docs/mapgen/expand/</code>.</p>
 		<h3 style="margin-top:20px">What pokefollow does</h3>
@@ -206,9 +206,9 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>B2F</b>, 10×18 → 18×24. All of vanilla stays in place, so no event moves. Its lake channels open east into a <b>Pillar Lake</b> with two beaches, a cave <b>waterfall</b> climbs to an alcove with a Water Stone (a Waterfall-era return), and the Lapras's lake opens south into a wide underground sea with an islet.</figcaption>
 		</figure>
 	</div>
-	<h3 id="azalea" style="margin-top:40px">Route 33 and Azalea Town</h3>
+	<h3 id="azalea" style="margin-top:40px">Route 33, Azalea Town, Route 34 and Greenfield</h3>
 	<div class="prose">
-		<p>Both use the Johto Modern tileset, so they get their own small helper (<code>expand/azalea/mgrid.py</code>) and hand-placed tree fringes instead of <code>rough.py</code>. As before, all of vanilla is pasted in block for block and the new space goes around it.</p>
+		<p>Route 33, Azalea, Route 34 and Greenfield use the Johto Modern tileset, so they get their own small helper (<code>expand/azalea/mgrid.py</code>) and tree edges placed by hand or by a reachability-checked pass instead of <code>rough.py</code>. As before, all of vanilla is pasted in block for block and the new space goes around it.</p>
 	</div>
 	<div style="margin-top:20px">
 		<figure>
@@ -222,7 +222,37 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Azalea Town</b>, 20×9 → 32×18. Vanilla is split east of the Lumber Yard: Kurt's house, the Center, the Gym, the Kiln and the Ilex Forest gate on the left, the Slowpoke Well under its mountain on the right. New: <b>Kurt's Apricorn Grove</b> opening north of his yard, with four more apricorn colours beside his White tree; the <b>Slowpoke Pond</b> between the halves; the main road straightened through to Route 33; and a southern lane with two houses, a pond meadow and headbutt woodlots where the Kiln's apprentice gathers wood. Azalea is now at the 17-object limit.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All thirteen pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/route34.png" alt="Vanilla Route 34 beside the expanded 16 by 31 draft with a wider Day Care yard and pond, a pasture with a cottage, a shore meadow and a berry clearing" width="852" height="1006">
+			<figcaption><b>Route 34</b>, 10×27 → 16×31. The sea and its current, the road from Goldenrod, the Day Care, the Ilex gate and the Surf-only Cooltrainer beach are all as before. New: the Day Care's private yard and pond run on east, and below them its yard opens into a wide <b>pasture</b> with a breeder's cottage; under Goldenrod's fence a shore meadow with a Fisherman leads through a gap to a <b>berry clearing</b>. Azalea's gate stays on the east edge, so the two maps still meet at the same offset.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/greenfield.png" alt="Route 34 split into north and south maps on the left; Greenfield to the east of Route 34 South, a terraced valley town with flower fields, windmills, a fenced play park and a large mansion; the expanded Azalea below Greenfield" width="1536" height="1362">
+			<figcaption><b>Route 34 North / South and Greenfield</b>. Route 34 is split below the Day Care yard (red line): <b>Route 34 North</b> (16×15) keeps the Day Care. <b>Route 34 South</b> (16×22) gains a band where the road turns east to <b>Greenfield</b> (32×22), a new city on a valley floor. You enter on the main street (Pokémon Center, Mart, houses), then climb two ledge-terraces of flower fields with windmills and a fenced <b>play park</b>, up to the <b>Hale mansion</b> and its pond garden in the north-east. Greenfield's east connection replaces Route 34's cosmetic one to Azalea, and it sits wholly above Azalea (bottom). The windmills are placeholders: the tileset has no windmill art yet.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/greenfield2.png" alt="Second iteration: Route 34 North with the Day Care, Route 34 South ending at the Ilex gate with a road east, and Greenfield as an east-west valley town with a mansion, a fenced park and windmills" width="1728" height="1234">
+			<figcaption><b>Route 34 and Greenfield, iteration 2</b>, all redrawn. Route 34 now links only to Goldenrod (north), Ilex Forest (the gate at the bottom of <b>Route 34 South</b>) and <b>Greenfield</b> (east), never to Azalea. <b>Route 34 North</b> (20×18) keeps the vanilla Day Care block for block, set in a new berry meadow with a railed pond. Route 34 South (20×20) sends a road east past Brandon to Greenfield and runs down past Samuel to the Ilex gate; the Cooltrainer beach is still reached only by Surf. Greenfield (34×24) is an east–west valley: windmills and flower fields on the north slope above the main street, the <b>Hale mansion</b> gated off its east end, and the fenced <b>play park</b> and a flower valley to the south. The windmills are still placeholders.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/greenfield3.png" alt="Route 34 North and South and Greenfield drawn with the Kanto tileset: a gatehouse at the top of Route 34, a brick Day Care, Pallet-style cottages and a long brick mansion in Greenfield" width="1728" height="1234">
+			<figcaption><b>Route 34 and Greenfield on the Kanto tileset</b>: iteration 2's layout redrawn in Kanto blocks. Greenfield gets Pallet-style cottages, a two-wide Pokémon Center and Mart, and a long brick <b>Hale mansion</b>. One structural change: Johto and Kanto maps can't share an edge (each draws the other's border rows in the wrong graphics), so <b>Route 34 North</b> reaches Goldenrod through a <b>gatehouse</b> at its top instead of a connection. The Day Care is redrawn with two front doors, one to the road and one to its fenced yard. The Ilex gate uses Kanto's Route 2 style. The windmills are still placeholders.</figcaption>
+		</figure>
+	</div>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/greenfield4.png" alt="Third iteration: Route 34 North with the Day Care beside a jogging road, Route 34 South forking east halfway down, and Greenfield laid out round a central avenue that climbs two terraces to a wide mansion" width="1792" height="1234">
+			<figcaption><b>Route 34 and Greenfield, iteration 3</b>, back on the Johto tileset and all redrawn. In <b>Route 34 North</b> the road jogs east and runs past the vanilla Day Care. <b>Route 34 South</b> forks east to Greenfield halfway down, past Brandon, and its main road bends to the Ilex gate. <b>Greenfield</b> (36×24) is laid out round a central <b>avenue</b> that climbs two ledge terraces, each with a pair of windmills, to the <b>Hale mansion</b>. The Pokémon Center, Mart and houses line the main street; the fenced <b>play park</b> and a pond meadow lie to the south.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All twenty-six pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -496,6 +526,11 @@ ul.tight li { margin: 4px 0; }
   batch3/    a, b, c                                     6 Johto Modern cities
   expand/    newbark, route29, cherrygrove, compare/      expanded vanilla maps + pokefollow study
     unioncave/ cgrid.py, build_uc*.py, uc*.amap         Union Cave 1F/B1F/B2F
-    azalea/    mgrid.py, build33.py, buildazalea.py     Route 33 + Azalea (Johto Modern)</div>
+    azalea/    mgrid.py, build33/34.py, buildazalea.py
+                                                         Route 33, Azalea, Route 34
+    greenfield/ build.py                                 Route 34 North/South + Greenfield
+    greenfield2/ build.py                                the same, iteration 2 (no Azalea link)
+    greenfield3/ build.py                                iteration 2 on the Kanto tileset
+    greenfield4/ build.py                                iteration 3, johto_modern</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

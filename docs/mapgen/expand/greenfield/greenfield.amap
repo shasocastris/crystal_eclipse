@@ -1,0 +1,58 @@
+# GREENFIELD - 32x22, new city. A valley that climbs north in terraces.
+# Bottom: the main road from ROUTE_34_SOUTH (W edge rows 19-20, offset 15), Pokemon Center, Mart, houses.
+# Lower terrace: a pond, a house, the Florist. Ledge row 12 (gap col 16).
+# Middle terrace: flower fields, two WINDMILLS, and the fenced PLAY PARK (Lisa) on the east.
+# Ledge row 6 (gap col 9) to the upper flower fields and two more windmills.
+# NE: the HALE MANSION (7x3, door (24,3)) behind a garden with twin ponds and a fenced gate; Molly.
+# WINDMILLS are placeholders (radio-tower dish over base, blocks 26/2a): johto_modern has no windmill
+#   art; a 1x2 (or 2x3) windmill needs drawing (about 124 block slots free).
+# Border block should be trees (05): Route 34 South's pasture edge sits below our bottom row.
+# New: GREENFIELD landmark, map, PC/Mart/house/mansion interiors, 3 more houses' scripts.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 B=0f C=10 D=11 E=16 F=17 G=18 H=19 I=1e
+key J=1f K=20 O=23 Q=24 S=26 U=27 V=28 W=2a X=33 %=35 g=47 q=48
+key w=49 p=4a (=54 )=55 ==57 [=58 ;=59 a=5f ^=76
+grid:
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TT**,*S,,**,*,,**,TT,GJJJJJH,,TT
+T*,**,W*,,**,S*,*,TT,UOOOOOV,,TT
+T,*,,**,,*,,*W,,*,TT,CBBFBBD,,TT
+T**,*,,,**,*,,**,*TT,(),.,(),,TT
+T,*,,*,**,,*,,*,,*TT,[;,.,[;,,TT
+T========.========TTqwwp.qwwwpTT
+T*,,,,,,,................,,,,,TT
+T,*,S*,,*,,**,,,.,,qwwwp..qwwpTT
+T**,W*,,,*,S*,*,.,T...........TT
+T,*,*,,**,,W,,,*.,T...........TT
+T*,,**,*,,,*,**,.,T...........TT
+T===============.=TqwwwwwwwwwpTT
+T,(^^^),,*,,*,,*.,,*,,,,*,,*,,TT
+T,[%%%;,*,,,*,,,.,,,,GJH,,*,,,TT
+T,*,,,*,,*,,,*,,.,,,,CFD,,,,,,TT
+T*,,*,,,*,,*,,,*.......,,*,,*,TT
+T,,,,GJH,,GJH,,,.,GJH,,,,,,,,,TT
+T,,g,KQa,,CFX,,,.,CFD,,,,EI,,,TT
+..............................TT
+..............................TT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+exit West 0 38
+exit PokeCenter 13 37
+exit Mart 22 37
+exit HouseA 38 37
+exit HouseB 51 37
+exit HouseC 44 31
+exit HaleMansion 48 7
+obj sign 7 37 GreenfieldSign
+obj sign 41 13 HaleMansionSign
+obj npc 46 10 Molly down
+obj npc 56 8 HaleGardener left
+obj trainer 46 20 Lisa down 3
+obj npc 54 22 ParkKid left
+obj npc 20 6 WindmillKeeper down
+obj npc 14 16 FlowerGirl right
+obj npc 34 26 Florist left
+obj npc 20 40 Hiker right
+obj hidden 2 4 GreenfieldHiddenSilverLeaf # SILVER_LEAF
+obj item 30 2 GreenfieldMiracleSeed # MIRACLE_SEED

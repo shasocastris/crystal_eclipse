@@ -1,0 +1,51 @@
+# ROUTE 34 SOUTH - 16x22. New 6-row band on top, then rows 15-30 of the expanded draft.
+# BAND: the road turns east at rows 4-5 to GREENFIELD (sign "GREENFIELD ->", a flower walker).
+# Below: the pasture and cottage, Gina, Samuel, Brandon, the Nugget, the Ilex gate (warps (13,27)/(14,27)),
+#   the Surf-only Cooltrainer beach. Vanilla y shifts by -18 steps relative to the expanded draft.
+# N: ROUTE_34_NORTH offset 0. E: GREENFIELD, offset -15 (Greenfield's road rows 19-20 = our rows 4-5).
+#   This replaces the cosmetic east connection to Azalea (one connection per side). Azalea's own west
+#   connection to Route 34 can stay (its gate building's left column is still drawn at our col 15).
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 P=07 B=08 C=09 o=0a D=0c E=0d 1=14
+key 2=15 F=16 G=1c H=1e %=35 &=36 I=42 J=46 g=47 ;=59
+grid:
+%&%;"P,TTTTTTTTT
+%&%;"P,*TTT,*TTT
+%&%;"P,,*,,*,,TT
+%&%;"P*,g,*,,*,T
+%&%;"...........
+%&%;"...........
+%&%;"PPPPPP""PP"
+%&%;I"""PP""""PP
+%&%;JPP""PP""PPP
+%&;.J""""P12PPPP
+%&;.J"""PPPPPPPP
+%&;.T"g,P""PP"""
+%&;TT"PPP""PPP""
+%&;TTTDETTTTTTTT
+%&;TTTBCTTTTTTTT
+%&;TTTFHTTTTTTTT
+%&;ITTTTTTTTTTTT
+TToJTTTTTTTTTTTB
+TTTJToTTTTTTTTTG
+T.....oTTTTTTTTT
+TT..oTTTTTTTTTTT
+TTTTTTTTTTTTTTTT
+end
+exit N 9 0
+exit Greenfield 31 9
+exit Gate 13 27
+exit Cottage 21 19
+obj trainer 15 22 YoungsterSamuel down 3
+obj trainer 10 16 PicnickerGina right 3
+obj trainer 30 18 PokefanmBrandon down 3
+obj trainer 11 38 CooltrainerfIrene left 5
+obj trainer 3 38 CooltrainerfJenn right 3
+obj trainer 6 41 CooltrainerfKate up 2
+obj item 7 20 Route34Nugget
+obj sign 13 23 Route34TrainerTips
+obj sign 17 7 GreenfieldRoadSign
+obj hidden 8 22 Route34HiddenRareCandy
+obj npc 26 14 PastureLass down
+obj npc 22 9 FlowerWalker left

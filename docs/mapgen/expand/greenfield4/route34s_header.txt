@@ -1,0 +1,3 @@
+# ROUTE 34 SOUTH - 20x20, iteration 3. N: ROUTE_34_NORTH (0). E: GREENFIELD at rows 8-9 (= its rows 12-13,
+#   offset -4). S edge: vanilla ILEX gate chunk at (11,17), warps (23,35)/(24,35). No Azalea link.
+# Gina's grass W, Brandon on the east road, Samuel above the gate; Surf-only Cooltrainer beach SW.

@@ -1,0 +1,7 @@
+# ROUTE 34 SOUTH - 16x22. New 6-row band on top, then rows 15-30 of the expanded draft.
+# BAND: the road turns east at rows 4-5 to GREENFIELD (sign "GREENFIELD ->", a flower walker).
+# Below: the pasture and cottage, Gina, Samuel, Brandon, the Nugget, the Ilex gate (warps (13,27)/(14,27)),
+#   the Surf-only Cooltrainer beach. Vanilla y shifts by -18 steps relative to the expanded draft.
+# N: ROUTE_34_NORTH offset 0. E: GREENFIELD, offset -15 (Greenfield's road rows 19-20 = our rows 4-5).
+#   This replaces the cosmetic east connection to Azalea (one connection per side). Azalea's own west
+#   connection to Route 34 can stay (its gate building's left column is still drawn at our col 15).
