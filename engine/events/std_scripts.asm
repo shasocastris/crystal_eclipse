@@ -60,6 +60,9 @@ StdScripts::
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
 
+	; ball animations with a text box open clobber the font
+	savefollowercoords
+	stowfollower
 	opentext
 	checktime MORN
 	iftrue .morn
@@ -156,7 +159,7 @@ PokecenterNurseScript:
 	waitbutton
 	closetext
 	turnobject PLAYER, DOWN
-	end
+	sjump .ReleaseFollower
 
 .pokerus
 	; already cleared earlier in the script
@@ -175,6 +178,17 @@ PokecenterNurseScript:
 .pokerus_done
 	setflag ENGINE_CAUGHT_POKERUS
 	specialphonecall SPECIALCALL_POKERUS
+	; fallthrough
+
+.ReleaseFollower:
+; a follower hidden under the player waits for their next step instead
+	getfollowerdirection
+	ifequal STANDING, .release_one_step
+	appearfollower
+	end
+
+.release_one_step
+	appearfolloweronestep
 	end
 
 DifficultBookshelfScript:
