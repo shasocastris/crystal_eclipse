@@ -576,7 +576,6 @@ TogepiEvosAttacks:
 TogeticEvosAttacks:
 	dbww EVOLVE_ITEM, SUN_STONE, TOGEKISS
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, SWIFT
 	dbw 1, FURY_STRIKES
 	dbw 1, CHARM
 	dbw 4, GUST
@@ -586,6 +585,7 @@ TogeticEvosAttacks:
 	dbw 17, ANCIENTPOWER
 	dbw 20, SWEET_KISS
 	dbw 24, HEADBUTT
+	dbw 26, SWIFT
 	dbw 28, ENCORE
 	dbw 32, AIR_SLASH
 	dbw 36, SAFEGUARD
@@ -652,7 +652,6 @@ MareepEvosAttacks:
 FlaaffyEvosAttacks:
 	dbbw EVOLVE_LEVEL, 30, AMPHAROS
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, SPARK
 	dbw 1, SCRATCH
 	dbw 1, GROWL
 	dbw 5, THUNDERSHOCK
@@ -660,7 +659,7 @@ FlaaffyEvosAttacks:
 	dbw 12, THUNDER_WAVE
 	dbw 18, SPARK
 	dbw 22, CONFUSE_RAY
-	dbw 25, SAFEGUARD
+	dbw 26, SAFEGUARD
 	dbw 35, BODY_SLAM
 	dbw 41, THUNDERBOLT
 	dbw 46, LIGHT_SCREEN
@@ -1356,6 +1355,7 @@ SwinubEvosAttacks:
 	dbw 24, BITE
 	dbw 28, TAKE_DOWN
 	dbw 32, ROCK_SLIDE
+	dbw 34, ICY_WIND
 	dbw 36, ICICLE_CRASH
 	dbw 39, MIST
 	dbw 43, EARTHQUAKE
@@ -1367,7 +1367,6 @@ SwinubEvosAttacks:
 PiloswineEvosAttacks:
 	dbww EVOLVE_ITEM, WATER_STONE, MAMOSWINE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, ICY_WIND
 	dbw 1, HEADBUTT
 	dbw 10, POWDER_SNOW
 	dbw 14, ANCIENTPOWER
