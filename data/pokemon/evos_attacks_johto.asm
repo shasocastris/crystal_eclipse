@@ -636,31 +636,38 @@ MareepEvosAttacks:
 	dbw 1, GROWL
 	dbw 5, THUNDERSHOCK
 	dbw 9, SCREECH
-	dbw 13, BODY_SLAM
-	dbw 17, THUNDER_WAVE
-	dbw 21, THUNDERBOLT
+	dbw 13, THUNDER_WAVE
+	dbw 16, SPARK
+	dbw 21, CONFUSE_RAY
 	dbw 25, SAFEGUARD
-	dbw 29, THUNDER
-	dbw 33, LIGHT_SCREEN
-	dbw 37, ZAP_CANNON
-	dbw 41, REFLECT
+	dbw 33, BODY_SLAM
+	dbw 37, THUNDERBOLT
+	dbw 42, LIGHT_SCREEN
+	dbw 42, REFLECT
+	dbw 47, POWER_GEM
+	dbw 52, ZAP_CANNON
+	dbw 57, THUNDER
 	db 0 ; no more level-up moves
 
 FlaaffyEvosAttacks:
 	dbbw EVOLVE_LEVEL, 30, AMPHAROS
 	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, SPARK
 	dbw 1, SCRATCH
 	dbw 1, GROWL
-	dbw 9, THUNDERSHOCK
-	dbw 13, SCREECH
-	dbw 18, BODY_SLAM
-	dbw 22, THUNDER_WAVE
-	dbw 27, THUNDERBOLT
-	dbw 32, SAFEGUARD
-	dbw 38, THUNDER
-	dbw 44, LIGHT_SCREEN
-	dbw 48, ZAP_CANNON
-	dbw 51, REFLECT
+	dbw 5, THUNDERSHOCK
+	dbw 9, SCREECH
+	dbw 12, THUNDER_WAVE
+	dbw 18, SPARK
+	dbw 22, CONFUSE_RAY
+	dbw 25, SAFEGUARD
+	dbw 35, BODY_SLAM
+	dbw 41, THUNDERBOLT
+	dbw 46, LIGHT_SCREEN
+	dbw 46, REFLECT
+	dbw 52, POWER_GEM
+	dbw 57, ZAP_CANNON
+	dbw 62, THUNDER
 	db 0 ; no more level-up moves
 
 AmpharosEvosAttacks:
@@ -668,17 +675,20 @@ AmpharosEvosAttacks:
 	dbw LEARN_EVO_MOVE, THUNDERPUNCH
 	dbw 1, SCRATCH
 	dbw 1, GROWL
-	dbw 9, THUNDERSHOCK
-	dbw 13, SCREECH
-	dbw 18, BODY_SLAM
-	dbw 22, THUNDER_WAVE
+	dbw 5, THUNDERSHOCK
+	dbw 9, SCREECH
+	dbw 12, THUNDER_WAVE
+	dbw 18, SPARK
+	dbw 22, CONFUSE_RAY
+	dbw 25, SAFEGUARD
 	dbw 29, THUNDERPUNCH
-	dbw 36, SAFEGUARD
-	dbw 42, THUNDERBOLT
-	dbw 49, LIGHT_SCREEN
-	dbw 57, THUNDER
-	dbw 62, ZAP_CANNON
-	dbw 65, REFLECT
+	dbw 37, BODY_SLAM
+	dbw 44, THUNDERBOLT
+	dbw 51, LIGHT_SCREEN
+	dbw 51, REFLECT
+	dbw 57, POWER_GEM
+	dbw 63, ZAP_CANNON
+	dbw 70, THUNDER
 	db 0 ; no more level-up moves
 
 BellossomEvosAttacks:
