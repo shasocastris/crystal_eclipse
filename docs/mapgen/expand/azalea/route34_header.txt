@@ -1,0 +1,23 @@
+# ============================================================================
+# ROUTE 34, expanded  (16x31 blocks, buffer 814/1300; vanilla 10x27)
+# Source: build34.py (mgrid.py, tileset johto_modern)
+# ============================================================================
+# KEPT: all of vanilla, block for block: the sea and its current down the
+#   W side, the road south from Goldenrod, the Day Care with its side door
+#   and yard, the Ilex Forest gate, the Surf-only Cooltrainer beach in the
+#   south, the half of Azalea's gate building on the E edge, and the full
+#   cast (Todd, Samuel, Ian, Gina, Officer Keith, Brandon, the Day Care
+#   Pokemon, Irene, Jenn, Kate, the Nugget).
+# ADDED:
+#   A 6-col strip E of the Day Care: the yard pond runs on as a long railed
+#     pond, and below it the yard becomes a wide PASTURE with a breeder's
+#     cottage and a Lass.
+#   A 4-row meadow band below Goldenrod's fence, on the sea shore, with a
+#     Fisherman; east of it, through a gap, a berry clearing with two fruit
+#     trees and a hidden GOLD BERRY.
+# SHIFT for vanilla data: y +8 steps for vanilla y >= 8; x +12 for vanilla
+#   x >= 18. Gate warps (13,45)/(14,45); Day Care (11,22)/(11,23)/(13,23).
+# CONNECTIONS: N rows 0 unchanged (Goldenrod offset -5 still holds);
+#   E: the gate half moves from row 22 to row 26 and Azalea's gate from row
+#   4 to row 8, so the offset stays 18.
+# ============================================================================

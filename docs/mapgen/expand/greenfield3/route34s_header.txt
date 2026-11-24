@@ -1,0 +1,3 @@
+# ROUTE 34 SOUTH - 20x20, TILESET_KANTO. N: ROUTE_34_NORTH (0). E: GREENFIELD (both Kanto, so a clean seam;
+#   our rows 4-5 = Greenfield rows 10-11). S edge: the ILEX gate drawn Route 2 style (mat on top, warps
+#   (20,35)/(21,35)). No Azalea link. Surf-only Cooltrainer beach in the SW.

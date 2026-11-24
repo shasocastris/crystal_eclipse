@@ -40,9 +40,16 @@ New Bark ── Route 29 ── Cherrygrove ───────┘
 | Union Cave B2F | 10x18 | 18x24 | 2.4x | 720 | `unioncave/ucb2f.amap` | all Surf, as in vanilla |
 | Route 33 | 10x9 | 20x15 | 3.3x | 546 | `azalea/route33.amap` | yes |
 | Azalea Town | 20x9 | 32x18 | 3.2x | 912 | `azalea/azalea.amap` | yes (Gym and Well behind vanilla's flagged Rockets) |
+| Route 34 | 10x27 | 16x31 | 1.8x | 814 | `azalea/route34.amap` | yes (Day Care yard via the building, beach via Surf, as in vanilla) |
+| Route 34 North / South | 10x27 | 16x15 + 16x22 | 2.2x | 462/616 | `greenfield/route34{n,s}.amap` | yes (Day Care yard via the building, beach via Surf, as in vanilla) |
+| Greenfield (new city) | - | 32x22 | new | 1064 | `greenfield/greenfield.amap` | yes, every door and the mansion |
+| Route 34 N/S, iteration 2 | 10x27 | 20x18 + 20x20 | 2.8x | 624/676 | `greenfield2/route34{n,s}.amap` | yes; links only Goldenrod, the Ilex gate and Greenfield |
+| Greenfield, iteration 2 | - | 34x24 | new | 1200 | `greenfield2/greenfield.amap` | yes |
+| Route 34 N/S + Greenfield, Kanto | 10x27 | 20x18 + 20x20, 34x24 | - | 624/676/1200 | `greenfield3/*.amap` | yes; TILESET_KANTO |
+| Route 34 N/S + Greenfield, iteration 3 | 10x27 | 20x18 + 20x20, 36x24 | - | 624/676/1260 | `greenfield4/*.amap` | yes; johto_modern |
 
-- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 8, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 and Azalea under `#azalea`), with side-by-side comparisons of all thirteen.
-- Union Cave was added 2026-11-23; Route 33 and Azalea the same day (section `#azalea`).
+- Gallery: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 17, section "Expanded Johto", Union Cave under `#union-cave`, Route 33 to Greenfield under `#azalea`), with side-by-side comparisons of all fifteen.
+- Union Cave was added 2026-11-23; Route 33, Azalea, Route 34 and Greenfield the same day (section `#azalea`).
 - Comparison images: `compare/<map>.png` (vanilla vs expanded) and `compare/pf_*.png` (Crystal Eclipse vs pokefollow).
 - shasocastris's verdict: "excellent". He wants to come back to this soon.
 
@@ -91,7 +98,7 @@ Shifting vanilla data after inserting bands: if N block rows are inserted above 
 | `meta.py NAME` | After `rough.py`: wraps `NAME.amap` with `NAME_header.txt` and appends `NAME_objs.txt` (it strips old `#` and `obj` lines first, so it can be rerun). |
 | `violet_meta.py` | The Violet-only predecessor of `meta.py`. |
 | `unioncave/cgrid.py` | Cave counterpart of `jgrid.py` for TILESET_CAVE. Terrain chars `H L W ?` plus features (`o` boulder, `O` pile 2e, `M` mat 24/23, `D` ladder 1f, `U` ladder 07, `S` stairs 12, `C` mouth 13, `v` ledge 39, `b` one-step lane 1e, `F` waterfall 2c). `paste()` keeps vanilla blocks; `build()` re-autotiles only rock/water whose neighbourhood changed (rules from `../caves/cavelib.py`); `thin()` flags one-block rock; `emit()` writes a `tileset cave` `.amap`. |
-| `azalea/mgrid.py` | johto_modern counterpart of `jgrid.py` (Azalea, Route 33; reusable for Routes 34/35, Goldenrod). Own legend: `T , . " * o`, tree fringes `Y` 2f (trees over grass), `y` 3b, `Z` 3f (headbutt cluster), pond `( ^ ) [ ~ ]` (54 76 55 58 35 59, no bottom shore), `=` 57 grass ledge, `g` 47 sign, mountain `A N` (6a 70 top), `M` 71 floor, `m` 72 bottom, `L R` 68 69 sides, `b n` 6c 6d bottom corners, `1 2` 14 15 one-row house (door = right half of 14), `q w p` 48–4a fence. `emit()` writes every key and `tileset johto_modern`. **rough.py does not work here** (its keys are johto blocks; 3c is a sign in johto_modern), so roughen by hand with `Y` and `Z`. |
+| `azalea/mgrid.py` | johto_modern counterpart of `jgrid.py` (Azalea, Route 33; reusable for Routes 34/35, Goldenrod). Own legend: `T , . " * o`, tree fringes `Y` 2f (trees over grass), `y` 3b, `Z` 3f (headbutt cluster), pond `( ^ ) [ ~ ]` (54 76 55 58 35 59, no bottom shore), `=` 57 grass ledge, `g` 47 sign, mountain `A N` (6a 70 top), `M` 71 floor, `m` 72 bottom, `L R` 68 69 sides, `b n` 6c 6d bottom corners, `1 2` 14 15 one-row house (door = right half of 14), `q w p` 48–4a fence. `emit()` writes every key and `tileset johto_modern`. **rough.py does not work here** (its keys are johto blocks; 3c is a sign in johto_modern), so roughen by hand with `Y` and `Z`. `emit(..., tileset=, ch=)` takes another tileset's legend (Ilex uses `tileset='forest'`). |
 | `render_other.py REPO OUTDIR Map... [--grid]` | Renders named maps from another pret hack with that hack's tiles. Used for `ref/` (pokefollow) and `ref/vanilla/` (this repo). |
 
 `jgrid.CH` legend (also the de-facto Johto block vocabulary):
@@ -196,6 +203,44 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **17 object_events, the cap.** More Slowpokes or a visible item means a vanilla object goes.
 - amap shows the Gym and Well doors gated: the flagged Rockets stand in them, as in vanilla.
 
+### Route 34: `azalea/build34.py` → `azalea/route34.amap` (16x31, johto_modern)
+- Kept: all of vanilla: the sea and its current down the W side, the road from Goldenrod, the Day Care (side door on the road, front door onto its private yard), the Ilex gate, the Surf-only Cooltrainer beach, the half of Azalea's gate on the E edge, and the full cast.
+- Added: a 6-col strip E of the Day Care (vanilla col 9 moves to col 15): the private yard and its railed pond run on east; below them a wide **pasture** with a breeder's cottage (door (21,37)) and a Lass. A 4-row band after vanilla row 3: a sea-shore meadow with a Fisherman, and through a gap a **berry clearing** with two fruit trees and a hidden GOLD BERRY.
+- Shift: y +8 steps for vanilla y ≥ 8; x +12 for vanilla x ≥ 18. Gate warps (13,45)/(14,45); Day Care (11,22)/(11,23)/(13,23); Brandon (30,36); Day Care Pokémon (14,26)/(17,27); Cooltrainers (11,56)/(3,56)/(6,59).
+- As in vanilla, amap reports the Day Care yard (Pokémon, hidden Super Potion) as unreachable (you go through the building) and the hidden Rare Candy as sitting in a tree. 16 object_events (12 vanilla + Fisherman, Lass, 2 fruit trees).
+
+### Route 34 North/South + Greenfield: `greenfield/build.py` → `route34n.amap`, `route34s.amap`, `greenfield.amap` (johto_modern)
+- Asked for 2026-11-23: split Route 34 so a new city, GREENFIELD (from the anime: flower-filled valleys, windmills, a Pokémon Center, a play park where Lisa battled, and the Hale mansion), can sit east of Route 34 South. The Day Care stays on Route 34 North.
+- **Route 34 North** (16x15) is rows 0–14 of `azalea/route34.ablk`, unchanged: Goldenrod down to the Day Care yard fence. S connection offset 0.
+- **Route 34 South** (16x22): a new 6-row band, then rows 15–30 of the expanded draft. The band carries the sea and the main path down, and turns a road east at rows 4–5 to the east edge. Vanilla objects shift y −18 steps against the expanded draft.
+- **One connection per side**: Route 34 South's east connection becomes Greenfield (offset −15) instead of the cosmetic Azalea one. Azalea's west connection can stay; the gate building's left column is still drawn at Route 34 South col 15. Greenfield sits wholly above Azalea (its bottom row is two rows above Azalea's top), so the town map stays consistent.
+- **Greenfield** (32x22): entered at its west edge rows 19–20 on the main road (Pokémon Center, Mart, two houses). It climbs north in terraces split by ledge rows 12 and 6, with stair gaps at cols 16 and 9. Lower terrace: pond, a house, the Florist. Middle terrace: flower fields, two windmills, the fenced play park (Lisa). Upper terrace: more flowers and windmills. NE: the **Hale mansion** (7x3, door (24,3)) behind a garden with twin ponds and a gated fence; Molly in the garden.
+- **Windmills are placeholders** (block 26 over 2a, the radio-tower dish): johto_modern has no windmill art and about 124 free block slots. They need drawing.
+- Compressed blocks: Route 34 North 145 + South 142 (expanded single map 249, vanilla 192); Greenfield 278. Needs a new landmark, map group slot and interiors (PC, Mart, three houses, the mansion).
+
+### Route 34 North/South + Greenfield, iteration 2: `greenfield2/build.py` (all three redrawn)
+- **Rule (Bryan, 2026-11-23): Route 34 never connects to Azalea.** Its only links are Goldenrod (north edge), Ilex Forest (the gate on Route 34 South's south edge) and Greenfield (Route 34 South's east edge). Azalea's west connection to ROUTE_34 goes too. The first set in `greenfield/` is kept as drawn.
+- Drawn from scratch around two vanilla chunks pasted unchanged: the **Day Care** (`Route34.ablk` rows 6–10, cols 5–9: building, side door, yard, pond fence) and the **Ilex gate** (rows 18–20, cols 6–7). Vanilla rows 0–1 stay on Route 34 North so the Goldenrod seam matches.
+- **Route 34 North** (20x18): sea and road down the west; the Day Care at (6,7) with its yard closed by a tree on the east; a berry meadow, a railed pond, Todd, Ian, Keith.
+- **Route 34 South** (20x20): the road turns east at rows 4–5 to Greenfield; Gina's tall grass, Brandon, Samuel and the Trainer Tips sign on the way down to the Ilex gate at (9,16); the Surf-only Cooltrainer beach in the SW.
+- **Greenfield** (34x24): an east–west valley entered at its west edge rows 10–11 (Route 34 South rows 4–5). North side: a slope of flower fields with three windmills above ledge row 7, and the Pokémon Center, Mart and two houses on the main street. NE: the **Hale mansion** (9x3) over a pond garden, gated straight off the main street. South side: the fenced **play park** (Lisa) and a flower valley with a pond, two windmills and a house. Windmills are still placeholders.
+- Compressed blocks: Route 34 North 175 + South 134 (vanilla 192); Greenfield 309.
+
+### Route 34 North/South + Greenfield on TILESET_KANTO: `greenfield3/build.py`
+- Asked for 2026-11-23: the iteration-2 plan drawn with the Kanto tileset. `greenfield/` and `greenfield2/` are kept.
+- **Cross-tileset seams don't work**: a connected map's blocks are drawn with the current map's tileset, so Goldenrod (johto_modern) and a Kanto Route 34 North would show each other's edge rows as garbage. Vanilla never connects Johto and Kanto maps by edge. Route 34 North therefore has **no north connection**: a gatehouse at its top (door (4,1), warp (9,3)) leads to a new ROUTE_34_GOLDENROD_GATE, whose far door needs a gate facade on Goldenrod's south edge, replacing Goldenrod's south connection. Route 34 South ↔ Greenfield are both Kanto, so that seam is clean.
+- Kanto vocabulary: trees 0f, path 01, grass 0a, tall grass 0b, flowers 74, ledge 07, water 43, sea edge 64, pond 1d/1f/1e over 65/43/64, fence 77 (solid bottom half only), side fence 5f (solid right half), sign 56. **00 is a Cut tree** in Kanto's collision; the beach is 01. Pokémon Center 20 21/7c 72, Mart 20 21/7c 81, cottage 38 39/3c 3d (Pallet), gate from Route 2 (4f 04 50 / 20 54 21 / 7c 7d 7e, mat on top).
+- **Day Care** redrawn, since Kanto has no side-door block: 4-wide with a left door to the road and a right door to the yard. The yard is closed by a 5f fence and trees (a 77 fence row leaked through its walkable top half), so it is still reached only through the building.
+- Ilex gate on Route 34 South's south edge in Route 2 style (warps (20,35)/(21,35)). Windmills are placeholders (75 over 09).
+- Compressed blocks: Route 34 North 149 + South 135; Greenfield 295.
+
+### Route 34 North/South + Greenfield, iteration 3: `greenfield4/build.py` (johto_modern, all redrawn)
+- Asked for 2026-11-23 after the Kanto try was dropped: back to Johto, all three maps drawn again. Same rules: Route 34 links only Goldenrod, the Ilex gate and Greenfield; Day Care on North. Earlier sets kept.
+- **Route 34 North** (20x18): the road jogs east at rows 5–6 and runs down cols 9–10; the vanilla Day Care chunk sits east of it at (11,8) (side door (23,18)/(23,19), front door (25,19)); berry meadow NE, shore and Fisherman W.
+- **Route 34 South** (20x20): the fork to Greenfield is at rows 8–9 (Brandon on it); the main road bends right to the vanilla Ilex gate at (11,17) (warps (23,35)/(24,35)); Gina's grass W; Surf-only beach SW.
+- **Greenfield** (36x24, buffer 1260/1300): built in code, not a text grid. A central **avenue** (col 17) climbs from the main street through ledge terraces at rows 8 and 4 (stairs at cols 3/17/32) to the **Hale mansion** (9x3, door (17,3)). Windmills stand in pairs on each terrace; the Pokémon Center, Mart and houses are on the lower terrace; houses on a south lane; the fenced **play park** SW and a pond meadow SE. Entered at W rows 12–13 (offset 4 against Route 34 South's rows 8–9). The first draft sealed off the top terrace (the avenue's only gap led into the mansion door); side stairs fixed it.
+- Compressed blocks: Route 34 North 171 + South 159; Greenfield 284.
+
 ## 7. How the maps join (connection offsets for implementation)
 
 | Pair | Expanded geometry | Note |
@@ -210,7 +255,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 | Route 36 N ↔ Route 37 | col 7 | was +4; recheck |
 | Route 32 S ↔ Route 33 | rock edge | visual only |
 | Route 33 W ↔ Azalea E | row 7 against row 11 | offset +4 (Azalea side −4); the mountain rows line up too |
-| Azalea W ↔ Route 34 | was −18 | now −14; Ilex gate warps (2,18)/(2,19) |
+| Azalea W ↔ Route 34 E | gate halves at Azalea row 8, Route 34 row 26 | stays −18 / 18 (against vanilla Route 34 it would be −14) |
 | New Bark E, Route 29 N (gate), Route 27, Route 46 | | not checked yet |
 
 ## 8. Cost of putting these in the build
@@ -246,6 +291,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 ## 10. Lessons and gotchas
 
 - **Assert every row width.** Mis-counted rows were the most common error.
+- **Item labels resolve by their longest suffix that is an item**, so `ClearingHiddenSitrusBerry` passes as BERRY although SITRUS BERRY doesn't exist. Use a trailing `# CONST` whenever the item name isn't certain.
 - **Items must exist in this hack.** CSE and Eclipse removed items (EVERSTONE, X SPECIAL, TOWN MAP, several TMs such as TM ROCK SMASH, now an HM). Run `python3 utils/item_lint.py` (from the repo root) after placing items; name each item in the label (`Route32GreatBall`) or with a trailing `# CONST` comment. `--strict` also lists placeholder labels that name no item.
 - **Never use rough.py's tree characters** (`! ? @ $ & + | < > % /`) for other blocks. `jgrid.emit` avoids them automatically.
 - **Objects:**
@@ -259,7 +305,7 @@ Each `.amap` header has KEPT / ADDED / CONNECTIONS / TODO blocks, and the `obj` 
 - **Shell:** chained `&&` steps can silently stop. Keep rebuilds as one script each, or the documented one-liners.
 - **Gallery publishing:**
   - `docs/mapgen/gallery/index.html` is a **fragment**. Prepend line 1 of the live skeleton (saved at `/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/7590a4e3-899a-4d0c-95ff-1d9edb945fbc/scratchpad/pub/index.html`; it may be gone, so otherwise read the live artifact and take everything up to `<body>`) and append `</body></html>`.
-  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after the Azalea update: `1795477188-cb28`.
+  - Updated method (2026-11-23): the Artifact tool wraps the fragment itself. Read the live artifact first (`action: read`, url above), edit `gallery/index.html`, copy the new PNGs to `gallery/img/`, then publish `gallery/index.html` with `url` set and `files` mapping each new `img/*.png`. Live version after Greenfield iteration 3: `1795491754-ec65`.
 
 ## 11. Rebuild everything
 
@@ -279,8 +325,12 @@ for n in 31:4:0.6:0.04 32:6:0.55:0.03 36:7:0.55:0.03; do IFS=: read r s p c <<<"
 # Union Cave (caves use the fixed nite palette, so no night renders)
 for f in uc1f ucb1f ucb2f; do python3 unioncave/build_$f.py && python3 amap.py $PWD/unioncave/$f.amap; done
 # Route 33 / Azalea (johto_modern, no rough.py)
-for f in 33:route33 azalea:azalea; do IFS=: read b n <<<"$f"; python3 azalea/build$b.py && python3 amap.py $PWD/azalea/$n.amap \
+for f in 33:route33 azalea:azalea 34:route34; do IFS=: read b n <<<"$f"; python3 azalea/build$b.py && python3 amap.py $PWD/azalea/$n.amap \
   && python3 amap.py $PWD/azalea/$n.amap --time nite --suffix _nite; done
+python3 greenfield/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield/$n.amap; done
+python3 greenfield2/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield2/$n.amap; done
+python3 greenfield3/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield3/$n.amap; done
+python3 greenfield4/build.py && for n in route34n route34s greenfield; do python3 amap.py $PWD/greenfield4/$n.amap; done
 ```
 
 Vanilla references: `python3 render_other.py ../../.. ref/vanilla Route37 --grid`. To dump a vanilla grid as hex, read `maps/<Map>.ablk` with the width from `constants/map_constants.asm`.
@@ -291,10 +341,10 @@ Paste this to start:
 
 > We're continuing the **expanded Johto** map design work. Read `docs/mapgen/expand/CONTEXT.md` first; it's the full handoff. Then skim `docs/mapgen/expand/README.md`, and `docs/mapgen/CONTEXT.md` only if you need the wider map-making background. Commit only what I ask for, and never `git add -A`.
 >
-> So far there are thirteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33 and Azalea (in `azalea/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
+> So far there are fifteen drafts: New Bark, Route 29, Cherrygrove, Route 30, Violet, Route 31, Route 32, Route 36, Union Cave 1F/B1F/B2F (in `unioncave/`), Route 33, Azalea and Route 34 (in `azalea/`), plus Route 34 split North/South with the new city Greenfield in four tries (`greenfield/`, `greenfield2/`, `greenfield3/` on the Kanto tileset, `greenfield4/`). They're text-grid `.amap` files in `docs/mapgen/expand/`, made with the same method: paste vanilla verbatim, add bands and strips, roughen with `rough.py`, then verify with `amap.py` until there are no warnings. These are design drafts only; nothing goes into the build unless I ask.
 >
 > Today I want to: **[pick one]**
-> - (a) expand the next maps the same way: **[e.g. Route 37 and Ecruteak City / Route 34 and Ilex Forest / Goldenrod]**;
+> - (a) expand the next maps the same way: **[e.g. Goldenrod City / Route 35 and the National Park / Route 37 and Ecruteak]**;
 > - (b) revise drafts: **[notes]**;
 > - (c) draft side maps (pokefollow's Pallet Lake / Oak Corral idea) for **[areas]**;
 > - (d) plan or start implementing a draft in the build, beginning with Route 31 on a new branch.

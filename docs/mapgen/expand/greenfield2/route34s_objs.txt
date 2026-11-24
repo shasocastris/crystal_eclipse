@@ -1,0 +1,14 @@
+exit N 9 0
+exit Greenfield 39 9
+exit Gate 19 33
+obj trainer 14 14 PicnickerGina right 3
+obj trainer 20 24 YoungsterSamuel down 3
+obj trainer 30 16 PokefanmBrandon left 3
+obj trainer 6 30 CooltrainerfIrene left 3
+obj trainer 0 30 CooltrainerfJenn right 3
+obj trainer 2 34 CooltrainerfKate up 2
+obj item 4 32 Route34Nugget
+obj hidden 6 34 Route34HiddenRareCandy
+obj sign 25 29 Route34TrainerTips
+obj sign 21 5 GreenfieldRoadSign
+obj npc 28 10 FlowerWalker left

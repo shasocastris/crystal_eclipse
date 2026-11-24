@@ -1,0 +1,47 @@
+# ROUTE 34 NORTH - 20x18, iteration 2, redrawn. Connections: N Goldenrod (-5, vanilla rows 0-1 kept) and
+#   S ROUTE_34_SOUTH (offset 0, road cols 4-5). No east connection.
+# The vanilla DAY CARE chunk (building, side door, yard, pond fence) is pasted at (6,7); the yard is reached
+#   through the building as in vanilla (amap's Surf notes are the yard pond). Warps: side (13,16)/(13,17),
+#   front (15,17). Meadow with two berry trees and a hidden Gold Berry; a railed pond with a Lass.
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 P=07 o=0a B=0e C=11 D=18 E=19 F=1a
+key G=1f H=2c %=35 &=36 I=3d J=3e K=44 O=46 g=47 q=48 w=49 p=4a
+key (=54 )=55 [=58 ;=59 Q=60 S=61 U=62 V=63 ^=76
+grid:
+%;.O..K.............
+o;wp..qwwwwwwwwwwwww
+%oTT..,TTTTTTTTTTTTT
+%oo"..g,*,,TTT,,,,TT
+%&;...,*,,*,,,,*,,,T
+%&;"..,,,*,,T,,,*,TT
+%&;,..TTTTTTTTT,,,TT
+%&;,..IDGETT,(^^),,T
+%&;,..BFHCTT,[%%;,*T
+%&;,..JK...T,,*,,,,T
+%&;,..PK..VT*,,,*,,T
+%&;,..PqQSU,,,,*,,,T
+%&;,......,,*,,*,,TT
+%&;"..TTT,,,*,,,,,TT
+%&;"..T"""",,,,*,,TT
+%&;,..T"""",*,,,,TTT
+%&;,..,,"",,,TTTTTTT
+%&;,..TTTTTTTTTTTTTT
+end
+exit N 9 0
+exit S 9 35
+exit DayCareSide 13 17
+exit DayCare 15 17
+obj trainer 10 10 CamperTodd left 4
+obj trainer 8 24 YoungsterIan down 3
+obj npc 9 14 OfficerKeith down
+obj npc 16 20 DayCareMon1 down
+obj npc 19 21 DayCareMon2 down
+obj sign 13 7 Route34Sign
+obj sign 12 15 DayCareSign
+obj hidden 19 21 Route34HiddenSuperPotion
+obj npc 7 10 FishermanShore left
+obj hidden 30 10 MeadowHiddenGoldBerry  # GOLD_BERRY
+obj fruit 18 8 BerryTreeWest
+obj fruit 26 8 BerryTreeEast
+obj npc 30 18 PondLass left

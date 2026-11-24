@@ -1,0 +1,5 @@
+# ROUTE 34 SOUTH - 20x20, iteration 2, redrawn. Connections: N ROUTE_34_NORTH (0), E GREENFIELD (offset -6:
+#   our road rows 4-5 = Greenfield rows 10-11). South: the ILEX gate only (vanilla gate chunk at (9,16),
+#   warps (19,33)/(20,33)). NO Azalea connection: drop Azalea's west link to ROUTE_34 as well.
+# Gina's tall grass, Samuel and the Trainer Tips sign on the way to the gate, Brandon by the east road,
+#   and the Surf-only Cooltrainer beach in the SW (Irene, Jenn, Kate, the Nugget, hidden Rare Candy).

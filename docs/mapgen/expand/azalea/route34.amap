@@ -1,0 +1,89 @@
+# ============================================================================
+# ROUTE 34, expanded  (16x31 blocks, buffer 814/1300; vanilla 10x27)
+# Source: build34.py (mgrid.py, tileset johto_modern)
+# ============================================================================
+# KEPT: all of vanilla, block for block: the sea and its current down the
+#   W side, the road south from Goldenrod, the Day Care with its side door
+#   and yard, the Ilex Forest gate, the Surf-only Cooltrainer beach in the
+#   south, the half of Azalea's gate building on the E edge, and the full
+#   cast (Todd, Samuel, Ian, Gina, Officer Keith, Brandon, the Day Care
+#   Pokemon, Irene, Jenn, Kate, the Nugget).
+# ADDED:
+#   A 6-col strip E of the Day Care: the yard pond runs on as a long railed
+#     pond, and below it the yard becomes a wide PASTURE with a breeder's
+#     cottage and a Lass.
+#   A 4-row meadow band below Goldenrod's fence, on the sea shore, with a
+#     Fisherman; east of it, through a gap, a berry clearing with two fruit
+#     trees and a hidden GOLD BERRY.
+# SHIFT for vanilla data: y +8 steps for vanilla y >= 8; x +12 for vanilla
+#   x >= 18. Gate warps (13,45)/(14,45); Day Care (11,22)/(11,23)/(13,23).
+# CONNECTIONS: N rows 0 unchanged (Goldenrod offset -5 still holds);
+#   E: the gate half moves from row 22 to row 26 and Azalea's gate from row
+#   4 to row 8, so the offset stays 18.
+# ============================================================================
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 P=07 B=08 C=09 o=0a D=0c E=0d F=0e
+key G=11 1=14 2=15 H=16 I=18 J=19 K=1a O=1c Q=1e S=1f U=2c Y=2f
+key %=35 &=36 V=3d W=3e X=42 a=44 c=45 d=46 g=47 q=48 w=49 p=4a
+key )=55 ;=59 e=60 u=61 f=62 h=63 i=7a
+grid:
+%;.d..a.........
+o;wp..qwwwwwwwww
+%oTT..."TTTTTTTT
+%oo"..c"TTTTTTTT
+%&;"..""TTY,,YTT
+%&;,..,*,,,,*,TT
+%&;*..,,TT,,,,TT
+%&;,..""TTT,,TTT
+%&;...""TTTTTTTT
+o&;..TTTTTTTTTTT
+%&;P.VISJTTTTTTT
+%&;PPFKUGTTTTTTT
+%&;"PWa.........
+%&i)PPa..%%%%%%h
+%&%;"Pqeuuuuuuuf
+%&%;"PPPPPP""PP"
+%&%;X"""PP""""PP
+%&%;dPP""PP""PPP
+%&;.d""""P12PPPP
+%&;.d"""PPPPPPPP
+%&;.T"g,P""PP"""
+%&;TT"PPP""PPP""
+%&;TTTDETTTTTTTT
+%&;TTTBCTTTTTTTT
+%&;TTTHQTTTTTTTT
+%&;XTTTTTTTTTTTT
+TTodTTTTTTTTTTTB
+TTTdToTTTTTTTTTO
+T.....oTTTTTTTTT
+TT..oTTTTTTTTTTT
+TTTTTTTTTTTTTTTT
+end
+exit N 8 0
+exit Gate 13 45
+exit DayCareSide 11 22
+exit DayCare 13 23
+exit Cottage 21 37
+obj trainer 13 7 CamperTodd left 5
+obj trainer 15 40 YoungsterSamuel down 3
+obj trainer 11 28 YoungsterIan down 3
+obj trainer 10 34 PicnickerGina right 3
+obj npc 9 19 OfficerKeith down
+obj trainer 30 36 PokefanmBrandon down 3
+obj npc 14 26 DayCareMon1 down
+obj npc 17 27 DayCareMon2 down
+obj trainer 11 56 CooltrainerfIrene left 5
+obj trainer 3 56 CooltrainerfJenn right 3
+obj trainer 6 59 CooltrainerfKate up 2
+obj item 7 38 Route34Nugget
+obj sign 12 6 Route34Sign
+obj sign 13 41 Route34TrainerTips
+obj sign 10 21 DayCareSign
+obj hidden 8 40 Route34HiddenRareCandy
+obj hidden 17 27 Route34HiddenSuperPotion
+obj npc 7 10 FishermanShore left
+obj hidden 24 12 ClearingHiddenGoldBerry  # GOLD_BERRY
+obj fruit 22 10 BerryTreeNorth
+obj fruit 26 10 BerryTreeEast
+obj npc 26 32 PastureLass down

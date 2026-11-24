@@ -20,17 +20,17 @@
 # ============================================================================
 ref Route33
 tileset johto_modern
-key .=01 ,=02 "=03 *=04 T=05 o=0a 1=14 2=15 Y=2f ~=35 g=47 A=4b
-key B=4e C=52 (=54 )=55 ==57 [=58 ]=59 L=68 R=69 D=6a E=6b b=6c
-key n=6d F=6e G=70 M=71 m=72 H=73 ^=76
+key .=01 ,=02 "=03 *=04 T=05 o=0a 1=14 2=15 Y=2f ~=35 g=47 B=4b
+key C=4e D=52 (=54 )=55 ==57 [=58 ]=59 L=68 R=69 A=6a E=6b b=6c
+key n=6d F=6e N=70 M=71 m=72 G=73 ^=76
 grid:
 MMMMMMMMMMMMMMMRTTTT
 mmmmmmmmmmmmFMMRTTTT
 TTTTTTTTTTTTLMMRTTTT
 TTY(^^)ToTTTLMMRTTTT
-TY,[~~]TTTTTbHmnoTTT
-T,,,,,*TTTY,Bg,DGETT
-TY,*,,,,To,,C=AbFRTT
+TY,[~~]TTTTTbGmnoTTT
+T,,,,,*TTTY,Cg,ANETT
+TY,*,,,,To,,D=BbFRTT
 .............,,,LRTT
 TTT,,.,,TTT""",,bnTT
 TT,,,.,,,TT"""",,,TT

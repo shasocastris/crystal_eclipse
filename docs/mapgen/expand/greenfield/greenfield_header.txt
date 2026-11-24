@@ -1,0 +1,10 @@
+# GREENFIELD - 32x22, new city. A valley that climbs north in terraces.
+# Bottom: the main road from ROUTE_34_SOUTH (W edge rows 19-20, offset 15), Pokemon Center, Mart, houses.
+# Lower terrace: a pond, a house, the Florist. Ledge row 12 (gap col 16).
+# Middle terrace: flower fields, two WINDMILLS, and the fenced PLAY PARK (Lisa) on the east.
+# Ledge row 6 (gap col 9) to the upper flower fields and two more windmills.
+# NE: the HALE MANSION (7x3, door (24,3)) behind a garden with twin ponds and a fenced gate; Molly.
+# WINDMILLS are placeholders (radio-tower dish over base, blocks 26/2a): johto_modern has no windmill
+#   art; a 1x2 (or 2x3) windmill needs drawing (about 124 block slots free).
+# Border block should be trees (05): Route 34 South's pasture edge sits below our bottom row.
+# New: GREENFIELD landmark, map, PC/Mart/house/mansion interiors, 3 more houses' scripts.

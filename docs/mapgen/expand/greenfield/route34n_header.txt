@@ -1,0 +1,4 @@
+# ROUTE 34 NORTH - 16x15. Rows 0-14 of azalea/route34.amap (the expanded draft), unchanged.
+# Goldenrod fence, Camper Todd, the shore meadow and berry clearing, the DAY CARE and its yard pond.
+# N: Goldenrod (offset -5, as vanilla). S: ROUTE_34_SOUTH, offset 0 (walk cols 4-5).
+# The Day Care yard is reached through the building, as in vanilla (amap's Surf warnings are that).

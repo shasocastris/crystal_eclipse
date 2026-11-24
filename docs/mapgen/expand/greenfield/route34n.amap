@@ -1,0 +1,42 @@
+# ROUTE 34 NORTH - 16x15. Rows 0-14 of azalea/route34.amap (the expanded draft), unchanged.
+# Goldenrod fence, Camper Todd, the shore meadow and berry clearing, the DAY CARE and its yard pond.
+# N: Goldenrod (offset -5, as vanilla). S: ROUTE_34_SOUTH, offset 0 (walk cols 4-5).
+# The Day Care yard is reached through the building, as in vanilla (amap's Surf warnings are that).
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 P=07 o=0a B=0e C=11 D=18 E=19 F=1a
+key G=1f H=2c Y=2f %=35 &=36 I=3d J=3e K=44 O=45 Q=46 q=48 w=49
+key p=4a )=55 ;=59 S=60 u=61 U=62 V=63 W=7a
+grid:
+%;.Q..K.........
+o;wp..qwwwwwwwww
+%oTT..."TTTTTTTT
+%oo"..O"TTTTTTTT
+%&;"..""TTY,,YTT
+%&;,..,*,,,,*,TT
+%&;*..,,TT,,,,TT
+%&;,..""TTT,,TTT
+%&;...""TTTTTTTT
+o&;..TTTTTTTTTTT
+%&;P.IDGETTTTTTT
+%&;PPBFHCTTTTTTT
+%&;"PJK.........
+%&W)PPK..%%%%%%V
+%&%;"PqSuuuuuuuU
+end
+exit N 8 0
+exit S 9 29
+exit DayCareSide 11 22
+exit DayCare 13 23
+obj trainer 13 7 CamperTodd left 5
+obj trainer 11 28 YoungsterIan down 3
+obj npc 9 19 OfficerKeith down
+obj npc 14 26 DayCareMon1 down
+obj npc 17 27 DayCareMon2 down
+obj sign 12 6 Route34Sign
+obj sign 10 21 DayCareSign
+obj hidden 17 27 Route34HiddenSuperPotion
+obj npc 7 10 FishermanShore left
+obj hidden 24 12 ClearingHiddenGoldBerry  # GOLD_BERRY
+obj fruit 22 10 BerryTreeNorth
+obj fruit 26 10 BerryTreeEast

@@ -1,0 +1,46 @@
+# ROUTE 34 NORTH - 20x18, iteration 3. N: Goldenrod (-5, vanilla rows 0-1 kept). S: ROUTE_34_SOUTH (0),
+#   road cols 9-10. No east connection. The road jogs east at rows 5-6 and runs down cols 9-10.
+# Vanilla DAY CARE chunk at (11,8): side door (23,18)/(23,19) off the road, front door (25,19) into the yard
+#   (reached through the building, as vanilla). Meadow with berry trees NE; shore with a Fisherman W.
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 P=07 o=0a B=0e C=11 D=18 E=19 F=1a
+key G=1f H=2c %=35 &=36 I=3d J=3e K=44 O=46 g=47 q=48 w=49 p=4a
+key ;=59 Q=60 S=61 U=62 V=63
+grid:
+%;.O..K.............
+o;wp..qwwwwwwwwwwwww
+%oTT..,TTTTTTTTTTTTT
+%oo"..g,*,,TT,,*,,TT
+%&;...,*,,,*,,,,*,,T
+%&;,.......,,,,*,,TT
+%&;,.......,,*,,,,TT
+%&;"",,,,..TTTTTTTTT
+%&;"",*,,..IDGETTTTT
+%&;,"",,,..BFHCTTTTT
+%&;,""",,..JK...TTTT
+%&;,,*,,,..PK..VTTTT
+%&;,,,,,,..PqQSU,,TT
+%&;,,*,,,..,,,*,,,TT
+%&;TT,,,..,"""",,TTT
+%&;TTT,*,..""""",TTT
+%&;TTTT,,..,"",TTTTT
+%&;TTTTTT..TTTTTTTTT
+end
+exit N 9 0
+exit S 19 35
+exit DayCareSide 23 18
+exit DayCare 25 19
+obj trainer 12 10 CamperTodd left 4
+obj trainer 20 26 YoungsterIan down 3
+obj npc 18 16 OfficerKeith down
+obj npc 26 22 DayCareMon1 down
+obj npc 29 23 DayCareMon2 down
+obj sign 13 7 Route34Sign
+obj sign 22 17 DayCareSign
+obj hidden 29 23 Route34HiddenSuperPotion
+obj npc 7 18 FishermanShore left
+obj hidden 30 10 MeadowHiddenGoldBerry  # GOLD_BERRY
+obj fruit 28 6 BerryTreeWest
+obj fruit 32 8 BerryTreeEast
+obj npc 28 26 Breeder left

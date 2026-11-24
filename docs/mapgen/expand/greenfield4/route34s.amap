@@ -1,0 +1,43 @@
+# ROUTE 34 SOUTH - 20x20, iteration 3. N: ROUTE_34_NORTH (0). E: GREENFIELD at rows 8-9 (= its rows 12-13,
+#   offset -4). S edge: vanilla ILEX gate chunk at (11,17), warps (23,35)/(24,35). No Azalea link.
+# Gina's grass W, Brandon on the east road, Samuel above the gate; Surf-only Cooltrainer beach SW.
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 B=08 C=09 o=0a D=0c E=0d F=16 G=1e
+key %=35 &=36 g=47 ;=59
+grid:
+%&;TTTTTT..TTTTTTTTT
+%&;,,TTT,..,*,TTTTTT
+%&;,*,,,,..,,,,*TTTT
+%&;"",,*,..,"""",TTT
+%&;""",,,..,""""",TT
+%&;,,,g,..,,,,*,,TTT
+%&;,*,,,,..,,*,,,,TT
+%&;TT,*,,..,,,g*,,,T
+%&;TT,,,,...........
+%&;TT,,,,...........
+%&;TT,,*,..,,TTTTTTT
+%&;T,,"",..,,,*TTTTT
+%&;,,""",..T,,,,TTTT
+%&;,*,,,,....,,*,TTT
+%&;TT,,,TTT..,*,TTTT
+%&;TTT"",TT..,,,TTTT
+..o.TTTTTTT..TTTTTTT
+....oTTTTTTDETTTTTTT
+TT...TTTTTTBCTTTTTTT
+TTTTTTTTTTTFGTTTTTTT
+end
+exit N 19 0
+exit Greenfield 39 17
+exit Gate 23 35
+obj trainer 12 8 PicnickerGina right 3
+obj trainer 22 26 YoungsterSamuel down 3
+obj trainer 30 18 PokefanmBrandon left 3
+obj trainer 6 32 CooltrainerfIrene left 3
+obj trainer 0 34 CooltrainerfJenn right 3
+obj trainer 4 36 CooltrainerfKate up 2
+obj item 2 32 Route34Nugget
+obj hidden 6 36 Route34HiddenRareCandy
+obj sign 13 11 Route34TrainerTips
+obj sign 29 15 GreenfieldRoadSign
+obj npc 32 17 FlowerWalker left

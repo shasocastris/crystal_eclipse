@@ -1,0 +1,59 @@
+# GREENFIELD - 36x24, iteration 3. W edge rows 12-13 -> ROUTE_34_SOUTH (offset 4).
+# A grand AVENUE (col 17) climbs from the main street through two ledge terraces (rows 8 and 4, stairs at
+#   cols 3/17/32) to the HALE MANSION (9x3, door (17,3)). Windmills in pairs on each terrace.
+# Main street: Pokemon Center, Mart and houses on the lower terrace; houses on the south lane (row 16).
+# South: the fenced PLAY PARK (Lisa) SW, a pond meadow with two more windmills SE.
+# WINDMILLS are placeholders (blocks 26/2a); windmill art needed.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 B=0f C=10 D=11 E=17 F=18 G=19 H=1f I=20
+key J=23 K=24 O=26 Q=27 S=28 U=2a V=33 %=35 g=47 q=48 w=49 p=4a
+key (=54 )=55 ==57 [=58 ;=59 W=5f ^=76
+grid:
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T,,,O,,,,,,*,FHHHHHHHG*,,,,**,O,,,,T
+T,,,U,*,,,,,,QJJJJJJJS,,,,,*,,U,,,,T
+T,*,,,,*,,,*,CBBBEBBBD*,,,,,,,,,,,*T
+T==.=============.==============.==T
+T,,,,O,,,,O,,,,*,.,,,FHG,,,,O,*,,,,T
+T,*,,U,,,,U,,,,,,.,,,CED,*,,U,,,,*,T
+T..................................T
+T==.=============.==============.==T
+T,,,,,*,,,,,,,g,,.,,g,,,,,,,,,*,*,*T
+T*FHG*FHG,FHG,,,,.,,,*,*,FHG,FHG,,*T
+T.IKW.CEV.CED............CED.CED...T
+...................................T
+...................................T
+T,FHG,,,,,*,*,*,,.,,*,,,,,FHG,*,,,,T
+T,CED,,,,*,,,,*,,.*,,*,,,,CED,*,*,,T
+T..................................T
+T,qwwwp.qwwwp**,,,*,,,,*,,*,*,,,*,,T
+TT...........T,,,,,,(^^^^^^),,,,,,,T
+TT...........T,O,,**[%%%%%%;,,,O*,,T
+TT...........T,U*,,,[%%%%%%;**,U,,,T
+TT...........T,**,,,,,,*,,,*,,,*,,,T
+TTTTTTTTTTTTTT,,,,,,,,,,**,,,,,,*,,T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+exit West 0 24
+exit HaleMansion 34 7
+exit PokeCenter 7 23
+exit Mart 14 23
+exit HouseW 22 23
+exit HouseE1 52 23
+exit HouseE2 60 23
+exit HouseTerrace 44 13
+exit HouseSW 6 31
+exit HouseSE 54 31
+obj sign 29 19 HaleMansionSign
+obj sign 41 19 GreenfieldSign
+obj npc 36 10 Molly left
+obj npc 44 4 HaleGardener left
+obj trainer 14 38 Lisa left 3
+obj npc 8 40 ParkKid right
+obj npc 16 12 WindmillKeeper down
+obj npc 48 30 FlowerGirl left
+obj npc 40 20 Florist down
+obj npc 50 25 Hiker left
+obj hidden 2 2 GreenfieldHiddenSilverLeaf # SILVER_LEAF
+obj item 66 44 GreenfieldMiracleSeed # MIRACLE_SEED

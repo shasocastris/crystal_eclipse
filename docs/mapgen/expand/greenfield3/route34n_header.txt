@@ -1,0 +1,6 @@
+# ROUTE 34 NORTH - 20x18, TILESET_KANTO (iteration 2's plan in Kanto blocks).
+# NO north connection: a cross-tileset seam draws Goldenrod's rows with Kanto graphics (and vice versa),
+#   so the top is a GATEHOUSE (door (4,1), warp (9,3)) -> new ROUTE_34_GOLDENROD_GATE -> Goldenrod's S edge,
+#   which then needs a gate facade and loses its south connection. S: ROUTE_34_SOUTH (offset 0).
+# DAY CARE redrawn (Kanto has no side-door block): 4-wide, left door (road) and right door (yard);
+#   yard fenced by 5f (W) and trees, reached only through the building as in vanilla.

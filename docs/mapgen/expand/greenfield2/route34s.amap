@@ -1,0 +1,45 @@
+# ROUTE 34 SOUTH - 20x20, iteration 2, redrawn. Connections: N ROUTE_34_NORTH (0), E GREENFIELD (offset -6:
+#   our road rows 4-5 = Greenfield rows 10-11). South: the ILEX gate only (vanilla gate chunk at (9,16),
+#   warps (19,33)/(20,33)). NO Azalea connection: drop Azalea's west link to ROUTE_34 as well.
+# Gina's tall grass, Samuel and the Trainer Tips sign on the way to the gate, Brandon by the east road,
+#   and the Surf-only Cooltrainer beach in the SW (Irene, Jenn, Kate, the Nugget, hidden Rare Candy).
+ref Route34
+tileset johto_modern
+key .=01 ,=02 "=03 *=04 T=05 B=08 C=09 o=0a D=0c E=0d F=16 G=1e
+key %=35 &=36 g=47 ;=59
+grid:
+%&;,..TTTTTTTTTTTTTT
+%&;,..,*,,TTTTTTTTTT
+%&;"..,,*,g,*,,TTTTT
+%&;"..,*,,,,,*,,*,TT
+%&;,................
+%&;,................
+%&;,..,,""",,,*,,,TT
+%&;"..,""""",,,,,TTT
+%&;"..,,""",TT,,*,TT
+%&;,..,,,,,TT,,,,,TT
+%&;,.......,,,*,,,TT
+%&;,TT,,*..,,,*,,,TT
+%&;TT""",..",,,,,,TT
+%&;TT,"",..,*,,,,TTT
+%&;TTT,,,..,g*,,TTTT
+....TTT,*,..,,,TTTTT
+.o..TTTT,DETTTTTTTTT
+..o.TTTTTBCTTTTTTTTT
+TTTTTTTTTFGTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTT
+end
+exit N 9 0
+exit Greenfield 39 9
+exit Gate 19 33
+obj trainer 14 14 PicnickerGina right 3
+obj trainer 20 24 YoungsterSamuel down 3
+obj trainer 30 16 PokefanmBrandon left 3
+obj trainer 6 30 CooltrainerfIrene left 3
+obj trainer 0 30 CooltrainerfJenn right 3
+obj trainer 2 34 CooltrainerfKate up 2
+obj item 4 32 Route34Nugget
+obj hidden 6 34 Route34HiddenRareCandy
+obj sign 25 29 Route34TrainerTips
+obj sign 21 5 GreenfieldRoadSign
+obj npc 28 10 FlowerWalker left

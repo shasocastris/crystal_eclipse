@@ -1,0 +1,43 @@
+# ROUTE 34 SOUTH - 20x20, TILESET_KANTO. N: ROUTE_34_NORTH (0). E: GREENFIELD (both Kanto, so a clean seam;
+#   our rows 4-5 = Greenfield rows 10-11). S edge: the ILEX gate drawn Route 2 style (mat on top, warps
+#   (20,35)/(21,35)). No Azalea link. Surf-only Cooltrainer beach in the SW.
+ref Route1
+tileset kanto
+key .=01 B=04 ,=0a "=0b T=0f C=20 D=21 ~=43 E=4f G=50 H=54 g=56
+key ]=64 *=74 I=7c J=7d K=7e
+grid:
+~~],..TTTTTTTTTTTTTT
+~~],..,*,,TTTTTTTTTT
+~~]"..,,*,g,*,,TTTTT
+~~]"..,*,,,,,*,,*,TT
+~~],................
+~~],................
+~~],..,,""",,,*,,,TT
+~~]"..,""""",,,,,TTT
+~~]"..,,""",TT,,*,TT
+~~],..,,,,,TT,,,,,TT
+~~],.......,,,*,,,TT
+~~],TT,,*..,,,*,,,TT
+~~]TT""",..",,,,,,TT
+~~]TT,"",..,*,,,,TTT
+~~]TTT,,,..,g*,,TTTT
+....TTT,*,..,,,TTTTT
+....TTTT,,.TTTTTTTTT
+....TTTTTEBGTTTTTTTT
+TTTTTTTTTCHDTTTTTTTT
+TTTTTTTTTIJKTTTTTTTT
+end
+exit N 9 0
+exit Greenfield 39 9
+exit Gate 20 35
+obj trainer 14 14 PicnickerGina right 3
+obj trainer 20 24 YoungsterSamuel down 3
+obj trainer 30 16 PokefanmBrandon left 3
+obj trainer 6 30 CooltrainerfIrene left 3
+obj trainer 0 30 CooltrainerfJenn right 3
+obj trainer 2 34 CooltrainerfKate up 2
+obj item 4 32 Route34Nugget
+obj hidden 6 34 Route34HiddenRareCandy
+obj sign 25 29 Route34TrainerTips
+obj sign 21 5 GreenfieldRoadSign
+obj npc 28 10 FlowerWalker left

@@ -1,0 +1,6 @@
+# GREENFIELD - 36x24, iteration 3. W edge rows 12-13 -> ROUTE_34_SOUTH (offset 4).
+# A grand AVENUE (col 17) climbs from the main street through two ledge terraces (rows 8 and 4, stairs at
+#   cols 3/17/32) to the HALE MANSION (9x3, door (17,3)). Windmills in pairs on each terrace.
+# Main street: Pokemon Center, Mart and houses on the lower terrace; houses on the south lane (row 16).
+# South: the fenced PLAY PARK (Lisa) SW, a pond meadow with two more windmills SE.
+# WINDMILLS are placeholders (blocks 26/2a); windmill art needed.
