@@ -1,0 +1,57 @@
+# GOLDENROD CITY WEST - "The Causeway & Lantern Isle", 26x24, west of Downtown. johto_modern.
+# ADDED: Main Street runs on as the Causeway (rows 8-9, railed) across Goldenrod Bay to Lantern
+#   Isle: Goldenrod Aquarium (7-wide), the Bridge Keeper's house, Lantern Street (pink brick), the
+#   Lantern Market (two rows of stalls; a night market), Fishermen's Row and three piers. West of
+#   the isle the buoyed Shipping Channel, and the DRAWBRIDGE: raised (a water gap at cols 1-2) until
+#   Goldenrod Harbor opens; the landing (col 0) is where the Harbor map will join.
+# HOOK: on Harbor day a changeblock lowers the bridge and the west connection is added.
+# CONNECTIONS: E Downtown (offset 0). W Goldenrod Harbor (future; rows 8-9). Border 35: open sea.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 T=05 :=06 o=0a F=0f A=10 Z=11 O=16 D=17 R=18
+key N=19 E=1e M=1f j=23 i=27 l=28 $=34 ~=35 %=36 n=43 s=45 [=58
+key ]=59 U=60 u=61 V=62 k=66 h=67 ^=76
+grid:
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~UuuuuuuuuuuuV~~~~~~~~~
+~%$]T,RMMMMMN,,,T[~~~~~~~~
+~%$]T,ijjjjjl,*,T[~~~o~~~~
+~%$]T,AFFDFFZ,*,T[~~~~~~~~
+~%$]RN..s......kT[~~~~~~~~
+u~~uOE...........uuuuuuuuu
+:~~:::::::::::::::::::::::
+:~~:::::::::::::::::::::::
+n~~n.h.h.h.h.h.h.nnnnnnnnn
+~%$].............[~~~~~~~~
+~%$].h.h.h.h.h.h.[~~~~~~~~
+~%$].............[~~~~~~~~
+~%$]RN.RN.RN.RMN.[~~~~oo~~
+~%$]OE.OE.OE.ADZ.[~~~~~~~~
+~%$].............[~~~~~~~~
+~%$],*,,*,,*,,*,,[~~~~~~~~
+~%$].............[~~~~~~~~
+~%$~]:[^]:[^]:[^^~~o~~~~~~
+~%$~]:[~]:[~]:[~~~~~~~~~~~
+~%$~~~~~~~~~~~~~~~~~~~~~~~
+~%$~~~~~~~~~~~~~~~~~~~~~~~
+~%$~~~~~~~~~~~~~~~~~~~~~~~
+end
+exit E 51 17
+exit HarborLanding 0 17
+exit Aquarium 18 11
+exit BridgeHouse 9 15
+exit FisherHouse1 9 31
+exit FisherHouse2 15 31
+exit FisherHouse3 21 31
+exit NetLoft 28 31
+obj npc 7 17 BridgeKeeper left
+obj npc 12 22 LanternVendor1 down
+obj npc 22 26 LanternVendor2 down
+obj npc 11 41 PierFisherman1 down
+obj npc 19 41 PierFisherman2 down
+obj npc 40 17 CausewaySailor left
+obj sign 17 13 AquariumSign
+obj sign 11 21 LanternMarketSign
+obj item 28 24 MarketMysticWater # MYSTIC_WATER
+obj hidden 27 41 PierHiddenPearl # PEARL

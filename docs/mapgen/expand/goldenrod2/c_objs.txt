@@ -1,0 +1,4 @@
+exit N 19 0
+exit S 19 35
+exit W 0 17
+exit E 41 9

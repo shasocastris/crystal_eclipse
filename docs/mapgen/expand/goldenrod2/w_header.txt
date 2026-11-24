@@ -1,0 +1,8 @@
+# GOLDENROD CITY WEST - "The Causeway & Lantern Isle", 26x24, west of Downtown. johto_modern.
+# ADDED: Main Street runs on as the Causeway (rows 8-9, railed) across Goldenrod Bay to Lantern
+#   Isle: Goldenrod Aquarium (7-wide), the Bridge Keeper's house, Lantern Street (pink brick), the
+#   Lantern Market (two rows of stalls; a night market), Fishermen's Row and three piers. West of
+#   the isle the buoyed Shipping Channel, and the DRAWBRIDGE: raised (a water gap at cols 1-2) until
+#   Goldenrod Harbor opens; the landing (col 0) is where the Harbor map will join.
+# HOOK: on Harbor day a changeblock lowers the bridge and the west connection is added.
+# CONNECTIONS: E Downtown (offset 0). W Goldenrod Harbor (future; rows 8-9). Border 35: open sea.

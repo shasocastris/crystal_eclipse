@@ -1,0 +1,11 @@
+# GOLDENROD CITY NORTH - "Park Avenue & Goldenrod Park", 28x22, north of Downtown. johto_modern.
+# KEPT: nothing from vanilla; the Route 35 gate block moves here (top edge, door 33,1) so Route 35
+#   itself only needs a new connection offset (12).
+# ADDED: Park Avenue, a 4-wide brick boulevard lined with flowering trees, from the gate down to
+#   Downtown's avenue. W: Goldenrod Park - the City Meadow (tall grass, wild city Pokemon, a ledge
+#   row), headbutt groves, the Goldenrod Bowl (open-air stage + flower-bed seats), a boathouse on
+#   the bay, rocks over Downtown's NW headland. E: Museum Row - Goldenrod Museum (6-wide), two Park
+#   Row apartment blocks, Library, Conservatory, a flower garden, houses; Downtown's NE ridge runs
+#   on up the east edge.
+# CONNECTIONS: N Route 35 (offset 12), S Downtown (offset 7). Border 35: the west edge is bay, the
+#   rest ends in trees or ridge.

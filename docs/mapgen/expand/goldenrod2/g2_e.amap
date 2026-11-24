@@ -1,0 +1,54 @@
+# GOLDENROD CITY EAST - "Masons' Row & the Old Quarry", 34x18, east of Downtown. johto_modern.
+# ADDED: Downtown's two ridge lobes end at col 2. Rail Lane (row 4) runs east past Masons' Row
+#   (sheds, the Masons' Guild, the Hikers' Lodge, a cottage, the Quarry Office). The Magnet line
+#   (rows 5-7) runs on east, crossing at col 8, into the East Massif (portal at col 30). South of
+#   it the OLD QUARRY: a U-shaped cut in its own rock block, opening south onto the Seawall Road
+#   (row 17); a walkway (row 8) and side lanes (cols 3-5, 27-29) loop round it. Rubble, the
+#   Stonecutter's hut, Strength boulders and Rock Smash rocks on the pit floor.
+# MAGNET TUNNEL: the cave mouth (73) in the quarry's back wall (16,11), warp (33,23) - blasting broke
+#   into the old service galleries beside the train tunnel. The Foreman stands in it until the update.
+# CONNECTIONS: W Downtown (offset 0). Border 35: sea cliffs N and S.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 T=05 9=08 0=09 o=0a F=0f A=10 Z=11 O=16 D=17 R=18 N=19
+key E=1e M=1f b=2b c=2c ~=35 5=41 s=45 w=49 u=61 |=68 !=69 {=6a
+key }=6b /=6c &=6d J=6e H=6f -=70 m=71 _=72 @=73 8=7b r=7e x=7f
+grid:
+~~~TTTTTTTTTTTTTTTTTTTTTTTTTTT|mmo
+~~~T9880.RMMMN.980..RN.RMN....|mmo
+~~~Tbcbc.AFDFZ.ADZ..OE.ADZ....|mmm
+uuuTT..s......................|mom
+..............................|mom
+wwwwwwww.wwwwwwwwwwwwwwwwwwwww|moo
+rrrrrrrrxrrrrrrrrrrrrrrrrrrrrr|mmm
+55555555.555555555555555555555|mom
+--}...........................|mmm
+mm!...{-------------------}...|mmm
+mm!...|mmmmmmmmmmmmmmmmmmm!...|mom
+mm!...|mJ_______@_______Hm!...|moo
+mm!...|m!oo....o.....ooo|m!...|mmm
+mm!...|m!o.....980.....o|m!...|mmm
+mm!...|m!......ADZ......|m!...|moo
+mm!...|m!.o...........o.|m!...|mmm
+__&.../_&.............../_&...|mmm
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwww|mmm
+end
+exit W 0 9
+exit MagnetTunnel 33 23
+exit MasonsGuild 22 5
+exit HikersLodge 32 5
+exit Cottage 41 5
+exit QuarryOffice 48 5
+exit StonecuttersHut 32 29
+obj npc 33 24 TunnelForeman up
+obj npc 12 9 Mason down
+obj trainer 24 30 HikerQuarry1 right
+obj trainer 42 28 HikerQuarry2 left
+obj npc 26 26 StrengthBoulder1 down
+obj npc 38 32 StrengthBoulder2 down
+obj npc 20 32 SmashRock down
+obj npc 56 17 Surveyor down
+obj sign 15 7 QuarryRoadSign
+obj sign 27 23 BlastingSign
+obj item 46 32 QuarryHardStone # HARD_STONE
+obj hidden 24 24 PitHiddenNugget # NUGGET

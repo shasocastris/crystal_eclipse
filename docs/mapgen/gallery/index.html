@@ -276,7 +276,7 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Route 34 and Greenfield, iteration 3</b>, back on the Johto tileset and all redrawn. In <b>Route 34 North</b> the road jogs east and runs past the vanilla Day Care. <b>Route 34 South</b> forks east to Greenfield halfway down, past Brandon, and its main road bends to the Ilex gate. <b>Greenfield</b> (36×24) is laid out round a central <b>avenue</b> that climbs two ledge terraces, each with a pair of windmills, to the <b>Hale mansion</b>. The Pokémon Center, Mart and houses line the main street; the fenced <b>play park</b> and a pond meadow lie to the south.</figcaption>
 		</figure>
 	</div>
-	<h3 id="goldenrod" style="margin-top:40px">Goldenrod City, as four maps</h3>
+	<h3 id="goldenrod" style="margin-top:40px">Goldenrod City, as four maps (two passes)</h3>
 	<div class="prose">
 		<p>Goldenrod becomes four 28×24 maps cut from one 56×48 design, so every seam lines up: 6.4× vanilla's area. Vanilla is split into quarters along its own avenue and main street, and each quarter is pasted unchanged into one map with a new district drawn around it. Route 35 joins at the top, Route 34 at the bottom, the future <b>Goldenrod Harbor</b> to the west and the new <b>Magnet Tunnel</b> cave to the east. A city-wide walk over all four maps reaches every door, sign, item and exit, except a Magnemite fenced into a substation and the tunnel mouth, which an Engineer blocks on purpose.</p>
 	</div>
@@ -292,7 +292,19 @@ ul.tight li { margin: 4px 0; }
 			<figcaption><b>Goldenrod at night.</b> Gaps in the art: no tunnel-portal block (the tracks end on a plain cliff face), a small cave mouth, and no dock crates or cranes. About 25 new buildings would need interiors, so some could stay doorless.</figcaption>
 		</figure>
 	</div>
-	<p class="prose" style="margin-top:12px">All thirty-eight pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
+	<div style="margin-top:20px">
+		<figure>
+			<img src="img/goldenrod2.png" alt="Second pass: vanilla Goldenrod whole in the middle with red seam lines; a tree-lined boulevard and park to the north, a causeway to an island with an aquarium and market to the west, and a rail line, masons' row and a U-shaped quarry to the east, all surrounded by sea" width="2592" height="1472">
+			<figcaption><b>Goldenrod City, pass 2: the Cross.</b> A different approach. <b>Vanilla Goldenrod stays whole and in place as Downtown</b>, so none of its warps, signs or people move, and three new districts sit around it in a cross. Four maps never share a corner, so the corner pond isn't needed; the city reads as a peninsula. <b>North, Park Avenue and Goldenrod Park</b> (28×22): a four-wide boulevard from the Route 35 gate, a park with the <b>City Meadow</b> (tall grass, wild Pokémon inside the city), headbutt groves and the <b>Goldenrod Bowl</b> open-air stage, and Museum Row. <b>West, the Causeway and Lantern Isle</b> (26×24): Main Street runs on across the bay to an island with the <b>Aquarium</b>, the <b>Lantern Market</b> and fishermen's piers; the road to <b>Goldenrod Harbor</b> ends at a raised <b>drawbridge</b> over a buoyed channel, which a script lowers when the Harbor opens. <b>East, Masons' Row and the Old Quarry</b> (34×18): a lane beside the Magnet line passes the masons' sheds and the Hikers' Lodge; south of it a U-shaped quarry with Strength boulders, Hikers and the <b>Magnet Tunnel</b> mouth in its back wall, where blasting broke into the old galleries beside the train tunnel.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/goldenrod2_nite.png" alt="Pass 2 of Goldenrod at night" width="2592" height="1472">
+			<figcaption><b>Pass 2 at night.</b> The three new maps add 683 bytes of compressed blocks (pass 1 added 984). A checker simulates what each map draws past its edges and compares it with the real neighbouring map; one fence post in the sea is the only visible mismatch left.</figcaption>
+		</figure>
+	</div>
+	<p class="prose" style="margin-top:12px">All forty-one pass the walkability check. The real cost of implementing them is re-pointing every warp, scene trigger, Fly spot and map connection.</p>
 
 	<h2 id="batch-2">Batch 2 · twelve outdoor maps and two mansions</h2>
 	<div class="prose">
@@ -575,6 +587,7 @@ ul.tight li { margin: 4px 0; }
     greenfield2/ build.py                                the same, iteration 2 (no Azalea link)
     greenfield3/ build.py                                iteration 2 on the Kanto tileset
     greenfield4/ build.py                                iteration 3, johto_modern
-    goldenrod/ build.py, render.sh, citywalk.py          Goldenrod as four maps</div>
+    goldenrod/ build.py, render.sh, citywalk.py          Goldenrod as four maps
+    goldenrod2/ build.py, render.sh, check.py            pass 2: vanilla Downtown + three districts</div>
 	<p class="prose" style="color:var(--muted);font-size:0.92rem;margin-top:12px">Nothing in the build was changed. Paths are relative to <code>docs/mapgen/</code>, which is untracked.</p>
 </div>

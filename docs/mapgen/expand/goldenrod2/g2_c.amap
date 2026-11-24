@@ -1,0 +1,77 @@
+# GOLDENROD CITY (Downtown) - vanilla 21x18, kept whole and in place. johto_modern.
+# EDITS: Route 35 gate block (9-10,0) -> avenue (the gate moves to the north map); Main Street opens
+#   west onto the Causeway (col 0 rows 7-10, col 1 rows 8-9); the NE ridge lobe ends a row higher so
+#   Rail Lane (row 4) runs east beside the line. No warp, object or sign moves.
+# CONNECTIONS: N Goldenrod North (offset -7), S Route 34 (5, as vanilla), W Goldenrod West (0),
+#   E Goldenrod East (0). Border 35.
+ref GoldenrodCity
+tileset johto_modern
+key .=01 ,=02 *=04 :=06 o=0a F=0f A=10 Z=11 3=12 2=13 1=14 ?=15
+key O=16 D=17 R=18 N=19 Ä=1a C=1c X=1d E=1e M=1f W=20 G=21 I=22
+key j=23 `=24 Y=25 y=26 i=27 l=28 a=29 d=2a f=2d t=2e S=33 ~=35
+key 4=40 5=41 6=42 n=43 <=44 s=45 >=46 w=49 p=4a )=55 ]=59 '=5f
+key u=61 ;=64 \=65 k=66 h=67 |=68 !=69 {=6a /=6c &=6d -=70 m=71
+key _=72 ^=76 e=77 z=7a r=7e x=7f +=80 7=81
+grid:
+ooooh32.>::<..32h..|!
+ooo.h.32>::<.,***32|!
+ooGh12hRN::RMN12**,|!
+~oI.s.\OE::CXEks56,/&
+~oI.:::::::::e:.12...
+o~YyRMNww::wwwwwwpwww
+~~adÄFZrrxxrRMNrrrrrr
+u4ft.s555::5ADZh5RN55
+::e::::::::::7+::CE{-
+::w...RMN::s32..hh.|m
+n^)32hADZ::RMN.12.h|m
+o~]h....s::ijl...32|m
+]412.hRMN::ijlhh.;2|m
+]<....W`'::ADSRN.1?|m
+]h32.12k::::::OE.\h|m
+z)h...s32::..hs.;2h|m
+o].32hh.h::32;2h32./_
+~]h.;2556::455h;2.h..
+end
+exit GoldenrodGym 24 7
+exit GoldenrodBikeShop 29 29
+exit GoldenrodHappinessRater 31 21
+exit BillsFamilysHouse 5 25
+exit GoldenrodMagnetTrainStation 9 13
+exit GoldenrodFlowerShop 29 5
+exit GoldenrodUndergroundEntrances 33 9
+exit GoldenrodNameRater 15 7
+exit GoldenrodDeptStore1F 24 27
+exit GoldenrodGameCorner 14 21
+exit RadioTower1F 5 15
+exit GoldenrodUndergroundEntrances 9 5
+exit GoldenrodUndergroundEntrances 11 29
+exit GoldenrodPokecomCenter 15 27
+exit GoldenrodGlitterAndGrace 26 15
+exit GoldenrodUndergroundEntrances 35 27
+obj npc 7 18 PokefanM
+obj npc 30 17 Youngster1
+obj npc 12 16 CooltrainerF1
+obj npc 20 26 CooltrainerF2
+obj npc 19 17 Youngster2
+obj npc 17 10 Lass
+obj npc 11 27 Gramps
+obj npc 12 22 MoveTutor
+obj sign 10 14 StationSign
+obj sign 4 17 RadioTowerSign
+obj sign 26 27 GoldenrodDeptStoreSign
+obj sign 26 9 GoldenrodGymSign
+obj sign 22 18 Sign
+obj sign 28 30 BikeShopSign
+obj sign 16 22 GameCornerSign
+obj sign 12 7 NameRaterSign
+obj sign 8 6 UndergroundSign
+obj sign 12 30 UndergroundSign
+obj sign 34 29 UndergroundSign
+obj sign 17 27 PokecenterSign
+obj sign 16 27 PokecenterSign
+obj sign 30 6 FlowerShopSign
+obj sign 27 16 GoldenrodBeautySchoolSign
+exit N 19 0
+exit S 19 35
+exit W 0 17
+exit E 41 9
