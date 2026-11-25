@@ -1647,7 +1647,9 @@ MagnemiteEvosAttacks:
 	db 0 ; no more level-up moves
 
 MagnetonEvosAttacks:
-	dbww EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE
+	db   EVOLVE_LOCATION
+	map_id ROCK_TUNNEL_B1F
+	dbbw EVOLVE_LEVEL, 1, MAGNEZONE
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 5, SPARK
