@@ -503,7 +503,6 @@ GoldenrodCity_MapEvents:
 	warp_event 33,  9, GOLDENROD_UNDERGROUND_ENTRANCES, 11
 	warp_event 15,  7, GOLDENROD_NAME_RATER, 1
 	warp_event 25, 27, GOLDENROD_DEPT_STORE_1F, 1
-	warp_event 26, 27, GOLDENROD_DEPT_STORE_1F, 2
 	warp_event 14, 21, GOLDENROD_GAME_CORNER, 1
 	warp_event  5, 15, RADIO_TOWER_1F, 1
 	warp_event 19,  1, ROUTE_35_GOLDENROD_GATE, 3
@@ -512,6 +511,7 @@ GoldenrodCity_MapEvents:
 	warp_event 15, 27, GOLDENROD_POKECOM_CENTER, 2
 	warp_event 26, 15, GOLDENROD_GLITTER_AND_GRACE, 1
 	warp_event 35, 27, GOLDENROD_UNDERGROUND_ENTRANCES, 8
+	warp_event 26, 27, GOLDENROD_DEPT_STORE_1F, 2
 
 	def_coord_events
 
