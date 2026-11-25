@@ -68,6 +68,7 @@ if DEF(_DEBUG)
 	giveitem POKE_BALL, 99
 	giveitem BICYCLE
 	giveitem GOOD_ROD
+	giveitem EVIOLITE
 	giveitem THUNDERSTONE, 10
 	giveitem FIRE_STONE, 10
 	giveitem WATER_STONE, 10
