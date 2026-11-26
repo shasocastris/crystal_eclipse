@@ -94,7 +94,6 @@ HandleStoneQueue::
 	ret
 
 .IsObjectInStoneTable:
-	inc e
 	ld hl, CMDQUEUE_ADDR
 	add hl, bc
 	ld a, [hli]
