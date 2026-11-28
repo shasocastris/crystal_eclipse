@@ -118,7 +118,7 @@ Without a hint, the B3F-only rule works as a trap, not a secret. (comprehension,
 - Rewriting Hana's, Bill's or Elm's text. Only Yuki gets a hint in v1. Ilex Forest has no explicit hint, though Hana's "deep into the woods" line already points that way.
 - A Pokedex or stats-screen "how it evolves" display.
 - Build-time validation of gate nesting or stacking. That needs every entry wrapped in a macro.
-- A general location-evolution framework, or work for Magnezone/Probopass. Magnezone uses a Thunderstone (`evos_attacks_kanto.asm:1714`), and Probopass is not in the game.
+- A general location-evolution framework, or work for Magnezone/Probopass. Probopass is not in the game. (Magnezone later moved to an `EVOLVE_LOCATION` gate in Rock Tunnel B1F on branch 101.)
 - Keeping Leaf Stone and Mist Stone as fallback routes for Eevee.
 - Caching the location in WRAM the way `wCurRegion` is cached.
 
