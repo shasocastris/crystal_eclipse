@@ -125,6 +125,69 @@ data has to sit with its own pointer list ($10 / $12 / $14).
   `utils/learnset_lint.py`, `docs/regression/harness/v10_items.py`,
   `docs/v1_research/learns.py`.
 
+### Placeholders for planned entries
+
+The refactor lays out the planned species now, without adding them as real
+species. Adding a species constant early would trip `assert_table_length` in
+about 25 tables (base stats, names, cries, pics, palettes, icons, followers,
+anims, frames, bitmasks, dex and others), so each would need a placeholder
+row. That is the expansion itself, not the refactor.
+
+**1. Commented stubs (no ROM cost).** Each planned entry is written into its
+line, in its final position, as comments. All three lint tools ignore it:
+`trainer_lint.py` and `move_level_lint.py` strip everything after `;`, and
+`learnset_lint.py` only matches labels at the start of a line. When the
+species lands, uncomment the block and fill in the moves.
+
+A variant goes beside its base form:
+
+```asm
+SandslashEvosAttacks:
+	...
+
+; PLANNED: SANDSHREW_ORANGE, SANDSLASH_ORANGE
+;SandshrewOrangeEvosAttacks:
+;	dbww EVOLVE_ITEM, ICE_STONE, SANDSLASH_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;SandslashOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+```
+
+An existing entry that will gain a gated evolution gets the gate stubbed in
+place:
+
+```asm
+KoffingEvosAttacks:
+;	PLANNED: db EVOLVE_REGION, KANTO_REGION
+;	PLANNED: dbbw EVOLVE_LEVEL, 35, WEEZING_KANTO
+	dbbw EVOLVE_LEVEL, 35, WEEZING
+	db 0 ; no more evolutions
+```
+
+An all-new line gets its whole block commented in its final spot, ordered by
+dex number with the rest (the end of file 2 under the three-file layout).
+Evolution levels and items not yet decided stay as `?` in the comments.
+
+The regroup script can write the stubs from a list of planned species (name,
+line, base form, evolution method), mostly taken from the Scope section above.
+
+**2. One space reservation.** Comments don't reserve bytes, so nothing would
+stop learnset growth from using the space the expansion needs. The end of the
+section reserves it:
+
+```asm
+; Reserved for the planned expansion (docs/pokemon_expansion_space.md).
+; Shrink by each entry's size as it lands; delete once all 59 are in.
+	ds 3230
+```
+
+Bank $47 then overflows at link time as soon as learnset growth eats into the
+expansion's share, and the ~340 bytes of true headroom are the only free space
+left. One line to maintain, rather than a reservation per line.
+
 ## Reorganizations required
 
 1. Evos refactor into bank $47, with Battle Tower moved out.
