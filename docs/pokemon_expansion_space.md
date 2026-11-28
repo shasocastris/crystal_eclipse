@@ -200,6 +200,139 @@ Everything else is handled by the linker moving floating sections. Watch
 **Cries** (85 bytes left), **$79 bitmasks** (~370) and **$47 evos/attacks**
 (~340) afterward.
 
+## Art sources
+
+Surveyed 2026-11-28 in five sibling repos, all pulled to their latest
+`origin` first: `../polishedcrystal` (PC), `../chattycrystal` (Chatty),
+`../PokemonAmbrosia` (Ambr), `../JohtoLegends` (JL), `../pokewilds` (Wilds),
+and `../polishedcoral` (Coral). Coral was 747 commits behind; its local edit to
+`data/moves/moves.asm` is shelved in `git stash` ("shelved before pull
+2026-11-28") and the checkout fast-forwarded to `872d185b5`.
+Eclipse's own `gfx/` has no pre-drawn art for any of these (only
+`dragonite_kanto`).
+
+### Formats
+
+All five use pokecrystal-style art, so it maps onto Eclipse's files:
+
+| Piece | Eclipse | Sources |
+|---|---|---|
+| Front | `gfx/pokemon/<n>/front.png`, animation frames stacked vertically, plus `anim.asm`, `anim_idle.asm`, `frames.asm`, `bitmask.asm` | PC, Chatty, JL and Wilds have the same layout, animations included. **Ambr fronts are a single 56×56 frame with no animation data**, so they'd need a one-frame animation. |
+| Back | `back.png`, 48×48 | Same everywhere |
+| Coral (all pieces) | — | **No PNGs committed.** Pics are `front.2bpp` / `back.2bpp` plus the old `frames.asm` + `bitmask.asm` tile-patch format, and icons are 128-byte `.2bpp` (same 16×32 size). Using them needs a small conversion script: decode the 2bpp, apply each frame's tile patches to the base pic, and stack the frames into a `front.png`. |
+| Icon | `gfx/icons/<n>.png`, 16×32, 4 colours | PC and JL have the same format. Chatty only has generic category icons (fox, bug…); Ambr has none for these species. |
+| Follower | `gfx/following/<n>.png`, 16×96 (6 frames stacked), greyscaled. The existing sheets came from MysticCrystal. | **Ambr `gfx/followers/<n>.png` has the same 16×96 shape.** Wilds `overworld.png` is 96×16 (the same 6 frames side by side), which Ambr's README says it converted its followers from. Some Wilds sheets use 8–12 colours and need reducing to 4. |
+| Footprint | `gfx/footprints/<n>.png` (only the 36 new species need one) | Chatty and JL |
+
+### New Pokémon
+
+`F6` = front with 6 animation frames; `—` = nothing found.
+
+| Species | Battle pics (front/back) | Icon | Follower | Footprint |
+|---|---|---|---|---|
+| Wingull | Chatty F6 / Wilds F6 / Coral F6 | Coral | Wilds | Chatty |
+| Pelipper | Chatty F4 / Wilds F4 / Coral F4 | Coral | Wilds | Chatty |
+| Snorunt | JL F5 / Chatty / Wilds / Coral F7 | JL, Coral | Wilds | JL, Chatty |
+| Glalie | JL F5 / Wilds / Coral F4 | JL, Coral | Wilds | — |
+| Froslass | JL F6 / Chatty / Wilds / Coral | JL, Coral | Wilds | Chatty |
+| Shroomish | JL F8 / Wilds F4 / Coral F4 | JL, Coral | Ambr | JL |
+| Breloom | JL F8 / Wilds F8 / Coral F6 | JL, Coral | Ambr | JL |
+| Corphish | Wilds F3 | — | Wilds | — |
+| Crawdaunt | Wilds F5 | — | Wilds | — |
+| Aron | JL F5 / Chatty / Wilds / Coral | JL, Coral | Wilds | JL, Chatty |
+| Lairon | JL F8 / Chatty / Wilds / Coral | JL, Coral | Wilds | JL, Chatty |
+| Aggron | JL F5 / Chatty / Wilds F6 / Coral F5 | JL, Coral | Wilds | JL, Chatty |
+| Duskull | JL F6 / Chatty / Wilds | JL | Wilds | Chatty |
+| Dusclops | JL F4 / Chatty / Wilds | JL | Wilds | JL, Chatty |
+| Dusknoir | JL F9 / Chatty / Wilds | JL | Wilds | Chatty |
+| Gible | JL F6 / Wilds | JL | Ambr | JL |
+| Gabite | JL F7 / Wilds | JL | Ambr | JL |
+| Garchomp | JL F5 / Wilds | JL | Ambr | JL |
+| Pancham | **—** | — | Wilds (8 colours) | — |
+| Pangoro | **—** | — | Wilds (8 colours) | — |
+| Larvesta | Wilds F7 / Coral F7 | Coral | Ambr | — |
+| Volcarona | Wilds F6 / Coral F6 | Coral | Ambr | — |
+| Sandile | Chatty F7 / Wilds F12 | — | Wilds | Chatty |
+| Krokorok | Chatty F13 / Wilds F12 | — | Wilds | Chatty |
+| Krookodile | Chatty F10 / Wilds F12 | — | Wilds | Chatty |
+| Pawniard | Wilds F6 | — | Ambr | — |
+| Bisharp | Wilds F6 | — | Ambr | — |
+| Skrelp | **—** | — | — | — |
+| Dragalge | **—** | — | — | — |
+| Frillish | **—** | — | — | — |
+| Jellicent | **—** | — | — | — |
+| Joltik | Wilds F4 / Coral F4 | Coral | Ambr | — |
+| Galvantula | Wilds F5 / Coral F4 | Coral | Ambr | — |
+| Turtonator | **—** | — | — | — |
+| Croagunk | JL F8 / Chatty / Coral F4 | JL, Coral | Wilds | JL, Chatty |
+| Toxicroak | JL F5 / Chatty / Coral F5 | JL, Coral | — | JL, Chatty |
+
+Where JL, Chatty and Wilds share a frame count they are probably the same
+sprite (many trace back to Pokémon Prism). Compare them before picking.
+
+### Variants
+
+PC has all of the official forms below; JL's copies mostly match PC's frame
+counts, with alternate animations for Orange Sandshrew (F6), Grimer (F5),
+Muk (F7), Marowak (F7) and Kanto Weezing (F8).
+
+| Variant | Official form | Battle pics + icon | Follower |
+|---|---|---|---|
+| Sandshrew / Sandslash-Orange | Alolan | PC, JL | — |
+| Vulpix-Orange | Alolan | PC, JL | — |
+| Ninetales-Orange | Alolan | PC, JL | Ambr |
+| Geodude / Graveler / Golem-Orange | Alolan | PC, JL | — |
+| Grimer / Muk-Orange | Alolan | PC, JL, Coral (Wilds also has pics) | Wilds; Coral has a Grimer overworld sprite |
+| Exeggutor-Orange | Alolan | PC, JL, Coral | Wilds has a 96×48 sheet (tall); doesn't fit 16×16 |
+| Marowak-Orange | Alolan | PC, JL, Coral | Wilds |
+| Growlithe-Orange | Hisuian | PC, JL | Wilds |
+| Arcanine-Orange | Hisuian | PC, JL | — |
+| Voltorb / Electrode-Orange | Hisuian | PC, JL | Wilds |
+| Dragonite-Orange | none (Eclipse original) | **—** | — |
+| Ponyta / Rapidash-Kanto | Galarian | PC, JL | Wilds (12 colours) |
+| Slowpoke / Slowbro / Slowking-Kanto | Galarian | PC, JL | — |
+| Weezing-Kanto | Galarian | PC, JL | — |
+| Mewtwo-Kanto | Armored Mewtwo | PC only (F6) | — |
+
+PC and JL name these `<base>_alolan` / `_galarian` / `_hisuian` /
+`mewtwo_armored` and `<base>_a` / `_g` / `_h`.
+
+### Gaps (need new art)
+
+- **Battle pics:** Skrelp, Dragalge, Frillish, Jellicent, Turtonator, Pancham,
+  Pangoro, Dragonite-Orange.
+- **Icons (14):** Corphish, Crawdaunt, Pancham, Pangoro, Sandile, Krokorok,
+  Krookodile, Pawniard, Bisharp, Skrelp, Dragalge, Frillish, Jellicent,
+  Turtonator, plus Dragonite-Orange.
+- **Followers:** the 5 species with no art at all, Toxicroak, Dragonite-Orange,
+  and 13 variants (Sandshrew/Sandslash, Vulpix, the Geodude line, Exeggutor,
+  Arcanine, the Slowpoke line, Weezing, Mewtwo). Until drawn they can borrow
+  their base form's sheet, as Dragonite-Kanto does today.
+- **Footprints:** Glalie, Corphish, Crawdaunt, Pancham, Pangoro, Larvesta,
+  Volcarona, Pawniard, Bisharp, Skrelp, Dragalge, Frillish, Jellicent, Joltik,
+  Galvantula, Turtonator.
+
+- **Dragonite-Kanto (already in the game, outside the 59):** still reuses
+  Dragonite's pics, animation, frames, bitmasks and follower sheet; only its
+  palette and icon are its own. It's an Eclipse original, so no repo has art
+  for it. Own art adds roughly 2.2 KB (pics, anims, follower) beyond the totals
+  above.
+
+Other hacks in `../` (e.g. MysticCrystal) weren't searched and
+may fill some gaps.
+
+### Credits
+
+Borrowed art needs crediting. PC lists artists per sprite in `CREDITS.md`
+(e.g. Gmerc for Alolan Exeggutor, Dave.K for Alolan Marowak, Scarlax for
+Galarian Rapidash); JL in `credits.md` (e.g. Avoman for Galarian Slowpoke,
+trainerlass for Galarian Slowbro). Wilds keeps a per-species `credits.txt`,
+some reading "prism team" and many empty. Ambr credits its followers to
+PokeWilds, the Prism team and Megaman-Omega. Coral's `CREDITS.txt` credits
+artists generally (AhabsArtwork, LuigiTKO, Chamber, Soloo993, EeVeeEe,
+Pokémon Wilds), not per sprite. Chatty has no art credits.
+Record the source and artist for each sprite when it's imported.
+
 ## Blockers outside of space
 
 - **Evolution items don't exist yet.** `constants/item_constants.asm` has no
