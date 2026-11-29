@@ -194,3 +194,58 @@ BattleAnim_FaeBlade:
 	anim_obj BATTLE_ANIM_OBJ_GLIMMER, 152, 64, $0
 	anim_wait 24
 	anim_ret
+
+; From Polished Crystal.
+BattleAnim_Moonblast:
+	anim_4gfx BATTLE_ANIM_GFX_MOON, BATTLE_ANIM_GFX_SPEED, BATTLE_ANIM_GFX_GLOW, BATTLE_ANIM_GFX_SHINE
+	anim_setobjpal PAL_BATTLE_OB_RED, PAL_BTLCUSTOM_MOON
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MOON
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_MOONBLAST
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_GAME_FREAK_LOGO_GS
+	anim_obj BATTLE_ANIM_OBJ_RISING_MOON, 90, 84, $30
+	anim_wait 40
+.loop
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 44, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 36, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 52, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 28, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 60, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 20, 108, $6
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_RISING_SPARKLE, 68, 108, $6
+	anim_wait 2
+	anim_loop 4, .loop
+	anim_wait 8
+	anim_sound 0, 1, SFX_GIGA_DRAIN
+	anim_obj BATTLE_ANIM_OBJ_MOONBLAST_ORB, 48, 96, $4
+	anim_wait 16
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MOONBLAST
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $14, $2, $0
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER_YFIX, 132, 28, $0
+	anim_wait 5
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER_YFIX, 112, 60, $0
+	anim_wait 5
+	anim_obj BATTLE_ANIM_OBJ_GLIMMER_YFIX, 144, 68, $0
+	anim_wait 5
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 148, 32, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 116, 64, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 148, 64, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 116, 32, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 132, 48, $0
+	anim_wait 32
+	anim_ret

@@ -14,14 +14,11 @@ animation, set in `data/moves/animations_part1.asm` / `animations_part2.asm`
 
 | Move | Plays | Needs |
 |---|---|---|
-| ERUPTION | Magnitude | fire bursting out of the quake |
-| LIFE_DEW | Recover | water droplets |
-| STORM_CALL | Thunder | rain clouds before the bolt |
 | SHEER_COLD | Blizzard | a look of its own (Blizzard already ends in the freeze-over) |
-| FAE_BLADE | Cut | fairy sparkles on the slash |
 
 SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations; AURA_SPHERE and
-INNER_LIGHT are palette swaps (below).
+INNER_LIGHT are palette swaps, and ERUPTION, LIFE_DEW, STORM_CALL and FAE_BLADE are
+built from existing pieces (below).
 
 ### Other new moves
 
@@ -36,7 +33,6 @@ INNER_LIGHT are palette swaps (below).
 | ICE_SHARD | Ice Punch | a thrown shard |
 | DRAGON_PULSE | DragonBreath | a pulse beam |
 | DARK_PULSE | Shadow Ball | dark rings |
-| MOONBLAST | Swift | a moon orb |
 | DISARM_VOICE | Supersonic | fine as is |
 
 Will-O-Wisp, Sudden Chill and Hail have their own animations.
@@ -66,6 +62,23 @@ animations (also in `animations_new_moves.asm`):
 | X_SCISSOR | two crossing cuts and a screen shake, HP_BUG |
 | POISON_JAB | a punch, then Sludge's bubbles, PURPLE |
 | IRON_HEAD | Iron Tail's metallic shine, then Headbutt's lunge |
+
+Without a source:
+
+| Move | What it does |
+|---|---|
+| ERUPTION | Magnitude's quake with embers under the target, then Flame Wheel's blast |
+| STORM_CALL | Rain Dance's dark sky, then Thunder's bolts (one rain layer, or the bolts run out of sprites) |
+| LIFE_DEW | Recover in water colours with rising bubbles |
+| FAE_BLADE | Cut in pink with glimmers on the target |
+
+## Ported from other hacks
+
+Scripts and the parts they need, copied with Eclipse's names:
+
+| Move | From | New parts |
+|---|---|---|
+| MOONBLAST | [Polished Crystal](https://github.com/Rangi42/polishedcrystal) | `moon.png`, MOON/MOONBLAST palettes, 5 objects, 2 framesets, `RadialMoveOutVerySlow` |
 
 ## Gotchas
 
