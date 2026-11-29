@@ -288,6 +288,8 @@ FarigirafPokedexEntry::  INCLUDE "data/pokemon/dex_entries/farigiraf.asm"
 DudunsparcePokedexEntry:: INCLUDE "data/pokemon/dex_entries/dudunsparc.asm"
 UrsalunaPokedexEntry::   INCLUDE "data/pokemon/dex_entries/ursaluna.asm"
 CursolaPokedexEntry::    INCLUDE "data/pokemon/dex_entries/cursola.asm"
+WingullPokedexEntry::    INCLUDE "data/pokemon/dex_entries/wingull.asm"
+PelipperPokedexEntry::   INCLUDE "data/pokemon/dex_entries/pelipper.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

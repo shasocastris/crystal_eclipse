@@ -281,6 +281,8 @@ IconPointers:
 	dw DudunsparceIcon
 	dw UrsalunaIcon
 	dw CursolaIcon
+	dw WingullIcon
+	dw PelipperIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

@@ -311,6 +311,8 @@ INCLUDE "data/pokemon/base_stats/farigiraf.asm"
 INCLUDE "data/pokemon/base_stats/dudunsparc.asm"
 INCLUDE "data/pokemon/base_stats/ursaluna.asm"
 INCLUDE "data/pokemon/base_stats/cursola.asm"
+INCLUDE "data/pokemon/base_stats/wingull.asm"
+INCLUDE "data/pokemon/base_stats/pelipper.asm"
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "data/pokemon/base_stats/corsola_kanto.asm"
 INCLUDE "data/pokemon/base_stats/raichu_orange.asm"

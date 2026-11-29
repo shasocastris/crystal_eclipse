@@ -277,5 +277,7 @@ INCBIN "gfx/footprints/farigiraf.1bpp"
 INCBIN "gfx/footprints/dudunsparc.1bpp"
 INCBIN "gfx/footprints/ursaluna.1bpp"
 INCBIN "gfx/footprints/cursola.1bpp" ; PLACEHOLDER: copy of corsola.png
+INCBIN "gfx/footprints/wingull.1bpp"
+INCBIN "gfx/footprints/pelipper.1bpp"
 
 	assert_table_length NUM_POKEMON

@@ -830,6 +830,12 @@ UrsalunaFollowerGFX:: INCBIN "gfx/following/ursaluna.2bpp"
 SECTION "Follower cursola", ROMX
 CursolaFollowerGFX:: INCBIN "gfx/following/cursola.2bpp"
 
+SECTION "Follower wingull", ROMX
+WingullFollowerGFX:: INCBIN "gfx/following/wingull.2bpp"
+
+SECTION "Follower pelipper", ROMX
+PelipperFollowerGFX:: INCBIN "gfx/following/pelipper.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 
