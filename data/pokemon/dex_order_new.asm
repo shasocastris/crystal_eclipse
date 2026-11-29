@@ -285,6 +285,9 @@ NewPokedexOrder:
 	dw DRATINI
 	dw DRAGONAIR
 	dw DRAGONITE
+	dw GIBLE
+	dw GABITE
+	dw GARCHOMP
 	dw LARVITAR
 	dw PUPITAR
 	dw TYRANITAR

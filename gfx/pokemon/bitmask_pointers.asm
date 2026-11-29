@@ -291,6 +291,9 @@ BitmasksPointers:
 	dw SnoruntBitmasks
 	dw GlalieBitmasks
 	dw FroslassBitmasks
+	dw GibleBitmasks
+	dw GabiteBitmasks
+	dw GarchompBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

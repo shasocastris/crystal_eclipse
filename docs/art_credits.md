@@ -66,3 +66,15 @@ source credits its artists as a group, not per sprite.
 | Froslass | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Froslass | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Froslass | footprint | Chatty Crystal | Not credited by source |
+| Gible | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Gible | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Gible | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Gible | footprint | Johto Legends | See JL `credits.md` |
+| Gabite | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Gabite | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Gabite | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Gabite | footprint | Johto Legends | See JL `credits.md` |
+| Garchomp | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Garchomp | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Garchomp | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Garchomp | footprint | Johto Legends | See JL `credits.md` |
