@@ -295,4 +295,6 @@ PokedexDataPointerTable:
 	dba GiblePokedexEntry
 	dba GabitePokedexEntry
 	dba GarchompPokedexEntry
+	dba CroagunkPokedexEntry
+	dba ToxicroakPokedexEntry
 	assert_table_length NUM_POKEMON
