@@ -1661,7 +1661,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, MAGCARGO
 	dbw 35, DONPHAN
-	dbw 31, SKARMORY
+	dbw 31, PAWNIARD
 	dbw 42, RHYDON
 	dbw 43, RHYDON
 	; day
@@ -1669,7 +1669,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, MAGCARGO
 	dbw 35, DONPHAN
-	dbw 31, SKARMORY
+	dbw 31, PAWNIARD
 	dbw 42, RHYDON
 	dbw 43, RHYDON
 	; nite
@@ -1677,7 +1677,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, PILOSWINE
 	dbw 35, SKARMORY
-	dbw 37, PRIMEAPE
+	dbw 31, PAWNIARD
 	dbw 42, GOLEM
 	dbw 43, GOLEM
 	end_grass_wildmons

@@ -304,5 +304,7 @@ INCBIN "gfx/footprints/frillish.1bpp" ; PLACEHOLDER: copy of tentacool.png
 INCBIN "gfx/footprints/jellicent.1bpp" ; PLACEHOLDER: copy of tentacruel.png
 INCBIN "gfx/footprints/joltik.1bpp" ; PLACEHOLDER: copy of spinarak.png
 INCBIN "gfx/footprints/galvantula.1bpp" ; PLACEHOLDER: copy of ariados.png
+INCBIN "gfx/footprints/pawniard.1bpp" ; PLACEHOLDER: copy of sneasel.png
+INCBIN "gfx/footprints/bisharp.1bpp" ; PLACEHOLDER: copy of weavile.png
 
 	assert_table_length NUM_POKEMON

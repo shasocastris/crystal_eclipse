@@ -304,4 +304,6 @@ PokedexDataPointerTable:
 	dba JellicentPokedexEntry
 	dba JoltikPokedexEntry
 	dba GalvantulaPokedexEntry
+	dba PawniardPokedexEntry
+	dba BisharpPokedexEntry
 	assert_table_length NUM_POKEMON

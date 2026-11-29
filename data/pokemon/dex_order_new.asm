@@ -244,6 +244,8 @@ NewPokedexOrder:
 	dw DONPHAN
 	dw MANTINE
 	dw SKARMORY
+	dw PAWNIARD
+	dw BISHARP
 	dw DODUO
 	dw DODRIO
 	dw PONYTA
