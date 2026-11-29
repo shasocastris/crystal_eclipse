@@ -122,3 +122,11 @@ source credits its artists as a group, not per sprite.
 | Bisharp | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Bisharp | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
 | Bisharp | footprint | PLACEHOLDER (copy of weavile) | |
+| Larvesta | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Larvesta | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Larvesta | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Larvesta | footprint | PLACEHOLDER (copy of caterpie) | |
+| Volcarona | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Volcarona | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Volcarona | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Volcarona | footprint | PLACEHOLDER (copy of venomoth) | |

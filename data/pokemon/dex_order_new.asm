@@ -174,6 +174,8 @@ NewPokedexOrder:
 	dw MAGBY
 	dw MAGMAR
 	dw MAGMORTAR
+	dw LARVESTA
+	dw VOLCARONA
 	dw SMOOCHUM
 	dw JYNX
 	dw ELEKID

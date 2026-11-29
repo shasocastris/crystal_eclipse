@@ -2996,15 +2996,45 @@ BisharpEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: LARVESTA, VOLCARONA
-;LarvestaEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, VOLCARONA
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;VolcaronaEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+LarvestaEvosAttacks:
+	dbbw EVOLVE_LEVEL, 59, VOLCARONA
+	db 0 ; no more evolutions
+	dbw 1, EMBER
+	dbw 1, STRING_SHOT
+	dbw 6, ABSORB
+	dbw 10, FURY_CUTTER
+	dbw 15, FLAME_WHEEL
+	dbw 20, LEECH_LIFE
+	dbw 25, SCREECH
+	dbw 30, TAKE_DOWN
+	dbw 35, FIRE_SPIN
+	dbw 40, BUG_BUZZ
+	dbw 45, AMNESIA
+	dbw 50, DOUBLE_EDGE
+	dbw 55, FLARE_BLITZ
+	db 0 ; no more level-up moves
+
+VolcaronaEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, FLAMETHROWER
+	dbw 1, EMBER
+	dbw 1, STRING_SHOT
+	dbw 6, ABSORB
+	dbw 10, FURY_CUTTER
+	dbw 15, FLAME_WHEEL
+	dbw 20, LEECH_LIFE
+	dbw 25, SCREECH
+	dbw 30, TAKE_DOWN
+	dbw 35, FIRE_SPIN
+	dbw 40, BUG_BUZZ
+	dbw 45, AMNESIA
+	dbw 50, DOUBLE_EDGE
+	dbw 55, FLARE_BLITZ
+	dbw 58, FLAMETHROWER
+	dbw 62, HURRICANE
+	dbw 68, FIRE_BLAST
+	dbw 74, MORNING_SUN
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: PANCHAM, PANGORO

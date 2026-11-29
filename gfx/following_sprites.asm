@@ -917,6 +917,12 @@ PawniardFollowerGFX:: INCBIN "gfx/following/pawniard.2bpp"
 SECTION "Follower bisharp", ROMX
 BisharpFollowerGFX:: INCBIN "gfx/following/bisharp.2bpp"
 
+SECTION "Follower larvesta", ROMX
+LarvestaFollowerGFX:: INCBIN "gfx/following/larvesta.2bpp"
+
+SECTION "Follower volcarona", ROMX
+VolcaronaFollowerGFX:: INCBIN "gfx/following/volcarona.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

@@ -305,6 +305,8 @@ BitmasksPointers:
 	dw GalvantulaBitmasks
 	dw PawniardBitmasks
 	dw BisharpBitmasks
+	dw LarvestaBitmasks
+	dw VolcaronaBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

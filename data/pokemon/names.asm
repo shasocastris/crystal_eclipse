@@ -309,6 +309,8 @@ PokemonNames::
 	dname "GALVANTULA"
 	dname "PAWNIARD"
 	dname "BISHARP"
+	dname "LARVESTA"
+	dname "VOLCARONA"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

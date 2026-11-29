@@ -253,6 +253,8 @@ BugTypeSpecies:
 	dw YANMEGA
 	dw JOLTIK
 	dw GALVANTULA
+	dw LARVESTA
+	dw VOLCARONA
 	dw -1
 
 GhostTypeSpecies:
@@ -309,6 +311,8 @@ FireTypeSpecies:
 	dw HOUNDOUR
 	dw HOUNDOOM
 	dw MAGBY
+	dw LARVESTA
+	dw VOLCARONA
 	dw -1
 
 WaterTypeSpecies:
