@@ -280,6 +280,9 @@ AnimationPointers:
 	dw PelipperAnimation
 	dw ShroomishAnimation
 	dw BreloomAnimation
+	dw AronAnimation
+	dw LaironAnimation
+	dw AggronAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

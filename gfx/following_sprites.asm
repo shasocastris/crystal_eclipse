@@ -842,6 +842,15 @@ ShroomishFollowerGFX:: INCBIN "gfx/following/shroomish.2bpp"
 SECTION "Follower breloom", ROMX
 BreloomFollowerGFX:: INCBIN "gfx/following/breloom.2bpp"
 
+SECTION "Follower aron", ROMX
+AronFollowerGFX:: INCBIN "gfx/following/aron.2bpp"
+
+SECTION "Follower lairon", ROMX
+LaironFollowerGFX:: INCBIN "gfx/following/lairon.2bpp"
+
+SECTION "Follower aggron", ROMX
+AggronFollowerGFX:: INCBIN "gfx/following/aggron.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

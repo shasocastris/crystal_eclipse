@@ -281,4 +281,7 @@ PokedexDataPointerTable:
 	dba PelipperPokedexEntry
 	dba ShroomishPokedexEntry
 	dba BreloomPokedexEntry
+	dba AronPokedexEntry
+	dba LaironPokedexEntry
+	dba AggronPokedexEntry
 	assert_table_length NUM_POKEMON

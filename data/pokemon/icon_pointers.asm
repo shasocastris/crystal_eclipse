@@ -285,6 +285,9 @@ IconPointers:
 	dw PelipperIcon
 	dw ShroomishIcon
 	dw BreloomIcon
+	dw AronIcon
+	dw LaironIcon
+	dw AggronIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

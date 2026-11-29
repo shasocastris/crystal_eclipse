@@ -280,6 +280,9 @@ FramesPointers:
 	dba PelipperFrames
 	dba ShroomishFrames
 	dba BreloomFrames
+	dba AronFrames
+	dba LaironFrames
+	dba AggronFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

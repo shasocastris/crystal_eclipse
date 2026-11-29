@@ -67,6 +67,9 @@ NewPokedexOrder:
 	dw UNOWN
 	dw ONIX
 	dw STEELIX
+	dw ARON
+	dw LAIRON
+	dw AGGRON
 	dw BELLSPROUT
 	dw WEEPINBELL
 	dw VICTREEBEL

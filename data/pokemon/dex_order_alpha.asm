@@ -4,6 +4,7 @@ AlphabeticalPokedexOrder:
 	table_width 2
 	dw ABRA
 	dw AERODACTYL
+	dw AGGRON
 	dw AIPOM
 	dw ALAKAZAM
 	dw AMBIPOM
@@ -12,6 +13,7 @@ AlphabeticalPokedexOrder:
 	dw ARBOK
 	dw ARCANINE
 	dw ARIADOS
+	dw ARON
 	dw ARTICUNO
 	dw AZUMARILL
 	dw BAYLEEF
@@ -118,6 +120,7 @@ AlphabeticalPokedexOrder:
 	dw KINGLER
 	dw KOFFING
 	dw KRABBY
+	dw LAIRON
 	dw LANTURN
 	dw LAPRAS
 	dw LARVITAR
