@@ -285,6 +285,9 @@ EvosAttacksPointers3::
 	dw PelipperEvosAttacks
 	dw ShroomishEvosAttacks
 	dw BreloomEvosAttacks
+	dw AronEvosAttacks
+	dw LaironEvosAttacks
+	dw AggronEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

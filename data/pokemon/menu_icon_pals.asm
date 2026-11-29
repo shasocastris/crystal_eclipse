@@ -290,6 +290,9 @@ MonMenuIconPals:
 	icon_pals BROWN,  TEAL   ; PELIPPER
 	icon_pals BROWN,  GREEN  ; SHROOMISH
 	icon_pals GREEN,  BROWN  ; BRELOOM
+	icon_pals GRAY,   BLUE   ; ARON
+	icon_pals GRAY,   BLUE   ; LAIRON
+	icon_pals GRAY,   BLUE   ; AGGRON
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)
