@@ -308,6 +308,8 @@ ToxicroakIcon::    INCBIN "gfx/icons/toxicroak.2bpp"
 SandileIcon::    INCBIN "gfx/icons/sandile.2bpp"
 KrokorokIcon::    INCBIN "gfx/icons/krokorok.2bpp"
 KrookodileIcon::    INCBIN "gfx/icons/krookodile.2bpp"
+FrillishIcon::    INCBIN "gfx/icons/frillish.2bpp" ; PLACEHOLDER: copy of tentacool.png
+JellicentIcon::    INCBIN "gfx/icons/jellicent.2bpp" ; PLACEHOLDER: copy of tentacruel.png
 CorsolaKantoIcon::    INCBIN "gfx/icons/corsola_kanto.2bpp" ; PLACEHOLDER: copy of corsola.png, needs its own art
 RaichuOrangeIcon::    INCBIN "gfx/icons/raichu_orange.2bpp" ; PLACEHOLDER: copy of raichu.png, needs its own art
 ; Dragonite's icon art with its shared-orange pixels folded into the accent, so

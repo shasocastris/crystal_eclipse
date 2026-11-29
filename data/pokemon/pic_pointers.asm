@@ -614,6 +614,10 @@ PokemonPicPointers::
 	dba KrokorokBackpic
 	dba KrookodileFrontpic
 	dba KrookodileBackpic
+	dba FrillishFrontpic
+	dba FrillishBackpic
+	dba JellicentFrontpic
+	dba JellicentBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

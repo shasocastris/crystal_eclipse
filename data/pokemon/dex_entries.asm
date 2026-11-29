@@ -311,6 +311,8 @@ ToxicroakPokedexEntry::  INCLUDE "data/pokemon/dex_entries/toxicroak.asm"
 SandilePokedexEntry::    INCLUDE "data/pokemon/dex_entries/sandile.asm"
 KrokorokPokedexEntry::   INCLUDE "data/pokemon/dex_entries/krokorok.asm"
 KrookodilePokedexEntry:: INCLUDE "data/pokemon/dex_entries/krookodile.asm"
+FrillishPokedexEntry::   INCLUDE "data/pokemon/dex_entries/frillish.asm"
+JellicentPokedexEntry::  INCLUDE "data/pokemon/dex_entries/jellicent.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

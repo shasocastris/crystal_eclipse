@@ -37,6 +37,6 @@ INCLUDE "data/pokemon/evos_attacks_legendaries.asm"
 
 ; Reserved for the planned expansion (docs/pokemon_expansion_space.md).
 ; Shrink by each entry's size as it lands; delete once all 59 are in.
-	ds 2113
+	ds 2017
 
 ENDSECTION

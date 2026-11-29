@@ -300,5 +300,7 @@ INCBIN "gfx/footprints/toxicroak.1bpp"
 INCBIN "gfx/footprints/sandile.1bpp"
 INCBIN "gfx/footprints/krokorok.1bpp"
 INCBIN "gfx/footprints/krookodile.1bpp"
+INCBIN "gfx/footprints/frillish.1bpp" ; PLACEHOLDER: copy of tentacool.png
+INCBIN "gfx/footprints/jellicent.1bpp" ; PLACEHOLDER: copy of tentacruel.png
 
 	assert_table_length NUM_POKEMON

@@ -2883,15 +2883,42 @@ KrookodileEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: FRILLISH, JELLICENT
-;FrillishEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, JELLICENT
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;JellicentEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+FrillishEvosAttacks:
+	dbbw EVOLVE_LEVEL, 40, JELLICENT
+	db 0 ; no more evolutions
+	dbw 1, BUBBLE
+	dbw 1, ABSORB
+	dbw 5, NIGHT_SHADE
+	dbw 9, WATER_GUN
+	dbw 13, CONFUSE_RAY
+	dbw 16, BUBBLEBEAM
+	dbw 20, RAIN_DANCE
+	dbw 24, WHIRLPOOL
+	dbw 28, RECOVER
+	dbw 33, SHADOW_BALL
+	dbw 37, HAZE
+	dbw 43, SURF
+	dbw 49, DESTINY_BOND
+	dbw 55, HYDRO_PUMP
+	db 0 ; no more level-up moves
+
+JellicentEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, BUBBLE
+	dbw 1, ABSORB
+	dbw 5, NIGHT_SHADE
+	dbw 9, WATER_GUN
+	dbw 13, CONFUSE_RAY
+	dbw 16, BUBBLEBEAM
+	dbw 20, RAIN_DANCE
+	dbw 24, WHIRLPOOL
+	dbw 28, RECOVER
+	dbw 33, SHADOW_BALL
+	dbw 37, HAZE
+	dbw 46, SURF
+	dbw 52, DESTINY_BOND
+	dbw 61, HYDRO_PUMP
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: JOLTIK, GALVANTULA
