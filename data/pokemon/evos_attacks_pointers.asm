@@ -301,6 +301,9 @@ EvosAttacksPointers3::
 	dw GarchompEvosAttacks
 	dw CroagunkEvosAttacks
 	dw ToxicroakEvosAttacks
+	dw SandileEvosAttacks
+	dw KrokorokEvosAttacks
+	dw KrookodileEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

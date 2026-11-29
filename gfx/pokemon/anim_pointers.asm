@@ -296,6 +296,9 @@ AnimationPointers:
 	dw GarchompAnimation
 	dw CroagunkAnimation
 	dw ToxicroakAnimation
+	dw SandileAnimation
+	dw KrokorokAnimation
+	dw KrookodileAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

@@ -131,6 +131,8 @@ AlphabeticalPokedexOrder:
 	dw KINGLER
 	dw KOFFING
 	dw KRABBY
+	dw KROKOROK
+	dw KROOKODILE
 	dw LAIRON
 	dw LANTURN
 	dw LAPRAS
@@ -220,6 +222,7 @@ AlphabeticalPokedexOrder:
 	dw RHYDON
 	dw RHYHORN
 	dw RHYPERIOR
+	dw SANDILE
 	dw SANDSHREW
 	dw SANDSLASH
 	dw SCIZOR
