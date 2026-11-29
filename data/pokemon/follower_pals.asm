@@ -308,9 +308,12 @@ FollowerPals:
 	follower_pals GRAY,         PURPLE        ; DUSKULL
 	follower_pals GRAY,         PURPLE        ; DUSCLOPS
 	follower_pals GRAY,         GRAY          ; DUSKNOIR
-	follower_pals BROWN,         RED           ; SNORUNT
+	follower_pals BROWN,        RED           ; SNORUNT
 	follower_pals GRAY,         BLUE          ; GLALIE
 	follower_pals BLUE,         PURPLE        ; FROSLASS
+	follower_pals BLUE,         RED           ; GIBLE
+	follower_pals BLUE,         RED           ; GABITE
+	follower_pals BLUE,         RED           ; GARCHOMP
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

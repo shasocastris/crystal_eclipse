@@ -2733,20 +2733,60 @@ FroslassEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: GIBLE, GABITE, GARCHOMP
-;GibleEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, GABITE
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;GabiteEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, GARCHOMP
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;GarchompEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+GibleEvosAttacks:
+	dbbw EVOLVE_LEVEL, 24, GABITE
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, SANDSTORM
+	dbw 4, MUD_SLAP
+	dbw 8, DRAGON_RAGE
+	dbw 12, SCARY_FACE
+	dbw 15, BITE
+	dbw 19, DIG
+	dbw 23, DRAGONBREATH
+	dbw 27, SLASH
+	dbw 31, DRAGON_CLAW
+	dbw 37, TAKE_DOWN
+	dbw 43, EARTHQUAKE
+	dbw 50, OUTRAGE
+	db 0 ; no more level-up moves
+
+GabiteEvosAttacks:
+	dbbw EVOLVE_LEVEL, 48, GARCHOMP
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, SANDSTORM
+	dbw 4, MUD_SLAP
+	dbw 8, DRAGON_RAGE
+	dbw 12, SCARY_FACE
+	dbw 15, BITE
+	dbw 19, DIG
+	dbw 23, DRAGONBREATH
+	dbw 28, SLASH
+	dbw 33, DRAGON_CLAW
+	dbw 40, TAKE_DOWN
+	dbw 46, EARTHQUAKE
+	dbw 55, OUTRAGE
+	db 0 ; no more level-up moves
+
+GarchompEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, CRUNCH
+	dbw 1, SCRATCH
+	dbw 1, SANDSTORM
+	dbw 4, MUD_SLAP
+	dbw 8, DRAGON_RAGE
+	dbw 12, SCARY_FACE
+	dbw 15, BITE
+	dbw 19, DIG
+	dbw 23, DRAGONBREATH
+	dbw 28, SLASH
+	dbw 33, DRAGON_CLAW
+	dbw 40, TAKE_DOWN
+	dbw 46, EARTHQUAKE
+	dbw 47, CRUNCH
+	dbw 58, OUTRAGE
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: CROAGUNK, TOXICROAK

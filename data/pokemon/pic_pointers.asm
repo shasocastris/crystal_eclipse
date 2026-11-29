@@ -598,6 +598,12 @@ PokemonPicPointers::
 	dba GlalieBackpic
 	dba FroslassFrontpic
 	dba FroslassBackpic
+	dba GibleFrontpic
+	dba GibleBackpic
+	dba GabiteFrontpic
+	dba GabiteBackpic
+	dba GarchompFrontpic
+	dba GarchompBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

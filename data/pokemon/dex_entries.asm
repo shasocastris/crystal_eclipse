@@ -303,6 +303,9 @@ DusknoirPokedexEntry::   INCLUDE "data/pokemon/dex_entries/dusknoir.asm"
 SnoruntPokedexEntry::    INCLUDE "data/pokemon/dex_entries/snorunt.asm"
 GlaliePokedexEntry::     INCLUDE "data/pokemon/dex_entries/glalie.asm"
 FroslassPokedexEntry::   INCLUDE "data/pokemon/dex_entries/froslass.asm"
+GiblePokedexEntry::      INCLUDE "data/pokemon/dex_entries/gible.asm"
+GabitePokedexEntry::     INCLUDE "data/pokemon/dex_entries/gabite.asm"
+GarchompPokedexEntry::   INCLUDE "data/pokemon/dex_entries/garchomp.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

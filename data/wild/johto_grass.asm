@@ -1242,7 +1242,7 @@ JohtoGrassWildMons:
 	dbw 35, ARIADOS
 	dbw 35, URSARING
 	dbw 30, DUNSPARCE
-	dbw 33, WOBBUFFET
+	dbw 23, GIBLE
 	dbw 33, WOBBUFFET
 	; day
 	dbw 33, GRAVELER
@@ -1250,7 +1250,7 @@ JohtoGrassWildMons:
 	dbw 35, ARIADOS
 	dbw 35, RHYHORN
 	dbw 30, DUNSPARCE
-	dbw 33, WOBBUFFET
+	dbw 23, GIBLE
 	dbw 33, WOBBUFFET
 	; nite
 	dbw 33, GRAVELER
@@ -1258,7 +1258,7 @@ JohtoGrassWildMons:
 	dbw 35, ARIADOS
 	dbw 30, PUPITAR
 	dbw 35, DUNSPARCE
-	dbw 33, WOBBUFFET
+	dbw 23, GIBLE
 	dbw 33, WOBBUFFET
 	end_grass_wildmons
 
