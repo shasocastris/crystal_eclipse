@@ -244,9 +244,13 @@ INCLUDE "engine/pokemon/switchpartymons.asm"
 INCLUDE "engine/gfx/load_pics.asm"
 
 
-SECTION "Pokemon Data", ROMX
+SECTION "Pokemon Base Data", ROMX
 
 INCLUDE "data/pokemon/base_stats.asm"
+
+
+SECTION "Pokemon Names", ROMX
+
 INCLUDE "data/pokemon/names.asm"
 
 
