@@ -306,5 +306,7 @@ INCBIN "gfx/footprints/joltik.1bpp" ; PLACEHOLDER: copy of spinarak.png
 INCBIN "gfx/footprints/galvantula.1bpp" ; PLACEHOLDER: copy of ariados.png
 INCBIN "gfx/footprints/pawniard.1bpp" ; PLACEHOLDER: copy of sneasel.png
 INCBIN "gfx/footprints/bisharp.1bpp" ; PLACEHOLDER: copy of weavile.png
+INCBIN "gfx/footprints/larvesta.1bpp" ; PLACEHOLDER: copy of caterpie.png
+INCBIN "gfx/footprints/volcarona.1bpp" ; PLACEHOLDER: copy of venomoth.png
 
 	assert_table_length NUM_POKEMON
