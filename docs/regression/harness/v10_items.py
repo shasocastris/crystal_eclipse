@@ -181,7 +181,7 @@ def items_evo_changed_items(g):
 def _parse_evos():
     """{label: [entries]} from the evos tables; entry = (kind, args...)."""
     out = {}
-    for f in ('kanto', 'johto', 'extra'):
+    for f in ('lines1', 'lines2', 'legendaries'):
         cur = None
         for line in _src('data/pokemon/evos_attacks_%s.asm' % f).splitlines():
             m = re.match(r'^(\w+)EvosAttacks:', line)
