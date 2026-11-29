@@ -293,6 +293,9 @@ IconPointers:
 	dw DuskullIcon
 	dw DusclopsIcon
 	dw DusknoirIcon
+	dw SnoruntIcon
+	dw GlalieIcon
+	dw FroslassIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

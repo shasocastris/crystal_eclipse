@@ -288,6 +288,9 @@ FramesPointers:
 	dba DuskullFrames
 	dba DusclopsFrames
 	dba DusknoirFrames
+	dba SnoruntFrames
+	dba GlalieFrames
+	dba FroslassFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

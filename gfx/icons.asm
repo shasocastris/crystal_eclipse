@@ -297,6 +297,9 @@ CrawdauntIcon::    INCBIN "gfx/icons/crawdaunt.2bpp"
 DuskullIcon::    INCBIN "gfx/icons/duskull.2bpp"
 DusclopsIcon::    INCBIN "gfx/icons/dusclops.2bpp"
 DusknoirIcon::    INCBIN "gfx/icons/dusknoir.2bpp"
+SnoruntIcon::    INCBIN "gfx/icons/snorunt.2bpp"
+GlalieIcon::    INCBIN "gfx/icons/glalie.2bpp"
+FroslassIcon::    INCBIN "gfx/icons/froslass.2bpp"
 CorsolaKantoIcon::    INCBIN "gfx/icons/corsola_kanto.2bpp" ; PLACEHOLDER: copy of corsola.png, needs its own art
 RaichuOrangeIcon::    INCBIN "gfx/icons/raichu_orange.2bpp" ; PLACEHOLDER: copy of raichu.png, needs its own art
 ; Dragonite's icon art with its shared-orange pixels folded into the accent, so
