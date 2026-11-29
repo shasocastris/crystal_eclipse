@@ -291,6 +291,9 @@ AnimationPointers:
 	dw SnoruntAnimation
 	dw GlalieAnimation
 	dw FroslassAnimation
+	dw GibleAnimation
+	dw GabiteAnimation
+	dw GarchompAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

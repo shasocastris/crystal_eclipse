@@ -81,9 +81,12 @@ AlphabeticalPokedexOrder:
 	dw FORRETRESS
 	dw FROSLASS
 	dw FURRET
+	dw GABITE
+	dw GARCHOMP
 	dw GASTLY
 	dw GENGAR
 	dw GEODUDE
+	dw GIBLE
 	dw GIRAFARIG
 	dw GLACEON
 	dw GLALIE

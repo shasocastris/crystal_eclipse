@@ -875,6 +875,15 @@ GlalieFollowerGFX:: INCBIN "gfx/following/glalie.2bpp"
 SECTION "Follower froslass", ROMX
 FroslassFollowerGFX:: INCBIN "gfx/following/froslass.2bpp"
 
+SECTION "Follower gible", ROMX
+GibleFollowerGFX:: INCBIN "gfx/following/gible.2bpp"
+
+SECTION "Follower gabite", ROMX
+GabiteFollowerGFX:: INCBIN "gfx/following/gabite.2bpp"
+
+SECTION "Follower garchomp", ROMX
+GarchompFollowerGFX:: INCBIN "gfx/following/garchomp.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

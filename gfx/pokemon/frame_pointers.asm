@@ -291,6 +291,9 @@ FramesPointers:
 	dba SnoruntFrames
 	dba GlalieFrames
 	dba FroslassFrames
+	dba GibleFrames
+	dba GabiteFrames
+	dba GarchompFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

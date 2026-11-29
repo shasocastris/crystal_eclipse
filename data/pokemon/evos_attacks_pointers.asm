@@ -296,6 +296,9 @@ EvosAttacksPointers3::
 	dw SnoruntEvosAttacks
 	dw GlalieEvosAttacks
 	dw FroslassEvosAttacks
+	dw GibleEvosAttacks
+	dw GabiteEvosAttacks
+	dw GarchompEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks
