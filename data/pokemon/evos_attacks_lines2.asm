@@ -2828,20 +2828,59 @@ ToxicroakEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: SANDILE, KROKOROK, KROOKODILE
-;SandileEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, KROKOROK
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;KrokorokEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, KROOKODILE
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;KrookodileEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+SandileEvosAttacks:
+	dbbw EVOLVE_LEVEL, 29, KROKOROK
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, RAGE
+	dbw 4, MUD_SLAP
+	dbw 7, PURSUIT
+	dbw 10, SANDSTORM
+	dbw 13, SWAGGER
+	dbw 16, BITE
+	dbw 19, DIG
+	dbw 22, SCARY_FACE
+	dbw 25, FAINT_ATTACK
+	dbw 31, CRUNCH
+	dbw 35, EARTHQUAKE
+	dbw 50, THRASH
+	db 0 ; no more level-up moves
+
+KrokorokEvosAttacks:
+	dbbw EVOLVE_LEVEL, 40, KROOKODILE
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, RAGE
+	dbw 4, MUD_SLAP
+	dbw 7, PURSUIT
+	dbw 10, SANDSTORM
+	dbw 13, SWAGGER
+	dbw 16, BITE
+	dbw 19, DIG
+	dbw 22, SCARY_FACE
+	dbw 25, FAINT_ATTACK
+	dbw 33, CRUNCH
+	dbw 38, EARTHQUAKE
+	dbw 53, THRASH
+	db 0 ; no more level-up moves
+
+KrookodileEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, RAGE
+	dbw 4, MUD_SLAP
+	dbw 7, PURSUIT
+	dbw 10, SANDSTORM
+	dbw 13, SWAGGER
+	dbw 16, BITE
+	dbw 19, DIG
+	dbw 22, SCARY_FACE
+	dbw 25, FAINT_ATTACK
+	dbw 33, CRUNCH
+	dbw 38, EARTHQUAKE
+	dbw 45, SWORDS_DANCE
+	dbw 56, THRASH
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: FRILLISH, JELLICENT
