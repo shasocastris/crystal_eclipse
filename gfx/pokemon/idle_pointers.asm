@@ -303,6 +303,8 @@ AnimationIdlePointers:
 	dw JellicentAnimationIdle
 	dw JoltikAnimationIdle
 	dw GalvantulaAnimationIdle
+	dw PawniardAnimationIdle
+	dw BisharpAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

@@ -2959,15 +2959,41 @@ GalvantulaEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: PAWNIARD, BISHARP
-;PawniardEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, BISHARP
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;BisharpEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+PawniardEvosAttacks:
+	dbbw EVOLVE_LEVEL, 52, BISHARP
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, LEER
+	dbw 6, FURY_CUTTER
+	dbw 9, METAL_CLAW
+	dbw 14, SCARY_FACE
+	dbw 17, FAINT_ATTACK
+	dbw 22, SLASH
+	dbw 25, PURSUIT
+	dbw 30, IRON_HEAD
+	dbw 33, SWORDS_DANCE
+	dbw 38, CRUNCH
+	dbw 41, X_SCISSOR
+	dbw 46, HARDEN
+	db 0 ; no more level-up moves
+
+BisharpEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, LEER
+	dbw 6, FURY_CUTTER
+	dbw 9, METAL_CLAW
+	dbw 14, SCARY_FACE
+	dbw 17, FAINT_ATTACK
+	dbw 22, SLASH
+	dbw 25, PURSUIT
+	dbw 30, IRON_HEAD
+	dbw 33, SWORDS_DANCE
+	dbw 38, CRUNCH
+	dbw 41, X_SCISSOR
+	dbw 46, HARDEN
+	dbw 57, IRON_TAIL
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: LARVESTA, VOLCARONA

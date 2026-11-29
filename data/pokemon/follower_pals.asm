@@ -323,6 +323,8 @@ FollowerPals:
 	follower_pals BLUE,         PINK          ; JELLICENT
 	follower_pals RED,          BLUE          ; JOLTIK
 	follower_pals RED,          BLUE          ; GALVANTULA
+	follower_pals RED,          GRAY          ; PAWNIARD
+	follower_pals RED,          GRAY          ; BISHARP
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

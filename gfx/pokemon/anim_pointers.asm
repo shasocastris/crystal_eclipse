@@ -303,6 +303,8 @@ AnimationPointers:
 	dw JellicentAnimation
 	dw JoltikAnimation
 	dw GalvantulaAnimation
+	dw PawniardAnimation
+	dw BisharpAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

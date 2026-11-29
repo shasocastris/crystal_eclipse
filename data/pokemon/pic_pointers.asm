@@ -622,6 +622,10 @@ PokemonPicPointers::
 	dba JoltikBackpic
 	dba GalvantulaFrontpic
 	dba GalvantulaBackpic
+	dba PawniardFrontpic
+	dba PawniardBackpic
+	dba BisharpFrontpic
+	dba BisharpBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

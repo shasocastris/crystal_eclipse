@@ -911,6 +911,12 @@ JoltikFollowerGFX:: INCBIN "gfx/following/joltik.2bpp"
 SECTION "Follower galvantula", ROMX
 GalvantulaFollowerGFX:: INCBIN "gfx/following/galvantula.2bpp"
 
+SECTION "Follower pawniard", ROMX
+PawniardFollowerGFX:: INCBIN "gfx/following/pawniard.2bpp"
+
+SECTION "Follower bisharp", ROMX
+BisharpFollowerGFX:: INCBIN "gfx/following/bisharp.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

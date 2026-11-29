@@ -284,6 +284,8 @@ SteelTypeSpecies:
 	dw ARON
 	dw LAIRON
 	dw AGGRON
+	dw PAWNIARD
+	dw BISHARP
 	dw -1
 
 FireTypeSpecies:
@@ -494,6 +496,8 @@ DarkTypeSpecies:
 	dw SANDILE
 	dw KROKOROK
 	dw KROOKODILE
+	dw PAWNIARD
+	dw BISHARP
 	dw -1
 
 FairyTypeSpecies:
