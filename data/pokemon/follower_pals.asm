@@ -316,6 +316,9 @@ FollowerPals:
 	follower_pals BLUE,         RED           ; GARCHOMP
 	follower_pals BLUE,         PURPLE        ; CROAGUNK
 	follower_pals BLUE,         PURPLE        ; TOXICROAK
+	follower_pals BROWN,        GRAY          ; SANDILE
+	follower_pals BROWN,        GRAY          ; KROKOROK
+	follower_pals RED,          RED           ; KROOKODILE
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

@@ -296,6 +296,9 @@ FramesPointers:
 	dba GarchompFrames
 	dba CroagunkFrames
 	dba ToxicroakFrames
+	dba SandileFrames
+	dba KrokorokFrames
+	dba KrookodileFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

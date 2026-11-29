@@ -301,6 +301,9 @@ IconPointers:
 	dw GarchompIcon
 	dw CroagunkIcon
 	dw ToxicroakIcon
+	dw SandileIcon
+	dw KrokorokIcon
+	dw KrookodileIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

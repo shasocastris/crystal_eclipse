@@ -183,6 +183,9 @@ NewPokedexOrder:
 	dw SIRFETCH_D
 	dw NATU
 	dw XATU
+	dw SANDILE
+	dw KROKOROK
+	dw KROOKODILE
 	dw QWILFISH
 	dw TENTACOOL
 	dw TENTACRUEL

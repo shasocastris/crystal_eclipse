@@ -197,6 +197,9 @@ GroundTypeSpecies:
 	dw GIBLE
 	dw GABITE
 	dw GARCHOMP
+	dw SANDILE
+	dw KROKOROK
+	dw KROOKODILE
 	dw -1
 
 RockTypeSpecies:
@@ -480,6 +483,9 @@ DarkTypeSpecies:
 	dw WEAVILE
 	dw FARIGIRAF
 	dw CRAWDAUNT
+	dw SANDILE
+	dw KROKOROK
+	dw KROOKODILE
 	dw -1
 
 FairyTypeSpecies:

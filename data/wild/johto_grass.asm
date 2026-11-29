@@ -371,7 +371,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 20, NATU
 	dbw 22, NATU
-	dbw 18, NATU
+	dbw 18, SANDILE
 	dbw 24, XATU
 	dbw 20, SMEARGLE
 	dbw 22, SMEARGLE
@@ -379,7 +379,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 20, NATU
 	dbw 22, NATU
-	dbw 18, NATU
+	dbw 18, SANDILE
 	dbw 24, XATU
 	dbw 20, SMEARGLE
 	dbw 22, SMEARGLE
@@ -387,7 +387,7 @@ JohtoGrassWildMons:
 	; nite
 	dbw 20, NATU
 	dbw 22, NATU
-	dbw 18, NATU
+	dbw 18, SANDILE
 	dbw 24, XATU
 	dbw 22, WOOPER
 	dbw 22, QUAGSIRE
