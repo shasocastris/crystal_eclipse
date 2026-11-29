@@ -311,6 +311,8 @@ MonMenuIconPals:
 	icon_pals RED,    RED    ; KROOKODILE
 	icon_pals BLUE,   PINK   ; FRILLISH
 	icon_pals BLUE,   PINK   ; JELLICENT
+	icon_pals RED,    BLUE   ; JOLTIK
+	icon_pals RED,    BLUE   ; GALVANTULA
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

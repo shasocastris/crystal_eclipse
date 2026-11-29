@@ -313,6 +313,8 @@ KrokorokPokedexEntry::   INCLUDE "data/pokemon/dex_entries/krokorok.asm"
 KrookodilePokedexEntry:: INCLUDE "data/pokemon/dex_entries/krookodile.asm"
 FrillishPokedexEntry::   INCLUDE "data/pokemon/dex_entries/frillish.asm"
 JellicentPokedexEntry::  INCLUDE "data/pokemon/dex_entries/jellicent.asm"
+JoltikPokedexEntry::     INCLUDE "data/pokemon/dex_entries/joltik.asm"
+GalvantulaPokedexEntry:: INCLUDE "data/pokemon/dex_entries/galvantula.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

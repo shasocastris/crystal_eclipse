@@ -35,6 +35,8 @@ NewPokedexOrder:
 	dw LEDIAN
 	dw SPINARAK
 	dw ARIADOS
+	dw JOLTIK
+	dw GALVANTULA
 	dw GEODUDE
 	dw GRAVELER
 	dw GOLEM

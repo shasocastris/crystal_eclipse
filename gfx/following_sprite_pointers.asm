@@ -302,6 +302,8 @@ FollowingSpritePointers:
 	dba KrookodileFollowerGFX    ; KROOKODILE
 	dba FrillishFollowerGFX      ; FRILLISH
 	dba JellicentFollowerGFX     ; JELLICENT
+	dba JoltikFollowerGFX        ; JOLTIK
+	dba GalvantulaFollowerGFX    ; GALVANTULA
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

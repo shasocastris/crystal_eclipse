@@ -305,6 +305,8 @@ PokemonNames::
 	dname "KROOKODILE"
 	dname "FRILLISH"
 	dname "JELLICENT"
+	dname "JOLTIK"
+	dname "GALVANTULA"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"
