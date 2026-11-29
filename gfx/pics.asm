@@ -31,7 +31,6 @@ TaurosFrontpic:      INCBIN "gfx/pokemon/tauros/front.animated.2bpp.lz"
 VenusaurFrontpic:    INCBIN "gfx/pokemon/venusaur/front.animated.2bpp.lz"
 EnteiFrontpic:       INCBIN "gfx/pokemon/entei/front.animated.2bpp.lz"
 SuicuneFrontpic:     INCBIN "gfx/pokemon/suicune/front.animated.2bpp.lz"
-TyphlosionFrontpic:  INCBIN "gfx/pokemon/typhlosion/front.animated.2bpp.lz"
 
 
 SECTION "Pics 2", ROMX
@@ -772,3 +771,9 @@ RaichuOrangeFrontpic:    INCBIN "gfx/pokemon/raichu_orange/front.animated.2bpp.l
 RaichuOrangeBackpic:     INCBIN "gfx/pokemon/raichu_orange/back.2bpp.lz"
 
 KrisTrainerPic: INCBIN "gfx/trainers/kris.2bpp.lz"
+
+
+; Bank $78. Typhlosion moved here to leave room for the pic pointers in $48.
+SECTION "Pics 22", ROMX
+
+TyphlosionFrontpic:  INCBIN "gfx/pokemon/typhlosion/front.animated.2bpp.lz"
