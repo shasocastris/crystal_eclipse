@@ -300,4 +300,6 @@ PokedexDataPointerTable:
 	dba SandilePokedexEntry
 	dba KrokorokPokedexEntry
 	dba KrookodilePokedexEntry
+	dba FrillishPokedexEntry
+	dba JellicentPokedexEntry
 	assert_table_length NUM_POKEMON

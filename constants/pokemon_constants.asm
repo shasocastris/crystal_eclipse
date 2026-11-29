@@ -331,6 +331,8 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const SANDILE     ; 129
 	const KROKOROK    ; 12a
 	const KROOKODILE  ; 12b
+	const FRILLISH    ; 12c
+	const JELLICENT   ; 12d
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

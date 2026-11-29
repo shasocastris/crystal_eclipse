@@ -631,6 +631,10 @@ INCLUDE "gfx/pokemon/krokorok/normal.pal"
 INCLUDE "gfx/pokemon/krokorok/shiny.pal"
 INCLUDE "gfx/pokemon/krookodile/normal.pal"
 INCLUDE "gfx/pokemon/krookodile/shiny.pal"
+INCLUDE "gfx/pokemon/frillish/normal.pal"
+INCLUDE "gfx/pokemon/frillish/shiny.pal"
+INCLUDE "gfx/pokemon/jellicent/normal.pal"
+INCLUDE "gfx/pokemon/jellicent/shiny.pal"
 
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "gfx/pokemon/corsola_kanto/normal.pal"

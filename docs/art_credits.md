@@ -98,3 +98,11 @@ source credits its artists as a group, not per sprite.
 | Krookodile | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Krookodile | icon | pokecrystal16 | Not credited by source |
 | Krookodile | footprint | Chatty Crystal | Not credited by source |
+| Frillish | front, back, anims, palettes | DanielOlivaw pokecrystal16 | Not credited by source |
+| Frillish | follower | PLACEHOLDER (copy of tentacool) | |
+| Frillish | icon | PLACEHOLDER (copy of tentacool) | |
+| Frillish | footprint | PLACEHOLDER (copy of tentacool) | |
+| Jellicent | front, back, anims, palettes | DanielOlivaw pokecrystal16 | Not credited by source |
+| Jellicent | follower | PLACEHOLDER (copy of tentacruel) | |
+| Jellicent | icon | PLACEHOLDER (copy of tentacruel) | |
+| Jellicent | footprint | PLACEHOLDER (copy of tentacruel) | |

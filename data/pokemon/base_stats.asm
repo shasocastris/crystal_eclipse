@@ -334,6 +334,8 @@ INCLUDE "data/pokemon/base_stats/toxicroak.asm"
 INCLUDE "data/pokemon/base_stats/sandile.asm"
 INCLUDE "data/pokemon/base_stats/krokorok.asm"
 INCLUDE "data/pokemon/base_stats/krookodile.asm"
+INCLUDE "data/pokemon/base_stats/frillish.asm"
+INCLUDE "data/pokemon/base_stats/jellicent.asm"
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "data/pokemon/base_stats/corsola_kanto.asm"
 INCLUDE "data/pokemon/base_stats/raichu_orange.asm"

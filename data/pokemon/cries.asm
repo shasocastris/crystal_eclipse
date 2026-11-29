@@ -305,6 +305,8 @@ PokemonCries::
 	mon_cry CRY_PIDGEOTTO,  -153,  243 ; SANDILE
 	mon_cry CRY_LAPRAS,     -472,  349 ; KROKOROK
 	mon_cry CRY_LAPRAS,     -521,  458 ; KROOKODILE
+	mon_cry CRY_VENONAT,       0,  256 ; FRILLISH
+	mon_cry CRY_VENONAT,     238,  383 ; JELLICENT
 	mon_cry CRY_MAGCARGO,     96,  320 ; CORSOLA_KANTO
 	mon_cry CRY_RAICHU,      160,  160 ; RAICHU_ORANGE
 	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_KANTO
