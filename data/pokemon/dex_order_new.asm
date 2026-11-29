@@ -61,6 +61,8 @@ NewPokedexOrder:
 	dw AMPHAROS
 	dw WOOPER
 	dw QUAGSIRE
+	dw CROAGUNK
+	dw TOXICROAK
 	dw GASTLY
 	dw HAUNTER
 	dw GENGAR

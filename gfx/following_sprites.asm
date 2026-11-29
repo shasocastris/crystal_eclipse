@@ -884,6 +884,12 @@ GabiteFollowerGFX:: INCBIN "gfx/following/gabite.2bpp"
 SECTION "Follower garchomp", ROMX
 GarchompFollowerGFX:: INCBIN "gfx/following/garchomp.2bpp"
 
+SECTION "Follower croagunk", ROMX
+CroagunkFollowerGFX:: INCBIN "gfx/following/croagunk.2bpp"
+
+SECTION "Follower toxicroak", ROMX
+ToxicroakFollowerGFX:: INCBIN "gfx/following/toxicroak.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

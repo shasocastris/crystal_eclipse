@@ -604,6 +604,10 @@ PokemonPicPointers::
 	dba GabiteBackpic
 	dba GarchompFrontpic
 	dba GarchompBackpic
+	dba CroagunkFrontpic
+	dba CroagunkBackpic
+	dba ToxicroakFrontpic
+	dba ToxicroakBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic
