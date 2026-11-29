@@ -311,6 +311,7 @@ AnimationIdlePointers:
 	dw PangoroAnimationIdle
 	dw SkrelpAnimationIdle
 	dw DragalgeAnimationIdle
+	dw TurtonatorAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

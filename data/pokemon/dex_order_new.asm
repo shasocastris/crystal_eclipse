@@ -268,6 +268,7 @@ NewPokedexOrder:
 	dw HOUNDOOM
 	dw SLUGMA
 	dw MAGCARGO
+	dw TURTONATOR
 	dw SNEASEL
 	dw WEAVILE
 	dw MISDREAVUS

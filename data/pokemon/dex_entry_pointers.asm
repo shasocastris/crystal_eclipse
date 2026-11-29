@@ -312,4 +312,5 @@ PokedexDataPointerTable:
 	dba PangoroPokedexEntry
 	dba SkrelpPokedexEntry
 	dba DragalgePokedexEntry
+	dba TurtonatorPokedexEntry
 	assert_table_length NUM_POKEMON

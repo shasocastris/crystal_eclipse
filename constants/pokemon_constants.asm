@@ -343,6 +343,7 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const PANGORO     ; 135
 	const SKRELP      ; 136
 	const DRAGALGE    ; 137
+	const TURTONATOR  ; 138
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

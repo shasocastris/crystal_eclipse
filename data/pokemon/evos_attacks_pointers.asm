@@ -316,6 +316,7 @@ EvosAttacksPointers3::
 	dw PangoroEvosAttacks
 	dw SkrelpEvosAttacks
 	dw DragalgeEvosAttacks
+	dw TurtonatorEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

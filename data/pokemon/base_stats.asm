@@ -346,6 +346,7 @@ INCLUDE "data/pokemon/base_stats/pancham.asm"
 INCLUDE "data/pokemon/base_stats/pangoro.asm"
 INCLUDE "data/pokemon/base_stats/skrelp.asm"
 INCLUDE "data/pokemon/base_stats/dragalge.asm"
+INCLUDE "data/pokemon/base_stats/turtonator.asm"
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "data/pokemon/base_stats/corsola_kanto.asm"
 INCLUDE "data/pokemon/base_stats/raichu_orange.asm"

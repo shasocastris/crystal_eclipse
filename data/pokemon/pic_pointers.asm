@@ -638,6 +638,8 @@ PokemonPicPointers::
 	dba SkrelpBackpic
 	dba DragalgeFrontpic
 	dba DragalgeBackpic
+	dba TurtonatorFrontpic
+	dba TurtonatorBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic
