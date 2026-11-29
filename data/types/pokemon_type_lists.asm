@@ -264,6 +264,8 @@ GhostTypeSpecies:
 	dw DUSCLOPS
 	dw DUSKNOIR
 	dw FROSLASS
+	dw FRILLISH
+	dw JELLICENT
 	dw CORSOLA_KANTO
 	dw CURSOLA
 	dw -1
@@ -359,6 +361,8 @@ WaterTypeSpecies:
 	dw PELIPPER
 	dw CORPHISH
 	dw CRAWDAUNT
+	dw FRILLISH
+	dw JELLICENT
 	dw -1
 
 GrassTypeSpecies:

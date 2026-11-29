@@ -899,6 +899,12 @@ KrokorokFollowerGFX:: INCBIN "gfx/following/krokorok.2bpp"
 SECTION "Follower krookodile", ROMX
 KrookodileFollowerGFX:: INCBIN "gfx/following/krookodile.2bpp"
 
+SECTION "Follower frillish", ROMX
+FrillishFollowerGFX:: INCBIN "gfx/following/frillish.2bpp" ; PLACEHOLDER: copy of tentacool.png
+
+SECTION "Follower jellicent", ROMX
+JellicentFollowerGFX:: INCBIN "gfx/following/jellicent.2bpp" ; PLACEHOLDER: copy of tentacruel.png
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

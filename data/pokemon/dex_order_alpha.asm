@@ -80,6 +80,7 @@ AlphabeticalPokedexOrder:
 	dw FLAAFFY
 	dw FLAREON
 	dw FORRETRESS
+	dw FRILLISH
 	dw FROSLASS
 	dw FURRET
 	dw GABITE
@@ -118,6 +119,7 @@ AlphabeticalPokedexOrder:
 	dw HYPNO
 	dw IGGLYBUFF
 	dw IVYSAUR
+	dw JELLICENT
 	dw JIGGLYPUFF
 	dw JOLTEON
 	dw JUMPLUFF

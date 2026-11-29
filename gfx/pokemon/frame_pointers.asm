@@ -299,6 +299,8 @@ FramesPointers:
 	dba SandileFrames
 	dba KrokorokFrames
 	dba KrookodileFrames
+	dba FrillishFrames
+	dba JellicentFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

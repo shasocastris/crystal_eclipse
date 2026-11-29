@@ -319,6 +319,8 @@ FollowerPals:
 	follower_pals BROWN,        GRAY          ; SANDILE
 	follower_pals BROWN,        GRAY          ; KROKOROK
 	follower_pals RED,          RED           ; KROOKODILE
+	follower_pals BLUE,         PINK          ; FRILLISH
+	follower_pals BLUE,         PINK          ; JELLICENT
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

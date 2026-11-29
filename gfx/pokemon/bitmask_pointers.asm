@@ -299,6 +299,8 @@ BitmasksPointers:
 	dw SandileBitmasks
 	dw KrokorokBitmasks
 	dw KrookodileBitmasks
+	dw FrillishBitmasks
+	dw JellicentBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks
