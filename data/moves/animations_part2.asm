@@ -110,7 +110,7 @@ BattleAnimationsPart2::
 	; FAIRY
 	anim_ptr BattleAnim_MegaPunch
 	anim_ptr BattleAnim_CometPunch
-	anim_ptr BattleAnim_Swift            ; MOONBLAST
+	anim_ptr BattleAnim_Moonblast        ; MOONBLAST
 	anim_ptr BattleAnim_Supersonic       ; DISARM_VOICE
 	anim_ptr BattleAnim_SweetKiss
 	anim_ptr BattleAnim_Charm

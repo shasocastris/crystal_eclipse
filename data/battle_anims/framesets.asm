@@ -199,6 +199,8 @@ BattleAnimFrameData:
 	dw .Frameset_WaterBall               ; BATTLE_ANIM_FRAMESET_WATER_BALL
 	dw .Frameset_GrowingBubble           ; BATTLE_ANIM_FRAMESET_GROWING_BUBBLE
 	dw .Frameset_Hail                    ; BATTLE_ANIM_FRAMESET_HAIL
+	dw .Frameset_SparkleLong             ; BATTLE_ANIM_FRAMESET_SPARKLE_LONG
+	dw .Frameset_PulsingSparkle          ; BATTLE_ANIM_FRAMESET_PULSING_SPARKLE
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1322,3 +1324,16 @@ BattleAnimFrameData:
 .Frameset_Hail:
 	battleoamframe BATTLE_ANIM_OAMSET_HAIL, 32
 	battleoamend
+
+.Frameset_SparkleLong:
+	battleoamframe BATTLE_ANIM_OAMSET_14,  3
+	battleoamframe BATTLE_ANIM_OAMSET_15,  3
+	battleoamrestart
+
+.Frameset_PulsingSparkle:
+	battleoamframe BATTLE_ANIM_OAMSET_14,  1
+	battleoamframe BATTLE_ANIM_OAMSET_15,  1
+	battleoamframe BATTLE_ANIM_OAMSET_74,  1
+	battleoamframe BATTLE_ANIM_OAMSET_15,  1
+	battleoamframe BATTLE_ANIM_OAMSET_14,  1
+	battleoamdelete

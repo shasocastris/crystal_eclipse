@@ -100,6 +100,7 @@ DoBattleAnimFrame:
 	dba BattleAnimFunc_RadialMoveOut
 	dba BattleAnimFunc_RadialMoveOutSlow
 	dba BattleAnimFunc_FallAndStop
+	dba BattleAnimFunc_RadialMoveOutVerySlow
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 PUSHS ; push the current section onto the stack.
@@ -4125,6 +4126,18 @@ BattleAnimFunc_RadialMoveOut:
 .step_short
 	ld hl, $0600 ; 6.0 px/frame
 	ld a, 60
+	jr RadialMoveOut_Advance
+
+BattleAnimFunc_RadialMoveOutVerySlow:
+; Moonblast's rising moon
+	call BattleAnim_AnonJumptable
+	dw BattleAnimFunc_RadialMoveOut.init
+	dw .step
+	dw DoNothing
+
+.step
+	ld hl, $0080 ; 0.5 px/frame
+	ld a, 120
 	jr RadialMoveOut_Advance
 
 BattleAnimFunc_RadialMoveOutSlow:

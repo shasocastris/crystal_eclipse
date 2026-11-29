@@ -243,6 +243,11 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_KARATE_CHOP         ; d0
 	const BATTLE_ANIM_OBJ_WHIRLPOOL           ; d1
 	const BATTLE_ANIM_OBJ_HAIL                ; d2
+	const BATTLE_ANIM_OBJ_RISING_MOON         ; d3
+	const BATTLE_ANIM_OBJ_RISING_SPARKLE      ; d4
+	const BATTLE_ANIM_OBJ_MOONBLAST_ORB       ; d5
+	const BATTLE_ANIM_OBJ_GLIMMER_YFIX        ; d6
+	const BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX ; d7
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -329,6 +334,7 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT           ; 4f
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_SLOW      ; 50
 	const BATTLE_ANIM_FUNC_FALL_AND_STOP             ; 51
+	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_VERY_SLOW ; 52
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -531,6 +537,8 @@ DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 	const BATTLE_ANIM_FRAMESET_WATER_BALL                 ; c3
 	const BATTLE_ANIM_FRAMESET_GROWING_BUBBLE             ; c4
 	const BATTLE_ANIM_FRAMESET_HAIL                       ; c5
+	const BATTLE_ANIM_FRAMESET_SPARKLE_LONG               ; c6
+	const BATTLE_ANIM_FRAMESET_PULSING_SPARKLE            ; c7
 DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -882,8 +890,9 @@ DEF NUM_BATTLE_BG_EFFECTS EQU const_value
 	const BATTLE_ANIM_GFX_GLOW           ; 30
 	const BATTLE_ANIM_GFX_WATER_BALL     ; 31
 	const BATTLE_ANIM_GFX_CHOP           ; 32
-	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 33
-	const BATTLE_ANIM_GFX_ENEMYFEET      ; 34
+	const BATTLE_ANIM_GFX_MOON           ; 33
+	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 34
+	const BATTLE_ANIM_GFX_ENEMYFEET      ; 35
 DEF NUM_BATTLE_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -966,6 +975,8 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_ZAP_CANNON      ; 22
 	const PAL_BTLCUSTOM_SNOW            ; 23
 	const PAL_BTLCUSTOM_METALLIC        ; 24
+	const PAL_BTLCUSTOM_MOON            ; 25
+	const PAL_BTLCUSTOM_MOONBLAST       ; 26
 
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 
