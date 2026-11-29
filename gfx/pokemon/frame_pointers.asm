@@ -311,6 +311,7 @@ FramesPointers:
 	dba PangoroFrames
 	dba SkrelpFrames
 	dba DragalgeFrames
+	dba TurtonatorFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

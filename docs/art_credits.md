@@ -146,3 +146,7 @@ source credits its artists as a group, not per sprite.
 | Dragalge | follower | PLACEHOLDER (copy of seadra) | |
 | Dragalge | icon | Pokémon Orange | Not credited by source |
 | Dragalge | footprint | PLACEHOLDER (copy of seadra) | |
+| Turtonator | front, back, anims, palettes | pokecrystal16 | Not credited by source |
+| Turtonator | follower | PLACEHOLDER (copy of blastoise) | |
+| Turtonator | icon | Pokémon Orange | Not credited by source |
+| Turtonator | footprint | PLACEHOLDER (copy of blastoise) | |

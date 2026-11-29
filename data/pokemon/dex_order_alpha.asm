@@ -282,6 +282,7 @@ AlphabeticalPokedexOrder:
 	dw TOGETIC
 	dw TOTODILE
 	dw TOXICROAK
+	dw TURTONATOR
 	dw TYPHLOSION
 	dw TYRANITAR
 	dw TYROGUE

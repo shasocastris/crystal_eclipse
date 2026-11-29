@@ -17,7 +17,7 @@ OrangeGrassWildMons:
 	dbw 24, PIKACHU
 	dbw 24, EXEGGCUTE
 	dbw 26, TANGELA
-	dbw 26, PIKACHU
+	dbw 28, TURTONATOR
 	dbw 28, EXEGGCUTE
 	; day
 	dbw 22, PIDGEY
@@ -25,7 +25,7 @@ OrangeGrassWildMons:
 	dbw 24, PIKACHU
 	dbw 24, EXEGGCUTE
 	dbw 26, TANGELA
-	dbw 26, PIKACHU
+	dbw 28, TURTONATOR
 	dbw 28, EXEGGCUTE
 	; nite
 	dbw 22, SPEAROW
@@ -33,7 +33,7 @@ OrangeGrassWildMons:
 	dbw 24, PIKACHU
 	dbw 24, ZUBAT
 	dbw 26, TANGELA
-	dbw 26, PIKACHU
+	dbw 28, TURTONATOR
 	dbw 28, ODDISH
 	end_grass_wildmons
 
