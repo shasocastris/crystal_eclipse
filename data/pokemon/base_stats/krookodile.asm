@@ -6,7 +6,7 @@
 
 	db GROUND, DARK ; type
 	db 45 ; catch rate
-	db 255 ; base exp
+	db 189 ; base exp
 	dw NO_ITEM, NO_ITEM ; items
 	db GENDER_F50 ; gender ratio
 	INCBIN "gfx/pokemon/krookodile/front.dimensions"

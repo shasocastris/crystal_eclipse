@@ -6,7 +6,7 @@
 
 	db DRAGON, GROUND ; type
 	db 45 ; catch rate
-	db 255 ; base exp
+	db 218 ; base exp
 	dw NO_ITEM, NO_ITEM ; items
 	db GENDER_F50 ; gender ratio
 	INCBIN "gfx/pokemon/garchomp/front.dimensions"
