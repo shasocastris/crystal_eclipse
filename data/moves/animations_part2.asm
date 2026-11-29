@@ -81,9 +81,9 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Amnesia
 	anim_ptr BattleAnim_Rest
 	; ICE
-	anim_ptr BattleAnim_IcyWind          ; ICICLE_CRASH
+	anim_ptr BattleAnim_IcicleCrash      ; ICICLE_CRASH
 	anim_ptr BattleAnim_IcePunch
-	anim_ptr BattleAnim_IcePunch         ; ICE_SHARD
+	anim_ptr BattleAnim_IceShard         ; ICE_SHARD
 	anim_ptr BattleAnim_Blizzard
 	anim_ptr BattleAnim_IceBeam
 	anim_ptr BattleAnim_AuroraBeam
@@ -96,7 +96,7 @@ BattleAnimationsPart2::
 	; DRAGON
 	anim_ptr BattleAnim_Outrage
 	anim_ptr BattleAnim_DragonClaw       ; DRAGON_CLAW
-	anim_ptr BattleAnim_Dragonbreath     ; DRAGON_PULSE
+	anim_ptr BattleAnim_DragonPulse      ; DRAGON_PULSE
 	anim_ptr BattleAnim_Dragonbreath
 	anim_ptr BattleAnim_DragonRage
 	anim_ptr BattleAnim_Twister
@@ -106,7 +106,7 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_FaintAttack
 	anim_ptr BattleAnim_Thief
 	anim_ptr BattleAnim_Pursuit
-	anim_ptr BattleAnim_ShadowBall       ; DARK_PULSE
+	anim_ptr BattleAnim_DarkPulse        ; DARK_PULSE
 	; FAIRY
 	anim_ptr BattleAnim_MegaPunch
 	anim_ptr BattleAnim_CometPunch

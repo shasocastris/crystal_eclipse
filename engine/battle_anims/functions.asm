@@ -101,6 +101,11 @@ DoBattleAnimFrame:
 	dba BattleAnimFunc_RadialMoveOutSlow
 	dba BattleAnimFunc_FallAndStop
 	dba BattleAnimFunc_RadialMoveOutVerySlow
+	dba BattleAnimFunc_MoveFromUserPastTarget
+	dba BattleAnimFunc_SpiralDescentFast
+	dba BattleAnimFunc_PowerGem
+	dba BattleAnimFunc_HiddenPowerFast
+	dba BattleAnimFunc_DarkPulse
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 PUSHS ; push the current section onto the stack.
@@ -368,7 +373,46 @@ BattleAnimFunc_RazorWind:
 
 SECTION "BattleAnimFunc_SpiralDescent", ROMX
 
+BattleAnimFunc_SpiralDescentFast:
+; Ice Shard's mist: three times the spin, five times the drop
+	call SpiralDescent_Place
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	add 3
+	ld [hl], a
+	and $7
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp $18
+	jr nc, BattleAnimFunc_SpiralDescent.delete
+	add 5
+	ld [hl], a
+	ret
+
 BattleAnimFunc_SpiralDescent:
+	call SpiralDescent_Place
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	and $7
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	cp $28
+	jr nc, .delete
+	inc [hl]
+	ret
+
+.delete
+	jmp DeinitBattleAnimation
+
+SpiralDescent_Place:
+; orbit on the angle in VAR1, VAR2 pixels below the start
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
@@ -391,22 +435,7 @@ BattleAnimFunc_SpiralDescent:
 	ld hl, BATTLEANIMSTRUCT_XOFFSET
 	add hl, bc
 	ld [hl], a
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	inc [hl]
-	ld a, [hl]
-	and $7
-	ret nz
-	ld hl, BATTLEANIMSTRUCT_VAR2
-	add hl, bc
-	ld a, [hl]
-	cp $28
-	jr nc, .delete
-	inc [hl]
 	ret
-
-.delete
-	jmp DeinitBattleAnimation
 
 BattleAnimFunc_PoisonGas:
 	call BattleAnim_AnonJumptable
@@ -530,6 +559,7 @@ BattleAnimFunc_MoveFromUserToTargetAndDisappear:
 	ld a, [hl]
 	cp $84
 	jr nc, .done
+.step
 	ld hl, BATTLEANIMSTRUCT_PARAM
 	add hl, bc
 	ld a, [hl]
@@ -537,6 +567,15 @@ BattleAnimFunc_MoveFromUserToTargetAndDisappear:
 
 .done
 	jmp DeinitBattleAnimation
+
+BattleAnimFunc_MoveFromUserPastTarget:
+; Ice Shard: flies on past the target until x coord $e4
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp $e4
+	jr nc, BattleAnimFunc_MoveFromUserToTargetAndDisappear.done
+	jr BattleAnimFunc_MoveFromUserToTargetAndDisappear.step
 
 SECTION "BattleAnimFunc_Ember", ROMX
 
@@ -3352,10 +3391,13 @@ BattleAnimFunc_StrengthSeismicToss:
 	dw .two
 
 .zero
+	ld e, $e0
+.rise
+; rise to y offset e, then hover
 	ld hl, BATTLEANIMSTRUCT_YOFFSET
 	add hl, bc
 	ld a, [hl]
-	cp $e0
+	cp e
 	jr nz, .move_up
 	call BattleAnim_IncAnonJumptableIndex
 	ld hl, BATTLEANIMSTRUCT_VAR1
@@ -3414,6 +3456,27 @@ BattleAnimFunc_StrengthSeismicToss:
 
 .done
 	jmp DeinitBattleAnimation
+
+BattleAnimFunc_PowerGem:
+; Strength's hover a pixel up, then a faster throw on past the target
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw BattleAnimFunc_StrengthSeismicToss.one
+	dw .two
+
+.zero
+	ld e, $ff
+	jr BattleAnimFunc_StrengthSeismicToss.rise
+
+.two
+	ld hl, BATTLEANIMSTRUCT_XCOORD
+	add hl, bc
+	ld a, [hl]
+	cp $c0
+	jr nc, BattleAnimFunc_StrengthSeismicToss.done
+	ld a, $8
+	jmp BattleAnim_StepToTarget
 
 SECTION "BattleAnimFunc_SpeedLine", ROMX
 
@@ -3812,6 +3875,28 @@ BattleAnimFunc_SwaggerMorningSun:
 	ret
 
 SECTION "BattleAnimFunc_HiddenPower", ROMX
+
+BattleAnimFunc_DarkPulse:
+; Ring that grows 2 px a frame from the start, gone at radius $80
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	cp $80
+	jr nc, BattleAnimFunc_HiddenPower.done
+	ld d, a
+	add 2
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	jr BattleAnimFunc_HiddenPower.step_circle
+
+BattleAnimFunc_HiddenPowerFast:
+; Hurricane: Hidden Power's ring at twice the spin
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	inc [hl]
+	; fallthrough
 
 BattleAnimFunc_HiddenPower:
 ; Moves object in a ring around position. Uses anim_incobj to move to second phase, where it expands the radius 8 pixels at a time for 13 frames and then disappears

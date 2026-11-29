@@ -237,6 +237,8 @@ BattleAnimOAMData:
 	battleanimoam $18, 16, .OAMData_e0 ; BATTLE_ANIM_OAMSET_E3
 	battleanimoam $12,  8, .OAMData_48 ; BATTLE_ANIM_OAMSET_E4
 	battleanimoam $00, 13, .OAMData_Hail ; BATTLE_ANIM_OAMSET_HAIL
+	battleanimoam $00,  6, .OAMData_IcicleCrash ; BATTLE_ANIM_OAMSET_ICICLE_CRASH
+	battleanimoam $00, 18, .OAMData_Hurricane ; BATTLE_ANIM_OAMSET_HURRICANE
 	assert_table_length NUM_BATTLE_ANIM_OAMSETS
 
 .OAMData_11:
@@ -1149,3 +1151,31 @@ BattleAnimOAMData:
 	dbsprite   6,  -2, 4, 0, $04, $0
 	dbsprite   8,  -4, 4, 0, $04, $0
 	dbsprite  10,  -2, 4, 0, $04, $0
+
+.OAMData_IcicleCrash:
+	dbsprite  -1,  -1, 0, 0, $00, $0
+	dbsprite   0,  -1, 0, 0, $01, $0
+	dbsprite  -1,   0, 0, 0, $02, $0
+	dbsprite   0,   0, 0, 0, $03, $0
+	dbsprite  -1,   1, 0, 0, $04, $0
+	dbsprite   0,   1, 0, 0, $05, $0
+
+.OAMData_Hurricane:
+	dbsprite  -2,  -4, 4, 0, $00, $0
+	dbsprite  -1,  -4, 4, 0, $01, $0
+	dbsprite   0,  -4, 4, 0, $02, $0
+	dbsprite  -2,  -3, 4, 0, $03, $0
+	dbsprite  -1,  -3, 4, 0, $04, $0
+	dbsprite   0,  -3, 4, 0, $05, $0
+	dbsprite  -2,  -2, 4, 0, $06, $0
+	dbsprite  -1,  -2, 4, 0, $07, $0
+	dbsprite   0,  -2, 4, 0, $08, $0
+	dbsprite  -2,  -1, 4, 0, $09, $0
+	dbsprite  -1,  -1, 4, 0, $0a, $0
+	dbsprite   0,  -1, 4, 0, $0b, $0
+	dbsprite  -2,   0, 4, 0, $0c, $0
+	dbsprite  -1,   0, 4, 0, $0d, $0
+	dbsprite   0,   0, 4, 0, $0e, $0
+	dbsprite  -2,   1, 4, 0, $0f, $0
+	dbsprite  -1,   1, 4, 0, $10, $0
+	dbsprite   0,   1, 4, 0, $11, $0
