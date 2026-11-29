@@ -749,6 +749,8 @@ DratiniEvosAttacks:
 	db 0 ; no more level-up moves
 
 DragonairEvosAttacks:
+;	PLANNED: db EVOLVE_REGION, ORANGE_REGION
+;	PLANNED: dbbw EVOLVE_LEVEL, 55, DRAGONITE_ORANGE
 	db   EVOLVE_REGION, KANTO_REGION
 	dbbw EVOLVE_LEVEL, 55, DRAGONITE_KANTO
 	dbbw EVOLVE_LEVEL, 55, DRAGONITE ; ungated fallback: every other region
@@ -811,6 +813,11 @@ DragoniteKantoEvosAttacks:
 	dbw 61, OUTRAGE
 	dbw 75, HYPER_BEAM
 	db 0 ; no more level-up moves
+
+; PLANNED: DRAGONITE_ORANGE
+;DragoniteOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 ChikoritaEvosAttacks:
@@ -2435,3 +2442,199 @@ TyranitarEvosAttacks:
 	dbw 61, EARTHQUAKE
 	dbw 75, HYPER_BEAM
 	db 0 ; no more level-up moves
+
+
+; PLANNED: WINGULL, PELIPPER
+;WingullEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, PELIPPER
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;PelipperEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: SHROOMISH, BRELOOM
+;ShroomishEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, BRELOOM
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;BreloomEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: ARON, LAIRON, AGGRON
+;AronEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, LAIRON
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;LaironEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, AGGRON
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;AggronEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: CORPHISH, CRAWDAUNT
+;CorphishEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, CRAWDAUNT
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;CrawdauntEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: DUSKULL, DUSCLOPS, DUSKNOIR
+;DuskullEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, DUSCLOPS
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;DusclopsEvosAttacks:
+;	dbbw EVOLVE_?, ?, DUSKNOIR
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;DusknoirEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: SNORUNT, GLALIE, FROSLASS
+;SnoruntEvosAttacks:
+;	dbbw EVOLVE_?, ?, FROSLASS
+;	dbbw EVOLVE_LEVEL, ?, GLALIE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GlalieEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;FroslassEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: GIBLE, GABITE, GARCHOMP
+;GibleEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, GABITE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GabiteEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, GARCHOMP
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GarchompEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: CROAGUNK, TOXICROAK
+;CroagunkEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, TOXICROAK
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;ToxicroakEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: SANDILE, KROKOROK, KROOKODILE
+;SandileEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, KROKOROK
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;KrokorokEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, KROOKODILE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;KrookodileEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: FRILLISH, JELLICENT
+;FrillishEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, JELLICENT
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;JellicentEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: JOLTIK, GALVANTULA
+;JoltikEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, GALVANTULA
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GalvantulaEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: PAWNIARD, BISHARP
+;PawniardEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, BISHARP
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;BisharpEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: LARVESTA, VOLCARONA
+;LarvestaEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, VOLCARONA
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;VolcaronaEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: PANCHAM, PANGORO
+;PanchamEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, PANGORO
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;PangoroEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: SKRELP, DRAGALGE
+;SkrelpEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, DRAGALGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;DragalgeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
+
+; PLANNED: TURTONATOR
+;TurtonatorEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves

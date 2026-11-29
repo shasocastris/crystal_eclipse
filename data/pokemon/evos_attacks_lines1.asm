@@ -570,6 +570,16 @@ SandslashEvosAttacks:
 	dbw 67, IRON_HEAD
 	db 0 ; no more level-up moves
 
+; PLANNED: SANDSHREW_ORANGE, SANDSLASH_ORANGE
+;SandshrewOrangeEvosAttacks:
+;	dbww EVOLVE_ITEM, ICE_STONE, SANDSLASH_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;SandslashOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 NidoranFEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, NIDORINA
@@ -757,6 +767,16 @@ NinetalesEvosAttacks:
 	dbw 43, FIRE_SPIN
 	dbw 53, FLAMETHROWER
 	db 0 ; no more level-up moves
+
+; PLANNED: VULPIX_ORANGE, NINETALES_ORANGE
+;VulpixOrangeEvosAttacks:
+;	dbww EVOLVE_ITEM, ?, NINETALES_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;NinetalesOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 IgglybuffEvosAttacks:
@@ -1229,6 +1249,16 @@ ArcanineEvosAttacks:
 	dbw 80, IRON_HEAD
 	db 0 ; no more level-up moves
 
+; PLANNED: GROWLITHE_ORANGE, ARCANINE_ORANGE
+;GrowlitheOrangeEvosAttacks:
+;	dbww EVOLVE_ITEM, ?, ARCANINE_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;ArcanineOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 PoliwagEvosAttacks:
 	dbbw EVOLVE_LEVEL, 25, POLIWHIRL
@@ -1536,6 +1566,21 @@ GolemEvosAttacks:
 	dbw 55, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
+; PLANNED: GEODUDE_ORANGE, GRAVELER_ORANGE, GOLEM_ORANGE
+;GeodudeOrangeEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, GRAVELER_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GravelerOrangeEvosAttacks:
+;	dbww EVOLVE_ITEM, ?, GOLEM_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;GolemOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 PonytaEvosAttacks:
 	dbbw EVOLVE_LEVEL, 40, RAPIDASH
@@ -1579,6 +1624,16 @@ RapidashEvosAttacks:
 	dbw 62, THRASH
 	dbw 68, FIRE_BLAST
 	db 0 ; no more level-up moves
+
+; PLANNED: PONYTA_KANTO, RAPIDASH_KANTO
+;PonytaKantoEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, RAPIDASH_KANTO
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;RapidashKantoEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 SlowpokeEvosAttacks:
@@ -1633,6 +1688,21 @@ SlowkingEvosAttacks:
 	dbw 53, AMNESIA
 	dbw 62, PSYCHIC_M
 	db 0 ; no more level-up moves
+
+; PLANNED: SLOWPOKE_KANTO, SLOWBRO_KANTO, SLOWKING_KANTO
+;SlowpokeKantoEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, SLOWBRO_KANTO
+;	dbww EVOLVE_ITEM, ?, SLOWKING_KANTO
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;SlowbroKantoEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;SlowkingKantoEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 MagnemiteEvosAttacks:
@@ -1850,6 +1920,16 @@ MukEvosAttacks:
 	dbw 58, CRUNCH
 	dbw 65, SLUDGE_BOMB
 	db 0 ; no more level-up moves
+
+; PLANNED: GRIMER_ORANGE, MUK_ORANGE
+;GrimerOrangeEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, MUK_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;MukOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 ShellderEvosAttacks:
@@ -2096,8 +2176,20 @@ ElectrodeEvosAttacks:
 	dbw 52, FLASH
 	db 0 ; no more level-up moves
 
+; PLANNED: VOLTORB_ORANGE, ELECTRODE_ORANGE
+;VoltorbOrangeEvosAttacks:
+;	dbbw EVOLVE_LEVEL, ?, ELECTRODE_ORANGE
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+;
+;ElectrodeOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 ExeggcuteEvosAttacks:
+;	PLANNED: db EVOLVE_REGION, ORANGE_REGION
+;	PLANNED: dbww EVOLVE_ITEM, LEAF_STONE, EXEGGUTOR_ORANGE
 	dbww EVOLVE_ITEM, LEAF_STONE, EXEGGUTOR
 	db 0 ; no more evolutions
 	dbw 1, ABSORB
@@ -2127,8 +2219,15 @@ ExeggutorEvosAttacks:
 	dbw 43, PSYBEAM
 	db 0 ; no more level-up moves
 
+; PLANNED: EXEGGUTOR_ORANGE
+;ExeggutorOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 CuboneEvosAttacks:
+;	PLANNED: db EVOLVE_REGION, ORANGE_REGION
+;	PLANNED: dbbw EVOLVE_LEVEL, 28, MAROWAK_ORANGE
 	dbbw EVOLVE_LEVEL, 28, MAROWAK
 	db 0 ; no more evolutions
 	dbw 1, GROWL
@@ -2172,6 +2271,11 @@ MarowakEvosAttacks:
 	dbw 46, THRASH
 	dbw 53, SCREECH
 	db 0 ; no more level-up moves
+
+; PLANNED: MAROWAK_ORANGE
+;MarowakOrangeEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 TyrogueEvosAttacks:
@@ -2271,6 +2375,8 @@ LickilickyEvosAttacks:
 
 
 KoffingEvosAttacks:
+;	PLANNED: db EVOLVE_REGION, KANTO_REGION
+;	PLANNED: dbbw EVOLVE_LEVEL, 35, WEEZING_KANTO
 	dbbw EVOLVE_LEVEL, 35, WEEZING
 	db 0 ; no more evolutions
 	dbw 1, POISONPOWDER
@@ -2307,6 +2413,11 @@ WeezingEvosAttacks:
 	dbw 51, DESTINY_BOND
 	dbw 54, PSYBEAM
 	db 0 ; no more level-up moves
+
+; PLANNED: WEEZING_KANTO
+;WeezingKantoEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
 
 
 RhyhornEvosAttacks:
