@@ -278,6 +278,8 @@ AnimationIdlePointers:
 	dw CursolaAnimationIdle
 	dw WingullAnimationIdle
 	dw PelipperAnimationIdle
+	dw ShroomishAnimationIdle
+	dw BreloomAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

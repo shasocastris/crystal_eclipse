@@ -279,4 +279,6 @@ PokedexDataPointerTable:
 	dba CursolaPokedexEntry
 	dba WingullPokedexEntry
 	dba PelipperPokedexEntry
+	dba ShroomishPokedexEntry
+	dba BreloomPokedexEntry
 	assert_table_length NUM_POKEMON

@@ -836,6 +836,12 @@ WingullFollowerGFX:: INCBIN "gfx/following/wingull.2bpp"
 SECTION "Follower pelipper", ROMX
 PelipperFollowerGFX:: INCBIN "gfx/following/pelipper.2bpp"
 
+SECTION "Follower shroomish", ROMX
+ShroomishFollowerGFX:: INCBIN "gfx/following/shroomish.2bpp"
+
+SECTION "Follower breloom", ROMX
+BreloomFollowerGFX:: INCBIN "gfx/following/breloom.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 
