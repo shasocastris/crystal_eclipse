@@ -23,7 +23,7 @@ BulbasaurEvosAttacks:
 	dbw 48, SUNNY_DAY
 	dbw 51, SKULL_BASH
 	dbw 54, GROWTH
-    dbw 60, SYNTHESIS
+	dbw 60, SYNTHESIS
 	db 0 ; no more level-up moves
 
 IvysaurEvosAttacks:
@@ -48,7 +48,7 @@ IvysaurEvosAttacks:
 	dbw 58, SUNNY_DAY
 	dbw 62, SKULL_BASH
 	dbw 66, GROWTH
-    dbw 74, SYNTHESIS
+	dbw 74, SYNTHESIS
 	db 0 ; no more level-up moves
 
 VenusaurEvosAttacks:
@@ -73,7 +73,7 @@ VenusaurEvosAttacks:
 	dbw 65, SUNNY_DAY
 	dbw 70, SKULL_BASH
 	dbw 75, GROWTH
-    dbw 85, SYNTHESIS
+	dbw 85, SYNTHESIS
 	db 0 ; no more level-up moves
 
 
@@ -1132,7 +1132,7 @@ PsyduckEvosAttacks:
 	dbw 48, CROSS_CHOP
 	dbw 52, HYDRO_PUMP
 	dbw 60, PSYCHIC_M
-    dbw 65, DARK_PULSE
+	dbw 65, DARK_PULSE
 	db 0 ; no more level-up moves
 
 GolduckEvosAttacks:
