@@ -318,7 +318,7 @@ JohtoGrassWildMons:
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
 	dbw 25, MACHOKE
-	dbw 26, WEEZING
+	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	; day
 	dbw 24, KOFFING
@@ -326,7 +326,7 @@ JohtoGrassWildMons:
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
 	dbw 25, MACHOKE
-	dbw 26, WEEZING
+	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	; nite
 	dbw 24, KOFFING
@@ -334,7 +334,7 @@ JohtoGrassWildMons:
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
 	dbw 25, MACHOKE
-	dbw 26, WEEZING
+	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	end_grass_wildmons
 

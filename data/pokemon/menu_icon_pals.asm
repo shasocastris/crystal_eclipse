@@ -315,6 +315,8 @@ MonMenuIconPals:
 	icon_pals RED,    BLUE   ; GALVANTULA
 	icon_pals RED,    GRAY   ; PAWNIARD
 	icon_pals RED,    GRAY   ; BISHARP
+	icon_pals BROWN,  RED    ; LARVESTA
+	icon_pals RED,    BROWN  ; VOLCARONA
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

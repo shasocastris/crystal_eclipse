@@ -305,6 +305,8 @@ FramesPointers:
 	dba GalvantulaFrames
 	dba PawniardFrames
 	dba BisharpFrames
+	dba LarvestaFrames
+	dba VolcaronaFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

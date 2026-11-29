@@ -305,6 +305,8 @@ AnimationPointers:
 	dw GalvantulaAnimation
 	dw PawniardAnimation
 	dw BisharpAnimation
+	dw LarvestaAnimation
+	dw VolcaronaAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

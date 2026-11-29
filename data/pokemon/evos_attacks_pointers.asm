@@ -310,6 +310,8 @@ EvosAttacksPointers3::
 	dw GalvantulaEvosAttacks
 	dw PawniardEvosAttacks
 	dw BisharpEvosAttacks
+	dw LarvestaEvosAttacks
+	dw VolcaronaEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks
