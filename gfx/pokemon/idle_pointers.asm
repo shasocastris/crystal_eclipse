@@ -307,6 +307,8 @@ AnimationIdlePointers:
 	dw BisharpAnimationIdle
 	dw LarvestaAnimationIdle
 	dw VolcaronaAnimationIdle
+	dw PanchamAnimationIdle
+	dw PangoroAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

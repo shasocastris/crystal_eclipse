@@ -1574,7 +1574,7 @@ JohtoGrassWildMons:
 	db 10 percent ; encounter rate
 	; morn
 	dbw 22, ARBOK
-	dbw 22, MEOWTH
+	dbw 22, PANCHAM
 	dbw 24, STANTLER
 	dbw 26, RATICATE
 	dbw 24, SUDOWOODO
@@ -1582,7 +1582,7 @@ JohtoGrassWildMons:
 	dbw 26, FEAROW
 	; day
 	dbw 22, ARBOK
-	dbw 22, MEOWTH
+	dbw 22, PANCHAM
 	dbw 24, STANTLER
 	dbw 21, RATICATE
 	dbw 24, SUDOWOODO
@@ -1590,7 +1590,7 @@ JohtoGrassWildMons:
 	dbw 26, FEAROW
 	; nite
 	dbw 22, STANTLER
-	dbw 22, MEOWTH
+	dbw 22, PANCHAM
 	dbw 24, RATICATE
 	dbw 26, AZUMARILL
 	dbw 24, AZUMARILL

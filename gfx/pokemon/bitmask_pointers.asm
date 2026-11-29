@@ -307,6 +307,8 @@ BitmasksPointers:
 	dw BisharpBitmasks
 	dw LarvestaBitmasks
 	dw VolcaronaBitmasks
+	dw PanchamBitmasks
+	dw PangoroBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks
