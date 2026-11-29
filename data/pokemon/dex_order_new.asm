@@ -75,6 +75,8 @@ NewPokedexOrder:
 	dw JUMPLUFF
 	dw PARAS
 	dw PARASECT
+	dw SHROOMISH
+	dw BRELOOM
 	dw POLIWAG
 	dw POLIWHIRL
 	dw POLIWRATH

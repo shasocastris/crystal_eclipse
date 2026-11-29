@@ -279,6 +279,8 @@ FollowingSpritePointers:
 	dba CursolaFollowerGFX       ; CURSOLA
 	dba WingullFollowerGFX       ; WINGULL
 	dba PelipperFollowerGFX      ; PELIPPER
+	dba ShroomishFollowerGFX     ; SHROOMISH
+	dba BreloomFollowerGFX       ; BRELOOM
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

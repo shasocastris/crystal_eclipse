@@ -298,6 +298,8 @@ FollowerPals:
 	follower_pals WHITE,        WHITE_PURPLE  ; CURSOLA
 	follower_pals BLUE,         GREEN         ; WINGULL
 	follower_pals BROWN,        TEAL          ; PELIPPER
+	follower_pals BROWN,        GREEN         ; SHROOMISH
+	follower_pals GREEN,        BROWN         ; BRELOOM
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

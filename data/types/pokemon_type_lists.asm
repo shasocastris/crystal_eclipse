@@ -82,6 +82,7 @@ FightingTypeSpecies:
 	dw HITMONTOP
 	dw ANNIHILAPE
 	dw SIRFETCH_D
+	dw BRELOOM
 	dw -1
 
 FlyingTypeSpecies:
@@ -364,6 +365,8 @@ GrassTypeSpecies:
 	dw LEAFEON
 	dw TANGROWTH
 	dw BELLOSSOM
+	dw SHROOMISH
+	dw BRELOOM
 	dw -1
 
 ElectricTypeSpecies:
