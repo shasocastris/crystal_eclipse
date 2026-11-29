@@ -285,6 +285,9 @@ AnimationPointers:
 	dw AggronAnimation
 	dw CorphishAnimation
 	dw CrawdauntAnimation
+	dw DuskullAnimation
+	dw DusclopsAnimation
+	dw DusknoirAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

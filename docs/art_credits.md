@@ -42,3 +42,15 @@ source credits its artists as a group, not per sprite.
 | Crawdaunt | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Crawdaunt | icon | pokecrystal16 | Not credited by source |
 | Crawdaunt | footprint | PLACEHOLDER (copy of kingler) | |
+| Duskull | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Duskull | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Duskull | icon | pokecrystal16 | Not credited by source |
+| Duskull | footprint | Chatty Crystal | Not credited by source |
+| Dusclops | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Dusclops | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Dusclops | icon | pokecrystal16 | Not credited by source |
+| Dusclops | footprint | Chatty Crystal | Not credited by source |
+| Dusknoir | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Dusknoir | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Dusknoir | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Dusknoir | footprint | Chatty Crystal | Not credited by source |

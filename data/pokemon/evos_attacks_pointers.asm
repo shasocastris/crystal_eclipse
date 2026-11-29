@@ -290,6 +290,9 @@ EvosAttacksPointers3::
 	dw AggronEvosAttacks
 	dw CorphishEvosAttacks
 	dw CrawdauntEvosAttacks
+	dw DuskullEvosAttacks
+	dw DusclopsEvosAttacks
+	dw DusknoirEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

@@ -250,6 +250,9 @@ GhostTypeSpecies:
 	dw MISDREAVUS
 	dw MISMAGIUS
 	dw ANNIHILAPE
+	dw DUSKULL
+	dw DUSCLOPS
+	dw DUSKNOIR
 	dw CORSOLA_KANTO
 	dw CURSOLA
 	dw -1

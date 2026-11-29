@@ -304,7 +304,7 @@ JohtoGrassWildMons:
 	dbw 22, KOFFING
 	dbw 23, GASTLY
 	dbw 24, ZUBAT
-	dbw 23, MAGMAR
+	dbw 23, DUSKULL
 	dbw 24, MISDREAVUS
 	dbw 24, RATICATE
 	dbw 24, RATICATE

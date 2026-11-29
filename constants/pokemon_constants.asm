@@ -317,6 +317,9 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const AGGRON      ; 11b
 	const CORPHISH    ; 11c
 	const CRAWDAUNT   ; 11d
+	const DUSKULL     ; 11e
+	const DUSCLOPS    ; 11f
+	const DUSKNOIR    ; 120
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

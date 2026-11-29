@@ -795,3 +795,12 @@ CorphishFrontpic:    INCBIN "gfx/pokemon/corphish/front.animated.2bpp.lz"
 CorphishBackpic:     INCBIN "gfx/pokemon/corphish/back.2bpp.lz"
 CrawdauntFrontpic:   INCBIN "gfx/pokemon/crawdaunt/front.animated.2bpp.lz"
 CrawdauntBackpic:    INCBIN "gfx/pokemon/crawdaunt/back.2bpp.lz"
+
+SECTION "Pics 23", ROMX
+
+DuskullFrontpic:     INCBIN "gfx/pokemon/duskull/front.animated.2bpp.lz"
+DuskullBackpic:      INCBIN "gfx/pokemon/duskull/back.2bpp.lz"
+DusclopsFrontpic:    INCBIN "gfx/pokemon/dusclops/front.animated.2bpp.lz"
+DusclopsBackpic:     INCBIN "gfx/pokemon/dusclops/back.2bpp.lz"
+DusknoirFrontpic:    INCBIN "gfx/pokemon/dusknoir/front.animated.2bpp.lz"
+DusknoirBackpic:     INCBIN "gfx/pokemon/dusknoir/back.2bpp.lz"

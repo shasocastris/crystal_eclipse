@@ -857,6 +857,15 @@ CorphishFollowerGFX:: INCBIN "gfx/following/corphish.2bpp"
 SECTION "Follower crawdaunt", ROMX
 CrawdauntFollowerGFX:: INCBIN "gfx/following/crawdaunt.2bpp"
 
+SECTION "Follower duskull", ROMX
+DuskullFollowerGFX:: INCBIN "gfx/following/duskull.2bpp"
+
+SECTION "Follower dusclops", ROMX
+DusclopsFollowerGFX:: INCBIN "gfx/following/dusclops.2bpp"
+
+SECTION "Follower dusknoir", ROMX
+DusknoirFollowerGFX:: INCBIN "gfx/following/dusknoir.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 
