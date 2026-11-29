@@ -310,6 +310,8 @@ FollowingSpritePointers:
 	dba VolcaronaFollowerGFX     ; VOLCARONA
 	dba PanchamFollowerGFX       ; PANCHAM
 	dba PangoroFollowerGFX       ; PANGORO
+	dba SkrelpFollowerGFX        ; SKRELP
+	dba DragalgeFollowerGFX      ; DRAGALGE
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

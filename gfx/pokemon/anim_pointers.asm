@@ -309,6 +309,8 @@ AnimationPointers:
 	dw VolcaronaAnimation
 	dw PanchamAnimation
 	dw PangoroAnimation
+	dw SkrelpAnimation
+	dw DragalgeAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

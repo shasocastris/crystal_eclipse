@@ -319,6 +319,8 @@ MonMenuIconPals:
 	icon_pals RED,    BROWN  ; VOLCARONA
 	icon_pals GRAY,   GRAY   ; PANCHAM
 	icon_pals GRAY,   GRAY   ; PANGORO
+	icon_pals BROWN,  PURPLE ; SKRELP
+	icon_pals BROWN,  PURPLE ; DRAGALGE
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

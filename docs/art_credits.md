@@ -138,3 +138,11 @@ source credits its artists as a group, not per sprite.
 | Pangoro | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Pangoro | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
 | Pangoro | footprint | PLACEHOLDER (copy of ursaring) | |
+| Skrelp | front, back, anims, palettes | pokecrystal16 | Not credited by source |
+| Skrelp | follower | PLACEHOLDER (copy of horsea) | |
+| Skrelp | icon | Pokémon Orange | Not credited by source |
+| Skrelp | footprint | PLACEHOLDER (copy of horsea) | |
+| Dragalge | front, back, anims, palettes | pokecrystal16 | Not credited by source |
+| Dragalge | follower | PLACEHOLDER (copy of seadra) | |
+| Dragalge | icon | Pokémon Orange | Not credited by source |
+| Dragalge | footprint | PLACEHOLDER (copy of seadra) | |
