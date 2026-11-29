@@ -242,6 +242,8 @@ NewPokedexOrder:
 	dw TEDDIURSA
 	dw URSARING
 	dw URSALUNA
+	dw PANCHAM
+	dw PANGORO
 	dw PHANPY
 	dw DONPHAN
 	dw MANTINE

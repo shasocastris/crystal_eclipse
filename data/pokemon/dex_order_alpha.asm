@@ -192,6 +192,8 @@ AlphabeticalPokedexOrder:
 	dw OMANYTE
 	dw OMASTAR
 	dw ONIX
+	dw PANCHAM
+	dw PANGORO
 	dw PARAS
 	dw PARASECT
 	dw PAWNIARD

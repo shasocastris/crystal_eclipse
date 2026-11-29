@@ -923,6 +923,12 @@ LarvestaFollowerGFX:: INCBIN "gfx/following/larvesta.2bpp"
 SECTION "Follower volcarona", ROMX
 VolcaronaFollowerGFX:: INCBIN "gfx/following/volcarona.2bpp"
 
+SECTION "Follower pancham", ROMX
+PanchamFollowerGFX:: INCBIN "gfx/following/pancham.2bpp"
+
+SECTION "Follower pangoro", ROMX
+PangoroFollowerGFX:: INCBIN "gfx/following/pangoro.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

@@ -312,6 +312,8 @@ EvosAttacksPointers3::
 	dw BisharpEvosAttacks
 	dw LarvestaEvosAttacks
 	dw VolcaronaEvosAttacks
+	dw PanchamEvosAttacks
+	dw PangoroEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

@@ -3037,15 +3037,43 @@ VolcaronaEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: PANCHAM, PANGORO
-;PanchamEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, PANGORO
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;PangoroEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+PanchamEvosAttacks:
+	dbbw EVOLVE_LEVEL, 32, PANGORO
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, LEER
+	dbw 4, FOCUS_ENERGY
+	dbw 7, KARATE_CHOP
+	dbw 10, PURSUIT
+	dbw 13, MACH_PUNCH
+	dbw 15, BITE
+	dbw 19, VITAL_THROW
+	dbw 22, SLASH
+	dbw 26, SEISMIC_TOSS
+	dbw 30, BODY_SLAM
+	dbw 33, CRUNCH
+	dbw 38, SUBMISSION
+	dbw 45, BELLY_DRUM
+	db 0 ; no more level-up moves
+
+PangoroEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, LEER
+	dbw 4, FOCUS_ENERGY
+	dbw 7, KARATE_CHOP
+	dbw 10, PURSUIT
+	dbw 13, MACH_PUNCH
+	dbw 15, BITE
+	dbw 19, VITAL_THROW
+	dbw 22, SLASH
+	dbw 26, SEISMIC_TOSS
+	dbw 30, BODY_SLAM
+	dbw 35, CRUNCH
+	dbw 41, SUBMISSION
+	dbw 48, BELLY_DRUM
+	dbw 54, CROSS_CHOP
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: SKRELP, DRAGALGE
