@@ -25,14 +25,8 @@ built from existing pieces (below).
 | Move | Plays | Needs |
 |---|---|---|
 | NOURISHMENT | Softboiled | fine as is |
-| HURRICANE | Twister | a bigger storm |
 | AIR_SLASH | Razor Wind | fine as is |
-| POWER_GEM | AncientPower | a gem beam |
 | FLARE_BLITZ | Flame Wheel | fine as is |
-| ICICLE_CRASH | Icy Wind | icicles falling on the target |
-| ICE_SHARD | Ice Punch | a thrown shard |
-| DRAGON_PULSE | DragonBreath | a pulse beam |
-| DARK_PULSE | Shadow Ball | dark rings |
 | DISARM_VOICE | Supersonic | fine as is |
 
 Will-O-Wisp, Sudden Chill and Hail have their own animations.
@@ -79,6 +73,17 @@ Scripts and the parts they need, copied with Eclipse's names:
 | Move | From | New parts |
 |---|---|---|
 | MOONBLAST | [Polished Crystal](https://github.com/Rangi42/polishedcrystal) | `moon.png`, MOON/MOONBLAST palettes, 5 objects, 2 framesets, `RadialMoveOutVerySlow` |
+| DRAGON_PULSE | Polished Crystal | DRAGON_PULSE palette, 2 objects, 2 framesets |
+| ICE_SHARD | Polished Crystal | 2 objects, ICE_LONG frameset, `MoveFromUserPastTarget`, `SpiralDescentFast` |
+| POWER_GEM | Polished Crystal | 1 object, 1 frameset, `PowerGem` (Strength's rise and hover) |
+| ICICLE_CRASH | Polished Crystal | `iciclecrash.png`, its OAM set, 2 objects; Eclipse's HIT sheet instead of Polished's `hit2.png` |
+| HURRICANE | Polished Crystal | `hurricane.png`, its OAM set, BRIGHT palette, 1 object, `HiddenPowerFast`; WIND instead of WIND_BG |
+| DARK_PULSE | MysticCrystal (`../MysticCrystal`) | `dark_pulse.png` (tiles $0a-$15 of Mystic's `objects2.png`), DARK_PULSE palette, 8 objects and framesets, `DarkPulse` |
+
+Polished's own Dark Pulse needs a fourth object variable and dynamic framesets,
+which Eclipse lacks; Mystic's builds the eight directions from flipped OAM sets.
+
+Nobody has a Sheer Cold worth taking: the only one (JohtoLegends) is a Blizzard remix.
 
 ## Gotchas
 
@@ -89,3 +94,6 @@ Scripts and the parts they need, copied with Eclipse's names:
   targets must be in the same file. Only `anim_jump` and `anim_call` reach other banks.
 - An object whose graphics aren't loaded draws tiles from the first loaded sheet.
   Aurora Beam and Minimize do this on purpose.
+- Polished's `SHOW_MON` `$0`/`$1` are target/user: in Eclipse `BG_EFFECT_TARGET` is 0
+  and `BG_EFFECT_USER` is 1. Polished's `dsprite` takes Y before X; `dbsprite` takes X first.
+- `visual.battle_anim_frames` needs `tap=True` for ICE_SHARD, or the move is never chosen.

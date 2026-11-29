@@ -248,6 +248,22 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_MOONBLAST_ORB       ; d5
 	const BATTLE_ANIM_OBJ_GLIMMER_YFIX        ; d6
 	const BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX ; d7
+	const BATTLE_ANIM_OBJ_DRAGON_PULSE        ; d8
+	const BATTLE_ANIM_OBJ_SMALL_GLOW          ; d9
+	const BATTLE_ANIM_OBJ_ICE_SHARD           ; da
+	const BATTLE_ANIM_OBJ_ICE_SHARD_MIST      ; db
+	const BATTLE_ANIM_OBJ_POWER_GEM           ; dc
+	const BATTLE_ANIM_OBJ_ICICLE_CRASH        ; dd
+	const BATTLE_ANIM_OBJ_ICE_SPLASH          ; de
+	const BATTLE_ANIM_OBJ_HURRICANE           ; df
+	const BATTLE_ANIM_OBJ_DARK_PULSE_N ; e0
+	const BATTLE_ANIM_OBJ_DARK_PULSE_NE ; e1
+	const BATTLE_ANIM_OBJ_DARK_PULSE_E ; e2
+	const BATTLE_ANIM_OBJ_DARK_PULSE_SE ; e3
+	const BATTLE_ANIM_OBJ_DARK_PULSE_S ; e4
+	const BATTLE_ANIM_OBJ_DARK_PULSE_SW ; e5
+	const BATTLE_ANIM_OBJ_DARK_PULSE_W ; e6
+	const BATTLE_ANIM_OBJ_DARK_PULSE_NW ; e7
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -335,6 +351,11 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_SLOW      ; 50
 	const BATTLE_ANIM_FUNC_FALL_AND_STOP             ; 51
 	const BATTLE_ANIM_FUNC_RADIAL_MOVE_OUT_VERY_SLOW ; 52
+	const BATTLE_ANIM_FUNC_USER_PAST_TARGET          ; 53
+	const BATTLE_ANIM_FUNC_SPIRAL_DESCENT_FAST       ; 54
+	const BATTLE_ANIM_FUNC_POWER_GEM                 ; 55
+	const BATTLE_ANIM_FUNC_HIDDEN_POWER_FAST         ; 56
+	const BATTLE_ANIM_FUNC_DARK_PULSE                ; 57
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)
@@ -539,6 +560,20 @@ DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 	const BATTLE_ANIM_FRAMESET_HAIL                       ; c5
 	const BATTLE_ANIM_FRAMESET_SPARKLE_LONG               ; c6
 	const BATTLE_ANIM_FRAMESET_PULSING_SPARKLE            ; c7
+	const BATTLE_ANIM_FRAMESET_DRAGON_PULSE               ; c8
+	const BATTLE_ANIM_FRAMESET_SMALL_GLOW                 ; c9
+	const BATTLE_ANIM_FRAMESET_ICE_LONG                   ; ca
+	const BATTLE_ANIM_FRAMESET_POWER_GEM                  ; cb
+	const BATTLE_ANIM_FRAMESET_ICICLE_CRASH               ; cc
+	const BATTLE_ANIM_FRAMESET_HURRICANE                  ; cd
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_N ; ce
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_NE ; cf
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_E ; d0
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_SE ; d1
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_S ; d2
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_SW ; d3
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_W ; d4
+	const BATTLE_ANIM_FRAMESET_DARK_PULSE_NW ; d5
 DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 
 ; BattleAnimOAMData indexes (see data/battle_anims/oam.asm)
@@ -773,6 +808,8 @@ DEF NUM_BATTLE_ANIM_FRAMESETS EQU const_value
 	const BATTLE_ANIM_OAMSET_E3
 	const BATTLE_ANIM_OAMSET_E4
 	const BATTLE_ANIM_OAMSET_HAIL
+	const BATTLE_ANIM_OAMSET_ICICLE_CRASH
+	const BATTLE_ANIM_OAMSET_HURRICANE
 DEF NUM_BATTLE_ANIM_OAMSETS EQU const_value
 
 assert NUM_BATTLE_ANIM_OAMSETS <= FIRST_OAM_CMD, \
@@ -891,8 +928,11 @@ DEF NUM_BATTLE_BG_EFFECTS EQU const_value
 	const BATTLE_ANIM_GFX_WATER_BALL     ; 31
 	const BATTLE_ANIM_GFX_CHOP           ; 32
 	const BATTLE_ANIM_GFX_MOON           ; 33
-	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 34
-	const BATTLE_ANIM_GFX_ENEMYFEET      ; 35
+	const BATTLE_ANIM_GFX_ICICLE_CRASH   ; 34
+	const BATTLE_ANIM_GFX_HURRICANE      ; 35
+	const BATTLE_ANIM_GFX_DARK_PULSE     ; 36
+	const BATTLE_ANIM_GFX_PLAYERHEAD     ; 37
+	const BATTLE_ANIM_GFX_ENEMYFEET      ; 38
 DEF NUM_BATTLE_ANIM_GFX EQU const_value - 1
 
 ; battle_bg_effect struct members (see macros/ram.asm)
@@ -977,6 +1017,9 @@ DEF NUM_BG_EFFECTS EQU 5 ; see wActiveBGEffects
 	const PAL_BTLCUSTOM_METALLIC        ; 24
 	const PAL_BTLCUSTOM_MOON            ; 25
 	const PAL_BTLCUSTOM_MOONBLAST       ; 26
+	const PAL_BTLCUSTOM_DRAGON_PULSE    ; 27
+	const PAL_BTLCUSTOM_BRIGHT          ; 28
+	const PAL_BTLCUSTOM_DARK_PULSE      ; 29
 
 DEF NUM_CUSTOM_BATTLE_PALETTES EQU const_value
 

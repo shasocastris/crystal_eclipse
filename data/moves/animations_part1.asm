@@ -98,7 +98,7 @@ BattleAnimationsPart1::
 	anim_ptr BattleAnim_Fly
 	anim_ptr BattleAnim_WingAttack
 	anim_ptr BattleAnim_Peck
-	anim_ptr BattleAnim_Twister          ; HURRICANE
+	anim_ptr BattleAnim_Hurricane        ; HURRICANE
 	anim_ptr BattleAnim_RazorWind        ; AIR_SLASH
 	anim_ptr BattleAnim_Gust
 	anim_ptr BattleAnim_RazorWind
@@ -124,7 +124,7 @@ BattleAnimationsPart1::
 	anim_ptr BattleAnim_RockSlide
 	anim_ptr BattleAnim_RockThrow
 	anim_ptr BattleAnim_Rollout
-	anim_ptr BattleAnim_Ancientpower     ; POWER_GEM
+	anim_ptr BattleAnim_PowerGem         ; POWER_GEM
 	anim_ptr BattleAnim_Ancientpower
 	anim_ptr BattleAnim_Sandstorm
 	; BUG

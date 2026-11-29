@@ -202,8 +202,8 @@ BattleAnim_Moonblast:
 	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_MOON
 	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_MOONBLAST
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
-	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_TARGET, $0
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
 	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_BGPALS_INVERTED, $0, $4, $0
 	anim_bgp $1b
 	anim_sound 0, 1, SFX_GAME_FREAK_LOGO_GS
@@ -248,4 +248,214 @@ BattleAnim_Moonblast:
 	anim_wait 6
 	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 132, 48, $0
 	anim_wait 32
+	anim_ret
+
+; From Polished Crystal.
+BattleAnim_DragonPulse:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DRAGON_PULSE
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_MID_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_2gfx BATTLE_ANIM_GFX_GLOW, BATTLE_ANIM_GFX_CHARGE
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $55, $1, $0
+	anim_bgeffect BATTLE_BG_EFFECT_ALTERNATE_HUES, $0, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_SMALL_GLOW, 48, 96, $0
+.loop
+	anim_sound 0, 0, SFX_AEROBLAST
+	anim_obj BATTLE_ANIM_OBJ_DRAGON_PULSE, 64, 88, $4
+	anim_wait 4
+	anim_loop 16, .loop
+	anim_incobj 1
+	anim_wait 16
+	anim_bgeffect BATTLE_BG_EFFECT_SHOW_MON, $0, BG_EFFECT_USER, $0
+	anim_wait 4
+	anim_ret
+
+; From Polished Crystal.
+BattleAnim_IceShard:
+	anim_4gfx BATTLE_ANIM_GFX_ICE, BATTLE_ANIM_GFX_HAZE, BATTLE_ANIM_GFX_SPEED, BATTLE_ANIM_GFX_HIT
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_ICE
+	anim_bgeffect BATTLE_BG_EFFECT_WHITE_HUES, $0, $8, $0
+	anim_sound 0, 0, SFX_SWORDS_DANCE
+	anim_obp0 $54
+.loop
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD_MIST, 48, 80, $0
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_obj BATTLE_ANIM_OBJ_ICE, 40, 78, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 56, 106, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 32, 92, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 64, 92, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 56, 78, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 40, 106, $0
+	anim_wait 6
+	anim_resetobp0
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_ICE
+	anim_sound 0, 0, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 48, 84, $18
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 48, 116, $18
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 140, 44, $0
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 48, 108, $18
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 124, 60, $0
+	anim_sound 6, 2, SFX_SHINE
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD, 48, 92, $18
+	anim_wait 2
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 140, 60, $0
+	anim_sound 6, 2, SFX_SHINE
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 124, 44, $0
+	anim_sound 6, 2, SFX_SHINE
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 132, 52, $0
+	anim_sound 6, 2, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 148, 32, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 116, 64, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 148, 64, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 116, 32, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_PULSING_SPARKLE_YFIX, 132, 48, $0
+	anim_wait 32
+	anim_ret
+
+; From Polished Crystal.
+BattleAnim_PowerGem:
+	anim_1gfx BATTLE_ANIM_GFX_SHINE
+	anim_bgp $1b
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_sound 0, 0, SFX_METRONOME
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 46, 88, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 24, 90, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 36, 72, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 44, 112, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 30, 106, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 64, 104, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 54, 68, $0
+	anim_wait 1
+	anim_obj BATTLE_ANIM_OBJ_POWER_GEM, 72, 82, $0
+	anim_wait 80
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj 8
+	anim_wait 2
+	anim_incobj 7
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj 6
+	anim_wait 4
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj 4
+	anim_wait 2
+	anim_incobj 1
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj 3
+	anim_wait 2
+	anim_incobj 5
+	anim_wait 2
+	anim_sound 0, 1, SFX_SHINE
+	anim_incobj 2
+	anim_wait 34
+	anim_ret
+
+; From Polished Crystal.
+BattleAnim_IcicleCrash:
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_3gfx BATTLE_ANIM_GFX_HIT, BATTLE_ANIM_GFX_ICICLE_CRASH, BATTLE_ANIM_GFX_ICE
+	anim_sound 0, 1, SFX_MEGA_PUNCH
+	anim_obj BATTLE_ANIM_OBJ_ICICLE_CRASH, 128, 250, $10
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICICLE_CRASH, 120, 250, $10
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 128, 66, $0
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $30, $2, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 128, 66, $28
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 128, 66, $9c
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ICICLE_CRASH, 152, 250, $10
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 120, 66, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 120, 66, $28
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 120, 66, $9c
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ICICLE_CRASH, 144, 250, $10
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 152, 66, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 152, 66, $28
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 152, 66, $9c
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_ICICLE_CRASH, 136, 250, $10
+	anim_wait 2
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 144, 66, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 144, 66, $28
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 136, 56, $9c
+	anim_wait 6
+	anim_sound 0, 1, SFX_KARATE_CHOP
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 66, $0
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 136, 66, $28
+	anim_obj BATTLE_ANIM_OBJ_ICE_SPLASH, 136, 66, $9c
+	anim_wait 32
+	anim_ret
+
+; From Polished Crystal.
+BattleAnim_Hurricane:
+	anim_setobjpal PAL_BATTLE_OB_GRAY, PAL_BTLCUSTOM_BRIGHT
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_BUBBLE
+	anim_2gfx BATTLE_ANIM_GFX_HURRICANE, BATTLE_ANIM_GFX_WIND
+	anim_bgeffect BATTLE_BG_EFFECT_SHAKE_SCREEN_X, $90, $4, $10
+	anim_bgeffect BATTLE_BG_EFFECT_ALTERNATE_HUES, $0, $4, $0
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $4, $0
+	anim_obj BATTLE_ANIM_OBJ_HURRICANE, 132, 56, $38
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 24, $10
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 48, $2
+	anim_wait 4
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 56, $c
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 80, $4
+	anim_obj BATTLE_ANIM_OBJ_AGILITY, 8, 104, $e
+.loop
+	anim_sound 0, 1, SFX_THUNDER
+	anim_wait 4
+	anim_loop 18, .loop
+	anim_wait 24
+	anim_ret
+
+; From Mystic Crystal.
+BattleAnim_DarkPulse:
+	anim_setobjpal PAL_BATTLE_OB_YELLOW, PAL_BTLCUSTOM_DARK_PULSE
+	anim_1gfx BATTLE_ANIM_GFX_DARK_PULSE
+	anim_bgeffect BATTLE_BG_EFFECT_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
+	anim_bgeffect BATTLE_BG_EFFECT_WHIRLPOOL, $0, $0, $0
+	anim_bgp $1b
+	anim_sound 0, 1, SFX_SPITE
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_E, 52, 92, $0
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_SE, 48, 96, $8
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_S, 44, 96, $10
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_SW, 40, 96, $18
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_W, 36, 92, $20
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_NW, 40, 88, $28
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_N, 44, 88, $30
+	anim_obj BATTLE_ANIM_OBJ_DARK_PULSE_NE, 48, 88, $38
+	anim_wait 72
+	anim_incbgeffect BATTLE_BG_EFFECT_WHIRLPOOL
 	anim_ret
