@@ -294,6 +294,8 @@ AnimationIdlePointers:
 	dw GibleAnimationIdle
 	dw GabiteAnimationIdle
 	dw GarchompAnimationIdle
+	dw CroagunkAnimationIdle
+	dw ToxicroakAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

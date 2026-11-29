@@ -40,6 +40,7 @@ AlphabeticalPokedexOrder:
 	dw CORPHISH
 	dw CORSOLA
 	dw CRAWDAUNT
+	dw CROAGUNK
 	dw CROBAT
 	dw CROCONAW
 	dw CUBONE
@@ -266,6 +267,7 @@ AlphabeticalPokedexOrder:
 	dw TOGEPI
 	dw TOGETIC
 	dw TOTODILE
+	dw TOXICROAK
 	dw TYPHLOSION
 	dw TYRANITAR
 	dw TYROGUE

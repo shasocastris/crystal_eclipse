@@ -298,6 +298,8 @@ PokemonNames::
 	dname "GIBLE"
 	dname "GABITE"
 	dname "GARCHOMP"
+	dname "CROAGUNK"
+	dname "TOXICROAK"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

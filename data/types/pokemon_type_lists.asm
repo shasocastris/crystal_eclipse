@@ -83,6 +83,8 @@ FightingTypeSpecies:
 	dw ANNIHILAPE
 	dw SIRFETCH_D
 	dw BRELOOM
+	dw CROAGUNK
+	dw TOXICROAK
 	dw -1
 
 FlyingTypeSpecies:
@@ -156,6 +158,8 @@ PoisonTypeSpecies:
 	dw WEEZING
 	dw CROBAT
 	dw QWILFISH
+	dw CROAGUNK
+	dw TOXICROAK
 	dw -1
 
 GroundTypeSpecies:

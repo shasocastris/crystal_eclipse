@@ -326,6 +326,8 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const GIBLE       ; 124
 	const GABITE      ; 125
 	const GARCHOMP    ; 126
+	const CROAGUNK    ; 127
+	const TOXICROAK   ; 128
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3
