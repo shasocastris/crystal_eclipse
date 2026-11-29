@@ -303,6 +303,8 @@ FollowerPals:
 	follower_pals GRAY,         BLUE          ; ARON
 	follower_pals GRAY,         BLUE          ; LAIRON
 	follower_pals GRAY,         BLUE          ; AGGRON
+	follower_pals RED,          BROWN         ; CORPHISH
+	follower_pals RED,          RED           ; CRAWDAUNT
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO
