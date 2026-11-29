@@ -299,6 +299,8 @@ AnimationIdlePointers:
 	dw SandileAnimationIdle
 	dw KrokorokAnimationIdle
 	dw KrookodileAnimationIdle
+	dw FrillishAnimationIdle
+	dw JellicentAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

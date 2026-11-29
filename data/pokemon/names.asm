@@ -303,6 +303,8 @@ PokemonNames::
 	dname "SANDILE"
 	dname "KROKOROK"
 	dname "KROOKODILE"
+	dname "FRILLISH"
+	dname "JELLICENT"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

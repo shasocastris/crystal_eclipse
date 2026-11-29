@@ -304,6 +304,8 @@ IconPointers:
 	dw SandileIcon
 	dw KrokorokIcon
 	dw KrookodileIcon
+	dw FrillishIcon
+	dw JellicentIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

@@ -299,6 +299,8 @@ AnimationPointers:
 	dw SandileAnimation
 	dw KrokorokAnimation
 	dw KrookodileAnimation
+	dw FrillishAnimation
+	dw JellicentAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation

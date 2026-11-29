@@ -167,7 +167,7 @@ JohtoWaterWildMons:
 	db 15 percent ; encounter rate
 	dbw 30, TENTACRUEL
 	dbw 27, LANTURN
-	dbw 25, OCTILLERY
+	dbw 25, FRILLISH
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_41
