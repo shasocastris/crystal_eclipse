@@ -285,6 +285,9 @@ FramesPointers:
 	dba AggronFrames
 	dba CorphishFrames
 	dba CrawdauntFrames
+	dba DuskullFrames
+	dba DusclopsFrames
+	dba DusknoirFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

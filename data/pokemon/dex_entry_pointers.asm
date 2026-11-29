@@ -286,4 +286,7 @@ PokedexDataPointerTable:
 	dba AggronPokedexEntry
 	dba CorphishPokedexEntry
 	dba CrawdauntPokedexEntry
+	dba DuskullPokedexEntry
+	dba DusclopsPokedexEntry
+	dba DusknoirPokedexEntry
 	assert_table_length NUM_POKEMON

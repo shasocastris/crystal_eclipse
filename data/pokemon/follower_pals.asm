@@ -305,6 +305,9 @@ FollowerPals:
 	follower_pals GRAY,         BLUE          ; AGGRON
 	follower_pals RED,          BROWN         ; CORPHISH
 	follower_pals RED,          RED           ; CRAWDAUNT
+	follower_pals GRAY,         PURPLE        ; DUSKULL
+	follower_pals GRAY,         PURPLE        ; DUSCLOPS
+	follower_pals GRAY,         GRAY          ; DUSKNOIR
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO
