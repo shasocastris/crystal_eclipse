@@ -2674,20 +2674,63 @@ DusknoirEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: SNORUNT, GLALIE, FROSLASS
-;SnoruntEvosAttacks:
-;	dbbw EVOLVE_?, ?, FROSLASS
-;	dbbw EVOLVE_LEVEL, ?, GLALIE
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;GlalieEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;FroslassEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+SnoruntEvosAttacks:
+	db   EVOLVE_LOCATION
+	map_id ICE_PATH_B3F
+	dbbw EVOLVE_LEVEL, 42, FROSLASS
+	dbbw EVOLVE_LEVEL, 42, GLALIE
+	db 0 ; no more evolutions
+	dbw 1, POWDER_SNOW
+	dbw 1, LEER
+	dbw 5, DOUBLE_TEAM
+	dbw 10, ICE_SHARD
+	dbw 15, ICY_WIND
+	dbw 19, BITE
+	dbw 23, HEADBUTT
+	dbw 28, PROTECT
+	dbw 32, HAIL
+	dbw 37, CRUNCH
+	dbw 41, ICE_BEAM
+	dbw 50, BLIZZARD
+	db 0 ; no more level-up moves
+
+GlalieEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, POWDER_SNOW
+	dbw 1, LEER
+	dbw 5, DOUBLE_TEAM
+	dbw 10, ICE_SHARD
+	dbw 15, ICY_WIND
+	dbw 19, BITE
+	dbw 23, HEADBUTT
+	dbw 28, PROTECT
+	dbw 32, HAIL
+	dbw 37, CRUNCH
+	dbw 41, ICE_BEAM
+	dbw 47, ICICLE_CRASH
+	dbw 53, BLIZZARD
+	dbw 58, SELFDESTRUCT
+	db 0 ; no more level-up moves
+
+FroslassEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, SHADOW_BALL
+	dbw 1, POWDER_SNOW
+	dbw 1, LEER
+	dbw 5, DOUBLE_TEAM
+	dbw 10, ICE_SHARD
+	dbw 15, ICY_WIND
+	dbw 19, BITE
+	dbw 23, HEADBUTT
+	dbw 28, PROTECT
+	dbw 32, HAIL
+	dbw 37, CRUNCH
+	dbw 41, ICE_BEAM
+	dbw 41, SHADOW_BALL
+	dbw 45, CONFUSE_RAY
+	dbw 48, DESTINY_BOND
+	dbw 53, BLIZZARD
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: GIBLE, GABITE, GARCHOMP

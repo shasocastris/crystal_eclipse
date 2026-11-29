@@ -320,6 +320,9 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const DUSKULL     ; 11e
 	const DUSCLOPS    ; 11f
 	const DUSKNOIR    ; 120
+	const SNORUNT     ; 121
+	const GLALIE      ; 122
+	const FROSLASS    ; 123
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

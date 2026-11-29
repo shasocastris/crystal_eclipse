@@ -298,6 +298,9 @@ MonMenuIconPals:
 	icon_pals GRAY,   PURPLE ; DUSKULL
 	icon_pals GRAY,   PURPLE ; DUSCLOPS
 	icon_pals GRAY,   GRAY   ; DUSKNOIR
+	icon_pals BROWN,  RED    ; SNORUNT
+	icon_pals GRAY,   BLUE   ; GLALIE
+	icon_pals BLUE,   PURPLE ; FROSLASS
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)
