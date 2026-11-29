@@ -228,9 +228,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons CIANWOOD_CITY
 	db 20 percent ; encounter rate
-	dbw 26, TENTACOOL
-	dbw 24, CHINCHOU
-	dbw 30, TENTACRUEL
+	dbw 26, WINGULL
+	dbw 24, TENTACOOL
+	dbw 30, PELIPPER
 	end_water_wildmons
 
 	def_water_wildmons OLIVINE_CITY
