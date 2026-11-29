@@ -1910,7 +1910,17 @@ BattleCommand_MoveAnimNoSub:
 	jr z, .alternate_anim
 	cp EFFECT_TRIPLE_KICK
 	jr z, .triplekick
+	cp EFFECT_HIDDEN_POWER
+	jr z, .hidden_power
 	xor a
+	jr .got_param
+
+.hidden_power
+	; the anim colours itself by type
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	and TYPE_MASK
+.got_param
 	ld [wBattleAnimParam], a
 
 .triplekick
@@ -6442,6 +6452,9 @@ BattleCommand_TimeBasedHealContinue:
 	ld a, BANK(GetMaxHP)
 	call FarCall_hl
 
+	; the anim brightens or dims with the weather
+	ld a, [wBattleWeather]
+	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
 	call BattleCommand_SwitchTurn
 

@@ -87,6 +87,7 @@ BattleBGEffects:
 	dw BattleBGEffect_BlackHues
 	dw BattleBGEffect_AlternateHues
 	dw BattleBGEffect_CycleOBPalsGrayAndYellow
+	dw BattleBGEffect_CycleOBPalsGrayAndYellowFullShift
 	dw BattleBGEffect_CycleMidOBPalsGrayAndYellow
 	dw BattleBGEffect_CycleBGPals_Inverted
 	dw BattleBGEffect_HideMon
@@ -283,6 +284,19 @@ BattleBGEffect_CycleOBPalsGrayAndYellow:
 .PalsCGB:
 	dc 3, 2, 1, 0
 	dc 2, 1, 0, 0
+	db -2
+
+BattleBGEffect_CycleOBPalsGrayAndYellowFullShift:
+	ld de, .PalsCGB
+	call BattleBGEffect_GetNthDMGPal
+	ld [wOBP0], a
+	ret
+
+.PalsCGB:
+	dc 3, 2, 1, 0
+	dc 2, 1, 0, 3
+	dc 1, 0, 3, 2
+	dc 0, 3, 2, 1
 	db -2
 
 BattleBGEffect_CycleMidOBPalsGrayAndYellow:
@@ -987,7 +1001,6 @@ BattleBGEffect_Water:
 	cp $20
 	jr nc, .done
 	inc [hl]
-	inc [hl]
 	jmp DeformWater
 
 .done
@@ -1689,6 +1702,7 @@ BattleBGEffect_WaveDeformMon:
 	inc [hl]
 	ld d, a
 	ld e, 4
+	call DelayFrame
 	jmp DeformScreen
 
 .two
@@ -1700,6 +1714,7 @@ BattleBGEffect_WaveDeformMon:
 	dec [hl]
 	ld d, a
 	ld e, 4
+	call DelayFrame
 	jmp DeformScreen
 
 .reset

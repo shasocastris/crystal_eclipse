@@ -273,7 +273,7 @@ ENDM
 	const anim_jump_command ; $fc
 MACRO anim_jump
 	db anim_jump_command
-	dw \1 ; address
+	dba \1 ; address
 ENDM
 
 	const anim_loop_command ; $fd
