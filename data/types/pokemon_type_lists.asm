@@ -317,6 +317,7 @@ FireTypeSpecies:
 	dw MAGBY
 	dw LARVESTA
 	dw VOLCARONA
+	dw TURTONATOR
 	dw -1
 
 WaterTypeSpecies:
@@ -486,6 +487,7 @@ DragonTypeSpecies:
 	dw GABITE
 	dw GARCHOMP
 	dw DRAGALGE
+	dw TURTONATOR
 	dw DRAGONITE_KANTO
 	dw -1
 

@@ -316,6 +316,7 @@ IconPointers:
 	dw PangoroIcon
 	dw SkrelpIcon
 	dw DragalgeIcon
+	dw TurtonatorIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

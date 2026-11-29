@@ -3116,7 +3116,20 @@ DragalgeEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: TURTONATOR
-;TurtonatorEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+TurtonatorEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, EMBER
+	dbw 1, PROTECT
+	dbw 5, ENDURE
+	dbw 9, FLAIL
+	dbw 13, FIRE_SPIN
+	dbw 17, HARDEN
+	dbw 21, DRAGONBREATH
+	dbw 25, FLAME_WHEEL
+	dbw 31, BODY_SLAM
+	dbw 35, DRAGON_PULSE
+	dbw 39, FLAMETHROWER
+	dbw 45, IRON_HEAD
+	dbw 52, FIRE_BLAST
+	dbw 57, SELFDESTRUCT
+	db 0 ; no more level-up moves
