@@ -623,7 +623,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 25, GRAVELER
 	dbw 28, MACHOKE
-	dbw 25, RHYHORN
+	dbw 25, ARON
 	dbw 24, GOLBAT
 	dbw 24, CLEFAIRY
 	dbw 28, CLEFABLE
@@ -631,7 +631,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 25, GRAVELER
 	dbw 28, MACHOKE
-	dbw 25, RHYHORN
+	dbw 25, ARON
 	dbw 24, GOLBAT
 	dbw 24, CLEFAIRY
 	dbw 28, CLEFABLE
@@ -679,7 +679,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 42, GOLBAT
 	dbw 46, GOLBAT
-	dbw 44, RHYHORN
+	dbw 44, LAIRON
 	dbw 42, MACHOKE
 	dbw 42, GRAVELER
 	dbw 46, CLEFAIRY
@@ -687,7 +687,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 42, GOLBAT
 	dbw 46, GOLBAT
-	dbw 44, RHYHORN
+	dbw 44, LAIRON
 	dbw 42, MACHOKE
 	dbw 42, GRAVELER
 	dbw 46, CLEFAIRY
@@ -695,7 +695,7 @@ JohtoGrassWildMons:
 	; nite
 	dbw 42, GOLBAT
 	dbw 46, GOLBAT
-	dbw 44, RHYHORN
+	dbw 44, LAIRON
 	dbw 42, AZUMARILL
 	dbw 42, GRAVELER
 	dbw 46, CLEFAIRY

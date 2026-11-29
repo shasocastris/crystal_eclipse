@@ -2520,20 +2520,66 @@ BreloomEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: ARON, LAIRON, AGGRON
-;AronEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, LAIRON
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;LaironEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, AGGRON
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;AggronEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+AronEvosAttacks:
+	dbbw EVOLVE_LEVEL, 32, LAIRON
+	db 0 ; no more evolutions
+	dbw 1, HARDEN
+	dbw 1, SCRATCH
+	dbw 4, MUD_SLAP
+	dbw 7, METAL_CLAW
+	dbw 10, ROCK_THROW
+	dbw 13, ROLLOUT
+	dbw 16, HEADBUTT
+	dbw 19, PROTECT
+	dbw 22, ROAR
+	dbw 25, ROCK_SLIDE
+	dbw 28, SCREECH
+	dbw 31, TAKE_DOWN
+	dbw 34, IRON_HEAD
+	dbw 37, IRON_TAIL
+	dbw 50, DOUBLE_EDGE
+	db 0 ; no more level-up moves
+
+LaironEvosAttacks:
+	dbbw EVOLVE_LEVEL, 42, AGGRON
+	db 0 ; no more evolutions
+	dbw 1, HARDEN
+	dbw 1, SCRATCH
+	dbw 4, MUD_SLAP
+	dbw 7, METAL_CLAW
+	dbw 10, ROCK_THROW
+	dbw 13, ROLLOUT
+	dbw 16, HEADBUTT
+	dbw 19, PROTECT
+	dbw 22, ROAR
+	dbw 25, ROCK_SLIDE
+	dbw 28, SCREECH
+	dbw 31, TAKE_DOWN
+	dbw 36, IRON_HEAD
+	dbw 41, IRON_TAIL
+	dbw 47, FLASH_CANNON
+	dbw 55, DOUBLE_EDGE
+	db 0 ; no more level-up moves
+
+AggronEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, HARDEN
+	dbw 1, SCRATCH
+	dbw 4, MUD_SLAP
+	dbw 7, METAL_CLAW
+	dbw 10, ROCK_THROW
+	dbw 13, ROLLOUT
+	dbw 16, HEADBUTT
+	dbw 19, PROTECT
+	dbw 22, ROAR
+	dbw 25, ROCK_SLIDE
+	dbw 28, SCREECH
+	dbw 31, TAKE_DOWN
+	dbw 36, IRON_HEAD
+	dbw 41, IRON_TAIL
+	dbw 50, FLASH_CANNON
+	dbw 60, DOUBLE_EDGE
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: CORPHISH, CRAWDAUNT

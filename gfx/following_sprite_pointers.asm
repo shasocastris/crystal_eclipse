@@ -281,6 +281,9 @@ FollowingSpritePointers:
 	dba PelipperFollowerGFX      ; PELIPPER
 	dba ShroomishFollowerGFX     ; SHROOMISH
 	dba BreloomFollowerGFX       ; BRELOOM
+	dba AronFollowerGFX          ; ARON
+	dba LaironFollowerGFX        ; LAIRON
+	dba AggronFollowerGFX        ; AGGRON
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

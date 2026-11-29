@@ -22,3 +22,15 @@ source credits its artists as a group, not per sprite.
 | Breloom | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Breloom | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Breloom | footprint | Johto Legends | See JL `credits.md` |
+| Aron | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Aron | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Aron | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Aron | footprint | Chatty Crystal | Not credited by source |
+| Lairon | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Lairon | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Lairon | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Lairon | footprint | Chatty Crystal | Not credited by source |
+| Aggron | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Aggron | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Aggron | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Aggron | footprint | Chatty Crystal | Not credited by source |

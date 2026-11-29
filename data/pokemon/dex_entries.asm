@@ -292,6 +292,9 @@ WingullPokedexEntry::    INCLUDE "data/pokemon/dex_entries/wingull.asm"
 PelipperPokedexEntry::   INCLUDE "data/pokemon/dex_entries/pelipper.asm"
 ShroomishPokedexEntry::  INCLUDE "data/pokemon/dex_entries/shroomish.asm"
 BreloomPokedexEntry::    INCLUDE "data/pokemon/dex_entries/breloom.asm"
+AronPokedexEntry::       INCLUDE "data/pokemon/dex_entries/aron.asm"
+LaironPokedexEntry::     INCLUDE "data/pokemon/dex_entries/lairon.asm"
+AggronPokedexEntry::     INCLUDE "data/pokemon/dex_entries/aggron.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

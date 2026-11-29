@@ -300,6 +300,9 @@ FollowerPals:
 	follower_pals BROWN,        TEAL          ; PELIPPER
 	follower_pals BROWN,        GREEN         ; SHROOMISH
 	follower_pals GREEN,        BROWN         ; BRELOOM
+	follower_pals GRAY,         BLUE          ; ARON
+	follower_pals GRAY,         BLUE          ; LAIRON
+	follower_pals GRAY,         BLUE          ; AGGRON
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO
