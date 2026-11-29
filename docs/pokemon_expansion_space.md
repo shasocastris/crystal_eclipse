@@ -1,7 +1,9 @@
 # Pokémon Expansion: Space and Bank Plan
 
-Planning notes from 2026-11-28. Nothing here is implemented yet. Figures come
-from `crystal_eclipse.map` at `c2059113c` (core).
+Planning notes from 2026-11-28. Figures come from `crystal_eclipse.map` at
+`c2059113c` (core). Reorganizations 1–4 are done (see
+[Reorganizations required](#reorganizations-required)); no new species have
+been added yet.
 
 ## Scope
 
@@ -73,11 +75,11 @@ linker moves out on its own when a pinned section grows.
 
 | Data | Adds | Bank | Room | Action |
 |---|---|---|---|---|
-| Pics | ~100.3 KB | new | banks 120/122/123/124 have ~13–14 KB each, plus 50, 94, 113, 117… | **Add ~7–8 "Pics N" sections to `layout.link`** |
-| Pic pointers (`dba` ×2) | 354 | $48, pinned with "Pics 1" | 80 | **Move a few pics out of "Pics 1"** |
-| Base stats + names | 2,596 | $43 "Pokemon Data", floating | Section would be 14.9 KB; no bank has that much contiguous | **Split names into their own section.** Code already uses `BANK(BaseData)` and `BANK(PokemonNames)` separately |
-| Footprints + type lists | ~1,388 | $3e "bank3E", pinned | 1,118 | **Move Footprints into their own section** (read via `BANK(Footprints)`) |
-| Evos/attacks | ~3,230 | $47 | 3,571 after the refactor | See next section |
+| Pics | ~100.3 KB | new | banks 120/122/123/124 have ~13–14 KB each, plus 50, 94, 113, 117… | **Add ~7–8 "Pics N" sections to `layout.link`**. "Pics 22" already exists in $78 (Typhlosion's front pic; ~13 KB free) |
+| Pic pointers (`dba` ×2) | 354 | $48, pinned with "Pics 1" | 1,012 | **Done:** Typhlosion's front pic moved to "Pics 22" ($78) |
+| Base stats + names | 2,596 | "Pokemon Base Data" + "Pokemon Names", both floating | Base data grows to ~11.4 KB, names to ~3.4 KB | **Done:** split into two sections |
+| Footprints + type lists | ~1,388 | Footprints: own floating section; type lists: $3e "bank3E", pinned | bank3E: 9,950 | **Done:** Footprints moved out of bank3E |
+| Evos/attacks | ~3,230 | $47 | Reserved by `ds 3230`; 356 free after it | **Done**, see next section |
 | Follower sprites | 22.7 KB | one floating section each | anywhere | Automatic |
 | Follower pointers + pals | 295 | $0c "Follower", floating | 7.9 KB | Automatic |
 | Mon palettes | 472 | $02 | 5.4 KB of floaters | Automatic |
@@ -118,9 +120,14 @@ data has to sit with its own pointer list ($10 / $12 / $14).
 - If the moveset review lengthens existing learnsets, that headroom goes fast.
   The fallback is option B: far pointers (`LoadFarIndirectPointer`, 3-byte
   entries, 7 call sites) so the data can span banks.
-- File layout still undecided: three files (line split on a fixed dex-number
-  cutoff, plus a legendaries file that would also hold `MEWTWO_KANTO`) or one
-  file per line.
+- File layout: `evos_attacks_pointers.asm` (the three lists),
+  `evos_attacks_lines1.asm` (lines whose lowest dex number is below 116),
+  `evos_attacks_lines2.asm` (116 and up, then the new lines) and
+  `evos_attacks_legendaries.asm` (also holds the `MEWTWO_KANTO` stub). The
+  cutoff is fixed.
+- Done 2026-11-28 (merged `54b636e52`). The top-level `EvosAttacksPointers`
+  table stayed in its own floating section, so $47 has 356 bytes free after the
+  reservation rather than ~340.
 - Tools to update: `utils/trainer_lint.py`, `utils/move_level_lint.py`,
   `utils/learnset_lint.py`, `docs/regression/harness/v10_items.py`,
   `docs/v1_research/learns.py`.
@@ -190,15 +197,18 @@ left. One line to maintain, rather than a reservation per line.
 
 ## Reorganizations required
 
-1. Evos refactor into bank $47, with Battle Tower moved out.
-2. Split "Pokemon Data" into base stats and names sections.
-3. Move some pics out of "Pics 1" so the pic pointers fit in bank $48.
-4. Move Footprints out of bank3E.
+1. ~~Evos refactor into bank $47, with Battle Tower moved out.~~ Done,
+   `54b636e52`.
+2. ~~Split "Pokemon Data" into base stats and names sections.~~ Done,
+   `021b9d701`.
+3. ~~Move some pics out of "Pics 1" so the pic pointers fit in bank $48.~~
+   Done, `efdc75f12`.
+4. ~~Move Footprints out of bank3E.~~ Done, `ac972b964`.
 5. Add new "Pics N" sections (and a new dex-entries section) to `layout.link`.
 
 Everything else is handled by the linker moving floating sections. Watch
 **Cries** (85 bytes left), **$79 bitmasks** (~370) and **$47 evos/attacks**
-(~340) afterward.
+(356) afterward.
 
 ## Art sources
 
