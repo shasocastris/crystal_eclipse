@@ -303,6 +303,8 @@ FramesPointers:
 	dba JellicentFrames
 	dba JoltikFrames
 	dba GalvantulaFrames
+	dba PawniardFrames
+	dba BisharpFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

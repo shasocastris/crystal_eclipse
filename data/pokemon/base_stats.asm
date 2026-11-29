@@ -338,6 +338,8 @@ INCLUDE "data/pokemon/base_stats/frillish.asm"
 INCLUDE "data/pokemon/base_stats/jellicent.asm"
 INCLUDE "data/pokemon/base_stats/joltik.asm"
 INCLUDE "data/pokemon/base_stats/galvantula.asm"
+INCLUDE "data/pokemon/base_stats/pawniard.asm"
+INCLUDE "data/pokemon/base_stats/bisharp.asm"
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "data/pokemon/base_stats/corsola_kanto.asm"
 INCLUDE "data/pokemon/base_stats/raichu_orange.asm"

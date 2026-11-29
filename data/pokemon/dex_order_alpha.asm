@@ -20,6 +20,7 @@ AlphabeticalPokedexOrder:
 	dw BEEDRILL
 	dw BELLOSSOM
 	dw BELLSPROUT
+	dw BISHARP
 	dw BLASTOISE
 	dw BLISSEY
 	dw BRELOOM
@@ -192,6 +193,7 @@ AlphabeticalPokedexOrder:
 	dw ONIX
 	dw PARAS
 	dw PARASECT
+	dw PAWNIARD
 	dw PELIPPER
 	dw PERSIAN
 	dw PHANPY

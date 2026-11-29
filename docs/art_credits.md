@@ -114,3 +114,11 @@ source credits its artists as a group, not per sprite.
 | Galvantula | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Galvantula | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Galvantula | footprint | PLACEHOLDER (copy of ariados) | |
+| Pawniard | front, back, anims, palettes | Pokémon Ambrosia | General: Ambrosia credits |
+| Pawniard | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Pawniard | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Pawniard | footprint | PLACEHOLDER (copy of sneasel) | |
+| Bisharp | front, back, anims, palettes | Pokémon Ambrosia | General: Ambrosia credits |
+| Bisharp | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Bisharp | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Bisharp | footprint | PLACEHOLDER (copy of weavile) | |

@@ -303,6 +303,8 @@ BitmasksPointers:
 	dw JellicentBitmasks
 	dw JoltikBitmasks
 	dw GalvantulaBitmasks
+	dw PawniardBitmasks
+	dw BisharpBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks
