@@ -253,6 +253,7 @@ GhostTypeSpecies:
 	dw DUSKULL
 	dw DUSCLOPS
 	dw DUSKNOIR
+	dw FROSLASS
 	dw CORSOLA_KANTO
 	dw CURSOLA
 	dw -1
@@ -442,6 +443,9 @@ IceTypeSpecies:
 	dw MAMOSWINE
 	dw WEAVILE
 	dw GLACEON
+	dw SNORUNT
+	dw GLALIE
+	dw FROSLASS
 	dw -1
 
 DragonTypeSpecies:

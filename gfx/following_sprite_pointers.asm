@@ -289,6 +289,9 @@ FollowingSpritePointers:
 	dba DuskullFollowerGFX       ; DUSKULL
 	dba DusclopsFollowerGFX      ; DUSCLOPS
 	dba DusknoirFollowerGFX      ; DUSKNOIR
+	dba SnoruntFollowerGFX       ; SNORUNT
+	dba GlalieFollowerGFX        ; GLALIE
+	dba FroslassFollowerGFX      ; FROSLASS
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

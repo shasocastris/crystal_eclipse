@@ -289,5 +289,8 @@ INCBIN "gfx/footprints/crawdaunt.1bpp" ; PLACEHOLDER: copy of kingler.png
 INCBIN "gfx/footprints/duskull.1bpp"
 INCBIN "gfx/footprints/dusclops.1bpp"
 INCBIN "gfx/footprints/dusknoir.1bpp"
+INCBIN "gfx/footprints/snorunt.1bpp"
+INCBIN "gfx/footprints/glalie.1bpp"
+INCBIN "gfx/footprints/froslass.1bpp"
 
 	assert_table_length NUM_POKEMON

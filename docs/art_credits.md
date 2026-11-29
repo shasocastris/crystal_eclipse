@@ -54,3 +54,15 @@ source credits its artists as a group, not per sprite.
 | Dusknoir | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Dusknoir | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
 | Dusknoir | footprint | Chatty Crystal | Not credited by source |
+| Snorunt | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Snorunt | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Snorunt | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Snorunt | footprint | Chatty Crystal | Not credited by source |
+| Glalie | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Glalie | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Glalie | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Glalie | footprint | Mystic Crystal | Not credited by source |
+| Froslass | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Froslass | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Froslass | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Froslass | footprint | Chatty Crystal | Not credited by source |
