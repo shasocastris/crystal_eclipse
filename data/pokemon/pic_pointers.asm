@@ -576,6 +576,12 @@ PokemonPicPointers::
 	dba ShroomishBackpic
 	dba BreloomFrontpic
 	dba BreloomBackpic
+	dba AronFrontpic
+	dba AronBackpic
+	dba LaironFrontpic
+	dba LaironBackpic
+	dba AggronFrontpic
+	dba AggronBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

@@ -281,5 +281,8 @@ INCBIN "gfx/footprints/wingull.1bpp"
 INCBIN "gfx/footprints/pelipper.1bpp"
 INCBIN "gfx/footprints/shroomish.1bpp"
 INCBIN "gfx/footprints/breloom.1bpp"
+INCBIN "gfx/footprints/aron.1bpp"
+INCBIN "gfx/footprints/lairon.1bpp"
+INCBIN "gfx/footprints/aggron.1bpp"
 
 	assert_table_length NUM_POKEMON

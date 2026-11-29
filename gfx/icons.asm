@@ -289,6 +289,9 @@ WingullIcon::    INCBIN "gfx/icons/wingull.2bpp"
 PelipperIcon::   INCBIN "gfx/icons/pelipper.2bpp"
 ShroomishIcon::    INCBIN "gfx/icons/shroomish.2bpp"
 BreloomIcon::    INCBIN "gfx/icons/breloom.2bpp"
+AronIcon::    INCBIN "gfx/icons/aron.2bpp"
+LaironIcon::    INCBIN "gfx/icons/lairon.2bpp"
+AggronIcon::    INCBIN "gfx/icons/aggron.2bpp"
 CorsolaKantoIcon::    INCBIN "gfx/icons/corsola_kanto.2bpp" ; PLACEHOLDER: copy of corsola.png, needs its own art
 RaichuOrangeIcon::    INCBIN "gfx/icons/raichu_orange.2bpp" ; PLACEHOLDER: copy of raichu.png, needs its own art
 ; Dragonite's icon art with its shared-orange pixels folded into the accent, so

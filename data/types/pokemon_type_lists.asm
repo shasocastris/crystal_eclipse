@@ -212,6 +212,9 @@ RockTypeSpecies:
 	dw PUPITAR
 	dw TYRANITAR
 	dw RHYPERIOR
+	dw ARON
+	dw LAIRON
+	dw AGGRON
 	dw -1
 
 BugTypeSpecies:
@@ -260,6 +263,9 @@ SteelTypeSpecies:
 	dw SKARMORY
 	dw BLASTOISE
 	dw MAGNEZONE
+	dw ARON
+	dw LAIRON
+	dw AGGRON
 	dw -1
 
 FireTypeSpecies:
