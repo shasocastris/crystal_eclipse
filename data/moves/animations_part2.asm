@@ -12,7 +12,7 @@ BattleAnimationsPart2::
 	; STEEL
 	anim_ptr BattleAnim_SkullBash
 	anim_ptr BattleAnim_IronTail
-	anim_ptr BattleAnim_IronTail         ; IRON_HEAD
+	anim_ptr BattleAnim_IronHead         ; IRON_HEAD
 	anim_ptr BattleAnim_SteelWing
 	anim_ptr BattleAnim_MetalClaw
 	anim_ptr BattleAnim_RockSmash
@@ -43,7 +43,7 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Whirlpool
 	anim_ptr BattleAnim_RainDance
 	; GRASS
-	anim_ptr BattleAnim_LeechSeed        ; SEED_BOMB
+	anim_ptr BattleAnim_SeedBomb         ; SEED_BOMB
 	anim_ptr BattleAnim_RazorLeaf
 	anim_ptr BattleAnim_VineWhip
 	anim_ptr BattleAnim_Constrict
