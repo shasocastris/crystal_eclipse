@@ -17,7 +17,7 @@ animation, set in `data/moves/animations_part1.asm` / `animations_part2.asm`
 | ERUPTION | Magnitude | fire bursting out of the quake |
 | LIFE_DEW | Recover | water droplets |
 | STORM_CALL | Thunder | rain clouds before the bolt |
-| SHEER_COLD | Blizzard | a freeze-over finish |
+| SHEER_COLD | Blizzard | a look of its own (Blizzard already ends in the freeze-over) |
 | FAE_BLADE | Cut | fairy sparkles on the slash |
 
 SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations; AURA_SPHERE and
@@ -30,12 +30,8 @@ INNER_LIGHT are palette swaps (below).
 | NOURISHMENT | Softboiled | fine as is |
 | HURRICANE | Twister | a bigger storm |
 | AIR_SLASH | Razor Wind | fine as is |
-| POISON_JAB | Poison Sting | fine as is |
 | POWER_GEM | AncientPower | a gem beam |
-| X_SCISSOR | Fury Cutter | fine as is |
-| IRON_HEAD | Iron Tail | a headbutt |
 | FLARE_BLITZ | Flame Wheel | fine as is |
-| SEED_BOMB | Leech Seed | seeds that burst |
 | ICICLE_CRASH | Icy Wind | icicles falling on the target |
 | ICE_SHARD | Ice Punch | a thrown shard |
 | DRAGON_PULSE | DragonBreath | a pulse beam |
@@ -58,6 +54,18 @@ These copy another move's animation in their own colours
 | SHADOW_CLAW | Fury Swipes | SHADOW_BALL |
 | DRAGON_CLAW | Slash | HP_DRAGON |
 | FLASH_CANNON | Hyper Beam | METALLIC / HP_STEEL |
+
+## Built from existing pieces
+
+Ideas from TPP Crystal 251 (`../tppcrystal251pub`), rebuilt on Eclipse's
+animations (also in `animations_new_moves.asm`):
+
+| Move | What it does |
+|---|---|
+| SEED_BOMB | Sludge Bomb's lobbed shot bursting like an explosion, LIME |
+| X_SCISSOR | two crossing cuts and a screen shake, HP_BUG |
+| POISON_JAB | a punch, then Sludge's bubbles, PURPLE |
+| IRON_HEAD | Iron Tail's metallic shine, then Headbutt's lunge |
 
 ## Gotchas
 

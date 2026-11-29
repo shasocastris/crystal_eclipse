@@ -104,7 +104,7 @@ BattleAnimationsPart1::
 	anim_ptr BattleAnim_RazorWind
 	anim_ptr BattleAnim_MirrorMove
 	; POISON
-	anim_ptr BattleAnim_PoisonSting      ; POISON_JAB
+	anim_ptr BattleAnim_PoisonJab        ; POISON_JAB
 	anim_ptr BattleAnim_HornAttack
 	anim_ptr BattleAnim_PoisonSting
 	anim_ptr BattleAnim_SludgeBomb
@@ -129,7 +129,7 @@ BattleAnimationsPart1::
 	anim_ptr BattleAnim_Sandstorm
 	; BUG
 	anim_ptr BattleAnim_Megahorn
-	anim_ptr BattleAnim_FuryCutter       ; X_SCISSOR
+	anim_ptr BattleAnim_XScissor         ; X_SCISSOR
 	anim_ptr BattleAnim_LeechLife
 	anim_ptr BattleAnim_Cut
 	anim_ptr BattleAnim_Twineedle
