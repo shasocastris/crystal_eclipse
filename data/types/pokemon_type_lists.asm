@@ -85,6 +85,8 @@ FightingTypeSpecies:
 	dw BRELOOM
 	dw CROAGUNK
 	dw TOXICROAK
+	dw PANCHAM
+	dw PANGORO
 	dw -1
 
 FlyingTypeSpecies:
@@ -502,6 +504,7 @@ DarkTypeSpecies:
 	dw KROOKODILE
 	dw PAWNIARD
 	dw BISHARP
+	dw PANGORO
 	dw -1
 
 FairyTypeSpecies:

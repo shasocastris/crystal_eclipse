@@ -312,6 +312,8 @@ IconPointers:
 	dw BisharpIcon
 	dw LarvestaIcon
 	dw VolcaronaIcon
+	dw PanchamIcon
+	dw PangoroIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

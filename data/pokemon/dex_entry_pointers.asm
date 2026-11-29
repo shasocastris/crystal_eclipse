@@ -308,4 +308,6 @@ PokedexDataPointerTable:
 	dba BisharpPokedexEntry
 	dba LarvestaPokedexEntry
 	dba VolcaronaPokedexEntry
+	dba PanchamPokedexEntry
+	dba PangoroPokedexEntry
 	assert_table_length NUM_POKEMON
