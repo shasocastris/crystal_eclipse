@@ -286,6 +286,8 @@ MonMenuIconPals:
 	icon_pals BROWN,  PINK   ; DUDUNSPARC
 	icon_pals BROWN,  GREEN  ; URSALUNA
 	icon_pals GRAY,   PURPLE ; CURSOLA
+	icon_pals BLUE,   GREEN  ; WINGULL
+	icon_pals BROWN,  TEAL   ; PELIPPER
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

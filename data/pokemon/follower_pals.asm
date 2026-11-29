@@ -296,6 +296,8 @@ FollowerPals:
 	follower_pals BROWN,        PINK          ; DUDUNSPARC
 	follower_pals BROWN,        GREEN         ; URSALUNA
 	follower_pals WHITE,        WHITE_PURPLE  ; CURSOLA
+	follower_pals BLUE,         GREEN         ; WINGULL
+	follower_pals BROWN,        TEAL          ; PELIPPER
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

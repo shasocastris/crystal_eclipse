@@ -2444,15 +2444,44 @@ TyranitarEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: WINGULL, PELIPPER
-;WingullEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, PELIPPER
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;PelipperEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+WingullEvosAttacks:
+	dbbw EVOLVE_LEVEL, 25, PELIPPER
+	db 0 ; no more evolutions
+	dbw 1, GROWL
+	dbw 1, WATER_GUN
+	dbw 4, SUPERSONIC
+	dbw 7, GUST
+	dbw 10, MIST
+	dbw 13, QUICK_ATTACK
+	dbw 16, WING_ATTACK
+	dbw 19, BUBBLEBEAM
+	dbw 22, PURSUIT
+	dbw 26, AIR_SLASH
+	dbw 30, AGILITY
+	dbw 34, RAIN_DANCE
+	dbw 50, HURRICANE
+	db 0 ; no more level-up moves
+
+PelipperEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, PROTECT
+	dbw 1, GROWL
+	dbw 1, WATER_GUN
+	dbw 4, SUPERSONIC
+	dbw 7, GUST
+	dbw 10, MIST
+	dbw 13, QUICK_ATTACK
+	dbw 16, WING_ATTACK
+	dbw 19, BUBBLEBEAM
+	dbw 22, PURSUIT
+	dbw 24, PROTECT
+	dbw 29, AIR_SLASH
+	dbw 34, AGILITY
+	dbw 39, RAIN_DANCE
+	dbw 44, HAZE
+	dbw 50, HYDRO_PUMP
+	dbw 58, HURRICANE
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: SHROOMISH, BRELOOM

@@ -276,6 +276,8 @@ FramesPointers:
 	dba DudunsparceFrames
 	dba UrsalunaFrames
 	dba CursolaFrames
+	dba WingullFrames
+	dba PelipperFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

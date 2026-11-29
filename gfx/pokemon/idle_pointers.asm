@@ -276,6 +276,8 @@ AnimationIdlePointers:
 	dw DudunsparceAnimationIdle
 	dw UrsalunaAnimationIdle
 	dw CursolaAnimationIdle
+	dw WingullAnimationIdle
+	dw PelipperAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

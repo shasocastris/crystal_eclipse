@@ -280,6 +280,8 @@ PokemonNames::
 	dname "DUDUNSPARC"
 	dname "URSALUNA"
 	dname "CURSOLA"
+	dname "WINGULL"
+	dname "PELIPPER"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"
