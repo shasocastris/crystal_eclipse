@@ -1,192 +1,204 @@
 BattleAnimFrameData:
 ; entries correspond to BATTLE_ANIM_FRAMESET_* constants
 	table_width 2
-	dw .Frameset_HitBig              ; BATTLE_ANIM_FRAMESET_HIT_BIG
-	dw .Frameset_Hit                 ; BATTLE_ANIM_FRAMESET_HIT
-	dw .Frameset_HitSmall            ; BATTLE_ANIM_FRAMESET_HIT_SMALL
-	dw .Frameset_Punch               ; BATTLE_ANIM_FRAMESET_PUNCH
-	dw .Frameset_Kick                ; BATTLE_ANIM_FRAMESET_KICK
-	dw .Frameset_Palm                ; BATTLE_ANIM_FRAMESET_PALM
-	dw .Frameset_Fang                ; BATTLE_ANIM_FRAMESET_FANG
-	dw .Frameset_PunchShake          ; BATTLE_ANIM_FRAMESET_PUNCH_SHAKE
-	dw .Frameset_BallPoof            ; BATTLE_ANIM_FRAMESET_BALL_POOF
-	dw .Frameset_PokeBall1           ; BATTLE_ANIM_FRAMESET_POKE_BALL_1
-	dw .Frameset_PokeBall2           ; BATTLE_ANIM_FRAMESET_POKE_BALL_2
-	dw .Frameset_PokeBall3           ; BATTLE_ANIM_FRAMESET_POKE_BALL_3
-	dw .Frameset_PokeBall4           ; BATTLE_ANIM_FRAMESET_POKE_BALL_4
-	dw .Frameset_PokeBall5           ; BATTLE_ANIM_FRAMESET_POKE_BALL_5
-	dw .Frameset_DragonRage          ; BATTLE_ANIM_FRAMESET_DRAGON_RAGE
-	dw .Frameset_Flamethrower        ; BATTLE_ANIM_FRAMESET_FLAMETHROWER
-	dw .Frameset_Ember               ; BATTLE_ANIM_FRAMESET_EMBER
-	dw .Frameset_Burned              ; BATTLE_ANIM_FRAMESET_BURNED
-	dw .Frameset_Blizzard            ; BATTLE_ANIM_FRAMESET_BLIZZARD
-	dw .Frameset_Ice                 ; BATTLE_ANIM_FRAMESET_ICE
-	dw .Frameset_IceBeam             ; BATTLE_ANIM_FRAMESET_ICE_BEAM
-	dw .Frameset_PowderSnow          ; BATTLE_ANIM_FRAMESET_POWDER_SNOW
-	dw .Frameset_RazorLeaf1          ; BATTLE_ANIM_FRAMESET_RAZOR_LEAF_1
-	dw .Frameset_RazorLeaf2          ; BATTLE_ANIM_FRAMESET_RAZOR_LEAF_2
-	dw .Frameset_Explosion           ; BATTLE_ANIM_FRAMESET_EXPLOSION
-	dw .Frameset_BigRock             ; BATTLE_ANIM_FRAMESET_BIG_ROCK
-	dw .Frameset_SmallRock           ; BATTLE_ANIM_FRAMESET_SMALL_ROCK
-	dw .Frameset_Strength            ; BATTLE_ANIM_FRAMESET_STRENGTH
-	dw .Frameset_SkullCrossbone      ; BATTLE_ANIM_FRAMESET_SKULL_CROSSBONE
-	dw .Frameset_Acid                ; BATTLE_ANIM_FRAMESET_ACID
-	dw .Frameset_PoisonDropletUnused ; BATTLE_ANIM_FRAMESET_POISON_DROPLET_UNUSED
-	dw .Frameset_SludgeBubble        ; BATTLE_ANIM_FRAMESET_SLUDGE_BUBBLE
-	dw .Frameset_SludgeBubbleBurst   ; BATTLE_ANIM_FRAMESET_SLUDGE_BUBBLE_BURST
-	dw .Frameset_SmallBubble         ; BATTLE_ANIM_FRAMESET_SMALL_BUBBLE
-	dw .Frameset_PulsingBubble       ; BATTLE_ANIM_FRAMESET_PULSING_BUBBLE
-	dw .Frameset_Surf                ; BATTLE_ANIM_FRAMESET_SURF
-	dw .Frameset_MusicNote1          ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_1
-	dw .Frameset_MusicNote2          ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_2
-	dw .Frameset_MusicNote3          ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_3
-	dw .Frameset_WaterGun1           ; BATTLE_ANIM_FRAMESET_WATER_GUN_1
-	dw .Frameset_WaterGun2           ; BATTLE_ANIM_FRAMESET_WATER_GUN_2
-	dw .Frameset_WaterGun3           ; BATTLE_ANIM_FRAMESET_WATER_GUN_3
-	dw .Frameset_HydroPump           ; BATTLE_ANIM_FRAMESET_HYDRO_PUMP
-	dw .Frameset_Powder              ; BATTLE_ANIM_FRAMESET_POWDER
-	dw .Frameset_Beam                ; BATTLE_ANIM_FRAMESET_BEAM
-	dw .Frameset_BeamTip             ; BATTLE_ANIM_FRAMESET_BEAM_TIP
-	dw .Frameset_IceBuildup          ; BATTLE_ANIM_FRAMESET_ICE_BUILDUP
-	dw .Frameset_Frozen              ; BATTLE_ANIM_FRAMESET_FROZEN
-	dw .Frameset_CirclingSparkle     ; BATTLE_ANIM_FRAMESET_CIRCLING_SPARKLE
-	dw .Frameset_ThunderCenter       ; BATTLE_ANIM_FRAMESET_THUNDER_CENTER
-	dw .Frameset_ThunderLeft         ; BATTLE_ANIM_FRAMESET_THUNDER_LEFT
-	dw .Frameset_ThunderRight        ; BATTLE_ANIM_FRAMESET_THUNDER_RIGHT
-	dw .Frameset_ThunderWaveDisable  ; BATTLE_ANIM_FRAMESET_THUNDER_WAVE_DISABLE
-	dw .Frameset_ThunderWaveExtra    ; BATTLE_ANIM_FRAMESET_THUNDER_WAVE_EXTRA
-	dw .Frameset_ThunderBoltSparks   ; BATTLE_ANIM_FRAMESET_THUNDERBOLT_SPARKS
-	dw .Frameset_ThunderBoltCore     ; BATTLE_ANIM_FRAMESET_THUNDERBOLT_CORE
-	dw .Frameset_ThunderShockSparks  ; BATTLE_ANIM_FRAMESET_THUNDERSHOCK_SPARKS
-	dw .Frameset_ThunderShockCore    ; BATTLE_ANIM_FRAMESET_THUNDERSHOCK_CORE
-	dw .Frameset_Clamp               ; BATTLE_ANIM_FRAMESET_CLAMP
-	dw .Frameset_ClampFlipped        ; BATTLE_ANIM_FRAMESET_CLAMP_FLIPPED
-	dw .Frameset_Bite1               ; BATTLE_ANIM_FRAMESET_BITE_1
-	dw .Frameset_Bite2               ; BATTLE_ANIM_FRAMESET_BITE_2
-	dw .Frameset_CutDownLeft         ; BATTLE_ANIM_FRAMESET_CUT_DOWN_LEFT
-	dw .Frameset_CutDownRight        ; BATTLE_ANIM_FRAMESET_CUT_DOWN_RIGHT
-	dw .Frameset_CutUpRight          ; BATTLE_ANIM_FRAMESET_CUT_UP_RIGHT
-	dw .Frameset_CutLongDownLeft     ; BATTLE_ANIM_FRAMESET_CUT_LONG_DOWN_LEFT
-	dw .Frameset_CutLongDownRight    ; BATTLE_ANIM_FRAMESET_CUT_LONG_DOWN_RIGHT
-	dw .Frameset_ChargeOrb1          ; BATTLE_ANIM_FRAMESET_CHARGE_ORB_1
-	dw .Frameset_AbsorbCenter        ; BATTLE_ANIM_FRAMESET_ABSORB_CENTER
-	dw .Frameset_Gust                ; BATTLE_ANIM_FRAMESET_GUST
-	dw .Frameset_VineWhip1           ; BATTLE_ANIM_FRAMESET_VINE_WHIP_1
-	dw .Frameset_VineWhip2           ; BATTLE_ANIM_FRAMESET_VINE_WHIP_2
-	dw .Frameset_RazorWind1          ; BATTLE_ANIM_FRAMESET_RAZOR_WIND_1
-	dw .Frameset_RazorWind2          ; BATTLE_ANIM_FRAMESET_RAZOR_WIND_2
-	dw .Frameset_SonicboomJP         ; BATTLE_ANIM_FRAMESET_SONICBOOM_JP
-	dw .Frameset_Warp                ; BATTLE_ANIM_FRAMESET_WARP
-	dw .Frameset_ChargeOrb2          ; BATTLE_ANIM_FRAMESET_CHARGE_ORB_2
-	dw .Frameset_Egg                 ; BATTLE_ANIM_FRAMESET_EGG
-	dw .Frameset_EggWobble           ; BATTLE_ANIM_FRAMESET_EGG_WOBBLE
-	dw .Frameset_EggCrackedTop       ; BATTLE_ANIM_FRAMESET_EGG_CRACKED_TOP
-	dw .Frameset_EggCrackedBottom    ; BATTLE_ANIM_FRAMESET_EGG_CRACKED_BOTTOM
-	dw .Frameset_Focus               ; BATTLE_ANIM_FRAMESET_FOCUS
-	dw .Frameset_Bind1               ; BATTLE_ANIM_FRAMESET_BIND_1
-	dw .Frameset_Bind2               ; BATTLE_ANIM_FRAMESET_BIND_2
-	dw .Frameset_Bind3               ; BATTLE_ANIM_FRAMESET_BIND_3
-	dw .Frameset_Bind4               ; BATTLE_ANIM_FRAMESET_BIND_4
-	dw .Frameset_LeechSeed1          ; BATTLE_ANIM_FRAMESET_LEECH_SEED_1
-	dw .Frameset_LeechSeed2          ; BATTLE_ANIM_FRAMESET_LEECH_SEED_2
-	dw .Frameset_LeechSeed3          ; BATTLE_ANIM_FRAMESET_LEECH_SEED_3
-	dw .Frameset_Sound1              ; BATTLE_ANIM_FRAMESET_SOUND_1
-	dw .Frameset_Sound2              ; BATTLE_ANIM_FRAMESET_SOUND_2
-	dw .Frameset_Sound3              ; BATTLE_ANIM_FRAMESET_SOUND_3
-	dw .Frameset_Wave                ; BATTLE_ANIM_FRAMESET_WAVE
-	dw .Frameset_ConfuseRay1         ; BATTLE_ANIM_FRAMESET_CONFUSE_RAY_1
-	dw .Frameset_ConfuseRay2         ; BATTLE_ANIM_FRAMESET_CONFUSE_RAY_2
-	dw .Frameset_Leer                ; BATTLE_ANIM_FRAMESET_LEER
-	dw .Frameset_Reflect             ; BATTLE_ANIM_FRAMESET_REFLECT
-	dw .Frameset_Chick1              ; BATTLE_ANIM_FRAMESET_CHICK_1
-	dw .Frameset_Chick2              ; BATTLE_ANIM_FRAMESET_CHICK_2
-	dw .Frameset_Amnesia1            ; BATTLE_ANIM_FRAMESET_AMNESIA_1
-	dw .Frameset_Amnesia2            ; BATTLE_ANIM_FRAMESET_AMNESIA_2
-	dw .Frameset_Amnesia3            ; BATTLE_ANIM_FRAMESET_AMNESIA_3
-	dw .Frameset_Asleep              ; BATTLE_ANIM_FRAMESET_ASLEEP
-	dw .Frameset_DigSand             ; BATTLE_ANIM_FRAMESET_DIG_SAND
-	dw .Frameset_DigPile             ; BATTLE_ANIM_FRAMESET_DIG_PILE
-	dw .Frameset_Sand                ; BATTLE_ANIM_FRAMESET_SAND
-	dw .Frameset_StringShot1         ; BATTLE_ANIM_FRAMESET_STRING_SHOT_1
-	dw .Frameset_StringShot2         ; BATTLE_ANIM_FRAMESET_STRING_SHOT_2
-	dw .Frameset_StringShot3         ; BATTLE_ANIM_FRAMESET_STRING_SHOT_3
-	dw .Frameset_Paralyzed           ; BATTLE_ANIM_FRAMESET_PARALYZED
-	dw .Frameset_ParalyzedFlipped    ; BATTLE_ANIM_FRAMESET_PARALYZED_FLIPPED
-	dw .Frameset_Haze                ; BATTLE_ANIM_FRAMESET_HAZE
-	dw .Frameset_Mist                ; BATTLE_ANIM_FRAMESET_MIST
-	dw .Frameset_Horn                ; BATTLE_ANIM_FRAMESET_HORN
-	dw .Frameset_Needle              ; BATTLE_ANIM_FRAMESET_NEEDLE
-	dw .Frameset_Flower              ; BATTLE_ANIM_FRAMESET_FLOWER
-	dw .Frameset_BarrageBall         ; BATTLE_ANIM_FRAMESET_BARRAGE_BALL
-	dw .Frameset_PayDay              ; BATTLE_ANIM_FRAMESET_PAY_DAY
-	dw .Frameset_Heart               ; BATTLE_ANIM_FRAMESET_HEART
-	dw .Frameset_SpinningBone        ; BATTLE_ANIM_FRAMESET_SPINNING_BONE
-	dw .Frameset_Star                ; BATTLE_ANIM_FRAMESET_STAR
-	dw .Frameset_Spoon               ; BATTLE_ANIM_FRAMESET_SPOON
-	dw .Frameset_Sparkle             ; BATTLE_ANIM_FRAMESET_SPARKLE
-	dw .Frameset_SkyAttack           ; BATTLE_ANIM_FRAMESET_SKY_ATTACK
-	dw .Frameset_Lick                ; BATTLE_ANIM_FRAMESET_LICK
-	dw .Frameset_WithdrawShell       ; BATTLE_ANIM_FRAMESET_WITHDRAW_SHELL
-	dw .Frameset_ShrinkingChargeOrb  ; BATTLE_ANIM_FRAMESET_SHRINKING_CHARGE_ORB
-	dw .Frameset_Conversion          ; BATTLE_ANIM_FRAMESET_CONVERSION
-	dw .Frameset_Sword               ; BATTLE_ANIM_FRAMESET_SWORD
-	dw .Frameset_SpeedLine1          ; BATTLE_ANIM_FRAMESET_SPEED_LINE_1
-	dw .Frameset_SpeedLine2          ; BATTLE_ANIM_FRAMESET_SPEED_LINE_2
-	dw .Frameset_SpeedLine3          ; BATTLE_ANIM_FRAMESET_SPEED_LINE_3
-	dw .Frameset_SeismicToss         ; BATTLE_ANIM_FRAMESET_SEISMIC_TOSS
-	dw .Frameset_Sharpen             ; BATTLE_ANIM_FRAMESET_SHARPEN
-	dw .Frameset_DefenseCurl         ; BATTLE_ANIM_FRAMESET_DEFENSE_CURL
-	dw .Frameset_MetronomeHand       ; BATTLE_ANIM_FRAMESET_METRONOME_HAND
-	dw .Frameset_Agility             ; BATTLE_ANIM_FRAMESET_AGILITY
-	dw .Frameset_Cotton              ; BATTLE_ANIM_FRAMESET_COTTON
-	dw .Frameset_MilkBottle          ; BATTLE_ANIM_FRAMESET_MILK_BOTTLE
-	dw .Frameset_Spike               ; BATTLE_ANIM_FRAMESET_SPIKE
-	dw .Frameset_AngerVein           ; BATTLE_ANIM_FRAMESET_ANGER_VEIN
-	dw .Frameset_HealBell            ; BATTLE_ANIM_FRAMESET_HEAL_BELL
-	dw .Frameset_BatonPass           ; BATTLE_ANIM_FRAMESET_BATON_PASS
-	dw .Frameset_LockOn1             ; BATTLE_ANIM_FRAMESET_LOCK_ON_1
-	dw .Frameset_LockOn2             ; BATTLE_ANIM_FRAMESET_LOCK_ON_2
-	dw .Frameset_LockOn3             ; BATTLE_ANIM_FRAMESET_LOCK_ON_3
-	dw .Frameset_LockOn4             ; BATTLE_ANIM_FRAMESET_LOCK_ON_4
-	dw .Frameset_MindReader1         ; BATTLE_ANIM_FRAMESET_MIND_READER_1
-	dw .Frameset_MindReader2         ; BATTLE_ANIM_FRAMESET_MIND_READER_2
-	dw .Frameset_MindReader3         ; BATTLE_ANIM_FRAMESET_MIND_READER_3
-	dw .Frameset_MindReader4         ; BATTLE_ANIM_FRAMESET_MIND_READER_4
-	dw .Frameset_Safeguard           ; BATTLE_ANIM_FRAMESET_SAFEGUARD
-	dw .Frameset_MegaphoneUnused     ; BATTLE_ANIM_FRAMESET_MEGAPHONE_UNUSED
-	dw .Frameset_ItemBag             ; BATTLE_ANIM_FRAMESET_ITEM_BAG
-	dw .Frameset_SpiderWeb           ; BATTLE_ANIM_FRAMESET_SPIDER_WEB
-	dw .Frameset_UnusedCake          ; BATTLE_ANIM_FRAMESET_UNUSED_CAKE
-	dw .Frameset_Imp                 ; BATTLE_ANIM_FRAMESET_IMP
-	dw .Frameset_ImpFlipped          ; BATTLE_ANIM_FRAMESET_IMP_FLIPPED
-	dw .Frameset_Cherub              ; BATTLE_ANIM_FRAMESET_CHERUB
-	dw .Frameset_Pencil              ; BATTLE_ANIM_FRAMESET_PENCIL
-	dw .Frameset_EncoreHand          ; BATTLE_ANIM_FRAMESET_ENCORE_HAND
-	dw .Frameset_EncoreHandFlipped   ; BATTLE_ANIM_FRAMESET_ENCORE_HAND_FLIPPED
-	dw .Frameset_DestinyBond         ; BATTLE_ANIM_FRAMESET_DESTINY_BOND
-	dw .Frameset_MorningSun          ; BATTLE_ANIM_FRAMESET_MORNING_SUN
-	dw .Frameset_Glimmer             ; BATTLE_ANIM_FRAMESET_GLIMMER
-	dw .Frameset_Moonlight           ; BATTLE_ANIM_FRAMESET_MOONLIGHT
-	dw .Frameset_CrossChop1          ; BATTLE_ANIM_FRAMESET_CROSS_CHOP_1
-	dw .Frameset_CrossChop2          ; BATTLE_ANIM_FRAMESET_CROSS_CHOP_2
-	dw .Frameset_ZapCannon           ; BATTLE_ANIM_FRAMESET_ZAP_CANNON
-	dw .Frameset_CurseNail           ; BATTLE_ANIM_FRAMESET_CURSE_NAIL
-	dw .Frameset_ForesightShine      ; BATTLE_ANIM_FRAMESET_FORESIGHT_SHINE
-	dw .Frameset_RapidSpin           ; BATTLE_ANIM_FRAMESET_RAPID_SPIN
-	dw .Frameset_Swagger             ; BATTLE_ANIM_FRAMESET_SWAGGER
-	dw .Frameset_MeanLook            ; BATTLE_ANIM_FRAMESET_MEAN_LOOK
-	dw .Frameset_UpsideDownPunch     ; BATTLE_ANIM_FRAMESET_UPSIDE_DOWN_PUNCH
-	dw .Frameset_GrowingSparkle      ; BATTLE_ANIM_FRAMESET_GROWING_SPARKLE
-	dw .Frameset_Rain                ; BATTLE_ANIM_FRAMESET_RAIN
-	dw .Frameset_PsychUp             ; BATTLE_ANIM_FRAMESET_PSYCH_UP
-	dw .Frameset_SpiralUnused        ; BATTLE_ANIM_FRAMESET_SPIRAL_UNUSED
-	dw .Frameset_Aeroblast           ; BATTLE_ANIM_FRAMESET_AEROBLAST
-	dw .Frameset_Sandstorm           ; BATTLE_ANIM_FRAMESET_SANDSTORM
-	dw .Frameset_EnemyFeet1Row       ; BATTLE_ANIM_FRAMESET_ENEMYFEET_1ROW
-	dw .Frameset_PlayerHead1Row      ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_1ROW
-	dw .Frameset_EnemyFeet2Row       ; BATTLE_ANIM_FRAMESET_ENEMYFEET_2ROW
-	dw .Frameset_PlayerHead2Row      ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_2ROW
-	dw .Frameset_Hail                ; BATTLE_ANIM_FRAMESET_HAIL
+	dw .Frameset_HitBig                  ; BATTLE_ANIM_FRAMESET_HIT_BIG
+	dw .Frameset_Hit                     ; BATTLE_ANIM_FRAMESET_HIT
+	dw .Frameset_HitSmall                ; BATTLE_ANIM_FRAMESET_HIT_SMALL
+	dw .Frameset_Punch                   ; BATTLE_ANIM_FRAMESET_PUNCH
+	dw .Frameset_Kick                    ; BATTLE_ANIM_FRAMESET_KICK
+	dw .Frameset_Palm                    ; BATTLE_ANIM_FRAMESET_PALM
+	dw .Frameset_Fang                    ; BATTLE_ANIM_FRAMESET_FANG
+	dw .Frameset_PunchShake              ; BATTLE_ANIM_FRAMESET_PUNCH_SHAKE
+	dw .Frameset_BallPoof                ; BATTLE_ANIM_FRAMESET_BALL_POOF
+	dw .Frameset_PokeBall1               ; BATTLE_ANIM_FRAMESET_POKE_BALL_1
+	dw .Frameset_PokeBall2               ; BATTLE_ANIM_FRAMESET_POKE_BALL_2
+	dw .Frameset_PokeBall3               ; BATTLE_ANIM_FRAMESET_POKE_BALL_3
+	dw .Frameset_PokeBall4               ; BATTLE_ANIM_FRAMESET_POKE_BALL_4
+	dw .Frameset_PokeBall5               ; BATTLE_ANIM_FRAMESET_POKE_BALL_5
+	dw .Frameset_DragonRage              ; BATTLE_ANIM_FRAMESET_DRAGON_RAGE
+	dw .Frameset_Flamethrower            ; BATTLE_ANIM_FRAMESET_FLAMETHROWER
+	dw .Frameset_Ember                   ; BATTLE_ANIM_FRAMESET_EMBER
+	dw .Frameset_Burned                  ; BATTLE_ANIM_FRAMESET_BURNED
+	dw .Frameset_Blizzard                ; BATTLE_ANIM_FRAMESET_BLIZZARD
+	dw .Frameset_Ice                     ; BATTLE_ANIM_FRAMESET_ICE
+	dw .Frameset_IceBeam                 ; BATTLE_ANIM_FRAMESET_ICE_BEAM
+	dw .Frameset_PowderSnow              ; BATTLE_ANIM_FRAMESET_POWDER_SNOW
+	dw .Frameset_RazorLeaf1              ; BATTLE_ANIM_FRAMESET_RAZOR_LEAF_1
+	dw .Frameset_RazorLeaf2              ; BATTLE_ANIM_FRAMESET_RAZOR_LEAF_2
+	dw .Frameset_Explosion               ; BATTLE_ANIM_FRAMESET_EXPLOSION
+	dw .Frameset_BigRock                 ; BATTLE_ANIM_FRAMESET_BIG_ROCK
+	dw .Frameset_SmallRock               ; BATTLE_ANIM_FRAMESET_SMALL_ROCK
+	dw .Frameset_Strength                ; BATTLE_ANIM_FRAMESET_STRENGTH
+	dw .Frameset_SkullCrossbone          ; BATTLE_ANIM_FRAMESET_SKULL_CROSSBONE
+	dw .Frameset_Acid                    ; BATTLE_ANIM_FRAMESET_ACID
+	dw .Frameset_PoisonDroplet           ; BATTLE_ANIM_FRAMESET_POISON_DROPLET
+	dw .Frameset_SludgeBubble            ; BATTLE_ANIM_FRAMESET_SLUDGE_BUBBLE
+	dw .Frameset_SludgeBubbleBurst       ; BATTLE_ANIM_FRAMESET_SLUDGE_BUBBLE_BURST
+	dw .Frameset_SmallBubble             ; BATTLE_ANIM_FRAMESET_SMALL_BUBBLE
+	dw .Frameset_PulsingBubble           ; BATTLE_ANIM_FRAMESET_PULSING_BUBBLE
+	dw .Frameset_Surf                    ; BATTLE_ANIM_FRAMESET_SURF
+	dw .Frameset_MusicNote1              ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_1
+	dw .Frameset_MusicNote2              ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_2
+	dw .Frameset_MusicNote3              ; BATTLE_ANIM_FRAMESET_MUSIC_NOTE_3
+	dw .Frameset_WaterGun1               ; BATTLE_ANIM_FRAMESET_WATER_GUN_1
+	dw .Frameset_WaterGun2               ; BATTLE_ANIM_FRAMESET_WATER_GUN_2
+	dw .Frameset_WaterGun3               ; BATTLE_ANIM_FRAMESET_WATER_GUN_3
+	dw .Frameset_HydroPump               ; BATTLE_ANIM_FRAMESET_HYDRO_PUMP
+	dw .Frameset_Powder                  ; BATTLE_ANIM_FRAMESET_POWDER
+	dw .Frameset_Beam                    ; BATTLE_ANIM_FRAMESET_BEAM
+	dw .Frameset_BeamTip                 ; BATTLE_ANIM_FRAMESET_BEAM_TIP
+	dw .Frameset_IceBuildup              ; BATTLE_ANIM_FRAMESET_ICE_BUILDUP
+	dw .Frameset_Frozen                  ; BATTLE_ANIM_FRAMESET_FROZEN
+	dw .Frameset_CirclingSparkle         ; BATTLE_ANIM_FRAMESET_CIRCLING_SPARKLE
+	dw .Frameset_ThunderCenter           ; BATTLE_ANIM_FRAMESET_THUNDER_CENTER
+	dw .Frameset_ThunderLeft             ; BATTLE_ANIM_FRAMESET_THUNDER_LEFT
+	dw .Frameset_ThunderRight            ; BATTLE_ANIM_FRAMESET_THUNDER_RIGHT
+	dw .Frameset_ThunderWaveDisable      ; BATTLE_ANIM_FRAMESET_THUNDER_WAVE_DISABLE
+	dw .Frameset_ThunderWaveExtra        ; BATTLE_ANIM_FRAMESET_THUNDER_WAVE_EXTRA
+	dw .Frameset_ThunderBoltSparks       ; BATTLE_ANIM_FRAMESET_THUNDERBOLT_SPARKS
+	dw .Frameset_ThunderBoltCore         ; BATTLE_ANIM_FRAMESET_THUNDERBOLT_CORE
+	dw .Frameset_ThunderShockSparks      ; BATTLE_ANIM_FRAMESET_THUNDERSHOCK_SPARKS
+	dw .Frameset_ThunderShockCore        ; BATTLE_ANIM_FRAMESET_THUNDERSHOCK_CORE
+	dw .Frameset_Clamp1                  ; BATTLE_ANIM_FRAMESET_CLAMP_1
+	dw .Frameset_Clamp2                  ; BATTLE_ANIM_FRAMESET_CLAMP_2
+	dw .Frameset_Bite1                   ; BATTLE_ANIM_FRAMESET_BITE_1
+	dw .Frameset_Bite2                   ; BATTLE_ANIM_FRAMESET_BITE_2
+	dw .Frameset_CutDownLeft             ; BATTLE_ANIM_FRAMESET_CUT_DOWN_LEFT
+	dw .Frameset_CutDownRight            ; BATTLE_ANIM_FRAMESET_CUT_DOWN_RIGHT
+	dw .Frameset_CutUpRight              ; BATTLE_ANIM_FRAMESET_CUT_UP_RIGHT
+	dw .Frameset_CutLongDownLeft         ; BATTLE_ANIM_FRAMESET_CUT_LONG_DOWN_LEFT
+	dw .Frameset_CutLongDownRight        ; BATTLE_ANIM_FRAMESET_CUT_LONG_DOWN_RIGHT
+	dw .Frameset_ChargeOrb1              ; BATTLE_ANIM_FRAMESET_CHARGE_ORB_1
+	dw .Frameset_AbsorbCenter            ; BATTLE_ANIM_FRAMESET_ABSORB_CENTER
+	dw .Frameset_Gust                    ; BATTLE_ANIM_FRAMESET_GUST
+	dw .Frameset_VineWhip1               ; BATTLE_ANIM_FRAMESET_VINE_WHIP_1
+	dw .Frameset_VineWhip2               ; BATTLE_ANIM_FRAMESET_VINE_WHIP_2
+	dw .Frameset_RazorWind1              ; BATTLE_ANIM_FRAMESET_RAZOR_WIND_1
+	dw .Frameset_RazorWind2              ; BATTLE_ANIM_FRAMESET_RAZOR_WIND_2
+	dw .Frameset_SonicboomJP             ; BATTLE_ANIM_FRAMESET_SONICBOOM_JP
+	dw .Frameset_Warp                    ; BATTLE_ANIM_FRAMESET_WARP
+	dw .Frameset_ChargeOrb2              ; BATTLE_ANIM_FRAMESET_CHARGE_ORB_2
+	dw .Frameset_Egg                     ; BATTLE_ANIM_FRAMESET_EGG
+	dw .Frameset_EggWobble               ; BATTLE_ANIM_FRAMESET_EGG_WOBBLE
+	dw .Frameset_EggCrackedTop           ; BATTLE_ANIM_FRAMESET_EGG_CRACKED_TOP
+	dw .Frameset_EggCrackedBottom        ; BATTLE_ANIM_FRAMESET_EGG_CRACKED_BOTTOM
+	dw .Frameset_Focus                   ; BATTLE_ANIM_FRAMESET_FOCUS
+	dw .Frameset_Bind1                   ; BATTLE_ANIM_FRAMESET_BIND_1
+	dw .Frameset_Bind2                   ; BATTLE_ANIM_FRAMESET_BIND_2
+	dw .Frameset_Bind3                   ; BATTLE_ANIM_FRAMESET_BIND_3
+	dw .Frameset_Bind4                   ; BATTLE_ANIM_FRAMESET_BIND_4
+	dw .Frameset_LeechSeed1              ; BATTLE_ANIM_FRAMESET_LEECH_SEED_1
+	dw .Frameset_LeechSeed2              ; BATTLE_ANIM_FRAMESET_LEECH_SEED_2
+	dw .Frameset_LeechSeed3              ; BATTLE_ANIM_FRAMESET_LEECH_SEED_3
+	dw .Frameset_Sound1                  ; BATTLE_ANIM_FRAMESET_SOUND_1
+	dw .Frameset_Sound2                  ; BATTLE_ANIM_FRAMESET_SOUND_2
+	dw .Frameset_Sound3                  ; BATTLE_ANIM_FRAMESET_SOUND_3
+	dw .Frameset_Wave                    ; BATTLE_ANIM_FRAMESET_WAVE
+	dw .Frameset_ConfuseRay1             ; BATTLE_ANIM_FRAMESET_CONFUSE_RAY_1
+	dw .Frameset_ConfuseRay2             ; BATTLE_ANIM_FRAMESET_CONFUSE_RAY_2
+	dw .Frameset_Leer                    ; BATTLE_ANIM_FRAMESET_LEER
+	dw .Frameset_Reflect                 ; BATTLE_ANIM_FRAMESET_REFLECT
+	dw .Frameset_Chick1                  ; BATTLE_ANIM_FRAMESET_CHICK_1
+	dw .Frameset_Chick2                  ; BATTLE_ANIM_FRAMESET_CHICK_2
+	dw .Frameset_Amnesia1                ; BATTLE_ANIM_FRAMESET_AMNESIA_1
+	dw .Frameset_Amnesia2                ; BATTLE_ANIM_FRAMESET_AMNESIA_2
+	dw .Frameset_Amnesia3_Recover        ; BATTLE_ANIM_FRAMESET_AMNESIA_3_RECOVER
+	dw .Frameset_Asleep                  ; BATTLE_ANIM_FRAMESET_ASLEEP
+	dw .Frameset_DigSand                 ; BATTLE_ANIM_FRAMESET_DIG_SAND
+	dw .Frameset_DigPile                 ; BATTLE_ANIM_FRAMESET_DIG_PILE
+	dw .Frameset_Sand                    ; BATTLE_ANIM_FRAMESET_SAND
+	dw .Frameset_StringShot1             ; BATTLE_ANIM_FRAMESET_STRING_SHOT_1
+	dw .Frameset_StringShot2             ; BATTLE_ANIM_FRAMESET_STRING_SHOT_2
+	dw .Frameset_StringShot3             ; BATTLE_ANIM_FRAMESET_STRING_SHOT_3
+	dw .Frameset_Paralyzed               ; BATTLE_ANIM_FRAMESET_PARALYZED
+	dw .Frameset_ParalyzedFlipped        ; BATTLE_ANIM_FRAMESET_PARALYZED_FLIPPED
+	dw .Frameset_Haze                    ; BATTLE_ANIM_FRAMESET_HAZE
+	dw .Frameset_Mist                    ; BATTLE_ANIM_FRAMESET_MIST
+	dw .Frameset_Horn                    ; BATTLE_ANIM_FRAMESET_HORN
+	dw .Frameset_Needle                  ; BATTLE_ANIM_FRAMESET_NEEDLE
+	dw .Frameset_Flower                  ; BATTLE_ANIM_FRAMESET_FLOWER
+	dw .Frameset_BarrageBall             ; BATTLE_ANIM_FRAMESET_BARRAGE_BALL
+	dw .Frameset_PayDay                  ; BATTLE_ANIM_FRAMESET_PAY_DAY
+	dw .Frameset_Heart                   ; BATTLE_ANIM_FRAMESET_HEART
+	dw .Frameset_SpinningBone            ; BATTLE_ANIM_FRAMESET_SPINNING_BONE
+	dw .Frameset_Star                    ; BATTLE_ANIM_FRAMESET_STAR
+	dw .Frameset_Spoon                   ; BATTLE_ANIM_FRAMESET_SPOON
+	dw .Frameset_Sparkle                 ; BATTLE_ANIM_FRAMESET_SPARKLE
+	dw .Frameset_SkyAttack               ; BATTLE_ANIM_FRAMESET_SKY_ATTACK
+	dw .Frameset_Lick                    ; BATTLE_ANIM_FRAMESET_LICK
+	dw .Frameset_WithdrawShell           ; BATTLE_ANIM_FRAMESET_WITHDRAW_SHELL
+	dw .Frameset_ShrinkingChargeOrb      ; BATTLE_ANIM_FRAMESET_SHRINKING_CHARGE_ORB
+	dw .Frameset_Conversion              ; BATTLE_ANIM_FRAMESET_CONVERSION
+	dw .Frameset_Sword                   ; BATTLE_ANIM_FRAMESET_SWORD
+	dw .Frameset_SpeedLine1              ; BATTLE_ANIM_FRAMESET_SPEED_LINE_1
+	dw .Frameset_SpeedLine2              ; BATTLE_ANIM_FRAMESET_SPEED_LINE_2
+	dw .Frameset_SpeedLine3              ; BATTLE_ANIM_FRAMESET_SPEED_LINE_3
+	dw .Frameset_SeismicToss             ; BATTLE_ANIM_FRAMESET_SEISMIC_TOSS
+	dw .Frameset_Sharpen                 ; BATTLE_ANIM_FRAMESET_SHARPEN
+	dw .Frameset_DefenseCurl             ; BATTLE_ANIM_FRAMESET_DEFENSE_CURL
+	dw .Frameset_MetronomeHand           ; BATTLE_ANIM_FRAMESET_METRONOME_HAND
+	dw .Frameset_Agility                 ; BATTLE_ANIM_FRAMESET_AGILITY
+	dw .Frameset_Cotton                  ; BATTLE_ANIM_FRAMESET_COTTON
+	dw .Frameset_MilkBottle              ; BATTLE_ANIM_FRAMESET_MILK_BOTTLE
+	dw .Frameset_Spike                   ; BATTLE_ANIM_FRAMESET_SPIKE
+	dw .Frameset_AngerVein               ; BATTLE_ANIM_FRAMESET_ANGER_VEIN
+	dw .Frameset_HealBell                ; BATTLE_ANIM_FRAMESET_HEAL_BELL
+	dw .Frameset_BatonPass               ; BATTLE_ANIM_FRAMESET_BATON_PASS
+	dw .Frameset_LockOn1                 ; BATTLE_ANIM_FRAMESET_LOCK_ON_1
+	dw .Frameset_LockOn2                 ; BATTLE_ANIM_FRAMESET_LOCK_ON_2
+	dw .Frameset_LockOn3                 ; BATTLE_ANIM_FRAMESET_LOCK_ON_3
+	dw .Frameset_LockOn4                 ; BATTLE_ANIM_FRAMESET_LOCK_ON_4
+	dw .Frameset_MindReader1             ; BATTLE_ANIM_FRAMESET_MIND_READER_1
+	dw .Frameset_MindReader2             ; BATTLE_ANIM_FRAMESET_MIND_READER_2
+	dw .Frameset_MindReader3             ; BATTLE_ANIM_FRAMESET_MIND_READER_3
+	dw .Frameset_MindReader4             ; BATTLE_ANIM_FRAMESET_MIND_READER_4
+	dw .Frameset_Safeguard               ; BATTLE_ANIM_FRAMESET_SAFEGUARD
+	dw .Frameset_MegaphoneUnused         ; BATTLE_ANIM_FRAMESET_MEGAPHONE_UNUSED
+	dw .Frameset_ItemBag                 ; BATTLE_ANIM_FRAMESET_ITEM_BAG
+	dw .Frameset_SpiderWeb               ; BATTLE_ANIM_FRAMESET_SPIDER_WEB
+	dw .Frameset_Imp                     ; BATTLE_ANIM_FRAMESET_IMP
+	dw .Frameset_ImpFlipped              ; BATTLE_ANIM_FRAMESET_IMP_FLIPPED
+	dw .Frameset_Cherub                  ; BATTLE_ANIM_FRAMESET_CHERUB
+	dw .Frameset_Pencil                  ; BATTLE_ANIM_FRAMESET_PENCIL
+	dw .Frameset_EncoreHand              ; BATTLE_ANIM_FRAMESET_ENCORE_HAND
+	dw .Frameset_EncoreHandFlipped       ; BATTLE_ANIM_FRAMESET_ENCORE_HAND_FLIPPED
+	dw .Frameset_DestinyBond             ; BATTLE_ANIM_FRAMESET_DESTINY_BOND
+	dw .Frameset_MorningSun              ; BATTLE_ANIM_FRAMESET_MORNING_SUN
+	dw .Frameset_Glimmer                 ; BATTLE_ANIM_FRAMESET_GLIMMER
+	dw .Frameset_Moonlight               ; BATTLE_ANIM_FRAMESET_MOONLIGHT
+	dw .Frameset_CrossChop1              ; BATTLE_ANIM_FRAMESET_CROSS_CHOP_1
+	dw .Frameset_CrossChop2              ; BATTLE_ANIM_FRAMESET_CROSS_CHOP_2
+	dw .Frameset_ZapCannon               ; BATTLE_ANIM_FRAMESET_ZAP_CANNON
+	dw .Frameset_CurseNail               ; BATTLE_ANIM_FRAMESET_CURSE_NAIL
+	dw .Frameset_ForesightShine          ; BATTLE_ANIM_FRAMESET_FORESIGHT_SHINE
+	dw .Frameset_RapidSpin               ; BATTLE_ANIM_FRAMESET_RAPID_SPIN
+	dw .Frameset_Swagger                 ; BATTLE_ANIM_FRAMESET_SWAGGER
+	dw .Frameset_MeanLook                ; BATTLE_ANIM_FRAMESET_MEAN_LOOK
+	dw .Frameset_GrowingSparkle          ; BATTLE_ANIM_FRAMESET_GROWING_SPARKLE
+	dw .Frameset_Rain                    ; BATTLE_ANIM_FRAMESET_RAIN
+	dw .Frameset_PsychUp                 ; BATTLE_ANIM_FRAMESET_PSYCH_UP
+	dw .Frameset_Aeroblast               ; BATTLE_ANIM_FRAMESET_AEROBLAST
+	dw .Frameset_Sandstorm               ; BATTLE_ANIM_FRAMESET_SANDSTORM
+	dw .Frameset_EnemyFeet1Row           ; BATTLE_ANIM_FRAMESET_ENEMYFEET_1ROW
+	dw .Frameset_PlayerHead1Row          ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_1ROW
+	dw .Frameset_EnemyFeet2Row           ; BATTLE_ANIM_FRAMESET_ENEMYFEET_2ROW
+	dw .Frameset_PlayerHead2Row          ; BATTLE_ANIM_FRAMESET_PLAYERHEAD_2ROW
+	dw .Frameset_MediumHorn              ; BATTLE_ANIM_FRAMESET_MEDIUM_HORN
+	dw .Frameset_SafariBait              ; BATTLE_ANIM_FRAMESET_SAFARI_BAIT
+	dw .Frameset_Minimize                ; BATTLE_ANIM_FRAMESET_MINIMIZE
+	dw .Frameset_BubbleSplash            ; BATTLE_ANIM_FRAMESET_BUBBLE_SPLASH
+	dw .Frameset_SmokePuff               ; BATTLE_ANIM_FRAMESET_SMOKE_PUFF
+	dw .Frameset_InkSplash               ; BATTLE_ANIM_FRAMESET_INK_SPLASH
+	dw .Frameset_SpinningTriangle        ; BATTLE_ANIM_FRAMESET_SHOOTING_TRIANGLE
+	dw .Frameset_SpinningTriangleSlow    ; BATTLE_ANIM_FRAMESET_SPINNING_TRIANGLE
+	dw .Frameset_BouncingMushroom        ; BATTLE_ANIM_FRAMESET_BOUNCING_MUSHROOM
+	dw .Frameset_SwirlShort              ; BATTLE_ANIM_FRAMESET_SWIRL_SHORT
+	dw .Frameset_Vortex                  ; BATTLE_ANIM_FRAMESET_VORTEX
+	dw .Frameset_TinyGlow                ; BATTLE_ANIM_FRAMESET_TINY_GLOW
+	dw .Frameset_GrowingBall             ; BATTLE_ANIM_FRAMESET_GROWING_BALL
+	dw .Frameset_WaterBall               ; BATTLE_ANIM_FRAMESET_WATER_BALL
+	dw .Frameset_GrowingBubble           ; BATTLE_ANIM_FRAMESET_GROWING_BUBBLE
+	dw .Frameset_Hail                    ; BATTLE_ANIM_FRAMESET_HAIL
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -322,6 +334,7 @@ BattleAnimFrameData:
 	battleoamend
 
 .Frameset_PokeBall4:
+.Frameset_DragonRage:
 	battleoamframe BATTLE_ANIM_OAMSET_0A,  8
 	battleoamend
 
@@ -331,10 +344,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_0A,  7
 	battleoamframe BATTLE_ANIM_OAMSET_0B,  7, B_OAM_XFLIP
 	battleoamframe BATTLE_ANIM_OAMSET_0A,  7
-	battleoamend
-
-.Frameset_DragonRage:
-	battleoamframe BATTLE_ANIM_OAMSET_0A,  8
 	battleoamend
 
 .Frameset_Flamethrower:
@@ -391,6 +400,7 @@ BattleAnimFrameData:
 	battleoamrestart
 
 .Frameset_RazorLeaf1:
+.Frameset_ConfuseRay2:
 	battleoamframe BATTLE_ANIM_OAMSET_14,  8
 	battleoamend
 
@@ -431,10 +441,13 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_BigRock:
+.Frameset_MusicNote1:
+.Frameset_MetronomeHand:
 	battleoamframe BATTLE_ANIM_OAMSET_1B,  8
 	battleoamend
 
 .Frameset_SmallRock:
+.Frameset_Conversion:
 	battleoamframe BATTLE_ANIM_OAMSET_0F,  8
 	battleoamend
 
@@ -450,9 +463,9 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_1D,  8
 	battleoamend
 
-.Frameset_PoisonDropletUnused:
-	battleoamframe BATTLE_ANIM_OAMSET_17,  8
-	battleoamend
+.Frameset_PoisonDroplet:
+	battleoamframe BATTLE_ANIM_OAMSET_17,  24
+	battleoamdelete
 
 .Frameset_SludgeBubble:
 	battleoamframe BATTLE_ANIM_OAMSET_0F,  3
@@ -476,12 +489,14 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_21,  8
 	battleoamrestart
 
-.Frameset_Surf:
-	battleoamframe BATTLE_ANIM_OAMSET_22,  8
+.Frameset_GrowingBubble
+	battleoamframe BATTLE_ANIM_OAMSET_20, 16
+	battleoamframe BATTLE_ANIM_OAMSET_21, 16
+	battleoamframe BATTLE_ANIM_OAMSET_1B, 16
 	battleoamend
 
-.Frameset_MusicNote1:
-	battleoamframe BATTLE_ANIM_OAMSET_1B,  8
+.Frameset_Surf:
+	battleoamframe BATTLE_ANIM_OAMSET_22,  8
 	battleoamend
 
 .Frameset_MusicNote2:
@@ -493,6 +508,7 @@ BattleAnimFrameData:
 	battleoamend
 
 .Frameset_WaterGun1:
+.Frameset_Amnesia2:
 	battleoamframe BATTLE_ANIM_OAMSET_25,  8
 	battleoamend
 
@@ -613,12 +629,12 @@ BattleAnimFrameData:
 	battleoamwait 2
 	battleoamrestart
 
-.Frameset_Clamp:
+.Frameset_Clamp1:
 	battleoamframe BATTLE_ANIM_OAMSET_48,  8
 	battleoamend
 
-.Frameset_ClampFlipped:
-	battleoamframe BATTLE_ANIM_OAMSET_48,  8, B_OAM_XFLIP
+.Frameset_Clamp2:
+	battleoamframe BATTLE_ANIM_OAMSET_E4,  8
 	battleoamend
 
 .Frameset_Bite1:
@@ -637,7 +653,8 @@ BattleAnimFrameData:
 
 .Frameset_ChargeOrb2:
 	battleoamframe BATTLE_ANIM_OAMSET_20,  8
-	battleoamframe BATTLE_ANIM_OAMSET_1F,  8
+	battleoamframe BATTLE_ANIM_OAMSET_1F,  8 ; fallthrough
+.Frameset_Needle:
 	battleoamframe BATTLE_ANIM_OAMSET_1E,  8
 	battleoamend
 
@@ -793,10 +810,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_75,  4
 	battleoamrestart
 
-.Frameset_ConfuseRay2:
-	battleoamframe BATTLE_ANIM_OAMSET_14,  8
-	battleoamend
-
 .Frameset_Sparkle:
 	battleoamframe BATTLE_ANIM_OAMSET_74,  3
 	battleoamframe BATTLE_ANIM_OAMSET_14,  3
@@ -847,11 +860,7 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_7F,  8
 	battleoamend
 
-.Frameset_Amnesia2:
-	battleoamframe BATTLE_ANIM_OAMSET_25,  8
-	battleoamend
-
-.Frameset_Amnesia3:
+.Frameset_Amnesia3_Recover:
 	battleoamframe BATTLE_ANIM_OAMSET_80,  8
 	battleoamend
 
@@ -926,25 +935,18 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_93,  8
 	battleoamend
 
-.Frameset_Needle:
-	battleoamframe BATTLE_ANIM_OAMSET_1E,  8
-	battleoamend
-
 .Frameset_Flower:
 	battleoamframe BATTLE_ANIM_OAMSET_1B,  7
 	battleoamframe BATTLE_ANIM_OAMSET_94,  7
 	battleoamrestart
 
 .Frameset_BarrageBall:
+.Frameset_Heart:
 	battleoamframe BATTLE_ANIM_OAMSET_95,  8
 	battleoamend
 
 .Frameset_PayDay:
 	battleoamframe BATTLE_ANIM_OAMSET_96,  8
-	battleoamend
-
-.Frameset_Heart:
-	battleoamframe BATTLE_ANIM_OAMSET_95,  8
 	battleoamend
 
 .Frameset_SpinningBone:
@@ -957,11 +959,9 @@ BattleAnimFrameData:
 	battleoamend
 
 .Frameset_Spoon:
-	battleoamframe BATTLE_ANIM_OAMSET_99, 32
-	battleoamframe BATTLE_ANIM_OAMSET_99, 32
-	battleoamframe BATTLE_ANIM_OAMSET_99, 32
-	battleoamframe BATTLE_ANIM_OAMSET_99, 32
-	battleoamframe BATTLE_ANIM_OAMSET_99, 32
+	battleoamframe BATTLE_ANIM_OAMSET_99, 53
+	battleoamframe BATTLE_ANIM_OAMSET_99, 53
+	battleoamframe BATTLE_ANIM_OAMSET_99, 54
 	battleoamframe BATTLE_ANIM_OAMSET_9A,  8
 	battleoamend
 
@@ -983,10 +983,6 @@ BattleAnimFrameData:
 
 .Frameset_WithdrawShell:
 	battleoamframe BATTLE_ANIM_OAMSET_9F,  8
-	battleoamend
-
-.Frameset_Conversion:
-	battleoamframe BATTLE_ANIM_OAMSET_0F,  8
 	battleoamend
 
 .Frameset_Sword:
@@ -1022,10 +1018,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_AA,  4, B_OAM_XFLIP
 	battleoamframe BATTLE_ANIM_OAMSET_A9,  4, B_OAM_XFLIP
 	battleoamrestart
-
-.Frameset_MetronomeHand:
-	battleoamframe BATTLE_ANIM_OAMSET_1B,  8
-	battleoamend
 
 .Frameset_Agility:
 	battleoamframe BATTLE_ANIM_OAMSET_AC,  8
@@ -1104,10 +1096,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_B7, 32
 	battleoamend
 
-.Frameset_UnusedCake:
-	battleoamframe BATTLE_ANIM_OAMSET_1B, 32
-	battleoamend
-
 .Frameset_Imp:
 	battleoamframe BATTLE_ANIM_OAMSET_B8, 32
 	battleoamend
@@ -1154,40 +1142,12 @@ BattleAnimFrameData:
 	battleoamdelete
 
 .Frameset_CrossChop1:
-	battleoamframe BATTLE_ANIM_OAMSET_4B,  2
-	battleoamframe BATTLE_ANIM_OAMSET_4C,  2
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32
-	battleoamframe BATTLE_ANIM_OAMSET_4F,  1
-	battleoamframe BATTLE_ANIM_OAMSET_50,  1
-	battleoamframe BATTLE_ANIM_OAMSET_51,  1
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2
-	battleoamdelete
+	battleoamframe BATTLE_ANIM_OAMSET_94,  8
+	battleoamend
 
 .Frameset_CrossChop2:
-	battleoamframe BATTLE_ANIM_OAMSET_4B,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_4C,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_4D, 32, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_4F,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_50,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_51,  1, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamwait 2
-	battleoamframe BATTLE_ANIM_OAMSET_52,  2, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamdelete
+	battleoamframe BATTLE_ANIM_OAMSET_94,  8, B_OAM_XFLIP
+	battleoamend
 
 .Frameset_ZapCannon:
 	battleoamframe BATTLE_ANIM_OAMSET_C3,  1
@@ -1221,10 +1181,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_CB,  3
 	battleoamrestart
 
-.Frameset_UpsideDownPunch:
-	battleoamframe BATTLE_ANIM_OAMSET_03, 32, B_OAM_YFLIP
-	battleoamend
-
 .Frameset_Rain:
 	battleoamframe BATTLE_ANIM_OAMSET_CC, 32
 	battleoamend
@@ -1234,13 +1190,6 @@ BattleAnimFrameData:
 	battleoamframe BATTLE_ANIM_OAMSET_25,  2
 	battleoamframe BATTLE_ANIM_OAMSET_80,  2
 	battleoamframe BATTLE_ANIM_OAMSET_25,  2
-	battleoamrestart
-
-.Frameset_SpiralUnused:
-	battleoamframe BATTLE_ANIM_OAMSET_CD,  4
-	battleoamframe BATTLE_ANIM_OAMSET_CE,  4
-	battleoamframe BATTLE_ANIM_OAMSET_CD,  4, B_OAM_XFLIP, B_OAM_YFLIP
-	battleoamframe BATTLE_ANIM_OAMSET_CE,  4, B_OAM_XFLIP, B_OAM_YFLIP
 	battleoamrestart
 
 .Frameset_Aeroblast:
@@ -1269,6 +1218,106 @@ BattleAnimFrameData:
 .Frameset_PlayerHead2Row:
 	battleoamframe BATTLE_ANIM_OAMSET_D7,  8
 	battleoamend
+
+.Frameset_MediumHorn:
+	battleoamframe BATTLE_ANIM_OAMSET_D8,  9
+	battleoamdelete
+
+.Frameset_SafariBait:
+	battleoamframe BATTLE_ANIM_OAMSET_15,  8
+	battleoamend
+
+.Frameset_Minimize:
+	battleoamframe BATTLE_ANIM_OAMSET_14,  6
+	battleoamdelete
+
+.Frameset_BubbleSplash:
+	battleoamframe BATTLE_ANIM_OAMSET_BD,  8
+	battleoamend
+
+.Frameset_SmokePuff:
+	battleoamframe BATTLE_ANIM_OAMSET_BD,  2
+	battleoamframe BATTLE_ANIM_OAMSET_94,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1B,  2
+	battleoamdelete
+
+.Frameset_InkSplash:
+	battleoamframe BATTLE_ANIM_OAMSET_1F,  8
+	battleoamend
+
+.Frameset_SpinningTriangle:
+	battleoamframe BATTLE_ANIM_OAMSET_D9,  0
+	battleoamframe BATTLE_ANIM_OAMSET_DA,  0
+	battleoamframe BATTLE_ANIM_OAMSET_D9,  0, B_OAM_YFLIP
+	battleoamframe BATTLE_ANIM_OAMSET_DA,  0, B_OAM_XFLIP
+	battleoamrestart
+
+.Frameset_SpinningTriangleSlow:
+	battleoamframe BATTLE_ANIM_OAMSET_D9,  2
+	battleoamframe BATTLE_ANIM_OAMSET_DA,  2
+	battleoamframe BATTLE_ANIM_OAMSET_D9,  2, B_OAM_YFLIP
+	battleoamframe BATTLE_ANIM_OAMSET_DA,  2, B_OAM_XFLIP
+	battleoamrestart
+
+.Frameset_BouncingMushroom:
+	battleoamframe BATTLE_ANIM_OAMSET_DC, 16
+	battleoamframe BATTLE_ANIM_OAMSET_DD, 16
+	battleoamframe BATTLE_ANIM_OAMSET_DC,  4
+	battleoamframe BATTLE_ANIM_OAMSET_DB,  2
+	battleoamframe BATTLE_ANIM_OAMSET_DC, 32
+	battleoamend
+
+.Frameset_SwirlShort:
+	battleoamframe BATTLE_ANIM_OAMSET_CD,  1
+	battleoamframe BATTLE_ANIM_OAMSET_DE,  1
+	battleoamframe BATTLE_ANIM_OAMSET_CE,  1
+	battleoamframe BATTLE_ANIM_OAMSET_DF,  1
+	battleoamframe BATTLE_ANIM_OAMSET_CD,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLE_ANIM_OAMSET_DE,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLE_ANIM_OAMSET_CE,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamframe BATTLE_ANIM_OAMSET_DF,  1, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamdelete
+
+.Frameset_Vortex:
+	battleoamframe BATTLE_ANIM_OAMSET_E0,  1
+	battleoamframe BATTLE_ANIM_OAMSET_E1,  1
+	battleoamframe BATTLE_ANIM_OAMSET_E2,  1
+	battleoamframe BATTLE_ANIM_OAMSET_E3,  1
+	battleoamrestart
+
+.Frameset_TinyGlow:
+	battleoamframe BATTLE_ANIM_OAMSET_54,  1
+	battleoamframe BATTLE_ANIM_OAMSET_55,  1
+	battleoamrestart
+
+.Frameset_GrowingBall:
+	battleoamframe BATTLE_ANIM_OAMSET_1F,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1F,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1F,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_55,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_55,  2
+	battleoamframe BATTLE_ANIM_OAMSET_54,  2
+	battleoamframe BATTLE_ANIM_OAMSET_55,  2
+	battleoamdelete
+
+.Frameset_WaterBall:
+	battleoamframe BATTLE_ANIM_OAMSET_1B,  2
+	battleoamframe BATTLE_ANIM_OAMSET_7F,  2
+	battleoamframe BATTLE_ANIM_OAMSET_1B,  2
+	battleoamframe BATTLE_ANIM_OAMSET_7F,  2
+	battleoamframe BATTLE_ANIM_OAMSET_01,  2 ; HIT
+	battleoamrestart
 
 .Frameset_Hail:
 	battleoamframe BATTLE_ANIM_OAMSET_HAIL, 32

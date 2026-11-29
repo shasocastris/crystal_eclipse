@@ -55,17 +55,42 @@ def rom_list_index(g, label, name, count=1024):
 
 _ENC = {v: k for k, v in _CHARS.items() if len(v) == 1 and v not in '+|·'}
 _ENC[' '] = 0x7f
+_ENC['-'] = 0xe3  # not the box-border tile $bb
 
 
-def battle_anim_frames(g, move, enemy_slot=1, limit=600):
+def _choose_move(g, slot):
+    """From LoadBattleMenu: pick FIGHT, then move `slot`, up to the point A confirms it."""
+    g.write('wBattleMenuCursorPosition', 1)
+    g.run_until('InterpretBattleMenu', 300)
+    # hold A and release on the hit: a fixed-length press can carry past the label
+    for _ in range(8):  # on later turns the menu can miss the first press
+        g.frames(5)
+        g.hold('a')
+        hit = g.run_until('MoveSelectionScreen', 30)
+        g.hold('a', False)
+        if hit:
+            break
+    else:
+        raise AssertionError('no move selection')
+    g.write('wCurMoveNum', slot)
+    g.run_until('MoveSelectionScreen.interpret_joypad', 300)
+
+
+def battle_anim_frames(g, move, enemy_slot=1, limit=600, setup=None, tap=False, before=(), user=0):
     """From the debug-party fixture: teach party mon 1 `move` (by name) in slot 1, start a wild battle
     against a level 5 copy of party slot `enemy_slot`, use the move and return every frame of its
-    animation (PIL images, from _PlayBattleAnim entry until it returns)."""
-    idx = rom_list_index(g, 'MoveNames', move)
+    animation (PIL images, from _PlayBattleAnim entry until it returns).
+    `before`: moves to use on earlier turns first (e.g. SPORE before DREAM EATER).
+    `user`: party slot that uses the move; the ones ahead of it are fainted so it leads."""
+    moves = list(before) + [move]
     g.write('wOptions', g.read('wOptions') & 0x7f)  # battle scene on
-    mid = g.call('GetMoveIDFromIndex', hl=idx)['a']
-    g.write('wPartyMon1Moves', mid)
-    g.write('wPartyMon1PP', 10)
+    size = g.addr('wPartyMon2')[1] - g.addr('wPartyMon1')[1]
+    for i in range(user):
+        g.write('wPartyMon1HP+%d' % (i * size), [0, 0])
+    for i, m in enumerate(moves):
+        mid = g.call('GetMoveIDFromIndex', hl=rom_list_index(g, 'MoveNames', m))['a']
+        g.write('wPartyMon1Moves+%d' % (user * size + i), mid)
+        g.write('wPartyMon1PP+%d' % (user * size + i), 10)
     if not g.run_until('PlayerEvents', 60):
         raise AssertionError('not at PlayerEvents')
     g.write('wTempWildMonSpecies', g.read('wPartySpecies+%d' % enemy_slot))
@@ -82,22 +107,35 @@ def battle_anim_frames(g, move, enemy_slot=1, limit=600):
         g.press('a', hold=2, after=0)
     else:
         raise AssertionError('battle never reached LoadBattleMenu')
-    g.write('wBattleMenuCursorPosition', 1)
-    g.run_until('InterpretBattleMenu', 300)
-    # hold A and release on the hit: a fixed-length press can carry past the label
-    g.frames(5)
-    g.hold('a')
-    hit = g.run_until('MoveSelectionScreen', 120)
-    g.hold('a', False)
-    if not hit:
-        raise AssertionError('no move selection')
-    g.write('wCurMoveNum', 0)
-    g.run_until('MoveSelectionScreen.interpret_joypad', 300)
+    for i in range(len(before)):
+        _choose_move(g, i)
+        g.write('wPlayerAccLevel', 13)
+        g.frames(5)
+        for _ in range(200):  # tap through the turn to the next menu
+            if g.run_until('LoadBattleMenu', 10):
+                break
+            g.press('a', hold=2, after=0)
+        else:
+            raise AssertionError('no battle menu after %s' % before[i])
+    _choose_move(g, len(before))
     g.write('wPlayerAccLevel', 13)
+    if setup:
+        setup(g)
     g.frames(5)
     g.hold('a')
     for _ in range(4):
-        if not g.run_until('_PlayBattleAnim', 1200):
+        if tap:  # tap A so text boxes that wait for a new press advance
+            hit = False
+            for _ in range(60):
+                if g.run_until('_PlayBattleAnim', 20):
+                    hit = True
+                    break
+                g.hold('a', False)
+                g.frames(2)
+                g.hold('a')
+        else:
+            hit = g.run_until('_PlayBattleAnim', 1200)
+        if not hit:
             g.hold('a', False)
             raise AssertionError('no battle animation played')
         if g.read('hBattleTurn') == 0:

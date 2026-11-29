@@ -1910,7 +1910,17 @@ BattleCommand_MoveAnimNoSub:
 	jr z, .alternate_anim
 	cp EFFECT_TRIPLE_KICK
 	jr z, .triplekick
+	cp EFFECT_HIDDEN_POWER
+	jr z, .hidden_power
 	xor a
+	jr .got_param
+
+.hidden_power
+	; the anim colours itself by type
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	and TYPE_MASK
+.got_param
 	ld [wBattleAnimParam], a
 
 .triplekick
@@ -5804,63 +5814,6 @@ BattleCommand_Confuse_CheckSnore_Swagger_ConfuseHit:
 	ret z
 	jmp PrintDidntAffect2
 
-BattleCommand_Paralyze:
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVar
-	bit PAR, a
-	jr nz, .paralyzed
-	ld a, [wTypeModifier]
-	and EFFECTIVENESS_MASK
-	jr z, .didnt_affect
-	call GetOpponentItem
-	ld a, b
-	cp HELD_PREVENT_PARALYZE
-	jr nz, .no_item_protection
-	ld a, [hl]
-	ld [wNamedObjectIndex], a
-	call GetItemName
-	call AnimateFailedMove
-	ld hl, ProtectedByText
-	jmp StdBattleTextbox
-
-.no_item_protection
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	and a
-	jr nz, .failed
-	ld a, [wAttackMissed]
-	and a
-	jr nz, .failed
-	call CheckSubstituteOpp
-	jr nz, .failed
-	ld c, 30
-	call DelayFrames
-	call AnimateCurrentMove
-	ld a, $1
-	ldh [hBGMapMode], a
-	ld a, BATTLE_VARS_STATUS_OPP
-	call GetBattleVarAddr
-	set PAR, [hl]
-	call UpdateOpponentInParty
-	ld hl, ApplyPrzEffectOnSpeed
-	call CallBattleCore
-	call UpdateBattleHuds
-	call PrintParalyze
-	ld hl, UseHeldStatusHealingItem
-	jmp CallBattleCore
-
-.paralyzed
-	call AnimateFailedMove
-	ld hl, AlreadyParalyzedText
-	jmp StdBattleTextbox
-
-.failed
-	jmp PrintDidntAffect2
-
-.didnt_affect
-	call AnimateFailedMove
-	jmp PrintDoesntAffect
-
 CheckMoveTypeMatchesTarget:
 ; Compare move type to opponent type.
 ; Return z if matching the opponent type,
@@ -6442,6 +6395,9 @@ BattleCommand_TimeBasedHealContinue:
 	ld a, BANK(GetMaxHP)
 	call FarCall_hl
 
+	; the anim brightens or dims with the weather
+	ld a, [wBattleWeather]
+	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
 	call BattleCommand_SwitchTurn
 
@@ -6478,6 +6434,7 @@ INCLUDE "engine/battle/move_effects/belly_drum.asm"
 INCLUDE "engine/battle/move_effects/psych_up.asm"
 
 INCLUDE "engine/battle/move_effects/signature_moves.asm"
+INCLUDE "engine/battle/move_effects/status_moves.asm"
 
 INCLUDE "engine/battle/move_effects/mirror_coat.asm"
 

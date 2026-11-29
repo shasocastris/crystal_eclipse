@@ -26,9 +26,9 @@ BattleCommand_Substitute:
 	ld [de], a
 	ld a, [hld]
 	sub b
-	ld e, a
-	sbc e
-	add [hl]
+	ld e, a ; no-optimize a = X +/- carry (the sbc e/add [hl] form inverts the borrow)
+	ld a, [hl]
+	sbc 0
 	ld d, a
 	jr c, .too_weak_to_sub
 	ld a, d
