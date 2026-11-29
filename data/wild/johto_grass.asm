@@ -736,7 +736,7 @@ JohtoGrassWildMons:
 	dbw 22, SWINUB
 	dbw 23, SEEL
 	dbw 23, SHELLDER
-	dbw 24, SWINUB
+	dbw 24, SNORUNT
 	dbw 25, PILOSWINE
 	dbw 23, JYNX
 	dbw 22, JYNX
@@ -744,7 +744,7 @@ JohtoGrassWildMons:
 	dbw 22, SWINUB
 	dbw 23, SEEL
 	dbw 23, SHELLDER
-	dbw 24, SWINUB
+	dbw 24, SNORUNT
 	dbw 25, PILOSWINE
 	dbw 23, JYNX
 	dbw 22, JYNX
@@ -752,7 +752,7 @@ JohtoGrassWildMons:
 	dbw 22, DELIBIRD
 	dbw 23, SEEL
 	dbw 23, SHELLDER
-	dbw 24, DELIBIRD
+	dbw 24, SNORUNT
 	dbw 25, PILOSWINE
 	dbw 23, SNEASEL
 	dbw 22, SNEASEL

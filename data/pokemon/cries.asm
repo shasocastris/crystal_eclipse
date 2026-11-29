@@ -294,6 +294,9 @@ PokemonCries::
 	mon_cry CRY_CYNDAQUIL,   270,   80 ; DUSKULL
 	mon_cry CRY_NATU,       2654,  352 ; DUSCLOPS
 	mon_cry CRY_MAGCARGO,    -26,  738 ; DUSKNOIR
+	mon_cry CRY_PSYDUCK,     623,  221 ; SNORUNT
+	mon_cry CRY_FEAROW,      111,  352 ; GLALIE
+	mon_cry CRY_BLASTOISE,   299,  235 ; FROSLASS
 	mon_cry CRY_MAGCARGO,     96,  320 ; CORSOLA_KANTO
 	mon_cry CRY_RAICHU,      160,  160 ; RAICHU_ORANGE
 	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_KANTO

@@ -866,6 +866,15 @@ DusclopsFollowerGFX:: INCBIN "gfx/following/dusclops.2bpp"
 SECTION "Follower dusknoir", ROMX
 DusknoirFollowerGFX:: INCBIN "gfx/following/dusknoir.2bpp"
 
+SECTION "Follower snorunt", ROMX
+SnoruntFollowerGFX:: INCBIN "gfx/following/snorunt.2bpp"
+
+SECTION "Follower glalie", ROMX
+GlalieFollowerGFX:: INCBIN "gfx/following/glalie.2bpp"
+
+SECTION "Follower froslass", ROMX
+FroslassFollowerGFX:: INCBIN "gfx/following/froslass.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 
