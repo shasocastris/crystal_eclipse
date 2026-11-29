@@ -75,6 +75,11 @@ MewtwoEvosAttacks:
 	dbw 99, TRI_ATTACK
 	db 0 ; no more level-up moves
 
+; PLANNED: MEWTWO_KANTO
+;MewtwoKantoEvosAttacks:
+;	db 0 ; no more evolutions
+;	db 0 ; no more level-up moves
+
 
 MewEvosAttacks:
 	db 0 ; no more evolutions
