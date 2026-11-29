@@ -311,6 +311,8 @@ PokemonCries::
 	mon_cry CRY_SPINARAK,   -174,  482 ; GALVANTULA
 	mon_cry CRY_ODDISH,      150,  100 ; PAWNIARD
 	mon_cry CRY_ODDISH,      100,  150 ; BISHARP
+	mon_cry CRY_VENONAT,      68,  192 ; LARVESTA
+	mon_cry CRY_VENONAT,      41,  256 ; VOLCARONA
 	mon_cry CRY_MAGCARGO,     96,  320 ; CORSOLA_KANTO
 	mon_cry CRY_RAICHU,      160,  160 ; RAICHU_ORANGE
 	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_KANTO

@@ -310,6 +310,8 @@ IconPointers:
 	dw GalvantulaIcon
 	dw PawniardIcon
 	dw BisharpIcon
+	dw LarvestaIcon
+	dw VolcaronaIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon
