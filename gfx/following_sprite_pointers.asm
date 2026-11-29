@@ -295,6 +295,8 @@ FollowingSpritePointers:
 	dba GibleFollowerGFX         ; GIBLE
 	dba GabiteFollowerGFX        ; GABITE
 	dba GarchompFollowerGFX      ; GARCHOMP
+	dba CroagunkFollowerGFX      ; CROAGUNK
+	dba ToxicroakFollowerGFX     ; TOXICROAK
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

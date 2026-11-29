@@ -299,6 +299,8 @@ IconPointers:
 	dw GibleIcon
 	dw GabiteIcon
 	dw GarchompIcon
+	dw CroagunkIcon
+	dw ToxicroakIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

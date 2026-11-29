@@ -294,6 +294,8 @@ BitmasksPointers:
 	dw GibleBitmasks
 	dw GabiteBitmasks
 	dw GarchompBitmasks
+	dw CroagunkBitmasks
+	dw ToxicroakBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

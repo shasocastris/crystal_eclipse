@@ -314,6 +314,8 @@ FollowerPals:
 	follower_pals BLUE,         RED           ; GIBLE
 	follower_pals BLUE,         RED           ; GABITE
 	follower_pals BLUE,         RED           ; GARCHOMP
+	follower_pals BLUE,         PURPLE        ; CROAGUNK
+	follower_pals BLUE,         PURPLE        ; TOXICROAK
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

@@ -306,6 +306,8 @@ FroslassPokedexEntry::   INCLUDE "data/pokemon/dex_entries/froslass.asm"
 GiblePokedexEntry::      INCLUDE "data/pokemon/dex_entries/gible.asm"
 GabitePokedexEntry::     INCLUDE "data/pokemon/dex_entries/gabite.asm"
 GarchompPokedexEntry::   INCLUDE "data/pokemon/dex_entries/garchomp.asm"
+CroagunkPokedexEntry::   INCLUDE "data/pokemon/dex_entries/croagunk.asm"
+ToxicroakPokedexEntry::  INCLUDE "data/pokemon/dex_entries/toxicroak.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

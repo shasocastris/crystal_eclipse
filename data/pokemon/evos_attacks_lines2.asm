@@ -2789,15 +2789,43 @@ GarchompEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: CROAGUNK, TOXICROAK
-;CroagunkEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, TOXICROAK
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;ToxicroakEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+CroagunkEvosAttacks:
+	dbbw EVOLVE_LEVEL, 37, TOXICROAK
+	db 0 ; no more evolutions
+	dbw 1, POISON_STING
+	dbw 1, LEER
+	dbw 4, MUD_SLAP
+	dbw 8, FOCUS_ENERGY
+	dbw 11, KARATE_CHOP
+	dbw 15, FAINT_ATTACK
+	dbw 18, SWAGGER
+	dbw 22, VITAL_THROW
+	dbw 25, SLUDGE
+	dbw 29, TOXIC
+	dbw 31, POISON_JAB
+	dbw 34, COUNTER
+	dbw 38, SLUDGE_BOMB
+	dbw 43, CROSS_CHOP
+	db 0 ; no more level-up moves
+
+ToxicroakEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, POISON_STING
+	dbw 1, LEER
+	dbw 4, MUD_SLAP
+	dbw 8, FOCUS_ENERGY
+	dbw 11, KARATE_CHOP
+	dbw 15, FAINT_ATTACK
+	dbw 18, SWAGGER
+	dbw 22, VITAL_THROW
+	dbw 25, SLUDGE
+	dbw 29, TOXIC
+	dbw 31, POISON_JAB
+	dbw 34, COUNTER
+	dbw 41, SLUDGE_BOMB
+	dbw 47, CROSS_CHOP
+	dbw 52, SWORDS_DANCE
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: SANDILE, KROKOROK, KROOKODILE

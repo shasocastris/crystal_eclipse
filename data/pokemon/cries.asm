@@ -300,6 +300,8 @@ PokemonCries::
 	mon_cry CRY_WOOPER,     -100,  150 ; GIBLE
 	mon_cry CRY_WOOPER,     -200,  200 ; GABITE
 	mon_cry CRY_CHARMANDER,   -50,  250 ; GARCHOMP
+	mon_cry CRY_DIGLETT,    -307,  293 ; CROAGUNK
+	mon_cry CRY_SLOWKING,      2,  710 ; TOXICROAK
 	mon_cry CRY_MAGCARGO,     96,  320 ; CORSOLA_KANTO
 	mon_cry CRY_RAICHU,      160,  160 ; RAICHU_ORANGE
 	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_KANTO

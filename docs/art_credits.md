@@ -78,3 +78,11 @@ source credits its artists as a group, not per sprite.
 | Garchomp | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Garchomp | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
 | Garchomp | footprint | Johto Legends | See JL `credits.md` |
+| Croagunk | front, back, anims, palettes | Polished Coral | General: Coral `CREDITS.txt` |
+| Croagunk | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Croagunk | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Croagunk | footprint | Chatty Crystal | Not credited by source |
+| Toxicroak | front, back, anims, palettes | Polished Coral | General: Coral `CREDITS.txt` |
+| Toxicroak | follower | Mystic Crystal | Not credited by source |
+| Toxicroak | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Toxicroak | footprint | Chatty Crystal | Not credited by source |

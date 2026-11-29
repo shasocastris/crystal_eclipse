@@ -1352,7 +1352,7 @@ JohtoGrassWildMons:
 	dbw 7, EKANS
 	dbw 6, BELLSPROUT
 	dbw 8, NIDORAN_F
-	dbw 7, NIDORAN_M
+	dbw 7, CROAGUNK
 	dbw 8, MAREEP
 	dbw 8, PIDGEY
 	dbw 8, PIDGEY
@@ -1360,7 +1360,7 @@ JohtoGrassWildMons:
 	dbw 7, EKANS
 	dbw 6, BELLSPROUT
 	dbw 8, NIDORAN_F
-	dbw 7, NIDORAN_M
+	dbw 7, CROAGUNK
 	dbw 8, MAREEP
 	dbw 8, PIDGEY
 	dbw 8, PIDGEY
@@ -1368,7 +1368,7 @@ JohtoGrassWildMons:
 	dbw 7, WOOPER
 	dbw 6, ODDISH
 	dbw 8, ZUBAT
-	dbw 7, HOOTHOOT
+	dbw 7, CROAGUNK
 	dbw 8, PICHU
 	dbw 8, GASTLY
 	dbw 8, GASTLY
