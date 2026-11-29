@@ -1211,7 +1211,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 16, GEODUDE
 	dbw 15, ZUBAT
-	dbw 15, SPINARAK
+	dbw 15, JOLTIK
 	dbw 17, POLIWAG
 	dbw 15, TEDDIURSA
 	dbw 17, DUNSPARCE
@@ -1219,7 +1219,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 16, GEODUDE
 	dbw 15, ZUBAT
-	dbw 15, SPINARAK
+	dbw 15, JOLTIK
 	dbw 17, POLIWAG
 	dbw 15, RHYHORN
 	dbw 17, DUNSPARCE
@@ -1227,7 +1227,7 @@ JohtoGrassWildMons:
 	; nite
 	dbw 16, GEODUDE
 	dbw 15, ZUBAT
-	dbw 15, SPINARAK
+	dbw 15, JOLTIK
 	dbw 17, POLIWAG
 	dbw 15, LARVITAR
 	dbw 17, DUNSPARCE

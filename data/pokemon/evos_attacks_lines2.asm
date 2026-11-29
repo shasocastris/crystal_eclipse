@@ -2921,15 +2921,42 @@ JellicentEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: JOLTIK, GALVANTULA
-;JoltikEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, GALVANTULA
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;GalvantulaEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+JoltikEvosAttacks:
+	dbbw EVOLVE_LEVEL, 36, GALVANTULA
+	db 0 ; no more evolutions
+	dbw 1, STRING_SHOT
+	dbw 1, THUNDERSHOCK
+	dbw 4, THUNDER_WAVE
+	dbw 7, SCREECH
+	dbw 11, FURY_CUTTER
+	dbw 15, LEECH_LIFE
+	dbw 18, SPARK
+	dbw 22, SWIFT
+	dbw 25, SLASH
+	dbw 29, AGILITY
+	dbw 33, X_SCISSOR
+	dbw 38, THUNDERBOLT
+	dbw 44, BUG_BUZZ
+	dbw 50, THUNDER
+	db 0 ; no more level-up moves
+
+GalvantulaEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, STRING_SHOT
+	dbw 1, THUNDERSHOCK
+	dbw 4, THUNDER_WAVE
+	dbw 7, SCREECH
+	dbw 11, FURY_CUTTER
+	dbw 15, LEECH_LIFE
+	dbw 18, SPARK
+	dbw 22, SWIFT
+	dbw 25, SLASH
+	dbw 29, AGILITY
+	dbw 33, X_SCISSOR
+	dbw 40, THUNDERBOLT
+	dbw 47, BUG_BUZZ
+	dbw 55, THUNDER
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: PAWNIARD, BISHARP

@@ -106,3 +106,11 @@ source credits its artists as a group, not per sprite.
 | Jellicent | follower | PLACEHOLDER (copy of tentacruel) | |
 | Jellicent | icon | PLACEHOLDER (copy of tentacruel) | |
 | Jellicent | footprint | PLACEHOLDER (copy of tentacruel) | |
+| Joltik | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Joltik | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Joltik | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Joltik | footprint | PLACEHOLDER (copy of spinarak) | |
+| Galvantula | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Galvantula | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Galvantula | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Galvantula | footprint | PLACEHOLDER (copy of ariados) | |

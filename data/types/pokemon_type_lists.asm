@@ -251,6 +251,8 @@ BugTypeSpecies:
 	dw SHUCKLE
 	dw HERACROSS
 	dw YANMEGA
+	dw JOLTIK
+	dw GALVANTULA
 	dw -1
 
 GhostTypeSpecies:
@@ -413,6 +415,8 @@ ElectricTypeSpecies:
 	dw ELEKID
 	dw ELECTIVIRE
 	dw MAGNEZONE
+	dw JOLTIK
+	dw GALVANTULA
 	dw RAICHU_ORANGE
 	dw -1
 
