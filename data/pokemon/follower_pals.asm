@@ -327,6 +327,8 @@ FollowerPals:
 	follower_pals RED,          GRAY          ; BISHARP
 	follower_pals BROWN,        RED           ; LARVESTA
 	follower_pals RED,          BROWN         ; VOLCARONA
+	follower_pals GRAY,         GRAY          ; PANCHAM
+	follower_pals GRAY,         GRAY          ; PANGORO
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO

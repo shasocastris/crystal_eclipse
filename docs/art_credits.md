@@ -130,3 +130,11 @@ source credits its artists as a group, not per sprite.
 | Volcarona | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Volcarona | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Volcarona | footprint | PLACEHOLDER (copy of venomoth) | |
+| Pancham | front, back, anims, palettes | pokecrystal16 | Not credited by source |
+| Pancham | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Pancham | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Pancham | footprint | PLACEHOLDER (copy of teddiursa) | |
+| Pangoro | front, back, anims, palettes | pokecrystal16 | Not credited by source |
+| Pangoro | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Pangoro | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Pangoro | footprint | PLACEHOLDER (copy of ursaring) | |

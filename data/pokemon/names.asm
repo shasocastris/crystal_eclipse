@@ -311,6 +311,8 @@ PokemonNames::
 	dname "BISHARP"
 	dname "LARVESTA"
 	dname "VOLCARONA"
+	dname "PANCHAM"
+	dname "PANGORO"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

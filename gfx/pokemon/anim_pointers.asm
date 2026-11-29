@@ -307,6 +307,8 @@ AnimationPointers:
 	dw BisharpAnimation
 	dw LarvestaAnimation
 	dw VolcaronaAnimation
+	dw PanchamAnimation
+	dw PangoroAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation
