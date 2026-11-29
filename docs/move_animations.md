@@ -14,15 +14,14 @@ animation, set in `data/moves/animations_part1.asm` / `animations_part2.asm`
 
 | Move | Plays | Needs |
 |---|---|---|
-| AURA_SPHERE | Zap Cannon | blue aura palette; the sparks read as Electric |
 | ERUPTION | Magnitude | fire bursting out of the quake |
 | LIFE_DEW | Recover | water droplets |
 | STORM_CALL | Thunder | rain clouds before the bolt |
-| INNER_LIGHT | Psych Up | an Electric-coloured glow |
 | SHEER_COLD | Blizzard | a freeze-over finish |
 | FAE_BLADE | Cut | fairy sparkles on the slash |
 
-SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations.
+SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations; AURA_SPHERE and
+INNER_LIGHT are palette swaps (below).
 
 ### Other new moves
 
@@ -34,21 +33,31 @@ SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations.
 | POISON_JAB | Poison Sting | fine as is |
 | POWER_GEM | AncientPower | a gem beam |
 | X_SCISSOR | Fury Cutter | fine as is |
-| BUG_BUZZ | Screech | Bug-coloured waves |
-| SHADOW_CLAW | Fury Swipes | Ghost-coloured claws |
 | IRON_HEAD | Iron Tail | a headbutt |
-| FLASH_CANNON | Hyper Beam | silver beam |
 | FLARE_BLITZ | Flame Wheel | fine as is |
 | SEED_BOMB | Leech Seed | seeds that burst |
 | ICICLE_CRASH | Icy Wind | icicles falling on the target |
 | ICE_SHARD | Ice Punch | a thrown shard |
-| DRAGON_CLAW | Slash | Dragon-coloured claws |
 | DRAGON_PULSE | DragonBreath | a pulse beam |
 | DARK_PULSE | Shadow Ball | dark rings |
 | MOONBLAST | Swift | a moon orb |
 | DISARM_VOICE | Supersonic | fine as is |
 
 Will-O-Wisp, Sudden Chill and Hail have their own animations.
+
+## Palette swaps
+
+These copy another move's animation in their own colours
+(`data/moves/animations_new_moves.asm`):
+
+| Move | Copies | Palettes (GRAY / YELLOW slot) |
+|---|---|---|
+| AURA_SPHERE | Zap Cannon | REFLECT / WATER |
+| INNER_LIGHT | Psych Up | YELLOW |
+| BUG_BUZZ | Screech | HP_BUG |
+| SHADOW_CLAW | Fury Swipes | SHADOW_BALL |
+| DRAGON_CLAW | Slash | HP_DRAGON |
+| FLASH_CANNON | Hyper Beam | METALLIC / HP_STEEL |
 
 ## Gotchas
 

@@ -32,6 +32,11 @@ SECTION "Battle Animations Subs", ROMX
 
 INCLUDE "data/moves/animations_subs.asm"
 
+SECTION "Battle Animations New Moves", ROMX
+
+INCLUDE "data/moves/animations_new_moves.asm"
+
+
 SECTION "Battle Animations Gen Negatives", ROMX
 
 INCLUDE "data/moves/animations_negatives.asm"
