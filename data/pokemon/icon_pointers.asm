@@ -288,6 +288,8 @@ IconPointers:
 	dw AronIcon
 	dw LaironIcon
 	dw AggronIcon
+	dw CorphishIcon
+	dw CrawdauntIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

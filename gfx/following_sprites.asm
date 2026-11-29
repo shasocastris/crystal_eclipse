@@ -851,6 +851,12 @@ LaironFollowerGFX:: INCBIN "gfx/following/lairon.2bpp"
 SECTION "Follower aggron", ROMX
 AggronFollowerGFX:: INCBIN "gfx/following/aggron.2bpp"
 
+SECTION "Follower corphish", ROMX
+CorphishFollowerGFX:: INCBIN "gfx/following/corphish.2bpp"
+
+SECTION "Follower crawdaunt", ROMX
+CrawdauntFollowerGFX:: INCBIN "gfx/following/crawdaunt.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

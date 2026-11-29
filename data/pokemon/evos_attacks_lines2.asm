@@ -2582,15 +2582,39 @@ AggronEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: CORPHISH, CRAWDAUNT
-;CorphishEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, CRAWDAUNT
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;CrawdauntEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+CorphishEvosAttacks:
+	dbbw EVOLVE_LEVEL, 30, CRAWDAUNT
+	db 0 ; no more evolutions
+	dbw 1, BUBBLE
+	dbw 1, HARDEN
+	dbw 5, LEER
+	dbw 8, METAL_CLAW
+	dbw 11, WATER_GUN
+	dbw 15, BUBBLEBEAM
+	dbw 19, PROTECT
+	dbw 23, BITE
+	dbw 26, SWORDS_DANCE
+	dbw 31, CRUNCH
+	dbw 35, SLASH
+	dbw 39, CRABHAMMER
+	db 0 ; no more level-up moves
+
+CrawdauntEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, BUBBLE
+	dbw 1, HARDEN
+	dbw 5, LEER
+	dbw 8, METAL_CLAW
+	dbw 11, WATER_GUN
+	dbw 15, BUBBLEBEAM
+	dbw 19, PROTECT
+	dbw 23, BITE
+	dbw 26, SWORDS_DANCE
+	dbw 33, CRUNCH
+	dbw 37, SLASH
+	dbw 43, CRABHAMMER
+	dbw 49, SCARY_FACE
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: DUSKULL, DUSCLOPS, DUSKNOIR

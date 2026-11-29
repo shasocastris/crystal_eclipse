@@ -34,3 +34,11 @@ source credits its artists as a group, not per sprite.
 | Aggron | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
 | Aggron | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Aggron | footprint | Chatty Crystal | Not credited by source |
+| Corphish | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Corphish | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Corphish | icon | pokecrystal16 | Not credited by source |
+| Corphish | footprint | PLACEHOLDER (copy of krabby) | |
+| Crawdaunt | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Crawdaunt | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Crawdaunt | icon | pokecrystal16 | Not credited by source |
+| Crawdaunt | footprint | PLACEHOLDER (copy of kingler) | |

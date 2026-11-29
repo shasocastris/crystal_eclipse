@@ -295,6 +295,8 @@ BreloomPokedexEntry::    INCLUDE "data/pokemon/dex_entries/breloom.asm"
 AronPokedexEntry::       INCLUDE "data/pokemon/dex_entries/aron.asm"
 LaironPokedexEntry::     INCLUDE "data/pokemon/dex_entries/lairon.asm"
 AggronPokedexEntry::     INCLUDE "data/pokemon/dex_entries/aggron.asm"
+CorphishPokedexEntry::   INCLUDE "data/pokemon/dex_entries/corphish.asm"
+CrawdauntPokedexEntry::  INCLUDE "data/pokemon/dex_entries/crawdaunt.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"
