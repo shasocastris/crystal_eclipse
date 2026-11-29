@@ -281,6 +281,8 @@ EvosAttacksPointers3::
 	dw DudunsparceEvosAttacks
 	dw UrsalunaEvosAttacks
 	dw CursolaEvosAttacks
+	dw WingullEvosAttacks
+	dw PelipperEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

@@ -185,6 +185,8 @@ NewPokedexOrder:
 	dw CLOYSTER
 	dw CORSOLA
 	dw CURSOLA
+	dw WINGULL
+	dw PELIPPER
 	dw REMORAID
 	dw OCTILLERY
 	dw CHINCHOU

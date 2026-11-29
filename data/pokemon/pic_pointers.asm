@@ -568,6 +568,10 @@ PokemonPicPointers::
 	dba UrsalunaBackpic
 	dba CursolaFrontpic
 	dba CursolaBackpic
+	dba WingullFrontpic
+	dba WingullBackpic
+	dba PelipperFrontpic
+	dba PelipperBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

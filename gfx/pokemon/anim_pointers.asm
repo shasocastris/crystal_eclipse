@@ -276,6 +276,8 @@ AnimationPointers:
 	dw DudunsparceAnimation
 	dw UrsalunaAnimation
 	dw CursolaAnimation
+	dw WingullAnimation
+	dw PelipperAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation
