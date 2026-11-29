@@ -296,6 +296,9 @@ AnimationIdlePointers:
 	dw GarchompAnimationIdle
 	dw CroagunkAnimationIdle
 	dw ToxicroakAnimationIdle
+	dw SandileAnimationIdle
+	dw KrokorokAnimationIdle
+	dw KrookodileAnimationIdle
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle

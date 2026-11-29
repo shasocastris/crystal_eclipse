@@ -890,6 +890,15 @@ CroagunkFollowerGFX:: INCBIN "gfx/following/croagunk.2bpp"
 SECTION "Follower toxicroak", ROMX
 ToxicroakFollowerGFX:: INCBIN "gfx/following/toxicroak.2bpp"
 
+SECTION "Follower sandile", ROMX
+SandileFollowerGFX:: INCBIN "gfx/following/sandile.2bpp"
+
+SECTION "Follower krokorok", ROMX
+KrokorokFollowerGFX:: INCBIN "gfx/following/krokorok.2bpp"
+
+SECTION "Follower krookodile", ROMX
+KrookodileFollowerGFX:: INCBIN "gfx/following/krookodile.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

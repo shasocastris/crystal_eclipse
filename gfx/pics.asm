@@ -820,3 +820,12 @@ CroagunkFrontpic:    INCBIN "gfx/pokemon/croagunk/front.animated.2bpp.lz"
 CroagunkBackpic:     INCBIN "gfx/pokemon/croagunk/back.2bpp.lz"
 ToxicroakFrontpic:   INCBIN "gfx/pokemon/toxicroak/front.animated.2bpp.lz"
 ToxicroakBackpic:    INCBIN "gfx/pokemon/toxicroak/back.2bpp.lz"
+
+SECTION "Pics 24", ROMX
+
+SandileFrontpic:     INCBIN "gfx/pokemon/sandile/front.animated.2bpp.lz"
+SandileBackpic:      INCBIN "gfx/pokemon/sandile/back.2bpp.lz"
+KrokorokFrontpic:    INCBIN "gfx/pokemon/krokorok/front.animated.2bpp.lz"
+KrokorokBackpic:     INCBIN "gfx/pokemon/krokorok/back.2bpp.lz"
+KrookodileFrontpic:  INCBIN "gfx/pokemon/krookodile/front.animated.2bpp.lz"
+KrookodileBackpic:   INCBIN "gfx/pokemon/krookodile/back.2bpp.lz"

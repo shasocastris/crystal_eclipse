@@ -608,6 +608,12 @@ PokemonPicPointers::
 	dba CroagunkBackpic
 	dba ToxicroakFrontpic
 	dba ToxicroakBackpic
+	dba SandileFrontpic
+	dba SandileBackpic
+	dba KrokorokFrontpic
+	dba KrokorokBackpic
+	dba KrookodileFrontpic
+	dba KrookodileBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

@@ -86,3 +86,15 @@ source credits its artists as a group, not per sprite.
 | Toxicroak | follower | Mystic Crystal | Not credited by source |
 | Toxicroak | icon | Polished Coral | General: Coral `CREDITS.txt` |
 | Toxicroak | footprint | Chatty Crystal | Not credited by source |
+| Sandile | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Sandile | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Sandile | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Sandile | footprint | Chatty Crystal | Not credited by source |
+| Krokorok | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Krokorok | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Krokorok | icon | PokeWilds (derived from follower) | General: Nuuk, Prism team (PokeWilds README) |
+| Krokorok | footprint | Chatty Crystal | Not credited by source |
+| Krookodile | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Krookodile | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Krookodile | icon | pokecrystal16 | Not credited by source |
+| Krookodile | footprint | Chatty Crystal | Not credited by source |

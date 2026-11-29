@@ -296,6 +296,9 @@ BitmasksPointers:
 	dw GarchompBitmasks
 	dw CroagunkBitmasks
 	dw ToxicroakBitmasks
+	dw SandileBitmasks
+	dw KrokorokBitmasks
+	dw KrookodileBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

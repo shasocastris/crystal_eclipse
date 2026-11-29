@@ -306,6 +306,9 @@ MonMenuIconPals:
 	icon_pals BLUE,   RED    ; GARCHOMP
 	icon_pals BLUE,   PURPLE ; CROAGUNK
 	icon_pals BLUE,   PURPLE ; TOXICROAK
+	icon_pals BROWN,  GRAY   ; SANDILE
+	icon_pals BROWN,  GRAY   ; KROKOROK
+	icon_pals RED,    RED    ; KROOKODILE
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)
