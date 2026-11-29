@@ -312,6 +312,8 @@ FrillishIcon::    INCBIN "gfx/icons/frillish.2bpp" ; PLACEHOLDER: copy of tentac
 JellicentIcon::    INCBIN "gfx/icons/jellicent.2bpp" ; PLACEHOLDER: copy of tentacruel.png
 JoltikIcon::    INCBIN "gfx/icons/joltik.2bpp"
 GalvantulaIcon::    INCBIN "gfx/icons/galvantula.2bpp"
+PawniardIcon::    INCBIN "gfx/icons/pawniard.2bpp"
+BisharpIcon::    INCBIN "gfx/icons/bisharp.2bpp"
 CorsolaKantoIcon::    INCBIN "gfx/icons/corsola_kanto.2bpp" ; PLACEHOLDER: copy of corsola.png, needs its own art
 RaichuOrangeIcon::    INCBIN "gfx/icons/raichu_orange.2bpp" ; PLACEHOLDER: copy of raichu.png, needs its own art
 ; Dragonite's icon art with its shared-orange pixels folded into the accent, so

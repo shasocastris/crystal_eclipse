@@ -308,6 +308,8 @@ EvosAttacksPointers3::
 	dw JellicentEvosAttacks
 	dw JoltikEvosAttacks
 	dw GalvantulaEvosAttacks
+	dw PawniardEvosAttacks
+	dw BisharpEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

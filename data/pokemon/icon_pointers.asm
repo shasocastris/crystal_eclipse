@@ -308,6 +308,8 @@ IconPointers:
 	dw JellicentIcon
 	dw JoltikIcon
 	dw GalvantulaIcon
+	dw PawniardIcon
+	dw BisharpIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

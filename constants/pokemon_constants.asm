@@ -335,6 +335,8 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const JELLICENT   ; 12d
 	const JOLTIK      ; 12e
 	const GALVANTULA  ; 12f
+	const PAWNIARD    ; 130
+	const BISHARP     ; 131
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

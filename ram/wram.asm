@@ -2875,11 +2875,11 @@ wEndPokedexCaught::
 ; The per-form caught bits used to live here. They moved to wPlayerData so the
 ; roster could exceed 8 variants; this block is margin for real new species
 ; again, in full.
-	ds 1
+	ds 0
 wPokedexSeen:: flag_array NUM_POKEMON
 wEndPokedexSeen::
 ; M0 reservation, as above, for the seen array. INTENTIONALLY UNUSED.
-	ds 1
+	ds 0
 
 wUnownDex:: ds NUM_UNOWN
 wUnlockedUnowns:: db

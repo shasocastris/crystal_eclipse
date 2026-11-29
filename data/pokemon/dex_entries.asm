@@ -315,6 +315,8 @@ FrillishPokedexEntry::   INCLUDE "data/pokemon/dex_entries/frillish.asm"
 JellicentPokedexEntry::  INCLUDE "data/pokemon/dex_entries/jellicent.asm"
 JoltikPokedexEntry::     INCLUDE "data/pokemon/dex_entries/joltik.asm"
 GalvantulaPokedexEntry:: INCLUDE "data/pokemon/dex_entries/galvantula.asm"
+PawniardPokedexEntry::   INCLUDE "data/pokemon/dex_entries/pawniard.asm"
+BisharpPokedexEntry::    INCLUDE "data/pokemon/dex_entries/bisharp.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

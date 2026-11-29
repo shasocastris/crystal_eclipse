@@ -307,6 +307,8 @@ PokemonNames::
 	dname "JELLICENT"
 	dname "JOLTIK"
 	dname "GALVANTULA"
+	dname "PAWNIARD"
+	dname "BISHARP"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"
