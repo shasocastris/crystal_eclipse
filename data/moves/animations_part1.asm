@@ -136,7 +136,7 @@ BattleAnimationsPart1::
 	anim_ptr BattleAnim_Bind
 	anim_ptr BattleAnim_PinMissile
 	anim_ptr BattleAnim_FuryCutter
-	anim_ptr BattleAnim_Screech          ; BUG_BUZZ
+	anim_ptr BattleAnim_BugBuzz          ; BUG_BUZZ
 	anim_ptr BattleAnim_StringShot
 .IndirectEnd::
 
