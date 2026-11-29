@@ -118,14 +118,14 @@ BattleAnimationsPart2::
 	; UBER
 	anim_ptr BattleAnim_AuraSphere       ; AURA_SPHERE
 	anim_ptr BattleAnim_SkyAttack        ; SKY_ATTACK
-	anim_ptr BattleAnim_Magnitude        ; ERUPTION
+	anim_ptr BattleAnim_Eruption         ; ERUPTION
 	anim_ptr BattleAnim_SacredFire       ; SACRED_FIRE
-	anim_ptr BattleAnim_Recover          ; LIFE_DEW
-	anim_ptr BattleAnim_Thunder          ; STORM_CALL
+	anim_ptr BattleAnim_LifeDew          ; LIFE_DEW
+	anim_ptr BattleAnim_StormCall        ; STORM_CALL
 	anim_ptr BattleAnim_InnerLight       ; INNER_LIGHT
 	anim_ptr BattleAnim_Blizzard         ; SHEER_COLD
 	anim_ptr BattleAnim_Aeroblast        ; AEROBLAST
-	anim_ptr BattleAnim_Cut              ; FAE_BLADE
+	anim_ptr BattleAnim_FaeBlade         ; FAE_BLADE
 .IndirectEnd::
 
 BattleAnim_Sketch:
