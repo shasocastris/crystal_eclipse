@@ -902,6 +902,17 @@ FullyParalyzedText:
 	line "fully paralyzed!"
 	prompt
 
+AlreadyBurnedText:
+	text "<TARGET>'s"
+	line "already burned!"
+	prompt
+
+AlreadyFrostbittenText:
+	text "<TARGET>"
+	line "already has a"
+	cont "frostbite!"
+	prompt
+
 AlreadyParalyzedText:
 	text "<TARGET>'s"
 	line "already paralyzed!"
