@@ -295,6 +295,9 @@ MonMenuIconPals:
 	icon_pals GRAY,   BLUE   ; AGGRON
 	icon_pals RED,    BROWN  ; CORPHISH
 	icon_pals RED,    RED    ; CRAWDAUNT
+	icon_pals GRAY,   PURPLE ; DUSKULL
+	icon_pals GRAY,   PURPLE ; DUSCLOPS
+	icon_pals GRAY,   GRAY   ; DUSKNOIR
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

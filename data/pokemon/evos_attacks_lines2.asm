@@ -2617,20 +2617,61 @@ CrawdauntEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: DUSKULL, DUSCLOPS, DUSKNOIR
-;DuskullEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, DUSCLOPS
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;DusclopsEvosAttacks:
-;	dbbw EVOLVE_?, ?, DUSKNOIR
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;DusknoirEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+DuskullEvosAttacks:
+	dbbw EVOLVE_LEVEL, 37, DUSCLOPS
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, NIGHT_SHADE
+	dbw 5, DISABLE
+	dbw 9, LICK
+	dbw 13, FORESIGHT
+	dbw 17, CONFUSE_RAY
+	dbw 21, PURSUIT
+	dbw 25, FAINT_ATTACK
+	dbw 29, WILL_O_WISP
+	dbw 33, MEAN_LOOK
+	dbw 36, CURSE
+	dbw 41, SHADOW_BALL
+	dbw 45, DESTINY_BOND
+	db 0 ; no more level-up moves
+
+DusclopsEvosAttacks:
+	dbww EVOLVE_ITEM, MIST_STONE, DUSKNOIR
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, NIGHT_SHADE
+	dbw 5, DISABLE
+	dbw 9, LICK
+	dbw 13, FORESIGHT
+	dbw 17, CONFUSE_RAY
+	dbw 21, PURSUIT
+	dbw 25, FAINT_ATTACK
+	dbw 29, WILL_O_WISP
+	dbw 33, MEAN_LOOK
+	dbw 36, CURSE
+	dbw 43, SHADOW_BALL
+	dbw 48, DESTINY_BOND
+	dbw 53, PAIN_SPLIT
+	db 0 ; no more level-up moves
+
+DusknoirEvosAttacks:
+	db 0 ; no more evolutions
+	dbw 1, LEER
+	dbw 1, NIGHT_SHADE
+	dbw 5, DISABLE
+	dbw 9, LICK
+	dbw 13, FORESIGHT
+	dbw 17, CONFUSE_RAY
+	dbw 21, PURSUIT
+	dbw 25, FAINT_ATTACK
+	dbw 29, WILL_O_WISP
+	dbw 33, MEAN_LOOK
+	dbw 36, CURSE
+	dbw 43, SHADOW_BALL
+	dbw 46, SHADOW_CLAW
+	dbw 48, DESTINY_BOND
+	dbw 53, PAIN_SPLIT
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: SNORUNT, GLALIE, FROSLASS
