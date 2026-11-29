@@ -42,7 +42,7 @@ The running summary of results and bugs found is in `docs/regression/results.md`
 | File | What it does |
 |---|---|
 | `harness/sbshim.c`, `build.sh` | C bridge over SameBoy: frames, keys, run-until-PC for one or several targets (stops just before the instruction), single step, banked WRAM/SRAM access, registers, save states, battery. |
-| `harness/gb.py` | Python `Game`: read/write by `.sym` label, `press`, `run_until(label)`, `call(label, a=, hl=…)` through the game's own `FarCall_hl`, screenshots. |
+| `harness/gb.py` | Python `Game`: read/write by `.sym` label, `press`, `run_until(label)`, `call(label, a=, hl=…)` through the game's own `FarCall_hl`, screenshots. Thermal guard: emulation runs in 8-frame chunks with the CPU package temperature read between them; above 85°C it idles half the time, at 92°C it pauses until 78°C, logging to `docs/regression/thermal.log` and raising a desktop notification. `CE_THERMAL_SOFT/PAUSE/RESUME` change the limits, `CE_THERMAL=0` turns it off. |
 | `harness/consts.py` | Resolves assembler constants (event flags, species, items) by running rgbasm on the real includes. |
 | `harness/game.py` | Event and engine flags, party-mon fields, ROM table reads, species ID conversion via the game's routines. |
 | `harness/fixtures.py` | `new_game` (intro by button presses) and `debug_party` (the debug radio), cached per ROM. |
