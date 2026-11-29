@@ -1,8 +1,21 @@
 # Move animations
 
-Most move animations, their graphics, objects, framesets and palettes come from
-[Sourcrystal](https://github.com/SoupPotato/Sourcrystal) by SoupPotato (branch 126).
-The Gen 1 Thunderbolt sound effect came with them.
+## Credits
+
+| What | Source | By |
+|---|---|---|
+| Most move animations, with their graphics, objects, framesets, palettes and object functions (branch 126) | [Sourcrystal](https://github.com/SoupPotato/Sourcrystal) | SoupPotato |
+| Gen 1 Thunderbolt sound effect | Sourcrystal | SoupPotato |
+| Moonblast, Ice Shard, Power Gem, Icicle Crash | [Polished Crystal](https://github.com/Rangi42/polishedcrystal) | SoupPotato (Polished's 2024 animation update); Moonblast's moon and the earlier Power Gem by SourApple |
+| Dragon Pulse, Hurricane | Polished Crystal | SoupPotato, revised by SourApple (Polished PR #1022); Hurricane first came to Polished from Chatty Crystal |
+| Dark Pulse | [MysticCrystal](https://github.com/vulcandth/MysticCrystal) | SoupPotato |
+| Ideas for Seed Bomb, X-Scissor, Poison Jab, Iron Head | TPP Crystal 251 (`../tppcrystal251pub`) | the TwitchPlaysPokemon Crystal 251 team; rebuilt here, no code or graphics copied |
+| Palette swaps and moves built from existing pieces | Crystal Eclipse | built on the Sourcrystal animations above |
+| Engine code the ports share (`RadialMoveOutVerySlow`, `MoveFromUserPastTarget`, `SpiralDescentFast`, `PowerGem`, `HiddenPowerFast`, `DarkPulse`) | Polished Crystal / MysticCrystal | adapted from the source each move came from |
+
+Authorship comes from each repo's git history (who wrote the animation script
+and its graphics) and Polished's `CREDITS.md`, which credits SourApple and
+flempa for move animations in general.
 
 ## Borrowed animations
 
