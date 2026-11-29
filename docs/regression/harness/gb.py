@@ -42,6 +42,84 @@ for name, res, args in [
     f = getattr(_lib, name)
     f.restype, f.argtypes = res, args
 
+import subprocess as _sp
+import sys as _sys
+import time as _time
+
+# Thermal guard: the laptop powers off at 100C and one emulator core can climb 70->99C in a
+# second, so every emulation call is chunked and the package temperature is checked between
+# chunks. Above SOFT the run idles half the time; at PAUSE it stops until RESUME, logging to
+# docs/regression/thermal.log and raising a desktop notification. CE_THERMAL=0 turns it off.
+THERMAL = os.environ.get('CE_THERMAL', '1') != '0'
+T_SOFT = int(os.environ.get('CE_THERMAL_SOFT', 85))
+T_PAUSE = int(os.environ.get('CE_THERMAL_PAUSE', 92))
+T_RESUME = int(os.environ.get('CE_THERMAL_RESUME', 78))
+THERMAL_LOG = os.path.join(HERE, '..', 'thermal.log')
+CHUNK = 8  # frames per emulation call between checks
+_temp_path = None
+_last_check = 0.0
+_last_notify = 0.0
+
+
+def cpu_temp():
+    """Package temperature in C, or 0 if no sensor."""
+    global _temp_path
+    if _temp_path is None:
+        _temp_path = ''
+        for z in sorted(os.listdir('/sys/class/thermal')):
+            try:
+                if open(f'/sys/class/thermal/{z}/type').read().strip() == 'x86_pkg_temp':
+                    _temp_path = f'/sys/class/thermal/{z}/temp'
+            except OSError:
+                pass
+    if not _temp_path:
+        return 0
+    try:
+        return int(open(_temp_path).read()) // 1000
+    except OSError:
+        return 0
+
+
+def _thermal_note(msg):
+    global _last_notify
+    line = '%s pid %d %s' % (_time.strftime('%Y-%m-%d %H:%M:%S'), os.getpid(), msg)
+    print('[thermal] ' + line, file=_sys.stderr, flush=True)
+    try:
+        with open(THERMAL_LOG, 'a') as f:
+            f.write(line + '\n')
+    except OSError:
+        pass
+    now = _time.monotonic()
+    if now - _last_notify > 60:
+        _last_notify = now
+        try:
+            _sp.Popen(['notify-send', '-u', 'critical', 'Crystal Eclipse harness', msg],
+                      stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+        except OSError:
+            pass
+
+
+def thermal_check():
+    global _last_check
+    if not THERMAL:
+        return
+    now = _time.monotonic()
+    if now - _last_check < 0.02:
+        return
+    _last_check = now
+    t = cpu_temp()
+    if t >= T_PAUSE:
+        _thermal_note('CPU %dC: paused until %dC' % (t, T_RESUME))
+        start = _time.monotonic()
+        while t > T_RESUME:
+            _time.sleep(0.5)
+            t = cpu_temp()
+        _thermal_note('CPU %dC: resumed after %ds' % (t, _time.monotonic() - start))
+    elif t >= T_SOFT:
+        _time.sleep(0.03)
+    _last_check = _time.monotonic()
+
+
 KEYS = {'right': 0, 'left': 1, 'up': 2, 'down': 3, 'a': 4, 'b': 5, 'select': 6, 'start': 7}
 REGS = {'af': 0, 'bc': 1, 'de': 2, 'hl': 3, 'sp': 4, 'pc': 5}
 
@@ -91,7 +169,11 @@ class Game:
         return _lib.sb_frame_count(self.h)
 
     def frames(self, n=1):
-        _lib.sb_frames(self.h, n)
+        while n > 0:
+            thermal_check()
+            k = min(n, CHUNK)
+            _lib.sb_frames(self.h, k)
+            n -= k
 
     def press(self, key, hold=4, after=8):
         for k in key.split('+'):
@@ -158,7 +240,14 @@ class Game:
     def run_until(self, label, max_frames=600):
         """Run until PC is at label (right before it executes). Returns True on hit."""
         b, a = self.addr(label)
-        return bool(_lib.sb_run_until(self.h, b if a >= 0x4000 else -1, a, max_frames))
+        bank = b if a >= 0x4000 else -1
+        while max_frames > 0:
+            thermal_check()
+            k = min(max_frames, CHUNK)
+            if _lib.sb_run_until(self.h, bank, a, k):
+                return True
+            max_frames -= k
+        return False
 
     def run_until_any(self, labels, max_frames=600):
         """Run until PC is at any of `labels`. Returns the label hit, or None."""
@@ -166,8 +255,14 @@ class Game:
         n = len(locs)
         banks = (ctypes.c_int * n)(*[b if a >= 0x4000 else -1 for b, a in locs])
         addrs = (ctypes.c_int * n)(*[a for b, a in locs])
-        i = _lib.sb_run_until_any(self.h, banks, addrs, n, max_frames)
-        return labels[i] if i >= 0 else None
+        while max_frames > 0:
+            thermal_check()
+            k = min(max_frames, CHUNK)
+            i = _lib.sb_run_until_any(self.h, banks, addrs, n, k)
+            if i >= 0:
+                return labels[i]
+            max_frames -= k
+        return None
 
     def call(self, label, a=0, bc=None, de=None, hl=0, f=0, max_frames=600):
         """Call a routine from a paused point (best: PlayerEvents in the overworld) and run until it
@@ -192,7 +287,7 @@ class Game:
         self.set_reg('pc', self.syms['FarCall_hl'][1])
         # stop at the return address with the stack unwound
         for _ in range(64):
-            if not _lib.sb_run_until(self.h, ret_bank if ret_pc >= 0x4000 else -1, ret_pc, max_frames):
+            if not self.run_until((ret_bank, ret_pc), max_frames):
                 raise TimeoutError('%s did not return within %d frames' % (label, max_frames))
             if self.reg('sp') == sp + 2:
                 break

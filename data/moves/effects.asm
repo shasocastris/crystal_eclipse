@@ -919,7 +919,7 @@ DoBurn:
 	stab
 	checkhit
 	checksafeguard
-	burntarget
+	burnmove
 	endmove
 
 FlinchHit:
@@ -1072,7 +1072,7 @@ DoFreeze:
 	stab
 	checkhit
 	checksafeguard
-	freezetarget
+	freezemove
 	endmove
 
 Toxic:

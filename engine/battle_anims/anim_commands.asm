@@ -126,6 +126,24 @@ RunBattleAnimScript:
 	jr nz, .find
 
 .not_rollout
+; Slow Surf's animation to half speed; it runs too fast in double speed mode.
+	ld a, [wFXAnimID + 1]
+	if HIGH(SURF)
+		cp HIGH(SURF)
+	else
+		or a
+	endc
+	jr nz, .not_surf
+
+	ld a, [wFXAnimID]
+	cp LOW(SURF)
+	jr nz, .not_surf
+	ld a, [wUnusedScriptByte]
+	xor 1
+	ld [wUnusedScriptByte], a
+	call nz, DelayFrame
+
+.not_surf
 	call DelayFrame
 
 .done
@@ -384,6 +402,8 @@ BattleAnimCmd_Call:
 
 BattleAnimCmd_Jump:
 	call GetBattleAnimByte
+	push af
+	call GetBattleAnimByte
 	ld e, a
 	call GetBattleAnimByte
 	ld d, a
@@ -391,6 +411,8 @@ BattleAnimCmd_Jump:
 	ld a, e
 	ld [hli], a
 	ld [hl], d
+	pop af
+	ld [wBattleAnimBank], a
 	ret
 
 BattleAnimCmd_Loop:

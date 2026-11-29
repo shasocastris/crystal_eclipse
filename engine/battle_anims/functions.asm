@@ -91,13 +91,15 @@ DoBattleAnimFrame:
 	dba BattleAnimFunc_Curse
 	dba BattleAnimFunc_PerishSong
 	dba BattleAnimFunc_RapidSpin
-	dba BattleAnimFunc_BetaPursuit
 	dba BattleAnimFunc_RainSandstorm
-	dba BattleAnimFunc_AnimObjB0
 	dba BattleAnimFunc_PsychUp
 	dba BattleAnimFunc_AncientPower
 	dba BattleAnimFunc_RockSmash
 	dba BattleAnimFunc_Cotton
+	dba BattleAnimFunc_BubbleSplash
+	dba BattleAnimFunc_RadialMoveOut
+	dba BattleAnimFunc_RadialMoveOutSlow
+	dba BattleAnimFunc_FallAndStop
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 PUSHS ; push the current section onto the stack.
@@ -1028,6 +1030,12 @@ BattleAnimFunc_RazorLeaf:
 
 SECTION "BattleAnimFunc_RockSmash", ROMX
 
+BattleAnimFunc_BubbleSplash:
+; RockSmash's arc, keeping the frameset the object was spawned with
+	call BattleAnim_AnonJumptable
+	dw BattleAnimFunc_RockSmash.after_frameset
+	dw BattleAnimFunc_RockSmash.one
+
 BattleAnimFunc_RockSmash:
 ; Object moves at an arc
 ; Obj Param: Bit 7 makes arc flip horizontally
@@ -1048,6 +1056,7 @@ BattleAnimFunc_RockSmash:
 	ld hl, BATTLEANIMSTRUCT_FRAMESET_ID
 	add hl, bc
 	ld [hl], a
+.after_frameset
 	call BattleAnim_IncAnonJumptableIndex
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
@@ -1128,6 +1137,15 @@ BattleAnimFunc_Bubble:
 	ld a, [hl]
 	cp $98
 	jr nc, .okay
+	ld de, $88
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	and $0f
+	dec a
+	jr z, .fast
+	ld de, $60
+.fast
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
@@ -1135,7 +1153,6 @@ BattleAnimFunc_Bubble:
 	add hl, bc
 	ld h, [hl]
 	ld l, a
-	ld de, $60
 	add hl, de
 	ld e, l
 	ld d, h
@@ -1317,7 +1334,7 @@ BattleAnimFunc_WaterGun:
 	ld hl, BATTLEANIMSTRUCT_YCOORD
 	add hl, bc
 	ld a, [hl]
-	cp $30
+	cp $2c
 	jr c, .run_down
 	ld a, $2
 	call BattleAnim_StepToTarget
@@ -1341,7 +1358,7 @@ BattleAnimFunc_WaterGun:
 	ld [hl], $0
 	ld hl, BATTLEANIMSTRUCT_YCOORD
 	add hl, bc
-	ld [hl], $30
+	ld [hl], $2c
 	ld hl, BATTLEANIMSTRUCT_OAMFLAGS
 	add hl, bc
 	ld a, [hl]
@@ -1537,7 +1554,7 @@ BattleAnimFunc_Clamp_Encore:
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
 	ld a, [hl]
-	assert BATTLE_ANIM_FRAMESET_CLAMP + 1 ==  BATTLE_ANIM_FRAMESET_CLAMP_FLIPPED
+	assert BATTLE_ANIM_FRAMESET_CLAMP_1 + 1 == BATTLE_ANIM_FRAMESET_CLAMP_2
 	assert BATTLE_ANIM_FRAMESET_ENCORE_HAND + 1 == BATTLE_ANIM_FRAMESET_ENCORE_HAND_FLIPPED
 	inc a
 	jr .reinit
@@ -1545,7 +1562,7 @@ BattleAnimFunc_Clamp_Encore:
 .load_no_inc
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
-	ld a, [hl] ; BATTLE_ANIM_FRAMESET_CLAMP or BATTLE_ANIM_FRAMESET_ENCORE_HAND
+	ld a, [hl] ; BATTLE_ANIM_FRAMESET_CLAMP_1 or BATTLE_ANIM_FRAMESET_ENCORE_HAND
 .reinit
 	call ReinitBattleAnimFrameset
 	ld hl, BATTLEANIMSTRUCT_VAR1
@@ -2507,7 +2524,7 @@ BattleAnimFunc_Amnesia:
 	add hl, bc
 	ld a, [hl]
 	assert BATTLE_ANIM_FRAMESET_AMNESIA_1 + 1 == BATTLE_ANIM_FRAMESET_AMNESIA_2 \
-		&& BATTLE_ANIM_FRAMESET_AMNESIA_2 + 1 == BATTLE_ANIM_FRAMESET_AMNESIA_3
+		&& BATTLE_ANIM_FRAMESET_AMNESIA_2 + 1 == BATTLE_ANIM_FRAMESET_AMNESIA_3_RECOVER
 	add BATTLE_ANIM_FRAMESET_AMNESIA_1
 	call ReinitBattleAnimFrameset
 	ld hl, BATTLEANIMSTRUCT_PARAM
@@ -2673,7 +2690,7 @@ BattleAnimFunc_Paralyzed:
 SECTION "BattleAnimFunc_PetalDance", ROMX
 
 BattleAnimFunc_PetalDance:
-; Object moves downwards in a spiral around the user. Object disappears at y coord $28
+; Object moves downwards in a spiral around the user. Object disappears at y coord $30
 	ld hl, BATTLEANIMSTRUCT_VAR1
 	add hl, bc
 	ld a, [hl]
@@ -2705,8 +2722,9 @@ BattleAnimFunc_PetalDance:
 	ld hl, BATTLEANIMSTRUCT_VAR2
 	add hl, bc
 	ld a, [hl]
-	cp $28
+	cp $30
 	jr nc, .end
+	inc [hl]
 	inc [hl]
 	ret
 
@@ -3913,59 +3931,6 @@ BattleAnimFunc_RapidSpin:
 .done
 	jmp DeinitBattleAnimation
 
-SECTION "BattleAnimFunc_BetaPursuit", ROMX
-
-BattleAnimFunc_BetaPursuit:
-; Working but unused animation
-; Object moves either down or up 4 pixels per frame, depending on Obj Param. Object disappears after 23 frames when going down, or at y coord $d8 when going up
-; Obj Param: 0 moves downwards, 1 moves upwards
-	call BattleAnim_AnonJumptable
-.anon_dw
-	dw .zero
-	dw .one
-	dw .two
-	dw .three
-
-.zero
-	ld hl, BATTLEANIMSTRUCT_PARAM
-	add hl, bc
-	ld a, [hl]
-	and a
-	jr nz, .move_up
-	call BattleAnim_IncAnonJumptableIndex
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld [hl], $ec
-.one
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld a, [hl]
-	cp $4
-	jr z, .three
-	inc [hl]
-	inc [hl]
-	inc [hl]
-	inc [hl]
-	ret
-
-.three
-	jmp DeinitBattleAnimation
-
-.move_up
-	call BattleAnim_IncAnonJumptableIndex
-	call BattleAnim_IncAnonJumptableIndex
-.two
-	ld hl, BATTLEANIMSTRUCT_YOFFSET
-	add hl, bc
-	ld a, [hl]
-	cp $d8
-	ret z
-	dec [hl]
-	dec [hl]
-	dec [hl]
-	dec [hl]
-	ret
-
 SECTION "BattleAnimFunc_RainSandstorm", ROMX
 
 BattleAnimFunc_RainSandstorm:
@@ -4040,41 +4005,6 @@ BattleAnimFunc_RainSandstorm:
 	ld [hl], a
 	ret
 
-SECTION "BattleAnimFunc_AnimObjB0: ; unuse", ROMX
-
-BattleAnimFunc_AnimObjB0: ; unused
-; Used by object BATTLE_ANIM_OBJ_B0, with itself is not used in any animation
-; Obj Param: Lower nybble is added to VAR1 while upper nybble is added to XCOORD
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld d, [hl]
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld e, [hl]
-	ld hl, BATTLEANIMSTRUCT_PARAM
-	add hl, bc
-	ld a, [hl]
-	ld l, a
-	and $f0
-	ld h, a
-	swap a
-	or h
-	ld h, a
-	ld a, l
-	and $f
-	swap a
-	ld l, a
-	add hl, de
-	ld e, l
-	ld d, h
-	ld hl, BATTLEANIMSTRUCT_XCOORD
-	add hl, bc
-	ld [hl], d
-	ld hl, BATTLEANIMSTRUCT_VAR1
-	add hl, bc
-	ld [hl], e
-	ret
-
 SECTION "BattleAnimFunc_PsychUp", ROMX
 
 BattleAnimFunc_PsychUp:
@@ -4129,3 +4059,120 @@ BattleAnimFunc_AncientPower:
 	jmp DeinitBattleAnimation
 
 POPS ; restore the original section from the stack
+
+SECTION "BattleAnimFunc_FallAndStop", ROMX
+
+BattleAnimFunc_FallAndStop:
+; Object drops along a sine arc for 64 frames, then rests
+	call BattleAnim_AnonJumptable
+	dw .zero
+	dw .one
+	dw DoNothing
+
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, $30
+	ld [hli], a
+	ld [hl], $48
+.one
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	xcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	and $3f
+	ret nz
+	jmp BattleAnim_IncAnonJumptableIndex
+
+SECTION "BattleAnimFunc_RadialMoveOut", ROMX
+
+BattleAnimFunc_RadialMoveOut:
+; Object flies outward along the angle in its param
+; VAR1/VAR2: 8.8 fixed-point distance travelled
+	call BattleAnim_AnonJumptable
+	dw .init
+	dw .step
+	dw .step_very_slow ; Cross Chop
+	dw .step_short ; Cross Chop
+
+.init
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	xor a
+	ld [hld], a
+	ld [hl], a
+	jmp BattleAnim_IncAnonJumptableIndex
+
+.step
+	ld hl, $0600 ; 6.0 px/frame
+	ld a, 80
+	jr RadialMoveOut_Advance
+
+.step_very_slow
+	ld hl, $0080 ; 0.5 px/frame
+	ld a, 40
+	jr RadialMoveOut_Advance
+
+.step_short
+	ld hl, $0600 ; 6.0 px/frame
+	ld a, 60
+	jr RadialMoveOut_Advance
+
+BattleAnimFunc_RadialMoveOutSlow:
+	call BattleAnim_AnonJumptable
+	dw BattleAnimFunc_RadialMoveOut.init
+	dw .step
+	dw DoNothing
+
+.step
+	ld hl, $0180 ; 1.5 px/frame
+	ld a, 40
+	; fallthrough
+
+RadialMoveOut_Advance:
+; hl = 8.8 speed, a = distance at which the object is removed
+	push af
+	push hl
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hli]
+	ld e, [hl]
+	ld d, a ; d = distance before this step
+	pop hl
+	add hl, de
+	ld a, h
+	ld e, l
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hli], a
+	ld [hl], e
+	ld e, a
+	pop af
+	cp e
+	jmp c, DeinitBattleAnimation
+	jmp z, DeinitBattleAnimation
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld e, [hl]
+	push de
+	ld a, e
+	xcall Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop de
+	ld a, e
+	xcall Cosine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
+	ret

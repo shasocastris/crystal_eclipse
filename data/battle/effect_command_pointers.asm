@@ -182,4 +182,6 @@ BattleCommandPointers:
 	dw BattleCommand_InnerLight
 	dw BattleCommand_LifeDew
 	dw BattleCommand_FaeBlade
+	dw BattleCommand_BurnMove
+	dw BattleCommand_FreezeMove
 	assert_table_length NUM_EFFECT_COMMANDS
