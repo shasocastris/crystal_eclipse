@@ -282,6 +282,8 @@ PokemonNames::
 	dname "CURSOLA"
 	dname "WINGULL"
 	dname "PELIPPER"
+	dname "SHROOMISH"
+	dname "BRELOOM"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

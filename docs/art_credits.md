@@ -14,3 +14,11 @@ source credits its artists as a group, not per sprite.
 | Pelipper | follower | PokeWilds `overworld.png`, frames reordered | General: PokeWilds README |
 | Pelipper | icon | Polished Coral `gfx/icons/pelipper.2bpp` | General: Coral `CREDITS.txt` |
 | Pelipper | footprint | Chatty Crystal `gfx/footprints/pelipper.png` | Not credited by source |
+| Shroomish | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Shroomish | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Shroomish | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Shroomish | footprint | Johto Legends | See JL `credits.md` |
+| Breloom | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Breloom | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Breloom | icon | Polished Coral | General: Coral `CREDITS.txt` |
+| Breloom | footprint | Johto Legends | See JL `credits.md` |

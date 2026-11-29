@@ -278,6 +278,8 @@ FramesPointers:
 	dba CursolaFrames
 	dba WingullFrames
 	dba PelipperFrames
+	dba ShroomishFrames
+	dba BreloomFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

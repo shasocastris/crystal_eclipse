@@ -283,6 +283,8 @@ EvosAttacksPointers3::
 	dw CursolaEvosAttacks
 	dw WingullEvosAttacks
 	dw PelipperEvosAttacks
+	dw ShroomishEvosAttacks
+	dw BreloomEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks

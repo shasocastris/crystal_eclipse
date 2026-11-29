@@ -283,6 +283,8 @@ IconPointers:
 	dw CursolaIcon
 	dw WingullIcon
 	dw PelipperIcon
+	dw ShroomishIcon
+	dw BreloomIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon
