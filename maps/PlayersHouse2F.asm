@@ -208,6 +208,8 @@ if DEF(_DEBUG)
 	givepoke PORYGON2, 35
 	givepoke EEVEE, 5
 	givepoke EEVEE, 5
+	givepoke SNORUNT, 41
+	givepoke DUSCLOPS, 40
 	; intro events
 	addcellnum PHONE_MOM
 	setmapscene PLAYERS_HOUSE_1F, $1
