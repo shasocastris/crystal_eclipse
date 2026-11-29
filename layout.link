@@ -75,15 +75,12 @@ ROMX $0f
 	"Battle Core"
 ROMX $10
 	"bank10"
-	"Evolutions and Attacks Pointers"
-	"Evolutions and Attacks 1"
 ROMX $11
 	"bank11"
 	"Newbox"
 	"Bill's PC Graphics"
 ROMX $12
 	"Crystal Features 1"
-	"Evolutions and Attacks 2"
 ROMX $13
 	"bank13"
 	"Shrink Pics"
@@ -202,7 +199,7 @@ ROMX $43
 ROMX $44
 	"Mon Icons 2"
 ROMX $47
-	"Battle Tower"
+	"Evolutions and Attacks"
 ROMX $48
 	"Pic Pointers"
 	"Pics 1"

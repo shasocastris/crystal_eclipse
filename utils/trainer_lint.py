@@ -37,7 +37,15 @@ from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTIES = 'data/trainers/parties.asm'
+# Pointer lists first: readers pair `dw` lines with species in file order.
 EVOS_FILES = [
+	'data/pokemon/evos_attacks_pointers.asm',
+	'data/pokemon/evos_attacks_lines1.asm',
+	'data/pokemon/evos_attacks_lines2.asm',
+	'data/pokemon/evos_attacks_legendaries.asm',
+]
+# Layout before the by-line regroup, for --new-vs against older refs.
+OLD_EVOS_FILES = [
 	'data/pokemon/evos_attacks_kanto.asm',
 	'data/pokemon/evos_attacks_johto.asm',
 	'data/pokemon/evos_attacks_extra.asm',
@@ -83,11 +91,19 @@ def species_order(src):
 	return order
 
 
+def evos_files(src):
+	try:
+		src.read(EVOS_FILES[0])
+	except (OSError, subprocess.CalledProcessError):
+		return OLD_EVOS_FILES
+	return EVOS_FILES
+
+
 def parse_evos_attacks(src, species):
 	labels = []
 	bodies = {}
 	cur = None
-	for path in EVOS_FILES:
+	for path in evos_files(src):
 		for line in src.read(path).splitlines():
 			s = strip(line)
 			m = re.match(r'dw\s+(\w+EvosAttacks)$', s)

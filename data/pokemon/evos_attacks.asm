@@ -24,6 +24,19 @@ EvosAttacksPointers::
 	indirect_entries NUM_POKEMON_AND_VARIANTS, EvosAttacksPointers3
 	indirect_table_end
 
-INCLUDE "data/pokemon/evos_attacks_kanto.asm"
-INCLUDE "data/pokemon/evos_attacks_johto.asm"
-INCLUDE "data/pokemon/evos_attacks_extra.asm"
+
+; LoadDoubleIndirectPointer reads the data from its pointer list's bank, so the
+; lists and every line share this one section (bank $47).
+SECTION "Evolutions and Attacks", ROMX
+
+INCLUDE "data/pokemon/evos_attacks_pointers.asm"
+
+INCLUDE "data/pokemon/evos_attacks_lines1.asm"
+INCLUDE "data/pokemon/evos_attacks_lines2.asm"
+INCLUDE "data/pokemon/evos_attacks_legendaries.asm"
+
+; Reserved for the planned expansion (docs/pokemon_expansion_space.md).
+; Shrink by each entry's size as it lands; delete once all 59 are in.
+	ds 3230
+
+ENDSECTION
