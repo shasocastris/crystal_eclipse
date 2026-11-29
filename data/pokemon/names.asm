@@ -287,6 +287,8 @@ PokemonNames::
 	dname "ARON"
 	dname "LAIRON"
 	dname "AGGRON"
+	dname "CORPHISH"
+	dname "CRAWDAUNT"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

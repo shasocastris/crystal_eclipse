@@ -284,6 +284,8 @@ FollowingSpritePointers:
 	dba AronFollowerGFX          ; ARON
 	dba LaironFollowerGFX        ; LAIRON
 	dba AggronFollowerGFX        ; AGGRON
+	dba CorphishFollowerGFX      ; CORPHISH
+	dba CrawdauntFollowerGFX     ; CRAWDAUNT
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)

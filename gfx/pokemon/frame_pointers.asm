@@ -283,6 +283,8 @@ FramesPointers:
 	dba AronFrames
 	dba LaironFrames
 	dba AggronFrames
+	dba CorphishFrames
+	dba CrawdauntFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

@@ -343,6 +343,8 @@ WaterTypeSpecies:
 	dw KINGDRA
 	dw WINGULL
 	dw PELIPPER
+	dw CORPHISH
+	dw CRAWDAUNT
 	dw -1
 
 GrassTypeSpecies:
@@ -460,6 +462,7 @@ DarkTypeSpecies:
 	dw HONCHKROW
 	dw WEAVILE
 	dw FARIGIRAF
+	dw CRAWDAUNT
 	dw -1
 
 FairyTypeSpecies:

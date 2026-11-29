@@ -289,6 +289,8 @@ PokemonCries::
 	mon_cry CRY_GROWLITHE,   128,  176 ; ARON
 	mon_cry CRY_WEEDLE,       64,  144 ; LAIRON
 	mon_cry CRY_SLOWKING,    519,  434 ; AGGRON
+	mon_cry CRY_KRABBY,       32,  352 ; CORPHISH
+	mon_cry CRY_KRABBY,      238,  352 ; CRAWDAUNT
 	mon_cry CRY_MAGCARGO,     96,  320 ; CORSOLA_KANTO
 	mon_cry CRY_RAICHU,      160,  160 ; RAICHU_ORANGE
 	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_KANTO

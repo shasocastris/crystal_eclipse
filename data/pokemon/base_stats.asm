@@ -318,6 +318,8 @@ INCLUDE "data/pokemon/base_stats/breloom.asm"
 INCLUDE "data/pokemon/base_stats/aron.asm"
 INCLUDE "data/pokemon/base_stats/lairon.asm"
 INCLUDE "data/pokemon/base_stats/aggron.asm"
+INCLUDE "data/pokemon/base_stats/corphish.asm"
+INCLUDE "data/pokemon/base_stats/crawdaunt.asm"
 ; --- variants (past NUM_POKEMON) ---
 INCLUDE "data/pokemon/base_stats/corsola_kanto.asm"
 INCLUDE "data/pokemon/base_stats/raichu_orange.asm"
