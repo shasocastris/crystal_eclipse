@@ -301,6 +301,8 @@ BitmasksPointers:
 	dw KrookodileBitmasks
 	dw FrillishBitmasks
 	dw JellicentBitmasks
+	dw JoltikBitmasks
+	dw GalvantulaBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

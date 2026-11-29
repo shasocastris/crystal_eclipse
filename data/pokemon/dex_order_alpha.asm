@@ -84,6 +84,7 @@ AlphabeticalPokedexOrder:
 	dw FROSLASS
 	dw FURRET
 	dw GABITE
+	dw GALVANTULA
 	dw GARCHOMP
 	dw GASTLY
 	dw GENGAR
@@ -122,6 +123,7 @@ AlphabeticalPokedexOrder:
 	dw JELLICENT
 	dw JIGGLYPUFF
 	dw JOLTEON
+	dw JOLTIK
 	dw JUMPLUFF
 	dw JYNX
 	dw KABUTO

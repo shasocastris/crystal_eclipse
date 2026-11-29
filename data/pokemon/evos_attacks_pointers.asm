@@ -306,6 +306,8 @@ EvosAttacksPointers3::
 	dw KrookodileEvosAttacks
 	dw FrillishEvosAttacks
 	dw JellicentEvosAttacks
+	dw JoltikEvosAttacks
+	dw GalvantulaEvosAttacks
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks
