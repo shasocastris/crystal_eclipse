@@ -1,6 +1,6 @@
 BattleAnimationsPart2::
 	; GHOST
-	anim_ptr BattleAnim_FurySwipes       ; SHADOW_CLAW
+	anim_ptr BattleAnim_ShadowClaw       ; SHADOW_CLAW
 	anim_ptr BattleAnim_Lick
 	anim_ptr BattleAnim_DreamEater
 	anim_ptr BattleAnim_ShadowBall
@@ -12,13 +12,13 @@ BattleAnimationsPart2::
 	; STEEL
 	anim_ptr BattleAnim_SkullBash
 	anim_ptr BattleAnim_IronTail
-	anim_ptr BattleAnim_IronTail         ; IRON_HEAD
+	anim_ptr BattleAnim_IronHead         ; IRON_HEAD
 	anim_ptr BattleAnim_SteelWing
 	anim_ptr BattleAnim_MetalClaw
 	anim_ptr BattleAnim_RockSmash
 	anim_ptr BattleAnim_SpikeCannon
 	anim_ptr BattleAnim_Clamp
-	anim_ptr BattleAnim_HyperBeam        ; FLASH_CANNON
+	anim_ptr BattleAnim_FlashCannon      ; FLASH_CANNON
 	; CURSE_TYPE
 	anim_ptr BattleAnim_Curse
 	; FIRE
@@ -43,7 +43,7 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Whirlpool
 	anim_ptr BattleAnim_RainDance
 	; GRASS
-	anim_ptr BattleAnim_LeechSeed        ; SEED_BOMB
+	anim_ptr BattleAnim_SeedBomb         ; SEED_BOMB
 	anim_ptr BattleAnim_RazorLeaf
 	anim_ptr BattleAnim_VineWhip
 	anim_ptr BattleAnim_Constrict
@@ -95,7 +95,7 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Hail
 	; DRAGON
 	anim_ptr BattleAnim_Outrage
-	anim_ptr BattleAnim_Slash            ; DRAGON_CLAW
+	anim_ptr BattleAnim_DragonClaw       ; DRAGON_CLAW
 	anim_ptr BattleAnim_Dragonbreath     ; DRAGON_PULSE
 	anim_ptr BattleAnim_Dragonbreath
 	anim_ptr BattleAnim_DragonRage
@@ -116,13 +116,13 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Charm
 	anim_ptr BattleAnim_Moonlight
 	; UBER
-	anim_ptr BattleAnim_ZapCannon        ; AURA_SPHERE
+	anim_ptr BattleAnim_AuraSphere       ; AURA_SPHERE
 	anim_ptr BattleAnim_SkyAttack        ; SKY_ATTACK
 	anim_ptr BattleAnim_Magnitude        ; ERUPTION
 	anim_ptr BattleAnim_SacredFire       ; SACRED_FIRE
 	anim_ptr BattleAnim_Recover          ; LIFE_DEW
 	anim_ptr BattleAnim_Thunder          ; STORM_CALL
-	anim_ptr BattleAnim_PsychUp          ; INNER_LIGHT
+	anim_ptr BattleAnim_InnerLight       ; INNER_LIGHT
 	anim_ptr BattleAnim_Blizzard         ; SHEER_COLD
 	anim_ptr BattleAnim_Aeroblast        ; AEROBLAST
 	anim_ptr BattleAnim_Cut              ; FAE_BLADE
