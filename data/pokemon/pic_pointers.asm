@@ -586,6 +586,12 @@ PokemonPicPointers::
 	dba CorphishBackpic
 	dba CrawdauntFrontpic
 	dba CrawdauntBackpic
+	dba DuskullFrontpic
+	dba DuskullBackpic
+	dba DusclopsFrontpic
+	dba DusclopsBackpic
+	dba DusknoirFrontpic
+	dba DusknoirBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

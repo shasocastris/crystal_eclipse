@@ -59,6 +59,9 @@ AlphabeticalPokedexOrder:
 	dw DUGTRIO
 	dw DUDUNSPARC
 	dw DUNSPARCE
+	dw DUSCLOPS
+	dw DUSKNOIR
+	dw DUSKULL
 	dw EEVEE
 	dw EKANS
 	dw ELECTABUZZ

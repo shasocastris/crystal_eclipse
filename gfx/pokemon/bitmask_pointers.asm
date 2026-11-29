@@ -285,6 +285,9 @@ BitmasksPointers:
 	dw AggronBitmasks
 	dw CorphishBitmasks
 	dw CrawdauntBitmasks
+	dw DuskullBitmasks
+	dw DusclopsBitmasks
+	dw DusknoirBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

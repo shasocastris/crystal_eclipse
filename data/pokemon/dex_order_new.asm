@@ -64,6 +64,9 @@ NewPokedexOrder:
 	dw GASTLY
 	dw HAUNTER
 	dw GENGAR
+	dw DUSKULL
+	dw DUSCLOPS
+	dw DUSKNOIR
 	dw UNOWN
 	dw ONIX
 	dw STEELIX
