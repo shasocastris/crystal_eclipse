@@ -182,6 +182,8 @@ ENDM
 	command innerlight              ; af
 	command lifedew                 ; b0
 	command faeblade                ; b1
+	command burnmove                ; b2
+	command freezemove              ; b3
 
 DEF NUM_EFFECT_COMMANDS EQU const_value - 1
 
