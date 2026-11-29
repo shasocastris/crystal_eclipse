@@ -905,6 +905,12 @@ FrillishFollowerGFX:: INCBIN "gfx/following/frillish.2bpp" ; PLACEHOLDER: copy o
 SECTION "Follower jellicent", ROMX
 JellicentFollowerGFX:: INCBIN "gfx/following/jellicent.2bpp" ; PLACEHOLDER: copy of tentacruel.png
 
+SECTION "Follower joltik", ROMX
+JoltikFollowerGFX:: INCBIN "gfx/following/joltik.2bpp"
+
+SECTION "Follower galvantula", ROMX
+GalvantulaFollowerGFX:: INCBIN "gfx/following/galvantula.2bpp"
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 
