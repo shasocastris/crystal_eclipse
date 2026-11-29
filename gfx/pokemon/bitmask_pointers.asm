@@ -276,6 +276,8 @@ BitmasksPointers:
 	dw DudunsparceBitmasks
 	dw UrsalunaBitmasks
 	dw CursolaBitmasks
+	dw WingullBitmasks
+	dw PelipperBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

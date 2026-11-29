@@ -277,4 +277,6 @@ PokedexDataPointerTable:
 	dba DudunsparcePokedexEntry
 	dba UrsalunaPokedexEntry
 	dba CursolaPokedexEntry
+	dba WingullPokedexEntry
+	dba PelipperPokedexEntry
 	assert_table_length NUM_POKEMON

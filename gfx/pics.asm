@@ -777,3 +777,7 @@ KrisTrainerPic: INCBIN "gfx/trainers/kris.2bpp.lz"
 SECTION "Pics 22", ROMX
 
 TyphlosionFrontpic:  INCBIN "gfx/pokemon/typhlosion/front.animated.2bpp.lz"
+WingullFrontpic:     INCBIN "gfx/pokemon/wingull/front.animated.2bpp.lz"
+WingullBackpic:      INCBIN "gfx/pokemon/wingull/back.2bpp.lz"
+PelipperFrontpic:    INCBIN "gfx/pokemon/pelipper/front.animated.2bpp.lz"
+PelipperBackpic:     INCBIN "gfx/pokemon/pelipper/back.2bpp.lz"

@@ -119,6 +119,8 @@ FlyingTypeSpecies:
 	dw TOGEKISS
 	dw YANMEGA
 	dw GLISCOR
+	dw WINGULL
+	dw PELIPPER
 	dw DRAGONITE_KANTO
 	dw -1
 
@@ -332,6 +334,8 @@ WaterTypeSpecies:
 	dw OCTILLERY
 	dw MANTINE
 	dw KINGDRA
+	dw WINGULL
+	dw PELIPPER
 	dw -1
 
 GrassTypeSpecies:
