@@ -485,6 +485,12 @@ INCLUDE "engine/battle/hidden_power.asm"
 INCLUDE "engine/battle/misc.asm"
 
 
+SECTION "Footprints", ROMX
+
+; Read far by Pokedex_LoadAnyFootprint; was in "bank3E" via gfx/font.asm.
+INCLUDE "gfx/footprints.asm"
+
+
 SECTION "Flee Mons", ROMX
 
 ; Read far by TryEnemyFlee, so this need not share a bank with it.
