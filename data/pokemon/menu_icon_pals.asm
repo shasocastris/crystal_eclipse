@@ -301,6 +301,9 @@ MonMenuIconPals:
 	icon_pals BROWN,  RED    ; SNORUNT
 	icon_pals GRAY,   BLUE   ; GLALIE
 	icon_pals BLUE,   PURPLE ; FROSLASS
+	icon_pals BLUE,   RED    ; GIBLE
+	icon_pals BLUE,   RED    ; GABITE
+	icon_pals BLUE,   RED    ; GARCHOMP
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)

@@ -190,6 +190,9 @@ GroundTypeSpecies:
 	dw GLISCOR
 	dw DUDUNSPARC
 	dw URSALUNA
+	dw GIBLE
+	dw GABITE
+	dw GARCHOMP
 	dw -1
 
 RockTypeSpecies:
@@ -453,6 +456,9 @@ DragonTypeSpecies:
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw KINGDRA
+	dw GIBLE
+	dw GABITE
+	dw GARCHOMP
 	dw DRAGONITE_KANTO
 	dw -1
 

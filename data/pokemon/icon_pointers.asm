@@ -296,6 +296,9 @@ IconPointers:
 	dw SnoruntIcon
 	dw GlalieIcon
 	dw FroslassIcon
+	dw GibleIcon
+	dw GabiteIcon
+	dw GarchompIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon
