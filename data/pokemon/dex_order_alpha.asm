@@ -54,6 +54,7 @@ AlphabeticalPokedexOrder:
 	dw DODRIO
 	dw DODUO
 	dw DONPHAN
+	dw DRAGALGE
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw DRATINI
@@ -246,6 +247,7 @@ AlphabeticalPokedexOrder:
 	dw SIRFETCH_D
 	dw SKARMORY
 	dw SKIPLOOM
+	dw SKRELP
 	dw SLOWBRO
 	dw SLOWKING
 	dw SLOWPOKE

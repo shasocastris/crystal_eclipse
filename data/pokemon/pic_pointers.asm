@@ -634,6 +634,10 @@ PokemonPicPointers::
 	dba PanchamBackpic
 	dba PangoroFrontpic
 	dba PangoroBackpic
+	dba SkrelpFrontpic
+	dba SkrelpBackpic
+	dba DragalgeFrontpic
+	dba DragalgeBackpic
 	dba CorsolaKantoFrontpic
 	dba CorsolaKantoBackpic
 	dba RaichuOrangeFrontpic

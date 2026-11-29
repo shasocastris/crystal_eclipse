@@ -3076,15 +3076,44 @@ PangoroEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: SKRELP, DRAGALGE
-;SkrelpEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, DRAGALGE
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;DragalgeEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+SkrelpEvosAttacks:
+	dbbw EVOLVE_LEVEL, 48, DRAGALGE
+	db 0 ; no more evolutions
+	dbw 1, SCRATCH
+	dbw 1, SMOKESCREEN
+	dbw 5, WATER_GUN
+	dbw 9, ACID
+	dbw 12, BUBBLE
+	dbw 15, FAINT_ATTACK
+	dbw 19, SLUDGE
+	dbw 23, BUBBLEBEAM
+	dbw 28, DOUBLE_TEAM
+	dbw 32, TOXIC
+	dbw 35, TWISTER
+	dbw 38, SLUDGE_BOMB
+	dbw 42, DRAGONBREATH
+	dbw 50, HYDRO_PUMP
+	db 0 ; no more level-up moves
+
+DragalgeEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, DRAGON_PULSE
+	dbw 1, SCRATCH
+	dbw 1, SMOKESCREEN
+	dbw 5, WATER_GUN
+	dbw 9, ACID
+	dbw 12, BUBBLE
+	dbw 15, FAINT_ATTACK
+	dbw 19, SLUDGE
+	dbw 23, BUBBLEBEAM
+	dbw 28, DOUBLE_TEAM
+	dbw 32, TOXIC
+	dbw 35, TWISTER
+	dbw 38, SLUDGE_BOMB
+	dbw 42, DRAGONBREATH
+	dbw 47, DRAGON_PULSE
+	dbw 53, HYDRO_PUMP
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: TURTONATOR
