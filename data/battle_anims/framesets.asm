@@ -199,6 +199,22 @@ BattleAnimFrameData:
 	dw .Frameset_WaterBall               ; BATTLE_ANIM_FRAMESET_WATER_BALL
 	dw .Frameset_GrowingBubble           ; BATTLE_ANIM_FRAMESET_GROWING_BUBBLE
 	dw .Frameset_Hail                    ; BATTLE_ANIM_FRAMESET_HAIL
+	dw .Frameset_SparkleLong             ; BATTLE_ANIM_FRAMESET_SPARKLE_LONG
+	dw .Frameset_PulsingSparkle          ; BATTLE_ANIM_FRAMESET_PULSING_SPARKLE
+	dw .Frameset_DragonPulse             ; BATTLE_ANIM_FRAMESET_DRAGON_PULSE
+	dw .Frameset_SmallGlow               ; BATTLE_ANIM_FRAMESET_SMALL_GLOW
+	dw .Frameset_IceLong                 ; BATTLE_ANIM_FRAMESET_ICE_LONG
+	dw .Frameset_PowerGem                ; BATTLE_ANIM_FRAMESET_POWER_GEM
+	dw .Frameset_IcicleCrash             ; BATTLE_ANIM_FRAMESET_ICICLE_CRASH
+	dw .Frameset_Hurricane               ; BATTLE_ANIM_FRAMESET_HURRICANE
+	dw .Frameset_DarkPulseN              ; BATTLE_ANIM_FRAMESET_DARK_PULSE_N
+	dw .Frameset_DarkPulseNE             ; BATTLE_ANIM_FRAMESET_DARK_PULSE_NE
+	dw .Frameset_DarkPulseE              ; BATTLE_ANIM_FRAMESET_DARK_PULSE_E
+	dw .Frameset_DarkPulseSE             ; BATTLE_ANIM_FRAMESET_DARK_PULSE_SE
+	dw .Frameset_DarkPulseS              ; BATTLE_ANIM_FRAMESET_DARK_PULSE_S
+	dw .Frameset_DarkPulseSW             ; BATTLE_ANIM_FRAMESET_DARK_PULSE_SW
+	dw .Frameset_DarkPulseW              ; BATTLE_ANIM_FRAMESET_DARK_PULSE_W
+	dw .Frameset_DarkPulseNW             ; BATTLE_ANIM_FRAMESET_DARK_PULSE_NW
 	assert_table_length NUM_BATTLE_ANIM_FRAMESETS
 
 .Frameset_HitBig:
@@ -1321,4 +1337,81 @@ BattleAnimFrameData:
 
 .Frameset_Hail:
 	battleoamframe BATTLE_ANIM_OAMSET_HAIL, 32
+	battleoamend
+
+.Frameset_SparkleLong:
+	battleoamframe BATTLE_ANIM_OAMSET_14,  3
+	battleoamframe BATTLE_ANIM_OAMSET_15,  3
+	battleoamrestart
+
+.Frameset_PulsingSparkle:
+	battleoamframe BATTLE_ANIM_OAMSET_14,  1
+	battleoamframe BATTLE_ANIM_OAMSET_15,  1
+	battleoamframe BATTLE_ANIM_OAMSET_74,  1
+	battleoamframe BATTLE_ANIM_OAMSET_15,  1
+	battleoamframe BATTLE_ANIM_OAMSET_14,  1
+	battleoamdelete
+
+.Frameset_DragonPulse:
+	battleoamframe BATTLE_ANIM_OAMSET_1E,  3
+	battleoamframe BATTLE_ANIM_OAMSET_55,  3
+	battleoamframe BATTLE_ANIM_OAMSET_54,  3
+	battleoamframe BATTLE_ANIM_OAMSET_53,  3
+	battleoamdelete
+
+.Frameset_SmallGlow:
+	battleoamframe BATTLE_ANIM_OAMSET_54,  1
+	battleoamframe BATTLE_ANIM_OAMSET_53,  1
+	battleoamrestart
+
+.Frameset_IceLong:
+	battleoamframe BATTLE_ANIM_OAMSET_10,  3
+	battleoamframe BATTLE_ANIM_OAMSET_0F,  3
+	battleoamframe BATTLE_ANIM_OAMSET_12,  1
+	battleoamend
+
+.Frameset_PowerGem:
+	battleoamframe BATTLE_ANIM_OAMSET_20,  8
+	battleoamframe BATTLE_ANIM_OAMSET_54,  8
+	battleoamend
+
+.Frameset_IcicleCrash:
+	battleoamframe BATTLE_ANIM_OAMSET_ICICLE_CRASH, 32
+	battleoamdelete
+
+.Frameset_Hurricane:
+	battleoamframe BATTLE_ANIM_OAMSET_HURRICANE,  2
+	battleoamframe BATTLE_ANIM_OAMSET_HURRICANE,  2, B_OAM_XFLIP
+	battleoamrestart
+
+.Frameset_DarkPulseN:
+	battleoamframe BATTLE_ANIM_OAMSET_6D, 32, B_OAM_YFLIP
+	battleoamend
+
+.Frameset_DarkPulseNE:
+	battleoamframe BATTLE_ANIM_OAMSET_AD, 32
+	battleoamend
+
+.Frameset_DarkPulseE:
+	battleoamframe BATTLE_ANIM_OAMSET_6C, 32
+	battleoamend
+
+.Frameset_DarkPulseSE:
+	battleoamframe BATTLE_ANIM_OAMSET_AD, 32, B_OAM_YFLIP
+	battleoamend
+
+.Frameset_DarkPulseS:
+	battleoamframe BATTLE_ANIM_OAMSET_6D, 32
+	battleoamend
+
+.Frameset_DarkPulseSW:
+	battleoamframe BATTLE_ANIM_OAMSET_AD, 32, B_OAM_XFLIP, B_OAM_YFLIP
+	battleoamend
+
+.Frameset_DarkPulseW:
+	battleoamframe BATTLE_ANIM_OAMSET_6C, 32, B_OAM_XFLIP
+	battleoamend
+
+.Frameset_DarkPulseNW:
+	battleoamframe BATTLE_ANIM_OAMSET_AD, 32, B_OAM_XFLIP
 	battleoamend

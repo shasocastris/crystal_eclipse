@@ -150,3 +150,6 @@ source credits its artists as a group, not per sprite.
 | Turtonator | follower | PLACEHOLDER (copy of blastoise) | |
 | Turtonator | icon | Pokémon Orange | Not credited by source |
 | Turtonator | footprint | PLACEHOLDER (copy of blastoise) | |
+
+Move animation credits (Sourcrystal, Polished Crystal, MysticCrystal) are in
+`docs/move_animations.md`.
