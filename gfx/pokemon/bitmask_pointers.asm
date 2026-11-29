@@ -309,6 +309,8 @@ BitmasksPointers:
 	dw VolcaronaBitmasks
 	dw PanchamBitmasks
 	dw PangoroBitmasks
+	dw SkrelpBitmasks
+	dw DragalgeBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

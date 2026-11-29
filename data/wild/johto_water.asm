@@ -76,7 +76,7 @@ JohtoWaterWildMons:
 	db 25 percent ; encounter rate
 	dbw 20, TENTACOOL
 	dbw 15, HORSEA
-	dbw 20, GOLDEEN
+	dbw 20, SKRELP
 	end_water_wildmons
 
 	def_water_wildmons WHIRL_ISLAND_B2F
