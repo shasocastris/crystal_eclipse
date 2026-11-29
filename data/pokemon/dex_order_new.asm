@@ -230,6 +230,8 @@ NewPokedexOrder:
 	dw HORSEA
 	dw SEADRA
 	dw KINGDRA
+	dw SKRELP
+	dw DRAGALGE
 	dw GLIGAR
 	dw GLISCOR
 	dw DELIBIRD

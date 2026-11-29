@@ -162,6 +162,8 @@ PoisonTypeSpecies:
 	dw QWILFISH
 	dw CROAGUNK
 	dw TOXICROAK
+	dw SKRELP
+	dw DRAGALGE
 	dw -1
 
 GroundTypeSpecies:
@@ -373,6 +375,7 @@ WaterTypeSpecies:
 	dw CRAWDAUNT
 	dw FRILLISH
 	dw JELLICENT
+	dw SKRELP
 	dw -1
 
 GrassTypeSpecies:
@@ -482,6 +485,7 @@ DragonTypeSpecies:
 	dw GIBLE
 	dw GABITE
 	dw GARCHOMP
+	dw DRAGALGE
 	dw DRAGONITE_KANTO
 	dw -1
 

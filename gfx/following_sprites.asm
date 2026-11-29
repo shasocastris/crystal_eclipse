@@ -929,6 +929,12 @@ PanchamFollowerGFX:: INCBIN "gfx/following/pancham.2bpp"
 SECTION "Follower pangoro", ROMX
 PangoroFollowerGFX:: INCBIN "gfx/following/pangoro.2bpp"
 
+SECTION "Follower skrelp", ROMX
+SkrelpFollowerGFX:: INCBIN "gfx/following/skrelp.2bpp" ; PLACEHOLDER: copy of horsea.png
+
+SECTION "Follower dragalge", ROMX
+DragalgeFollowerGFX:: INCBIN "gfx/following/dragalge.2bpp" ; PLACEHOLDER: copy of seadra.png
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

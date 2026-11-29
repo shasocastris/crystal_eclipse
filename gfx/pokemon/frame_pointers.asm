@@ -309,6 +309,8 @@ FramesPointers:
 	dba VolcaronaFrames
 	dba PanchamFrames
 	dba PangoroFrames
+	dba SkrelpFrames
+	dba DragalgeFrames
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames

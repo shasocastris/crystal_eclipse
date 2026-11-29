@@ -314,6 +314,8 @@ IconPointers:
 	dw VolcaronaIcon
 	dw PanchamIcon
 	dw PangoroIcon
+	dw SkrelpIcon
+	dw DragalgeIcon
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon

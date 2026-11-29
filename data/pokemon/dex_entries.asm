@@ -321,6 +321,8 @@ LarvestaPokedexEntry::   INCLUDE "data/pokemon/dex_entries/larvesta.asm"
 VolcaronaPokedexEntry::  INCLUDE "data/pokemon/dex_entries/volcarona.asm"
 PanchamPokedexEntry::    INCLUDE "data/pokemon/dex_entries/pancham.asm"
 PangoroPokedexEntry::    INCLUDE "data/pokemon/dex_entries/pangoro.asm"
+SkrelpPokedexEntry::     INCLUDE "data/pokemon/dex_entries/skrelp.asm"
+DragalgePokedexEntry::   INCLUDE "data/pokemon/dex_entries/dragalge.asm"
 
 ; --- variants (no Pokedex slot; reached via VariantPokedexEntries) ---
 CorsolaKantoPokedexEntry:: INCLUDE "data/pokemon/dex_entries/corsola_kanto.asm"

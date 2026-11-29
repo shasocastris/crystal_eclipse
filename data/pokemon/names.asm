@@ -313,6 +313,8 @@ PokemonNames::
 	dname "VOLCARONA"
 	dname "PANCHAM"
 	dname "PANGORO"
+	dname "SKRELP"
+	dname "DRAGALGE"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"
