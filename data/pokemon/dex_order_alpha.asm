@@ -20,6 +20,7 @@ AlphabeticalPokedexOrder:
 	dw BELLSPROUT
 	dw BLASTOISE
 	dw BLISSEY
+	dw BRELOOM
 	dw BULBASAUR
 	dw BUTTERFREE
 	dw CATERPIE
@@ -214,6 +215,7 @@ AlphabeticalPokedexOrder:
 	dw SEEL
 	dw SENTRET
 	dw SHELLDER
+	dw SHROOMISH
 	dw SHUCKLE
 	dw SIRFETCH_D
 	dw SKARMORY

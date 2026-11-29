@@ -310,6 +310,8 @@ DEF NUM_JOHTO_POKEMON EQU const_value - 1
 	const CURSOLA     ; 114
 	const WINGULL     ; 115
 	const PELIPPER    ; 116
+	const SHROOMISH   ; 117
+	const BRELOOM     ; 118
 DEF NUM_POKEMON EQU const_value - 1
 
 DEF EGG EQU -3

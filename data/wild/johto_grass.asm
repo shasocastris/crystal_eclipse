@@ -570,7 +570,7 @@ JohtoGrassWildMons:
 	dbw 13, METAPOD
 	dbw 13, PINECO
 	dbw 13, AIPOM
-	dbw 12, PARAS
+	dbw 12, SHROOMISH
 	dbw 12, PARAS
 	; day
 	dbw 11, SPINARAK
@@ -578,7 +578,7 @@ JohtoGrassWildMons:
 	dbw 13, PINECO
 	dbw 13, KAKUNA
 	dbw 13, AIPOM
-	dbw 12, PARAS
+	dbw 12, SHROOMISH
 	dbw 12, PARAS
 	; nite
 	dbw 11, ODDISH
@@ -586,7 +586,7 @@ JohtoGrassWildMons:
 	dbw 13, AIPOM
 	dbw 13, PSYDUCK
 	dbw 13, HOOTHOOT
-	dbw 12, PARAS
+	dbw 12, SHROOMISH
 	dbw 12, PARAS
 	end_grass_wildmons
 

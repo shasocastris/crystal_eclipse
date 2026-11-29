@@ -278,6 +278,8 @@ BitmasksPointers:
 	dw CursolaBitmasks
 	dw WingullBitmasks
 	dw PelipperBitmasks
+	dw ShroomishBitmasks
+	dw BreloomBitmasks
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks

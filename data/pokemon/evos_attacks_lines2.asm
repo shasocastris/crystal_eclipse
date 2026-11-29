@@ -2484,15 +2484,40 @@ PelipperEvosAttacks:
 	db 0 ; no more level-up moves
 
 
-; PLANNED: SHROOMISH, BRELOOM
-;ShroomishEvosAttacks:
-;	dbbw EVOLVE_LEVEL, ?, BRELOOM
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
-;
-;BreloomEvosAttacks:
-;	db 0 ; no more evolutions
-;	db 0 ; no more level-up moves
+ShroomishEvosAttacks:
+	dbbw EVOLVE_LEVEL, 23, BRELOOM
+	db 0 ; no more evolutions
+	dbw 1, ABSORB
+	dbw 5, STUN_SPORE
+	dbw 8, LEECH_SEED
+	dbw 12, MEGA_DRAIN
+	dbw 15, HEADBUTT
+	dbw 19, POISONPOWDER
+	dbw 22, GROWTH
+	dbw 26, GIGA_DRAIN
+	dbw 29, TOXIC
+	dbw 33, SEED_BOMB
+	dbw 40, SPORE
+	db 0 ; no more level-up moves
+
+BreloomEvosAttacks:
+	db 0 ; no more evolutions
+	dbw LEARN_EVO_MOVE, MACH_PUNCH
+	dbw 1, ABSORB
+	dbw 5, STUN_SPORE
+	dbw 8, LEECH_SEED
+	dbw 12, MEGA_DRAIN
+	dbw 15, HEADBUTT
+	dbw 19, POISONPOWDER
+	dbw 22, GROWTH
+	dbw 22, MACH_PUNCH
+	dbw 28, COUNTER
+	dbw 33, VITAL_THROW
+	dbw 37, SUBMISSION
+	dbw 42, FORESIGHT
+	dbw 45, SEED_BOMB
+	dbw 50, DYNAMICPUNCH
+	db 0 ; no more level-up moves
 
 
 ; PLANNED: ARON, LAIRON, AGGRON
