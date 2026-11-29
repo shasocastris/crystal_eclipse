@@ -81,9 +81,9 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_Amnesia
 	anim_ptr BattleAnim_Rest
 	; ICE
-	anim_ptr BattleAnim_IcyWind          ; ICICLE_CRASH
+	anim_ptr BattleAnim_IcicleCrash      ; ICICLE_CRASH
 	anim_ptr BattleAnim_IcePunch
-	anim_ptr BattleAnim_IcePunch         ; ICE_SHARD
+	anim_ptr BattleAnim_IceShard         ; ICE_SHARD
 	anim_ptr BattleAnim_Blizzard
 	anim_ptr BattleAnim_IceBeam
 	anim_ptr BattleAnim_AuroraBeam
@@ -96,7 +96,7 @@ BattleAnimationsPart2::
 	; DRAGON
 	anim_ptr BattleAnim_Outrage
 	anim_ptr BattleAnim_DragonClaw       ; DRAGON_CLAW
-	anim_ptr BattleAnim_Dragonbreath     ; DRAGON_PULSE
+	anim_ptr BattleAnim_DragonPulse      ; DRAGON_PULSE
 	anim_ptr BattleAnim_Dragonbreath
 	anim_ptr BattleAnim_DragonRage
 	anim_ptr BattleAnim_Twister
@@ -106,11 +106,11 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_FaintAttack
 	anim_ptr BattleAnim_Thief
 	anim_ptr BattleAnim_Pursuit
-	anim_ptr BattleAnim_ShadowBall       ; DARK_PULSE
+	anim_ptr BattleAnim_DarkPulse        ; DARK_PULSE
 	; FAIRY
 	anim_ptr BattleAnim_MegaPunch
 	anim_ptr BattleAnim_CometPunch
-	anim_ptr BattleAnim_Swift            ; MOONBLAST
+	anim_ptr BattleAnim_Moonblast        ; MOONBLAST
 	anim_ptr BattleAnim_Supersonic       ; DISARM_VOICE
 	anim_ptr BattleAnim_SweetKiss
 	anim_ptr BattleAnim_Charm
@@ -118,14 +118,14 @@ BattleAnimationsPart2::
 	; UBER
 	anim_ptr BattleAnim_AuraSphere       ; AURA_SPHERE
 	anim_ptr BattleAnim_SkyAttack        ; SKY_ATTACK
-	anim_ptr BattleAnim_Magnitude        ; ERUPTION
+	anim_ptr BattleAnim_Eruption         ; ERUPTION
 	anim_ptr BattleAnim_SacredFire       ; SACRED_FIRE
-	anim_ptr BattleAnim_Recover          ; LIFE_DEW
-	anim_ptr BattleAnim_Thunder          ; STORM_CALL
+	anim_ptr BattleAnim_LifeDew          ; LIFE_DEW
+	anim_ptr BattleAnim_StormCall        ; STORM_CALL
 	anim_ptr BattleAnim_InnerLight       ; INNER_LIGHT
 	anim_ptr BattleAnim_Blizzard         ; SHEER_COLD
 	anim_ptr BattleAnim_Aeroblast        ; AEROBLAST
-	anim_ptr BattleAnim_Cut              ; FAE_BLADE
+	anim_ptr BattleAnim_FaeBlade         ; FAE_BLADE
 .IndirectEnd::
 
 BattleAnim_Sketch:
