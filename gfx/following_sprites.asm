@@ -935,6 +935,9 @@ SkrelpFollowerGFX:: INCBIN "gfx/following/skrelp.2bpp" ; PLACEHOLDER: copy of ho
 SECTION "Follower dragalge", ROMX
 DragalgeFollowerGFX:: INCBIN "gfx/following/dragalge.2bpp" ; PLACEHOLDER: copy of seadra.png
 
+SECTION "Follower turtonator", ROMX
+TurtonatorFollowerGFX:: INCBIN "gfx/following/turtonator.2bpp" ; PLACEHOLDER: copy of blastoise.png
+
 SECTION "Follower corsola_kanto", ROMX
 CorsolaKantoFollowerGFX:: INCBIN "gfx/following/corsola_kanto.2bpp"
 

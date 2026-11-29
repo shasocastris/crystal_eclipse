@@ -315,6 +315,7 @@ PokemonNames::
 	dname "PANGORO"
 	dname "SKRELP"
 	dname "DRAGALGE"
+	dname "TURTONATOR"
 	dname "CORSOLA"
 	dname "RAICHU"
 	dname "DRAGONITE"

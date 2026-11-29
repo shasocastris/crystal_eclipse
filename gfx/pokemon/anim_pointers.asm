@@ -311,6 +311,7 @@ AnimationPointers:
 	dw PangoroAnimation
 	dw SkrelpAnimation
 	dw DragalgeAnimation
+	dw TurtonatorAnimation
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation
