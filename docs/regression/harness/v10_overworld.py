@@ -803,6 +803,29 @@ def _weather_label(g, landmark):
     return row[1:6] if region == 0 else row[14:19]
 
 
+def _arrival_weather(g, map_name):
+    """Start loading MAP the way a warp does and return wCurWeather as SetCurrentWeather leaves it.
+    The weather depends only on the map, so the player needn't land anywhere valid."""
+    v = resolve('GROUP_' + map_name, 'MAP_' + map_name)
+    check(g.run_until('OverworldLoop.loop', 120), 'not in the overworld loop')
+    wps = sorted(_warp_events_at(map_name))
+    x, y = wps[0] if wps else (4, 4)
+    g.write('wMapGroup', v['GROUP_' + map_name])
+    g.write('wMapNumber', v['MAP_' + map_name])
+    g.write('wXCoord', x)
+    g.write('wYCoord', y)
+    g.write('wDefaultSpawnpoint', 0xff)
+    g.write('hMapEntryMethod', value('MAPSETUP_WARP'))
+    g.write('wMapStatus', 1)
+    if not g.run_until('SetCurrentWeather', 1200):
+        return None
+    sp = g.reg('sp')
+    ret = g.read(sp) | g.read(sp + 1) << 8
+    if not g.run_until((g.rom_bank if ret >= 0x4000 else -1, ret), 600):
+        return None
+    return g.read('wCurWeather')
+
+
 @test('v10_overworld')
 def ow_weather_map_every_landmark(g):
     """Pokegear map with the weather upgrade, opened in Johto, Kanto and the Orange Islands: UP through every
@@ -847,15 +870,12 @@ def ow_weather_map_every_landmark(g):
             if lab != '-----':
                 bad.append(('sky for a landmark with no outdoor map', lm, lab))
             continue
-        wps = sorted(_warp_events_at(name))
-        if not wps:
-            continue
         g.load(base)
-        try:
-            warp(g, name, *wps[0])
-        except AssertionError:
+        cur = _arrival_weather(g, name)
+        if cur is None:
+            bad.append(('map load never picked a weather', lm, name))
             continue
-        got = WEATHER_NAMES[g.read('wCurWeather') + 1]
+        got = WEATHER_NAMES[cur + 1]
         arrivals[lm] = (name, lab, got)
         if got != lab:
             bad.append(('label != arrival weather', lm, name, lab, got))
