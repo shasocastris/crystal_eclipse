@@ -325,4 +325,25 @@ MonMenuIconPals:
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
 	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)
+	icon_pals BLUE,   TEAL   ; SANDSHREW_ORANGE
+	icon_pals BLUE,   TEAL   ; SANDSLASH_ORANGE
+	icon_pals BLUE,   TEAL   ; VULPIX_ORANGE
+	icon_pals BLUE,   TEAL   ; NINETALES_ORANGE
+	icon_pals RED,    BROWN  ; GROWLITHE_ORANGE
+	icon_pals RED,    BROWN  ; ARCANINE_ORANGE
+	icon_pals GRAY,   BROWN  ; GEODUDE_ORANGE
+	icon_pals GRAY,   BROWN  ; GRAVELER_ORANGE
+	icon_pals GRAY,   BROWN  ; GOLEM_ORANGE
+	icon_pals GREEN,  BLUE   ; GRIMER_ORANGE
+	icon_pals GREEN,  BLUE   ; MUK_ORANGE
+	icon_pals GREEN,  BROWN  ; EXEGGUTOR_ORANGE
+	icon_pals GRAY,   PURPLE ; MAROWAK_ORANGE
+	icon_pals BROWN,  GREEN  ; VOLTORB_ORANGE
+	icon_pals BROWN,  GREEN  ; ELECTRODE_ORANGE
+	icon_pals PINK,   PURPLE ; PONYTA_KANTO
+	icon_pals PINK,   PURPLE ; RAPIDASH_KANTO
+	icon_pals PINK,   BROWN  ; SLOWPOKE_KANTO
+	icon_pals PINK,   PURPLE ; SLOWBRO_KANTO
+	icon_pals PINK,   BLUE   ; SLOWKING_KANTO
+	icon_pals GRAY,   GREEN  ; WEEZING_KANTO
 	assert_table_length NUM_POKEMON_AND_VARIANTS

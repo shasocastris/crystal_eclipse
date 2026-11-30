@@ -315,4 +315,25 @@ BitmasksPointers:
 	dw CorsolaKantoBitmasks
 	dw RaichuOrangeBitmasks
 	dw DragoniteBitmasks
+	dw SandshrewOrangeBitmasks
+	dw SandslashOrangeBitmasks
+	dw VulpixOrangeBitmasks
+	dw NinetalesOrangeBitmasks
+	dw GrowlitheOrangeBitmasks
+	dw ArcanineOrangeBitmasks
+	dw GeodudeOrangeBitmasks
+	dw GravelerOrangeBitmasks
+	dw GolemOrangeBitmasks
+	dw GrimerOrangeBitmasks
+	dw MukOrangeBitmasks
+	dw ExeggutorOrangeBitmasks
+	dw MarowakOrangeBitmasks
+	dw VoltorbOrangeBitmasks
+	dw ElectrodeOrangeBitmasks
+	dw PonytaKantoBitmasks
+	dw RapidashKantoBitmasks
+	dw SlowpokeKantoBitmasks
+	dw SlowbroKantoBitmasks
+	dw SlowkingKantoBitmasks
+	dw WeezingKantoBitmasks
 	assert_table_length NUM_POKEMON_AND_VARIANTS

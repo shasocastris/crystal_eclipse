@@ -2789,7 +2789,7 @@ LightBallBoost:
 	ret
 
 ThickClubSpecies:
-	dw CUBONE, MAROWAK, -1
+	dw CUBONE, MAROWAK, MAROWAK_ORANGE, -1
 
 LightBallSpecies:
 	dw PICHU, PIKACHU, RAICHU, RAICHU_ORANGE, -1

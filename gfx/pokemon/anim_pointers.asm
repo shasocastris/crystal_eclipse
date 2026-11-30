@@ -315,4 +315,25 @@ AnimationPointers:
 	dw CorsolaKantoAnimation
 	dw RaichuOrangeAnimation
 	dw DragoniteAnimation
+	dw SandshrewOrangeAnimation
+	dw SandslashOrangeAnimation
+	dw VulpixOrangeAnimation
+	dw NinetalesOrangeAnimation
+	dw GrowlitheOrangeAnimation
+	dw ArcanineOrangeAnimation
+	dw GeodudeOrangeAnimation
+	dw GravelerOrangeAnimation
+	dw GolemOrangeAnimation
+	dw GrimerOrangeAnimation
+	dw MukOrangeAnimation
+	dw ExeggutorOrangeAnimation
+	dw MarowakOrangeAnimation
+	dw VoltorbOrangeAnimation
+	dw ElectrodeOrangeAnimation
+	dw PonytaKantoAnimation
+	dw RapidashKantoAnimation
+	dw SlowpokeKantoAnimation
+	dw SlowbroKantoAnimation
+	dw SlowkingKantoAnimation
+	dw WeezingKantoAnimation
 	assert_table_length NUM_POKEMON_AND_VARIANTS

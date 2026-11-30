@@ -9,4 +9,25 @@ VariantPokedexEntries:
 	dba CorsolaKantoPokedexEntry
 	dba RaichuOrangePokedexEntry
 	dba DragoniteKantoPokedexEntry
+	dba SandshrewOrangePokedexEntry
+	dba SandslashOrangePokedexEntry
+	dba VulpixOrangePokedexEntry
+	dba NinetalesOrangePokedexEntry
+	dba GrowlitheOrangePokedexEntry
+	dba ArcanineOrangePokedexEntry
+	dba GeodudeOrangePokedexEntry
+	dba GravelerOrangePokedexEntry
+	dba GolemOrangePokedexEntry
+	dba GrimerOrangePokedexEntry
+	dba MukOrangePokedexEntry
+	dba ExeggutorOrangePokedexEntry
+	dba MarowakOrangePokedexEntry
+	dba VoltorbOrangePokedexEntry
+	dba ElectrodeOrangePokedexEntry
+	dba PonytaKantoPokedexEntry
+	dba RapidashKantoPokedexEntry
+	dba SlowpokeKantoPokedexEntry
+	dba SlowbroKantoPokedexEntry
+	dba SlowkingKantoPokedexEntry
+	dba WeezingKantoPokedexEntry
 	assert_table_length NUM_VARIANTS

@@ -606,6 +606,29 @@ authority**, this is the rationale.
 > `JOHTO_REGION` for now, marked `TODO(M3)` in `PikachuEvosAttacks`, so that a gate in
 > front of an `EVOLVE_ITEM` entry keeps shipping data behind it.
 
+### Roster built — 2026-11-30, branch `131-regional-variants`
+
+21 of the remaining 22 are in; **`DRAGONITE_ORANGE` is deferred** (no design or art yet) and
+`MEWTWO_KANTO` stays out of scope. `NUM_VARIANTS` is 24, indexes `$139`-`$150`.
+
+- **Stats/types** are the canon Alolan/Hisuian/Galarian forms. Learnsets are the Eclipse base
+  form's with type swaps; TM lists are the base's plus/minus type TMs.
+- **Obtained:** Shamouti Island grass (Sandshrew/Vulpix/Growlithe morn+day, Voltorb/Growlithe nite),
+  Shamouti Cave (Geodude both slots, Grimer at 34). Kanto: Route 22 Ponyta, Routes 26-28 Rapidash
+  (incl. Route 28's spring/autumn columns), Tohjo Falls Slowpoke (grass+surf), Safari Slowbro.
+  Region-gated: Exeggcute + Leaf Stone in Orange, Cubone 28 in Orange, Koffing 35 in Kanto.
+  Slowking-K = Kanto Slowpoke + King's Rock.
+- **No Ice Stone exists**: Sandshrew-O evolves at 22 (base method), Vulpix-O by **Water Stone**.
+- **Not added to `*Line` lists** (would harden 12 Safari tutor gates); they are in type lists,
+  flee lists, Outrage tutor (Growlithe/Arcanine-O) and ThickClubSpecies (Marowak-O).
+- **Art:** Polished Crystal pics/icons except PokeWilds pics for Grimer/Exeggutor/Marowak.
+  13 followers borrow the base form's sprite (`(borrowed, needs art)` in
+  `following_sprite_pointers.asm`). PC's Hisuian Voltorb/Electrode palettes equal the plain forms'.
+- Their frames live in `gfx/pokemon/variant_frames.asm` ("Pic Animations 5", floating) and pics in
+  floating "Pics 25"-"Pics 27".
+- `BattleTowerText`'s floating section now lands in Battle Core's bank, so the two calls in
+  `engine/battle/core.asm` are `xcall`.
+
 ### How the budget was settled — **17–32, arrays relocated**
 
 shasocastris's answer: **17–32 variants**. `wVariantCaught` and `wVariantBaseCaught` moved

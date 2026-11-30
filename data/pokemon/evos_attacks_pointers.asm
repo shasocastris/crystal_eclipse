@@ -320,4 +320,25 @@ EvosAttacksPointers3::
 	dw CorsolaKantoEvosAttacks
 	dw RaichuOrangeEvosAttacks
 	dw DragoniteKantoEvosAttacks
+	dw SandshrewOrangeEvosAttacks
+	dw SandslashOrangeEvosAttacks
+	dw VulpixOrangeEvosAttacks
+	dw NinetalesOrangeEvosAttacks
+	dw GrowlitheOrangeEvosAttacks
+	dw ArcanineOrangeEvosAttacks
+	dw GeodudeOrangeEvosAttacks
+	dw GravelerOrangeEvosAttacks
+	dw GolemOrangeEvosAttacks
+	dw GrimerOrangeEvosAttacks
+	dw MukOrangeEvosAttacks
+	dw ExeggutorOrangeEvosAttacks
+	dw MarowakOrangeEvosAttacks
+	dw VoltorbOrangeEvosAttacks
+	dw ElectrodeOrangeEvosAttacks
+	dw PonytaKantoEvosAttacks
+	dw RapidashKantoEvosAttacks
+	dw SlowpokeKantoEvosAttacks
+	dw SlowbroKantoEvosAttacks
+	dw SlowkingKantoEvosAttacks
+	dw WeezingKantoEvosAttacks
 .IndirectEnd::

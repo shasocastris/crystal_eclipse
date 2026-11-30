@@ -646,4 +646,46 @@ PokemonPicPointers::
 	dba RaichuOrangeBackpic
 	dba DragoniteFrontpic ; shares Dragonite's sprite; only the palette differs
 	dba DragoniteBackpic
+	dba SandshrewOrangeFrontpic
+	dba SandshrewOrangeBackpic
+	dba SandslashOrangeFrontpic
+	dba SandslashOrangeBackpic
+	dba VulpixOrangeFrontpic
+	dba VulpixOrangeBackpic
+	dba NinetalesOrangeFrontpic
+	dba NinetalesOrangeBackpic
+	dba GrowlitheOrangeFrontpic
+	dba GrowlitheOrangeBackpic
+	dba ArcanineOrangeFrontpic
+	dba ArcanineOrangeBackpic
+	dba GeodudeOrangeFrontpic
+	dba GeodudeOrangeBackpic
+	dba GravelerOrangeFrontpic
+	dba GravelerOrangeBackpic
+	dba GolemOrangeFrontpic
+	dba GolemOrangeBackpic
+	dba GrimerOrangeFrontpic
+	dba GrimerOrangeBackpic
+	dba MukOrangeFrontpic
+	dba MukOrangeBackpic
+	dba ExeggutorOrangeFrontpic
+	dba ExeggutorOrangeBackpic
+	dba MarowakOrangeFrontpic
+	dba MarowakOrangeBackpic
+	dba VoltorbOrangeFrontpic
+	dba VoltorbOrangeBackpic
+	dba ElectrodeOrangeFrontpic
+	dba ElectrodeOrangeBackpic
+	dba PonytaKantoFrontpic
+	dba PonytaKantoBackpic
+	dba RapidashKantoFrontpic
+	dba RapidashKantoBackpic
+	dba SlowpokeKantoFrontpic
+	dba SlowpokeKantoBackpic
+	dba SlowbroKantoFrontpic
+	dba SlowbroKantoBackpic
+	dba SlowkingKantoFrontpic
+	dba SlowkingKantoBackpic
+	dba WeezingKantoFrontpic
+	dba WeezingKantoBackpic
 	assert_table_length NUM_POKEMON_AND_VARIANTS + 1

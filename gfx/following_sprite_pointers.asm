@@ -316,6 +316,27 @@ FollowingSpritePointers:
 	dba CorsolaKantoFollowerGFX  ; CORSOLA_KANTO
 	dba RaichuAlolanFollowerGFX  ; RAICHU_ORANGE
 	dba DragoniteFollowerGFX     ; DRAGONITE_KANTO (borrowed, needs art)
+	dba SandshrewFollowerGFX     ; SANDSHREW_ORANGE (borrowed, needs art)
+	dba SandslashFollowerGFX     ; SANDSLASH_ORANGE (borrowed, needs art)
+	dba VulpixFollowerGFX        ; VULPIX_ORANGE (borrowed, needs art)
+	dba NinetalesFollowerGFX     ; NINETALES_ORANGE (borrowed, needs art)
+	dba GrowlitheOrangeFollowerGFX ; GROWLITHE_ORANGE
+	dba ArcanineFollowerGFX      ; ARCANINE_ORANGE (borrowed, needs art)
+	dba GeodudeFollowerGFX       ; GEODUDE_ORANGE (borrowed, needs art)
+	dba GravelerFollowerGFX      ; GRAVELER_ORANGE (borrowed, needs art)
+	dba GolemFollowerGFX         ; GOLEM_ORANGE (borrowed, needs art)
+	dba GrimerOrangeFollowerGFX  ; GRIMER_ORANGE
+	dba MukOrangeFollowerGFX     ; MUK_ORANGE
+	dba ExeggutorFollowerGFX     ; EXEGGUTOR_ORANGE (borrowed, needs art)
+	dba MarowakOrangeFollowerGFX ; MAROWAK_ORANGE
+	dba VoltorbOrangeFollowerGFX ; VOLTORB_ORANGE
+	dba ElectrodeOrangeFollowerGFX ; ELECTRODE_ORANGE
+	dba PonytaKantoFollowerGFX   ; PONYTA_KANTO
+	dba RapidashKantoFollowerGFX ; RAPIDASH_KANTO
+	dba SlowpokeFollowerGFX      ; SLOWPOKE_KANTO (borrowed, needs art)
+	dba SlowbroFollowerGFX       ; SLOWBRO_KANTO (borrowed, needs art)
+	dba SlowkingFollowerGFX      ; SLOWKING_KANTO (borrowed, needs art)
+	dba WeezingFollowerGFX       ; WEEZING_KANTO (borrowed, needs art)
 	assert_table_length NUM_POKEMON_AND_VARIANTS
 
 UnownFollowingSpritePointers:

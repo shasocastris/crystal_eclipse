@@ -315,4 +315,25 @@ AnimationIdlePointers:
 	dw CorsolaKantoAnimationIdle
 	dw RaichuOrangeAnimationIdle
 	dw DragoniteAnimationIdle
+	dw SandshrewOrangeAnimationIdle
+	dw SandslashOrangeAnimationIdle
+	dw VulpixOrangeAnimationIdle
+	dw NinetalesOrangeAnimationIdle
+	dw GrowlitheOrangeAnimationIdle
+	dw ArcanineOrangeAnimationIdle
+	dw GeodudeOrangeAnimationIdle
+	dw GravelerOrangeAnimationIdle
+	dw GolemOrangeAnimationIdle
+	dw GrimerOrangeAnimationIdle
+	dw MukOrangeAnimationIdle
+	dw ExeggutorOrangeAnimationIdle
+	dw MarowakOrangeAnimationIdle
+	dw VoltorbOrangeAnimationIdle
+	dw ElectrodeOrangeAnimationIdle
+	dw PonytaKantoAnimationIdle
+	dw RapidashKantoAnimationIdle
+	dw SlowpokeKantoAnimationIdle
+	dw SlowbroKantoAnimationIdle
+	dw SlowkingKantoAnimationIdle
+	dw WeezingKantoAnimationIdle
 	assert_table_length NUM_POKEMON_AND_VARIANTS
