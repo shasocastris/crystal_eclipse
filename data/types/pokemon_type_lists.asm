@@ -164,6 +164,11 @@ PoisonTypeSpecies:
 	dw TOXICROAK
 	dw SKRELP
 	dw DRAGALGE
+	dw GRIMER_ORANGE
+	dw MUK_ORANGE
+	dw SLOWBRO_KANTO
+	dw SLOWKING_KANTO
+	dw WEEZING_KANTO
 	dw -1
 
 GroundTypeSpecies:
@@ -229,6 +234,11 @@ RockTypeSpecies:
 	dw ARON
 	dw LAIRON
 	dw AGGRON
+	dw GROWLITHE_ORANGE
+	dw ARCANINE_ORANGE
+	dw GEODUDE_ORANGE
+	dw GRAVELER_ORANGE
+	dw GOLEM_ORANGE
 	dw -1
 
 BugTypeSpecies:
@@ -276,6 +286,7 @@ GhostTypeSpecies:
 	dw JELLICENT
 	dw CORSOLA_KANTO
 	dw CURSOLA
+	dw MAROWAK_ORANGE
 	dw -1
 
 SteelTypeSpecies:
@@ -292,6 +303,8 @@ SteelTypeSpecies:
 	dw AGGRON
 	dw PAWNIARD
 	dw BISHARP
+	dw SANDSHREW_ORANGE
+	dw SANDSLASH_ORANGE
 	dw -1
 
 FireTypeSpecies:
@@ -318,6 +331,9 @@ FireTypeSpecies:
 	dw LARVESTA
 	dw VOLCARONA
 	dw TURTONATOR
+	dw GROWLITHE_ORANGE
+	dw ARCANINE_ORANGE
+	dw MAROWAK_ORANGE
 	dw -1
 
 WaterTypeSpecies:
@@ -407,6 +423,9 @@ GrassTypeSpecies:
 	dw BELLOSSOM
 	dw SHROOMISH
 	dw BRELOOM
+	dw EXEGGUTOR_ORANGE
+	dw VOLTORB_ORANGE
+	dw ELECTRODE_ORANGE
 	dw -1
 
 ElectricTypeSpecies:
@@ -430,6 +449,11 @@ ElectricTypeSpecies:
 	dw JOLTIK
 	dw GALVANTULA
 	dw RAICHU_ORANGE
+	dw GEODUDE_ORANGE
+	dw GRAVELER_ORANGE
+	dw GOLEM_ORANGE
+	dw VOLTORB_ORANGE
+	dw ELECTRODE_ORANGE
 	dw -1
 
 PsychicTypeSpecies:
@@ -458,6 +482,11 @@ PsychicTypeSpecies:
 	dw WYRDEER
 	dw FARIGIRAF
 	dw RAICHU_ORANGE
+	dw PONYTA_KANTO
+	dw RAPIDASH_KANTO
+	dw SLOWPOKE_KANTO
+	dw SLOWBRO_KANTO
+	dw SLOWKING_KANTO
 	dw -1
 
 IceTypeSpecies:
@@ -476,6 +505,10 @@ IceTypeSpecies:
 	dw SNORUNT
 	dw GLALIE
 	dw FROSLASS
+	dw SANDSHREW_ORANGE
+	dw SANDSLASH_ORANGE
+	dw VULPIX_ORANGE
+	dw NINETALES_ORANGE
 	dw -1
 
 DragonTypeSpecies:
@@ -489,6 +522,7 @@ DragonTypeSpecies:
 	dw DRAGALGE
 	dw TURTONATOR
 	dw DRAGONITE_KANTO
+	dw EXEGGUTOR_ORANGE
 	dw -1
 
 DarkTypeSpecies:
@@ -511,6 +545,8 @@ DarkTypeSpecies:
 	dw PAWNIARD
 	dw BISHARP
 	dw PANGORO
+	dw GRIMER_ORANGE
+	dw MUK_ORANGE
 	dw -1
 
 FairyTypeSpecies:
@@ -533,4 +569,7 @@ FairyTypeSpecies:
 	dw SYLVEON
 	dw TOGEKISS
 	dw DUDUNSPARC
+	dw NINETALES_ORANGE
+	dw RAPIDASH_KANTO
+	dw WEEZING_KANTO
 	dw -1

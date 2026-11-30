@@ -195,7 +195,7 @@
 	; morn
 	seasonmon  69, TANGELA,    -, -,   70, TANGELA,    69, PILOSWINE   ; 69, TANGELA
 	seasonmon  70, KANGASKHAN, -, -,   71, KANGASKHAN, 70, KANGASKHAN  ; 70, KANGASKHAN
-	seasonmon  70, RAPIDASH,   -, -,   71, RAPIDASH,   70, DELIBIRD    ; 70, RAPIDASH
+	seasonmon  70, RAPIDASH_KANTO, -, -, 71, RAPIDASH_KANTO, 70, DELIBIRD ; 70, RAPIDASH_KANTO
 	seasonmon  72, ARBOK,      -, -,   73, URSARING,   72, WEAVILE     ; 72, ARBOK
 	seasonmon  71, BEEDRILL,   -, -,   72, ARBOK,      71, JYNX        ; 71, BEEDRILL
 	seasonmon  73, TANGROWTH,  -, -,   74, DODRIO,     73, DODRIO      ; 73, DODRIO
@@ -203,7 +203,7 @@
 	; day
 	seasonmon  69, TANGELA,    -, -,   70, TANGELA,    69, PILOSWINE   ; 69, TANGELA
 	seasonmon  70, KANGASKHAN, -, -,   71, KANGASKHAN, 70, KANGASKHAN  ; 70, KANGASKHAN
-	seasonmon  70, RAPIDASH,   -, -,   71, RAPIDASH,   70, DELIBIRD    ; 70, RAPIDASH
+	seasonmon  70, RAPIDASH_KANTO, -, -, 71, RAPIDASH_KANTO, 70, DELIBIRD ; 70, RAPIDASH_KANTO
 	seasonmon  72, ARBOK,      -, -,   73, URSARING,   72, DODRIO      ; 72, ARBOK
 	seasonmon  71, BEEDRILL,   -, -,   72, BEEDRILL,   71, JYNX        ; 71, BEEDRILL
 	seasonmon  73, TANGROWTH,  -, -,   74, DODRIO,     73, WEAVILE     ; 73, DODRIO

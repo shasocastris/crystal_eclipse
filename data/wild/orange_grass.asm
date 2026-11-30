@@ -12,27 +12,27 @@ OrangeGrassWildMons:
 	def_grass_wildmons SHAMOUTI_ISLAND
 	db 10 percent ; encounter rate
 	; morn
-	dbw 22, PIDGEY
-	dbw 22, ODDISH
+	dbw 22, SANDSHREW_ORANGE
+	dbw 22, VULPIX_ORANGE
 	dbw 24, PIKACHU
 	dbw 24, EXEGGCUTE
-	dbw 26, TANGELA
+	dbw 26, GROWLITHE_ORANGE
 	dbw 28, TURTONATOR
 	dbw 28, EXEGGCUTE
 	; day
-	dbw 22, PIDGEY
-	dbw 22, ODDISH
+	dbw 22, SANDSHREW_ORANGE
+	dbw 22, VULPIX_ORANGE
 	dbw 24, PIKACHU
 	dbw 24, EXEGGCUTE
-	dbw 26, TANGELA
+	dbw 26, GROWLITHE_ORANGE
 	dbw 28, TURTONATOR
 	dbw 28, EXEGGCUTE
 	; nite
-	dbw 22, SPEAROW
+	dbw 22, VOLTORB_ORANGE
 	dbw 22, ODDISH
 	dbw 24, PIKACHU
 	dbw 24, ZUBAT
-	dbw 26, TANGELA
+	dbw 26, GROWLITHE_ORANGE
 	dbw 28, TURTONATOR
 	dbw 28, ODDISH
 	end_grass_wildmons
@@ -41,28 +41,28 @@ OrangeGrassWildMons:
 	db 10 percent ; encounter rate
 	; morn
 	dbw 28, ZUBAT
-	dbw 28, GEODUDE
+	dbw 28, GEODUDE_ORANGE
 	dbw 30, MACHOP
-	dbw 30, GEODUDE
+	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
-	dbw 34, MACHOP
+	dbw 34, GRIMER_ORANGE
 	; day
 	dbw 28, ZUBAT
-	dbw 28, GEODUDE
+	dbw 28, GEODUDE_ORANGE
 	dbw 30, MACHOP
-	dbw 30, GEODUDE
+	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
-	dbw 34, MACHOP
+	dbw 34, GRIMER_ORANGE
 	; nite
 	dbw 28, ZUBAT
-	dbw 28, GEODUDE
+	dbw 28, GEODUDE_ORANGE
 	dbw 30, ZUBAT
-	dbw 30, GEODUDE
+	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
-	dbw 34, ZUBAT
+	dbw 34, GRIMER_ORANGE
 	end_grass_wildmons
 
 	db -1 ; end

@@ -1,0 +1,17 @@
+	db 0 ; species ID placeholder
+
+	db  95, 100,  95,  30, 100,  70
+	evs   0,   2,   0,   0,   0,   0
+	;   hp  atk  def  spd  sat  sdf
+
+	db POISON, PSYCHIC_TYPE ; type
+	db 25 ; catch rate
+	db 164 ; base exp
+	dw NO_ITEM, KINGS_ROCK ; items
+	db GENDER_F50 ; gender ratio
+	INCBIN "gfx/pokemon/slowbro_kanto/front.dimensions"
+	dw NULL, NULL ; unused (beta front/back pics)
+	db GROWTH_MEDIUM_FAST ; growth rate
+	; tm/hm learnset
+	tmhm DYNAMICPUNCH, HEADBUTT, CURSE, TOXIC, ZAP_CANNON, PSYCH_UP, HIDDEN_POWER, SUNNY_DAY, BLIZZARD, HYPER_BEAM, ICY_WIND, PROTECT, RAIN_DANCE, ENDURE, PAIN_SPLIT, IRON_TAIL, EARTHQUAKE, RETURN, DIG, PSYCHIC_M, SHADOW_BALL, MUD_SLAP, DOUBLE_TEAM, ICE_PUNCH, SWAGGER, SLEEP_TALK, SLUDGE_BOMB, FIRE_BLAST, SWIFT, DREAM_EATER, REST, ATTRACT, FURY_CUTTER, SURF, STRENGTH, FLASH, ROCK_SMASH, FLAMETHROWER, ICE_BEAM, TELEPORT, SEISMIC_TOSS, COUNTER, REFLECT, BODY_SLAM, SUBSTITUTE, MEGA_PUNCH, POISON_JAB
+	; end

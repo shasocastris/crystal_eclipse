@@ -153,3 +153,66 @@ source credits its artists as a group, not per sprite.
 
 Move animation credits (Sourcrystal, Polished Crystal, MysticCrystal) are in
 `docs/move_animations.md`.
+| Sandshrew (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Sandshrew (Orange) | follower | PLACEHOLDER (borrows sandshrew) | |
+| Sandshrew (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Sandslash (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Sandslash (Orange) | follower | PLACEHOLDER (borrows sandslash) | |
+| Sandslash (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Vulpix (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Vulpix (Orange) | follower | PLACEHOLDER (borrows vulpix) | |
+| Vulpix (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Ninetales (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Ninetales (Orange) | follower | PLACEHOLDER (borrows ninetales) | |
+| Ninetales (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Growlithe (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Growlithe (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Growlithe (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Arcanine (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Arcanine (Orange) | follower | PLACEHOLDER (borrows arcanine) | |
+| Arcanine (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Geodude (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Geodude (Orange) | follower | PLACEHOLDER (borrows geodude) | |
+| Geodude (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Graveler (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Graveler (Orange) | follower | PLACEHOLDER (borrows graveler) | |
+| Graveler (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Golem (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Golem (Orange) | follower | PLACEHOLDER (borrows golem) | |
+| Golem (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Grimer (Orange) | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Grimer (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Grimer (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Muk (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Muk (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Muk (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Exeggutor (Orange) | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Exeggutor (Orange) | follower | PLACEHOLDER (borrows exeggutor) | |
+| Exeggutor (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Marowak (Orange) | front, back, anims, palettes | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Marowak (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Marowak (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Voltorb (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Voltorb (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Voltorb (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Electrode (Orange) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Electrode (Orange) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Electrode (Orange) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Ponyta (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Ponyta (Kanto) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Ponyta (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Rapidash (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Rapidash (Kanto) | follower | PokeWilds | General: Nuuk, Prism team (PokeWilds README) |
+| Rapidash (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowpoke (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowpoke (Kanto) | follower | PLACEHOLDER (borrows slowpoke) | |
+| Slowpoke (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowbro (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowbro (Kanto) | follower | PLACEHOLDER (borrows slowbro) | |
+| Slowbro (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowking (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Slowking (Kanto) | follower | PLACEHOLDER (borrows slowking) | |
+| Slowking (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Weezing (Kanto) | front, back, anims, palettes | Polished Crystal | See Polished Crystal `CREDITS.md` |
+| Weezing (Kanto) | follower | PLACEHOLDER (borrows weezing) | |
+| Weezing (Kanto) | icon | Polished Crystal | See Polished Crystal `CREDITS.md` |

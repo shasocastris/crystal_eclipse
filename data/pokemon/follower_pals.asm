@@ -335,4 +335,25 @@ FollowerPals:
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
 	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO
+	follower_pals BLUE,         TEAL          ; SANDSHREW_ORANGE
+	follower_pals BLUE,         TEAL          ; SANDSLASH_ORANGE
+	follower_pals WHITE,        BLUE          ; VULPIX_ORANGE
+	follower_pals WHITE,        BLUE          ; NINETALES_ORANGE
+	follower_pals RED,          BROWN         ; GROWLITHE_ORANGE
+	follower_pals RED,          BROWN         ; ARCANINE_ORANGE
+	follower_pals GRAY,         BROWN         ; GEODUDE_ORANGE
+	follower_pals GRAY,         BROWN         ; GRAVELER_ORANGE
+	follower_pals GRAY,         BROWN         ; GOLEM_ORANGE
+	follower_pals GREEN,        BLUE          ; GRIMER_ORANGE
+	follower_pals GREEN,        BLUE          ; MUK_ORANGE
+	follower_pals GREEN,        BROWN         ; EXEGGUTOR_ORANGE
+	follower_pals GRAY,         PURPLE        ; MAROWAK_ORANGE
+	follower_pals BROWN,        GREEN         ; VOLTORB_ORANGE
+	follower_pals BROWN,        GREEN         ; ELECTRODE_ORANGE
+	follower_pals WHITE,        WHITE_PURPLE  ; PONYTA_KANTO
+	follower_pals WHITE,        WHITE_PURPLE  ; RAPIDASH_KANTO
+	follower_pals PINK,         BROWN         ; SLOWPOKE_KANTO
+	follower_pals PINK,         PURPLE        ; SLOWBRO_KANTO
+	follower_pals PINK,         BLUE          ; SLOWKING_KANTO
+	follower_pals GRAY,         GREEN         ; WEEZING_KANTO
 	assert_table_length NUM_POKEMON_AND_VARIANTS

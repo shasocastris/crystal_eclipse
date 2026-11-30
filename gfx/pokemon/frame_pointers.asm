@@ -315,4 +315,25 @@ FramesPointers:
 	dba CorsolaKantoFrames
 	dba RaichuOrangeFrames
 	dba DragoniteFrames
+	dba SandshrewOrangeFrames
+	dba SandslashOrangeFrames
+	dba VulpixOrangeFrames
+	dba NinetalesOrangeFrames
+	dba GrowlitheOrangeFrames
+	dba ArcanineOrangeFrames
+	dba GeodudeOrangeFrames
+	dba GravelerOrangeFrames
+	dba GolemOrangeFrames
+	dba GrimerOrangeFrames
+	dba MukOrangeFrames
+	dba ExeggutorOrangeFrames
+	dba MarowakOrangeFrames
+	dba VoltorbOrangeFrames
+	dba ElectrodeOrangeFrames
+	dba PonytaKantoFrames
+	dba RapidashKantoFrames
+	dba SlowpokeKantoFrames
+	dba SlowbroKantoFrames
+	dba SlowkingKantoFrames
+	dba WeezingKantoFrames
 	assert_table_length NUM_POKEMON_AND_VARIANTS
