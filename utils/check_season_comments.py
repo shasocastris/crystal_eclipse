@@ -13,21 +13,24 @@ Also verifies that:
 - the row count matches the base table, so the comments can line up at all.
 
 Usage:
-    python3 utils/check_season_comments.py          # check, exit 1 on problems
-    python3 utils/check_season_comments.py --fix    # rewrite stale comments
+    check_season_comments.py            check only, exit 1 on problems
+    check_season_comments.py --fix      base tables -> comments
+    check_season_comments.py --to-base  comments -> base tables
+    check_season_comments.py --sync     per row, whichever side changed since
+                                        git HEAD wins; both changed = conflict
 
---fix only rewrites the trailing "; level, SPECIES" / "; rate" comments. It
-never touches the season columns; if a base species changed, decide yourself
-whether the seasonal columns should follow.
+None of the modes touch the season columns themselves.
 """
 
 import argparse
 import os
 import re
+import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEASONS = ["SPRING", "SUMMER", "AUTUMN", "WINTER"]
+SPECIES_FILE = "constants/pokemon_constants.asm"
 
 PAIRS = [
     ("data/wild/season_grass_data.asm", "grass",
@@ -39,48 +42,115 @@ PAIRS = [
 ]
 
 
-def read_lines(path):
-    with open(os.path.join(REPO, path)) as f:
-        return f.read().split("\n")
+class Files:
+    """Line lists for the working tree, edited in place and written on save()."""
+
+    def __init__(self):
+        self.lines = {}
+        self.dirty = set()
+
+    def get(self, path):
+        if path not in self.lines:
+            full = os.path.join(REPO, path)
+            if not os.path.exists(full):
+                return None
+            with open(full) as f:
+                self.lines[path] = f.read().split("\n")
+        return self.lines[path]
+
+    def set(self, path, idx, text):
+        self.lines[path][idx] = text
+        self.dirty.add(path)
+
+    def save(self):
+        for path in sorted(self.dirty):
+            with open(os.path.join(REPO, path), "w") as f:
+                f.write("\n".join(self.lines[path]))
+        return sorted(self.dirty)
+
+
+class HeadFiles:
+    """Same interface as Files.get, reading from git HEAD."""
+
+    def __init__(self):
+        self.cache = {}
+
+    def get(self, path):
+        if path not in self.cache:
+            r = subprocess.run(["git", "-C", REPO, "show", f"HEAD:{path}"],
+                               capture_output=True, text=True)
+            self.cache[path] = r.stdout.split("\n") if r.returncode == 0 else None
+        return self.cache[path]
 
 
 def strip_comment(line):
     return line.split(";", 1)[0]
 
 
-def base_tables(paths, kind, problems):
-    """map id -> (path, rate, [(level, species), ...])."""
+def parse_base(files, paths, kind, problems=None):
+    """map id -> {path, rate, rate_line, mons: [(level, species, line)]}."""
     out = {}
     for p in paths:
-        if not os.path.exists(os.path.join(REPO, p)):
+        lines = files.get(p)
+        if lines is None:
             continue
         cur = None
-        for ln, line in enumerate(read_lines(p), 1):
+        for i, line in enumerate(lines):
             code = strip_comment(line).strip()
             m = re.match(rf"def_{kind}_wildmons\s+(\w+)", code)
             if m:
-                cur = [m.group(1), p, ln, None, []]
+                cur = {"name": m.group(1), "path": p, "start": i,
+                       "rate": None, "rate_line": None, "mons": []}
                 continue
             if cur is None:
                 continue
             if code.startswith(f"end_{kind}_wildmons"):
-                name, path, start, rate, mons = cur
+                name = cur["name"]
                 if name in out:
-                    problems.append(
-                        f"{path}:{start}: {name} also defined in {out[name][0]} "
-                        f"-- only the first one is ever used")
+                    if problems is not None:
+                        problems.append(
+                            f"{p}:{cur['start'] + 1}: {name} also defined in "
+                            f"{out[name]['path']} -- only the first one is ever used")
                 else:
-                    out[name] = (path, rate, mons)
+                    out[name] = cur
                 cur = None
                 continue
             m = re.match(r"db\s+(\d+)\s+percent", code)
             if m:
-                cur[3] = int(m.group(1))
+                cur["rate"], cur["rate_line"] = int(m.group(1)), i
                 continue
             m = re.match(r"dbw\s+(\d+)\s*,\s*(\w+)", code)
             if m:
-                cur[4].append((int(m.group(1)), m.group(2)))
+                cur["mons"].append((int(m.group(1)), m.group(2), i))
     return out
+
+
+def parse_season(files, colpath, kind):
+    """List of seasonal entries with their rate/mon line indices and comments."""
+    lines = files.get(colpath)
+    if lines is None:
+        return []
+    entries, cur = [], None
+    for i, line in enumerate(lines):
+        code = strip_comment(line).strip()
+        m = re.match(rf"def_season_{kind}\s+(\w+)\s*,\s*(.*)", code)
+        if m:
+            cur = {"name": m.group(1), "mask": m.group(2), "line": i,
+                   "rate": None, "rate_comment": None, "rows": []}
+            continue
+        if cur is None:
+            continue
+        if code.startswith(f"end_season_{kind}"):
+            entries.append(cur)
+            cur = None
+        elif code.startswith("seasonrate"):
+            m = re.search(r";\s*(\d+)\s*$", line)
+            cur["rate"] = i
+            cur["rate_comment"] = int(m.group(1)) if m else None
+        elif code.startswith("seasonmon"):
+            m = re.search(r";\s*(\d+)\s*,\s*(\w+)\s*$", line)
+            cur["rows"].append((i, (int(m.group(1)), m.group(2)) if m else None))
+    return entries
 
 
 def mask_seasons(mask):
@@ -102,33 +172,22 @@ def set_comment(line, text):
     return f"{code};{lead}{text}"
 
 
-def check(colpath, kind, basepaths, fix):
-    problems = []
-    base = base_tables(basepaths, kind, problems)
-    lines = read_lines(colpath)
-    changed = False
+def set_dbw(line, level, species):
+    return re.sub(r"dbw\s+\d+\s*,\s*\w+", f"dbw {level}, {species}", line, count=1)
 
-    entries = []
-    cur = None
-    for i, line in enumerate(lines):
-        code = strip_comment(line).strip()
-        m = re.match(rf"def_season_{kind}\s+(\w+)\s*,\s*(.*)", code)
-        if m:
-            cur = {"name": m.group(1), "mask": m.group(2), "line": i,
-                   "rate": None, "rows": []}
-            continue
-        if cur is None:
-            continue
-        if code.startswith(f"end_season_{kind}"):
-            entries.append(cur)
-            cur = None
-        elif code.startswith("seasonrate"):
-            cur["rate"] = i
-        elif code.startswith("seasonmon"):
-            cur["rows"].append(i)
 
+def set_rate(line, rate):
+    return re.sub(r"db\s+\d+\s+percent", f"db {rate} percent", line, count=1)
+
+
+def check(files, colpath, kind, basepaths):
+    """Return (problems, mismatches). Mismatches are fixable in either direction."""
+    problems, mismatches = [], []
+    base = parse_base(files, basepaths, kind, problems)
+    lines = files.get(colpath)
+    entries = parse_season(files, colpath, kind)
     if not entries:
-        return [f"{colpath}: no def_season_{kind} entries found -- has the format changed?"]
+        return [f"{colpath}: no def_season_{kind} entries found -- has the format changed?"], []
 
     seen = {}
     for e in entries:
@@ -141,11 +200,12 @@ def check(colpath, kind, basepaths, fix):
 
         # sentinel <-> mask agreement, for the rate row and every mon row
         uses_sentinel = False
-        for idx in ([e["rate"]] if e["rate"] is not None else []) + e["rows"]:
+        row_idx = [idx for idx, _ in e["rows"]]
+        for idx in ([e["rate"]] if e["rate"] is not None else []) + row_idx:
             code = strip_comment(lines[idx]).strip()
             toks = [t.strip() for t in code.split(None, 1)[1].split(",")]
             step = 1 if code.startswith("seasonrate") else 2
-            label = "rate" if step == 1 else f"row {e['rows'].index(idx) + 1}"
+            label = "rate" if step == 1 else f"row {row_idx.index(idx) + 1}"
             for si, s in enumerate(SEASONS):
                 tok = toks[si * step] if si * step < len(toks) else ""
                 sentinel = tok == "-"
@@ -162,78 +222,165 @@ def check(colpath, kind, basepaths, fix):
                 problems.append(f"{where}: {name} has no base table entry; a sentinel "
                                 f"column would fall through to nothing")
             continue
-        bpath, brate, bmons = base[name]
+        b = base[name]
 
         if e["rate"] is None:
             problems.append(f"{where}: {name}: no seasonrate row")
-        else:
-            idx = e["rate"]
-            m = re.search(r";\s*(\d+)\s*$", lines[idx])
-            if not m or int(m.group(1)) != brate:
-                said = m.group(1) if m else "nothing"
-                problems.append(f"{colpath}:{idx + 1}: {name}: rate comment says {said}, "
-                                f"{bpath} says {brate}")
-                if fix:
-                    lines[idx] = set_comment(lines[idx], str(brate))
-                    changed = True
+        elif e["rate_comment"] != b["rate"]:
+            mismatches.append({
+                "what": "rate", "name": name, "n": 0, "kind": kind,
+                "spath": colpath, "sline": e["rate"], "comment": e["rate_comment"],
+                "bpath": b["path"], "bline": b["rate_line"], "base": b["rate"]})
 
-        if len(e["rows"]) != len(bmons):
-            problems.append(f"{where}: {name}: {len(e['rows'])} seasonmon rows but {bpath} "
-                            f"has {len(bmons)} -- the comment column cannot line up")
+        if len(e["rows"]) != len(b["mons"]):
+            problems.append(f"{where}: {name}: {len(e['rows'])} seasonmon rows but "
+                            f"{b['path']} has {len(b['mons'])} -- the comment column "
+                            f"cannot line up")
             continue
-        for n, (idx, (blvl, bspc)) in enumerate(zip(e["rows"], bmons), 1):
-            m = re.search(r";\s*(\d+)\s*,\s*(\w+)\s*$", lines[idx])
-            if m and (int(m.group(1)), m.group(2)) == (blvl, bspc):
-                continue
-            said = f"{m.group(1)}, {m.group(2)}" if m else "nothing"
-            problems.append(f"{colpath}:{idx + 1}: {name} row {n}: comment says {said} "
-                            f"-- {bpath} says {blvl}, {bspc}")
-            if fix:
-                lines[idx] = set_comment(lines[idx], f"{blvl}, {bspc}")
-                changed = True
+        for n, ((sidx, said), (blvl, bspc, bidx)) in enumerate(zip(e["rows"], b["mons"]), 1):
+            if said != (blvl, bspc):
+                mismatches.append({
+                    "what": "mon", "name": name, "n": n, "kind": kind,
+                    "spath": colpath, "sline": sidx, "comment": said,
+                    "bpath": b["path"], "bline": bidx, "base": (blvl, bspc)})
+    return problems, mismatches
 
-    if changed:
-        with open(os.path.join(REPO, colpath), "w") as f:
-            f.write("\n".join(lines))
-    return problems
+
+def fmt(v):
+    if v is None:
+        return "nothing"
+    return f"{v[0]}, {v[1]}" if isinstance(v, tuple) else str(v)
+
+
+def describe(m):
+    label = "rate" if m["what"] == "rate" else f"row {m['n']}"
+    return (f"{m['spath']}:{m['sline'] + 1}: {m['name']} {label}: comment says "
+            f"{fmt(m['comment'])} -- {m['bpath']}:{m['bline'] + 1} says {fmt(m['base'])}")
+
+
+def head_values(head, m, cache):
+    """(comment, base) for mismatch m as they were at HEAD; None if absent."""
+    key = (m["spath"], m["kind"])
+    if key not in cache:
+        basepaths = next(b for c, k, b in PAIRS if c == m["spath"])
+        cache[key] = (
+            {e["name"]: e for e in parse_season(head, m["spath"], m["kind"])},
+            parse_base(head, basepaths, m["kind"]))
+    seasons, base = cache[key]
+    e, b = seasons.get(m["name"]), base.get(m["name"])
+    if m["what"] == "rate":
+        return (e["rate_comment"] if e else None), (b["rate"] if b else None)
+    n = m["n"] - 1
+    hc = e["rows"][n][1] if e and n < len(e["rows"]) else None
+    hb = b["mons"][n][:2] if b and n < len(b["mons"]) else None
+    return hc, hb
+
+
+def load_species():
+    with open(os.path.join(REPO, SPECIES_FILE)) as f:
+        return set(re.findall(r"^\s*const\s+(\w+)", f.read(), re.M))
+
+
+def to_comment(files, m):
+    files.set(m["spath"], m["sline"],
+              set_comment(files.get(m["spath"])[m["sline"]], fmt(m["base"])))
+
+
+def to_base(files, m, species):
+    """Write the comment into the base table. Returns an error string or None."""
+    if m["comment"] is None:
+        return f"{describe(m)} -- no readable comment to copy"
+    if m["what"] == "mon" and m["comment"][1] not in species:
+        return (f"{describe(m)} -- {m['comment'][1]} is not a species in "
+                f"{SPECIES_FILE}; not copied")
+    line = files.get(m["bpath"])[m["bline"]]
+    if m["what"] == "rate":
+        files.set(m["bpath"], m["bline"], set_rate(line, m["comment"]))
+    else:
+        files.set(m["bpath"], m["bline"], set_dbw(line, *m["comment"]))
+    return None
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--fix", action="store_true",
-                    help="rewrite stale fallback comments from the base tables")
+    ap = argparse.ArgumentParser(
+        description=__doc__.split("\n")[0],
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--fix", action="store_true",
+                   help="rewrite stale comments from the base tables")
+    g.add_argument("--to-base", action="store_true",
+                   help="rewrite the base tables from the comments")
+    g.add_argument("--sync", action="store_true",
+                   help="per row, copy whichever side changed since git HEAD")
     args = ap.parse_args()
 
-    problems = []
+    files = Files()
+    problems, mismatches = [], []
     for colpath, kind, basepaths in PAIRS:
-        problems += check(colpath, kind, basepaths, args.fix)
+        p, m = check(files, colpath, kind, basepaths)
+        problems += p
+        mismatches += m
 
-    if not problems:
-        print("Seasonal fallback comments match the base tables.")
-        return 0
-
-    if args.fix:
-        rerun = []
-        for colpath, kind, basepaths in PAIRS:
-            rerun += check(colpath, kind, basepaths, False)
-        fixed = len(problems) - len(rerun)
-        print(f"Fixed {fixed} comment(s).")
-        if fixed:
-            print("Check whether the seasonal columns on those rows should follow the "
-                  "base change.")
-        problems = rerun
-        if not problems:
+    if not args.fix and not args.to_base and not args.sync:
+        if not problems and not mismatches:
+            print("Seasonal fallback comments match the base tables.")
             return 0
-        print("\nNot fixable automatically:\n")
-    else:
         print("Seasonal fallback comments are out of date:\n")
+        for line in [describe(m) for m in mismatches] + problems:
+            print(f"  {line}")
+        print(f"\n{len(mismatches) + len(problems)} problem(s).")
+        if mismatches:
+            print("Fix with --fix (base -> comments), --to-base (comments -> base) or "
+                  "--sync (whichever side you edited).")
+        return 1
 
-    for p in problems:
-        print(f"  {p}")
-    print(f"\n{len(problems)} problem(s).")
-    if not args.fix:
-        print("Run with --fix to rewrite the '; level, SPECIES' comments from the "
-              "base tables.")
+    species = load_species()
+    head, cache = HeadFiles(), {}
+    log, unresolved = [], []
+    for m in mismatches:
+        if args.fix:
+            direction = "comment"
+        elif args.to_base:
+            direction = "base"
+        else:
+            hc, hb = head_values(head, m, cache)
+            comment_changed = m["comment"] != hc
+            base_changed = m["base"] != hb
+            if base_changed and not comment_changed:
+                direction = "comment"
+            elif comment_changed and not base_changed:
+                direction = "base"
+            else:
+                why = "both sides changed" if comment_changed else "neither side changed"
+                unresolved.append(f"{describe(m)} -- {why} since HEAD; pick one with "
+                                  f"--fix or --to-base")
+                continue
+        if direction == "comment":
+            to_comment(files, m)
+            log.append(f"comment <- base   {describe(m)}")
+        else:
+            err = to_base(files, m, species)
+            if err:
+                unresolved.append(err)
+            else:
+                log.append(f"base <- comment   {describe(m)}")
+
+    for path in files.save():
+        print(f"wrote {path}")
+    for line in log:
+        print(f"  {line}")
+    if any(l.startswith("comment") for l in log):
+        print("Base rows changed: check whether the seasonal columns should follow.")
+
+    leftover = unresolved + problems
+    if not leftover:
+        if not log:
+            print("Seasonal fallback comments match the base tables.")
+        return 0
+    print("\nNot fixed:\n")
+    for line in leftover:
+        print(f"  {line}")
+    print(f"\n{len(leftover)} problem(s).")
     return 1
 
 
