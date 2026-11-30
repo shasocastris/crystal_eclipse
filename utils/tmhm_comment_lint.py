@@ -2,12 +2,12 @@
 """Keep the TM/HM/Tutor comments in data/pokemon/evos_attacks_*.asm in sync
 with the `tmhm` lines in data/pokemon/base_stats/*.asm.
 
-Each *EvosAttacks label gets a comment block directly above it:
+Each *EvosAttacks label gets a comment block directly below it:
 
+    AbraEvosAttacks:
     ; TM: HEADBUTT, CURSE, TOXIC, ...
     ; HM: FLASH
     ; Tutor: TELEPORT, SEISMIC_TOSS
-    AbraEvosAttacks:
 
 Moves are listed in TM/HM/tutor number order; "-" means none. Long lists wrap
 onto indented ";" continuation lines.
@@ -88,6 +88,14 @@ def tmhm_moves(path):
     return moves
 
 
+def is_block_line(lines, j, first=0):
+    """Is lines[j] part of a block (a head, or a continuation after one)?"""
+    if HEAD_RE.match(lines[j]):
+        return True
+    return (CONT_RE.match(lines[j]) is not None and j > first
+            and is_block_line(lines, j - 1, first))
+
+
 def wrap(head, moves):
     if not moves:
         return [head + "-"]
@@ -144,32 +152,39 @@ def main():
         lines = read(path)
         out = []
         changed = False
-        for line in lines:
+        i = 0
+        while i < len(lines):
+            line = lines[i]
+            i += 1
             m = LABEL_RE.match(line)
             if not m or m.group(1) not in wanted:
                 out.append(line)
                 continue
             label = m.group(1)
             seen.add(label)
-            # Pull the existing block (heads + continuations) off the output.
+            # A block left above the label is misplaced; drop it.
             start = len(out)
-            while start > 0 and (HEAD_RE.match(out[start - 1])
-                                 or (CONT_RE.match(out[start - 1])
-                                     and start - 1 > 0
-                                     and (HEAD_RE.match(out[start - 2])
-                                          or CONT_RE.match(out[start - 2])))):
+            while start > 0 and is_block_line(out, start - 1):
                 start -= 1
-            old = out[start:]
+            misplaced = start < len(out)
+            del out[start:]
+            # The block belongs directly under the label.
+            end = i
+            while end < len(lines) and is_block_line(lines, end, i):
+                end += 1
+            old = lines[i:end]
+            i = end
             new = wanted[label]
-            if old != new:
+            if old != new or misplaced:
                 stale += 1
                 changed = True
                 if not args.fix:
                     problems.append(
-                        f"{path}: {label} comment differs from {source[label]}")
-            del out[start:]
-            out.extend(new)
+                        f"{path}: {label} comment differs from {source[label]}"
+                        if not misplaced else
+                        f"{path}: {label} comment is above the label")
             out.append(line)
+            out.extend(new)
         if changed and args.fix:
             with open(os.path.join(REPO, path), "w") as f:
                 f.write("\n".join(out))
