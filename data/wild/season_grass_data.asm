@@ -79,7 +79,7 @@
 	seasonmon  32, GEODUDE,   -, -,   36, GRAVELER,   34, SWINUB      ; 33, GLIGAR
 	seasonmon  33, GRAVELER,  -, -,   35, GLIGAR,     34, GRAVELER    ; 34, MAGCARGO
 	seasonmon  33, GLIGAR,    -, -,   36, MAGCARGO,   35, PILOSWINE   ; 35, DONPHAN
-	seasonmon  31, SKARMORY,  -, -,   33, SKARMORY,   33, SNEASEL     ; 31, SKARMORY
+	seasonmon  31, SKARMORY,  -, -,   33, SKARMORY,   33, SNEASEL     ; 31, PAWNIARD
 	seasonmon  41, RHYDON,    -, -,   44, RHYDON,     42, GOLEM       ; 42, RHYDON
 	seasonmon  42, RHYDON,    -, -,   45, RHYDON,     43, GOLEM       ; 43, RHYDON
 	; day
@@ -87,7 +87,7 @@
 	seasonmon  32, GEODUDE,   -, -,   36, GRAVELER,   34, SWINUB      ; 33, GLIGAR
 	seasonmon  33, GRAVELER,  -, -,   35, GLIGAR,     34, GRAVELER    ; 34, MAGCARGO
 	seasonmon  33, GLIGAR,    -, -,   36, MAGCARGO,   35, PILOSWINE   ; 35, DONPHAN
-	seasonmon  31, SKARMORY,  -, -,   37, DONPHAN,    33, SNEASEL     ; 31, SKARMORY
+	seasonmon  31, SKARMORY,  -, -,   37, DONPHAN,    33, SNEASEL     ; 31, PAWNIARD
 	seasonmon  41, RHYDON,    -, -,   44, RHYDON,     42, GOLEM       ; 42, RHYDON
 	seasonmon  42, RHYDON,    -, -,   45, RHYDON,     43, GOLEM       ; 43, RHYDON
 	; nite
@@ -95,7 +95,7 @@
 	seasonmon  33, GRAVELER,  -, -,   36, GRAVELER,   34, SNEASEL     ; 33, GLIGAR
 	seasonmon  33, GLIGAR,    -, -,   36, PILOSWINE,  35, SNEASEL     ; 34, PILOSWINE
 	seasonmon  35, SKARMORY,  -, -,   37, SKARMORY,   35, PILOSWINE   ; 35, SKARMORY
-	seasonmon  37, PRIMEAPE,  -, -,   39, PRIMEAPE,   34, DELIBIRD    ; 37, PRIMEAPE
+	seasonmon  37, PRIMEAPE,  -, -,   39, PRIMEAPE,   34, DELIBIRD    ; 31, PAWNIARD
 	seasonmon  41, GOLEM,     -, -,   44, GOLEM,      42, GOLEM       ; 42, GOLEM
 	seasonmon  42, GOLEM,     -, -,   45, GOLEM,      43, GOLEM       ; 43, GOLEM
 	end_season_grass
