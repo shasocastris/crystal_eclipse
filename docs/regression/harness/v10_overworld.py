@@ -814,6 +814,10 @@ def ow_weather_map_every_landmark(g):
     set_event(g, 'EVENT_AZALEA_TOWN_SLOWPOKES', True)
     g.write('wPokegearFlags', g.read('wPokegearFlags') | 1 << value('POKEGEAR_WEATHER_MAP_F'))
     g.write('wStatusFlags', g.read('wStatusFlags') | 1 << value('STATUSFLAGS_HALL_OF_FAME_F'))
+    # pin today's seed: left unrolled, every reload of base rolls its own, so the
+    # labels and the arrivals were each read with a different seed
+    g.write('wOvercastRandomDay', g.read('wCurDay'))
+    g.write('wOvercastSeed', 5)
     base = g.state()
     labels, bad = {}, []
     for region, (town, x, y) in SRC_FOR_REGION.items():
