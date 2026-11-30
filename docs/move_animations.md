@@ -77,7 +77,7 @@ Without a source:
 | ERUPTION | Magnitude's quake with embers under the target, Flame Wheel's blast, then the start of Sandstorm |
 | STORM_CALL | Rain Dance's dark sky, then Thunder's bolts (one rain layer, or the bolts run out of sprites) |
 | LIFE_DEW | Recover in water colours with rising bubbles |
-| FAE_BLADE | on the target: Slash in pink, Synthesis's fade, Tri Attack, then glimmers |
+| FAE_BLADE | on the target: Slash, one fade, Tri Attack's fire, ice and thunder, then pink glimmers |
 
 ## Ported from other hacks
 
