@@ -28,6 +28,12 @@
             "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in */maps/*.asm|*.amap|*/docs/mapgen/*_objs.txt|*/docs/mapgen/*_header.txt) out=$(cd \"$CLAUDE_PROJECT_DIR\" && python3 utils/item_lint.py \"$f\" 2>&1) || { echo \"$out\" >&2; exit 2; } ;; esac",
             "timeout": 30,
             "statusMessage": "Checking items exist..."
+          },
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in */data/wild/*_grass*.asm|*/data/wild/*_water*.asm) out=$(cd \"$CLAUDE_PROJECT_DIR\" && python3 utils/check_season_comments.py 2>&1) || { echo \"$out\" >&2; exit 2; } ;; esac",
+            "timeout": 30,
+            "statusMessage": "Checking seasonal wild comments..."
           }
         ]
       }
