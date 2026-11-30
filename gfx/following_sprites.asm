@@ -1021,3 +1021,27 @@ UnownYFollowerGFX:: INCBIN "gfx/following/unown_y.2bpp"
 
 SECTION "Follower unown_z", ROMX
 UnownZFollowerGFX:: INCBIN "gfx/following/unown_z.2bpp"
+
+SECTION "Follower growlithe_orange", ROMX
+GrowlitheOrangeFollowerGFX:: INCBIN "gfx/following/growlithe_orange.2bpp"
+
+SECTION "Follower grimer_orange", ROMX
+GrimerOrangeFollowerGFX:: INCBIN "gfx/following/grimer_orange.2bpp"
+
+SECTION "Follower muk_orange", ROMX
+MukOrangeFollowerGFX:: INCBIN "gfx/following/muk_orange.2bpp"
+
+SECTION "Follower marowak_orange", ROMX
+MarowakOrangeFollowerGFX:: INCBIN "gfx/following/marowak_orange.2bpp"
+
+SECTION "Follower voltorb_orange", ROMX
+VoltorbOrangeFollowerGFX:: INCBIN "gfx/following/voltorb_orange.2bpp"
+
+SECTION "Follower electrode_orange", ROMX
+ElectrodeOrangeFollowerGFX:: INCBIN "gfx/following/electrode_orange.2bpp"
+
+SECTION "Follower ponyta_kanto", ROMX
+PonytaKantoFollowerGFX:: INCBIN "gfx/following/ponyta_kanto.2bpp"
+
+SECTION "Follower rapidash_kanto", ROMX
+RapidashKantoFollowerGFX:: INCBIN "gfx/following/rapidash_kanto.2bpp"

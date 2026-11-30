@@ -320,4 +320,25 @@ IconPointers:
 	dw CorsolaKantoIcon
 	dw RaichuOrangeIcon
 	dw DragoniteKantoIcon
+	dw SandshrewOrangeIcon
+	dw SandslashOrangeIcon
+	dw VulpixOrangeIcon
+	dw NinetalesOrangeIcon
+	dw GrowlitheOrangeIcon
+	dw ArcanineOrangeIcon
+	dw GeodudeOrangeIcon
+	dw GravelerOrangeIcon
+	dw GolemOrangeIcon
+	dw GrimerOrangeIcon
+	dw MukOrangeIcon
+	dw ExeggutorOrangeIcon
+	dw MarowakOrangeIcon
+	dw VoltorbOrangeIcon
+	dw ElectrodeOrangeIcon
+	dw PonytaKantoIcon
+	dw RapidashKantoIcon
+	dw SlowpokeKantoIcon
+	dw SlowbroKantoIcon
+	dw SlowkingKantoIcon
+	dw WeezingKantoIcon
 	assert_table_length NUM_POKEMON_AND_VARIANTS + 1

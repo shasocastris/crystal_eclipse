@@ -2143,7 +2143,7 @@ WinTrainerBattle:
 	call DelayFrames
 	call EmptyBattleTextbox
 	ld c, BATTLETOWERTEXT_LOSS_TEXT
-	farcall BattleTowerText
+	xcall BattleTowerText
 	call WaitPressAorB_BlinkCursor
 	ld hl, wPayDayMoney
 	ld a, [hli]
@@ -2637,7 +2637,7 @@ LostBattle:
 
 	call EmptyBattleTextbox
 	ld c, BATTLETOWERTEXT_WIN_TEXT
-	farcall BattleTowerText
+	xcall BattleTowerText
 	call WaitPressAorB_BlinkCursor
 	call ClearTilemap
 	jmp ClearBGPalettes

@@ -381,6 +381,27 @@ DEF VARIANTS_START EQU const_value
 	const RAICHU_ORANGE ; Alolan Raichu; Thunderstone on a Pikachu in the Orange
 	                    ; Islands. See PikachuEvosAttacks.
 	const DRAGONITE_KANTO ; Dragon/Flying; from a Dragonair that levels in Kanto
+	const SANDSHREW_ORANGE
+	const SANDSLASH_ORANGE
+	const VULPIX_ORANGE
+	const NINETALES_ORANGE
+	const GROWLITHE_ORANGE
+	const ARCANINE_ORANGE
+	const GEODUDE_ORANGE
+	const GRAVELER_ORANGE
+	const GOLEM_ORANGE
+	const GRIMER_ORANGE
+	const MUK_ORANGE
+	const EXEGGUTOR_ORANGE
+	const MAROWAK_ORANGE
+	const VOLTORB_ORANGE
+	const ELECTRODE_ORANGE
+	const PONYTA_KANTO
+	const RAPIDASH_KANTO
+	const SLOWPOKE_KANTO
+	const SLOWBRO_KANTO
+	const SLOWKING_KANTO
+	const WEEZING_KANTO
 
 ; --- RESERVED ROSTER (Bryan's final list) ---
 ; Names only. A variant is not a `const` until every species-indexed table has a
@@ -391,24 +412,24 @@ DEF VARIANTS_START EQU const_value
 ; 25 of MAX_VARIANTS 32. The saved arrays are already sized for the ceiling, so
 ; every one of these is paid for: adding them shifts nothing in the save block.
 ;
-;   Orange Islands (M3)     Kanto
-;   -------------------     -----
-;   RAICHU_ORANGE   [done]  PONYTA_KANTO
-;   SANDSHREW_ORANGE        RAPIDASH_KANTO
-;   SANDSLASH_ORANGE        SLOWPOKE_KANTO
-;   VULPIX_ORANGE           SLOWBRO_KANTO
-;   NINETALES_ORANGE        SLOWKING_KANTO
-;   GROWLITHE_ORANGE        WEEZING_KANTO
-;   ARCANINE_ORANGE         CORSOLA_KANTO      [done]
-;   GEODUDE_ORANGE          DRAGONITE_KANTO    [done]
-;   GRAVELER_ORANGE
-;   GOLEM_ORANGE
-;   GRIMER_ORANGE
-;   MUK_ORANGE
-;   EXEGGUTOR_ORANGE
-;   MAROWAK_ORANGE
-;   VOLTORB_ORANGE
-;   ELECTRODE_ORANGE
+;   Orange Islands (M3)       Kanto
+;   -------------------       -----
+;   RAICHU_ORANGE [done]      PONYTA_KANTO [done]
+;   SANDSHREW_ORANGE [done]   RAPIDASH_KANTO [done]
+;   SANDSLASH_ORANGE [done]   SLOWPOKE_KANTO [done]
+;   VULPIX_ORANGE [done]      SLOWBRO_KANTO [done]
+;   NINETALES_ORANGE [done]   SLOWKING_KANTO [done]
+;   GROWLITHE_ORANGE [done]   WEEZING_KANTO [done]
+;   ARCANINE_ORANGE [done]    CORSOLA_KANTO [done]
+;   GEODUDE_ORANGE [done]     DRAGONITE_KANTO [done]
+;   GRAVELER_ORANGE [done]
+;   GOLEM_ORANGE [done]
+;   GRIMER_ORANGE [done]
+;   MUK_ORANGE [done]
+;   EXEGGUTOR_ORANGE [done]
+;   MAROWAK_ORANGE [done]
+;   VOLTORB_ORANGE [done]
+;   ELECTRODE_ORANGE [done]
 ;   DRAGONITE_ORANGE
 ;
 ; A name may reference a region that does not exist yet -- it is just an

@@ -454,6 +454,11 @@ INCLUDE "gfx/pokemon/frame_pointers.asm"
 INCLUDE "gfx/pokemon/kanto_frames.asm"
 
 
+SECTION "Pic Animations 5", ROMX
+
+INCLUDE "gfx/pokemon/variant_frames.asm"
+
+
 SECTION "Pic Animations 3", ROMX
 
 INCLUDE "gfx/pokemon/johto_frames.asm"
