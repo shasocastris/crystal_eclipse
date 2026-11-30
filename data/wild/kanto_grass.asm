@@ -260,26 +260,26 @@ KantoGrassWildMons:
 	dbw 22, ZUBAT
 	dbw 22, RATICATE
 	dbw 24, GOLBAT
-	dbw 21, SLOWPOKE
+	dbw 21, SLOWPOKE_KANTO
 	dbw 20, RATTATA
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 23, SLOWPOKE_KANTO
+	dbw 23, SLOWPOKE_KANTO
 	; day
 	dbw 22, ZUBAT
 	dbw 22, RATICATE
 	dbw 24, GOLBAT
-	dbw 21, SLOWPOKE
+	dbw 21, SLOWPOKE_KANTO
 	dbw 20, RATTATA
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 23, SLOWPOKE_KANTO
+	dbw 23, SLOWPOKE_KANTO
 	; nite
 	dbw 22, ZUBAT
 	dbw 22, RATICATE
 	dbw 24, GOLBAT
-	dbw 21, SLOWPOKE
+	dbw 21, SLOWPOKE_KANTO
 	dbw 20, RATTATA
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 23, SLOWPOKE_KANTO
+	dbw 23, SLOWPOKE_KANTO
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_1
@@ -793,7 +793,7 @@ KantoGrassWildMons:
 	dbw 3, SPEAROW
 	dbw 5, SPEAROW
 	dbw 4, DODUO
-	dbw 6, PONYTA
+	dbw 6, PONYTA_KANTO
 	dbw 7, FEAROW
 	dbw 7, FEAROW
 	; day
@@ -801,7 +801,7 @@ KantoGrassWildMons:
 	dbw 3, SPEAROW
 	dbw 5, SPEAROW
 	dbw 4, DODUO
-	dbw 6, PONYTA
+	dbw 6, PONYTA_KANTO
 	dbw 7, FEAROW
 	dbw 7, FEAROW
 	; nite
@@ -875,7 +875,7 @@ KantoGrassWildMons:
 	; morn
 	dbw 38, DODRIO
 	dbw 38, SANDSLASH
-	dbw 42, RAPIDASH
+	dbw 42, RAPIDASH_KANTO
 	dbw 40, ARBOK
 	dbw 40, DODRIO
 	dbw 40, HERACROSS
@@ -883,7 +883,7 @@ KantoGrassWildMons:
 	; day
 	dbw 38, DODRIO
 	dbw 38, SANDSLASH
-	dbw 42, RAPIDASH
+	dbw 42, RAPIDASH_KANTO
 	dbw 40, ARBOK
 	dbw 40, DODRIO
 	dbw 40, HERACROSS
@@ -905,7 +905,7 @@ KantoGrassWildMons:
 	dbw 38, ARBOK
 	dbw 40, WEEPINBELL
 	dbw 40, POLITOED
-	dbw 42, RAPIDASH
+	dbw 42, RAPIDASH_KANTO
 	dbw 40, HERACROSS
 	dbw 3, CHIKORITA
 	; day
@@ -913,7 +913,7 @@ KantoGrassWildMons:
 	dbw 38, ARBOK
 	dbw 40, WEEPINBELL
 	dbw 40, POLITOED
-	dbw 42, RAPIDASH
+	dbw 42, RAPIDASH_KANTO
 	dbw 40, HERACROSS
 	dbw 3, CYNDAQUIL
 	; nite
@@ -931,7 +931,7 @@ KantoGrassWildMons:
 	; morn
 	dbw 69, TANGELA
 	dbw 70, KANGASKHAN
-	dbw 70, RAPIDASH
+	dbw 70, RAPIDASH_KANTO
 	dbw 72, ARBOK
 	dbw 71, BEEDRILL
 	dbw 73, DODRIO
@@ -939,7 +939,7 @@ KantoGrassWildMons:
 	; day
 	dbw 69, TANGELA
 	dbw 70, KANGASKHAN
-	dbw 70, RAPIDASH
+	dbw 70, RAPIDASH_KANTO
 	dbw 72, ARBOK
 	dbw 71, BEEDRILL
 	dbw 73, DODRIO
@@ -989,7 +989,7 @@ KantoGrassWildMons:
 	dbw 45, MILTANK
 	dbw 45, CHANSEY
 	dbw 45, NIDOKING
-	dbw 45, SLOWBRO
+	dbw 45, SLOWBRO_KANTO
 	dbw 45, SCYTHER
 	dbw 45, SCYTHER
 	; day
