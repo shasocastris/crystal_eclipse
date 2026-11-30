@@ -73,8 +73,8 @@ DEF FIRST_FOLLOWER_PAIR_PAL EQU $30
 ; happens to be 6, and means something completely different.
 ; Overworld weather draws every sprite with this slot in its OAM attribute byte,
 ; and uses it as the tag that tells its own sprites from map objects.
-; The dynamic allocator in engine/gfx/dynamic_pals.asm can hand this slot to an
-; NPC; each weather frame re-checks wLoadedObjPal6 and reclaims it if so.
+; CheckForUsedObjPals keeps it out of the allocator while weather has particles;
+; if an NPC got it first, the weather reclaims it and moves the NPC off it.
 DEF PAL_OW_WEATHER EQU 6
 
 DEF PAL_OW_ROCK EQU PAL_OW_BROWN

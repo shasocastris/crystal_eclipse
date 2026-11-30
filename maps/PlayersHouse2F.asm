@@ -170,8 +170,8 @@ if DEF(_DEBUG)
 	setflag ENGINE_CREDITS_SKIP
 	; good party
 	givepoke MEWTWO, 100, CLEANSE_TAG
-	givepokemove PSYCHIC_M,      wPartyMon1, 0
-	givepokemove AURA_SPHERE,    wPartyMon1, 1
+	givepokemove ERUPTION,       wPartyMon1, 0
+	givepokemove LIFE_DEW,       wPartyMon1, 1
 	givepokemove FAE_BLADE,      wPartyMon1, 2
 	givepokemove STORM_CALL,     wPartyMon1, 3
 	loadmem wPartyMon1Happiness, $ff
@@ -188,16 +188,22 @@ if DEF(_DEBUG)
 	givepokemove WATERFALL,  wPartyMon3, 3
 	loadmem wPartyMon2Happiness, $ff
 	loadmem wPartyMon3Happiness, $ff
-	; misc pokemon for testing
+	; new move animations
 	givepoke DUDUNSPARC, 50, EXP_SHARE
-	givepokemove HIDDEN_POWER,    wPartyMon4, 3
+	givepokemove MOONBLAST,    wPartyMon4, 0
+	givepokemove DRAGON_PULSE, wPartyMon4, 1
+	givepokemove DARK_PULSE,   wPartyMon4, 2
+	givepokemove HURRICANE,    wPartyMon4, 3
 	givepoke URSALUNA, 50, MIRACLE_SEED
-	givepokemove DIG,      wPartyMon5, 0
-	givepokemove HIDDEN_POWER,    wPartyMon5, 1
-	givepokemove BATON_PASS,    wPartyMon5, 2
-	givepokemove BARRIER, wPartyMon5, 3
+	givepokemove ICE_SHARD,    wPartyMon5, 0
+	givepokemove POWER_GEM,    wPartyMon5, 1
+	givepokemove ICICLE_CRASH, wPartyMon5, 2
+	givepokemove AURA_SPHERE,  wPartyMon5, 3
 	givepoke FARIGIRAF, 50, METAL_POWDER
-	givepokemove TELEPORT,  wPartyMon6, 1
+	givepokemove FLASH_CANNON, wPartyMon6, 0
+	givepokemove TELEPORT,     wPartyMon6, 1
+	givepokemove SEED_BOMB,    wPartyMon6, 2
+	givepokemove X_SCISSOR,    wPartyMon6, 3
 	givepoke PICHU, 5
 	givepoke PIKACHU, 15
 	givepoke DRATINI, 54

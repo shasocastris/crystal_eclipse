@@ -52,8 +52,14 @@ CheckForUsedObjPals::
 	bit DISABLE_DYN_PAL_F, [hl]
 	jr nz, .done
 
-	; reset all wUsedObjectPals bits
-	xor a
+	; reset all wUsedObjectPals bits, except weather's slot while it has particles
+	assert OW_WEATHER_SUN == OW_WEATHER_CHERRY_BLOSSOMS + 1 && OW_WEATHER_OVERCAST == NUM_OW_WEATHERS
+	assert BANK(wCurWeather) == BANK(wUsedObjectPals)
+	ld a, [wCurWeather]
+	dec a
+	cp OW_WEATHER_SUN - 1
+	sbc a
+	and 1 << PAL_OW_WEATHER
 	ld [wUsedObjectPals], a
 
 	; Scan for active objects first and mark those pals still in use.
