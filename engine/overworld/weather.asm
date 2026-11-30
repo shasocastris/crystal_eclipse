@@ -402,8 +402,15 @@ SpawnRandomWeatherCoords::
 .rain
 	call .find_oam_and_randomize
 	ret c
+	dec hl
+	dec hl
+	call RainSpriteOnScreen
+	inc hl
+	inc hl
+	jr nc, .no_splash
 	call Random
 	cp 20 percent ; 20 percent splashes
+.no_splash
 	; a = carry ? RAINSPLASH_TILE : RAINDROP_TILE
 	assert RAINDROP_TILE + 1 == RAINSPLASH_TILE
 	ccf
@@ -432,9 +439,7 @@ DoOverworldSnow:
 	; -1 marks a slot holding no MapObjectPals row, which is snow's own marker
 	ld a, [wLoadedObjPal{d:PAL_OW_WEATHER}]
 	inc a
-	jr z, .continue
-	farcall LoadWeatherPal
-.continue
+	call nz, ReclaimWeatherPal
 rept 2
 	; spawn two snowflakes
 	call ScanForEmptyOAM
@@ -653,6 +658,18 @@ SpawnRainDrop:
 	ld [hli], a
 	jr .finish
 
+RainSpriteOnScreen:
+; carry if the sprite whose OAMA_Y is at hl is fully on screen; a splash cut by
+; the edge shows as a stray sliver
+	ld a, [hli]
+	sub 2 * TILE_WIDTH
+	cp SCREEN_HEIGHT_PX - TILE_WIDTH + 1
+	ld a, [hld]
+	ret nc
+	sub TILE_WIDTH
+	cp SCREEN_WIDTH_PX - TILE_WIDTH + 1
+	ret
+
 ClearWeather::
 	push hl
 	push de
@@ -708,12 +725,16 @@ ClearWeather::
 	ld e, l
 	jr .loop
 
+ReclaimWeatherPal:
+; An NPC took PAL_OW_WEATHER before the weather did: load the weather's palette,
+; then rescan so that NPC gets a slot of its own instead of the weather's colours.
+	farcall LoadWeatherPal
+	farjp CheckForUsedObjPals
+
 DoOverworldRain:
 	ld a, [wLoadedObjPal{d:PAL_OW_WEATHER}]
 	cp PAL_OW_RAIN
-	jr z, .continue
-	farcall LoadWeatherPal
-.continue
+	call nz, ReclaimWeatherPal
 	ld a, [wCurWeather]
 	cp OW_WEATHER_THUNDERSTORM
 	jr nz, .no_lightning
@@ -759,10 +780,15 @@ DoRainFall:
 	cp PAL_OW_WEATHER
 	jr nz, .next
 
-	; raindrops have a 5% chance of splashing.
+	; raindrops fully on screen have a 5% chance of splashing.
+	ld hl, OAMA_Y
+	add hl, de
+	call RainSpriteOnScreen
+	jr nc, .no_splash
 	call Random
 	cp 5 percent
 	jmp c, .splash
+.no_splash
 
 	xor a
 	ld hl, wWeatherFlags
@@ -921,9 +947,7 @@ DoRainFall:
 DoOverworldSandstorm:
 	ld a, [wLoadedObjPal{d:PAL_OW_WEATHER}]
 	cp PAL_OW_SAND
-	jr z, .continue
-	farcall LoadWeatherPal
-.continue
+	call nz, ReclaimWeatherPal
 rept 3
 	; spawn three sand drops
 	call ScanForEmptyOAM
@@ -1071,9 +1095,7 @@ SpawnSandDrop:
 DoOverworldCherryBlossoms:
 	ld a, [wLoadedObjPal{d:PAL_OW_WEATHER}]
 	cp PAL_OW_PINK
-	jr z, .continue
-	farcall LoadWeatherPal
-.continue
+	call nz, ReclaimWeatherPal
 	call ScanForEmptyOAM
 	call nc, SpawnCherryBlossom
 	; fallthrough
