@@ -123,7 +123,7 @@ BattleAnimationsPart2::
 	anim_ptr BattleAnim_LifeDew          ; LIFE_DEW
 	anim_ptr BattleAnim_StormCall        ; STORM_CALL
 	anim_ptr BattleAnim_InnerLight       ; INNER_LIGHT
-	anim_ptr BattleAnim_Blizzard         ; SHEER_COLD
+	anim_ptr BattleAnim_SheerCold        ; SHEER_COLD
 	anim_ptr BattleAnim_Aeroblast        ; AEROBLAST
 	anim_ptr BattleAnim_FaeBlade         ; FAE_BLADE
 .IndirectEnd::

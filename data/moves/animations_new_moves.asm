@@ -153,6 +153,48 @@ BattleAnim_Eruption:
 	anim_loop 6, .sand
 	anim_ret
 
+BattleAnim_SheerCold:
+; Ice Shard's mist and ice on the target, the start of Hail, then Blizzard's
+; ice building up
+	anim_2gfx BATTLE_ANIM_GFX_ICE, BATTLE_ANIM_GFX_HAZE
+	anim_setobjpal PAL_BATTLE_OB_BLUE, PAL_BTLCUSTOM_ICE
+	anim_bgeffect BATTLE_BG_EFFECT_WHITE_HUES, $0, $8, $0
+	anim_sound 0, 1, SFX_SWORDS_DANCE
+	anim_obp0 $54
+.loop
+	anim_obj BATTLE_ANIM_OBJ_ICE_SHARD_MIST, 136, 44, $0
+	anim_wait 8
+	anim_loop 4, .loop
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 128, 42, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 144, 70, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 120, 56, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 152, 56, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_SHINE
+	anim_obj BATTLE_ANIM_OBJ_ICE, 144, 42, $0
+	anim_wait 6
+	anim_obj BATTLE_ANIM_OBJ_ICE, 128, 70, $0
+	anim_wait 16
+	anim_resetobp0
+; the start of Hail, for the hail it brings; one layer, or the ice runs out of sprites
+	anim_obj BATTLE_ANIM_OBJ_HAIL, 88, 0, $0
+.hail
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 8
+	anim_loop 5, .hail
+	anim_obj BATTLE_ANIM_OBJ_ICE_BUILDUP, 136, 72, $10
+	anim_wait 128
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 8
+	anim_sound 0, 1, SFX_SHINE
+	anim_wait 24
+	anim_ret
+
 BattleAnim_StormCall:
 	anim_2gfx BATTLE_ANIM_GFX_WATER, BATTLE_ANIM_GFX_LIGHTNING
 	anim_bgp $f8

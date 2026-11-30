@@ -25,13 +25,9 @@ animation, set in `data/moves/animations_part1.asm` / `animations_part2.asm`
 
 ### Legendary signature moves
 
-| Move | Plays | Needs |
-|---|---|---|
-| SHEER_COLD | Blizzard | a look of its own (Blizzard already ends in the freeze-over) |
-
-SKY_ATTACK, SACRED_FIRE and AEROBLAST have their own animations; AURA_SPHERE and
-INNER_LIGHT are palette swaps, and ERUPTION, LIFE_DEW, STORM_CALL and FAE_BLADE are
-built from existing pieces (below).
+All have their own: SKY_ATTACK, SACRED_FIRE and AEROBLAST from the start;
+AURA_SPHERE and INNER_LIGHT are palette swaps, and ERUPTION, LIFE_DEW, STORM_CALL,
+FAE_BLADE and SHEER_COLD are built from existing pieces (below).
 
 ### Other new moves
 
@@ -78,6 +74,7 @@ Without a source:
 | STORM_CALL | Rain Dance's dark sky, then Thunder's bolts (one rain layer, or the bolts run out of sprites) |
 | LIFE_DEW | Recover in water colours with rising bubbles |
 | FAE_BLADE | on the target: Slash, one fade, Tri Attack's fire, ice and thunder, then pink glimmers |
+| SHEER_COLD | Ice Shard's mist and ice on the target, the start of Hail, then Blizzard's ice building up |
 
 ## Ported from other hacks
 
@@ -96,7 +93,6 @@ Scripts and the parts they need, copied with Eclipse's names:
 Polished's own Dark Pulse needs a fourth object variable and dynamic framesets,
 which Eclipse lacks; Mystic's builds the eight directions from flipped OAM sets.
 
-Nobody has a Sheer Cold worth taking: the only one (JohtoLegends) is a Blizzard remix.
 
 ## Gotchas
 
