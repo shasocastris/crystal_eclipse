@@ -455,3 +455,5 @@ Route27_MapEvents:
 	object_event 21, 10, SPRITE_FISHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 3, Route27FisherScript, -1
 	; New Bark's pond Fisher (17,7 there), seen across the west connection
 	object_event -3,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, MORN | EVE, PAL_NPC_GREEN, 0, 0, 0, -1, SPRING | SUMMER | AUTUMN
+	; New Bark's Bug Catcher (16,12 there)
+	object_event -4, 12, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, 0, 0, 0, -1, SUMMER
