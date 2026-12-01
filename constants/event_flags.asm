@@ -1536,7 +1536,13 @@
 	const EVENT_NEW_BARK_TOWN_TEACHER_OUT
 	const EVENT_ROUTE_29_YOUNGSTER_AWAY
 	const EVENT_ROUTE_29_TEACHER_AWAY
-; Unused: next 5 events
+; Goldenrod move tutor went inside during this time of day (MORN_F order)
+	const EVENT_GOLDENROD_MOVE_TUTOR_LEFT_MORN
+	const EVENT_GOLDENROD_MOVE_TUTOR_LEFT_DAY
+	const EVENT_GOLDENROD_MOVE_TUTOR_LEFT_NITE
+	const EVENT_GOLDENROD_MOVE_TUTOR_LEFT_EVE
+	const EVENT_GOLDENROD_CITY_MOVE_TUTOR
+; No unused events left before 1911.
 ; (In pokegold the previous 4 event flags were not defined,
 ; but in pokecrystal the 'const_next 1900' is redundant.)
 

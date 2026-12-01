@@ -21,7 +21,6 @@ ViridianRetiredChampionScript:
 	writetext RetiredChampionIntroText
 	promptbutton
 	writetext RetiredChampionDrinkRequestText
-	; Show drink menu
 	loadmenu .DrinkMenuHeader
 	verticalmenu
 	closewindow
@@ -29,168 +28,54 @@ ViridianRetiredChampionScript:
 	ifequal 2, .SodaPop
 	ifequal 3, .Lemonade
 	ifequal 4, .BerryJuice
-	; Chose CANCEL or nothing
-	writetext RetiredChampionMaybeNextTimeText
-	waitbutton
-	closetext
-	end
+	sjump .Cancelled
 
 .FreshWater:
 	checkitem FRESH_WATER
 	iffalse .NoDrink
 	writetext RetiredChampionFreshWaterText
 	promptbutton
-	loadmenu .FreshWaterMovesMenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .TeachSeismicToss
-	ifequal 2, .TeachCounter
-	ifequal 3, .TeachMimic
-	ifequal 4, .TeachReflect
-	sjump .Cancelled
+	loadmoveindex THUNDERBOLT
+	writetext RetiredChampionTeachMoveText
+	special MoveTutor
+	iftrue .Incompatible
+	takeitem FRESH_WATER
+	sjump .TaughtMove
 
 .SodaPop:
 	checkitem SODA_POP
 	iffalse .NoDrink
 	writetext RetiredChampionSodaPopText
 	promptbutton
-	loadmenu .SodaPopMovesMenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .TeachBodySlam
-	ifequal 2, .TeachSubstitute
-	ifequal 3, .TeachTriAttack
-	ifequal 4, .TeachMegaPunch
-	sjump .Cancelled
+	loadmoveindex FLAMETHROWER
+	writetext RetiredChampionTeachMoveText
+	special MoveTutor
+	iftrue .Incompatible
+	takeitem SODA_POP
+	sjump .TaughtMove
 
 .Lemonade:
 	checkitem LEMONADE
 	iffalse .NoDrink
 	writetext RetiredChampionLemonadeText
 	promptbutton
-	loadmenu .LemonadeMovesMenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .TeachSwordsDance
-	ifequal 2, .TeachDoubleEdge
-	ifequal 3, .TeachMegaKick
-	sjump .Cancelled
+	loadmoveindex ROCK_SLIDE
+	writetext RetiredChampionTeachMoveText
+	special MoveTutor
+	iftrue .Incompatible
+	takeitem LEMONADE
+	sjump .TaughtMove
 
 .BerryJuice:
 	checkitem BERRY_JUICE
 	iffalse .NoDrink
 	writetext RetiredChampionBerryJuiceText
 	promptbutton
-	loadmenu .BerryJuiceMovesMenuHeader
-	verticalmenu
-	closewindow
-	ifequal 1, .TeachPayDay
-	ifequal 2, .TeachTeleport
-	ifequal 3, .TeachNourishment
-	sjump .Cancelled
-
-; --- Teach routines ---
-; Fresh Water moves
-.TeachSeismicToss:
-	loadmoveindex SEISMIC_TOSS
-	sjump .DoTeachFreshWater
-
-.TeachCounter:
-	loadmoveindex COUNTER
-	sjump .DoTeachFreshWater
-
-.TeachMimic:
-	loadmoveindex MIMIC
-	sjump .DoTeachFreshWater
-
-.TeachReflect:
-	loadmoveindex REFLECT
-	sjump .DoTeachFreshWater
-
-; Soda Pop moves
-.TeachBodySlam:
-	loadmoveindex BODY_SLAM
-	sjump .DoTeachSodaPop
-
-.TeachSubstitute:
-	loadmoveindex SUBSTITUTE
-	sjump .DoTeachSodaPop
-
-.TeachTriAttack:
-	loadmoveindex TRI_ATTACK
-	sjump .DoTeachSodaPop
-
-.TeachMegaPunch:
-	loadmoveindex MEGA_PUNCH
-	sjump .DoTeachSodaPop
-
-; Lemonade moves
-.TeachSwordsDance:
-	loadmoveindex SWORDS_DANCE
-	sjump .DoTeachLemonade
-
-.TeachDoubleEdge:
-	loadmoveindex DOUBLE_EDGE
-	sjump .DoTeachLemonade
-
-.TeachMegaKick:
-	loadmoveindex MEGA_KICK
-	sjump .DoTeachLemonade
-
-; Berry Juice moves
-.TeachPayDay:
-	loadmoveindex PAY_DAY
-	sjump .DoTeachBerryJuice
-
-.TeachTeleport:
-	loadmoveindex TELEPORT
-	sjump .DoTeachBerryJuice
-
-.TeachNourishment:
-	loadmoveindex NOURISHMENT
-	sjump .DoTeachBerryJuice
-
-; --- Drink-specific teach paths ---
-.DoTeachFreshWater:
+	loadmoveindex ICE_BEAM
 	writetext RetiredChampionTeachMoveText
 	special MoveTutor
-	ifequal FALSE, .SuccessFreshWater
-	sjump .Incompatible
-
-.DoTeachSodaPop:
-	writetext RetiredChampionTeachMoveText
-	special MoveTutor
-	ifequal FALSE, .SuccessSodaPop
-	sjump .Incompatible
-
-.DoTeachLemonade:
-	writetext RetiredChampionTeachMoveText
-	special MoveTutor
-	ifequal FALSE, .SuccessLemonade
-	sjump .Incompatible
-
-.DoTeachBerryJuice:
-	writetext RetiredChampionTeachMoveText
-	special MoveTutor
-	ifequal FALSE, .SuccessBerryJuice
-	sjump .Incompatible
-
-.SuccessFreshWater:
-	takeitem FRESH_WATER
-	sjump .TaughtMove
-
-.SuccessSodaPop:
-	takeitem SODA_POP
-	sjump .TaughtMove
-
-.SuccessLemonade:
-	takeitem LEMONADE
-	sjump .TaughtMove
-
-.SuccessBerryJuice:
+	iftrue .Incompatible
 	takeitem BERRY_JUICE
-	sjump .TaughtMove
-
 .TaughtMove:
 	writetext RetiredChampionTaughtMoveText
 	waitbutton
@@ -215,11 +100,9 @@ ViridianRetiredChampionScript:
 	closetext
 	end
 
-; --- Menus ---
-
 .DrinkMenuHeader:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	menu_coords 0, 0, 15, TEXTBOX_Y - 1
 	dw .DrinkMenuData
 	db 1
 
@@ -231,60 +114,6 @@ ViridianRetiredChampionScript:
 	db "LEMONADE@"
 	db "BERRY JUICE@"
 	db "CANCEL@"
-
-.FreshWaterMovesMenuHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
-	dw .FreshWaterMovesData
-	db 1
-
-.FreshWaterMovesData:
-	db STATICMENU_CURSOR
-	db 4
-	db "SEISMIC TOSS@"
-	db "COUNTER@"
-	db "MIMIC@"
-	db "REFLECT@"
-
-.SodaPopMovesMenuHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
-	dw .SodaPopMovesData
-	db 1
-
-.SodaPopMovesData:
-	db STATICMENU_CURSOR
-	db 4
-	db "BODY SLAM@"
-	db "SUBSTITUTE@"
-	db "TRI ATTACK@"
-	db "MEGA PUNCH@"
-
-.LemonadeMovesMenuHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
-	dw .LemonadeMovesData
-	db 1
-
-.LemonadeMovesData:
-	db STATICMENU_CURSOR
-	db 3
-	db "SWORDS DANCE@"
-	db "DOUBLE-EDGE@"
-	db "MEGA KICK@"
-
-.BerryJuiceMovesMenuHeader:
-	db MENU_BACKUP_TILES
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
-	dw .BerryJuiceMovesData
-	db 1
-
-.BerryJuiceMovesData:
-	db STATICMENU_CURSOR
-	db 3
-	db "PAY DAY@"
-	db "TELEPORT@"
-	db "NOURISHMENT@"
 
 ; --- Dialogue ---
 
@@ -310,56 +139,46 @@ RetiredChampionIntroText:
 	cont "INDIGO LEAGUE"
 	cont "myself, years ago."
 
-	para "Back then we had"
-	line "techniques that"
-	cont "aren't taught"
-	cont "anymore."
+	para "You've come a long"
+	line "way to get here."
 
-	para "I could show your"
-	line "#MON a thing or"
-	cont "two… for a price."
+	para "For a price, I'll"
+	line "teach your #MON"
+	cont "the moves that"
+	cont "made me CHAMPION."
 	done
 
 RetiredChampionDrinkRequestText:
 	text "These old bones"
 	line "get parched."
 
-	para "Bring me a drink"
-	line "and I'll teach"
-	cont "your #MON a new"
-	cont "move."
-
-	para "The better the"
-	line "drink, the better"
-	cont "the technique."
+	para "Each drink buys"
+	line "a different move."
+	cont "Which will it be?"
 	done
 
 RetiredChampionFreshWaterText:
-	text "Fresh Water, eh?"
+	text "FRESH WATER, eh?"
 	line "Simple but honest."
 
-	para "I'll show you some"
-	line "reliable moves."
+	para "THUNDERBOLT it is."
 	done
 
 RetiredChampionSodaPopText:
-	text "Soda Pop! Now"
+	text "SODA POP! Now"
 	line "we're talking."
 
-	para "I've got some real"
-	line "crowd-pleasers"
-	cont "for you."
+	para "FLAMETHROWER it"
+	line "is!"
 	done
 
 RetiredChampionLemonadeText:
-	text "Lemonade! You know"
+	text "LEMONADE! You know"
 	line "how to treat an"
 	cont "old champion."
 
-	para "Alright, I'll show"
-	line "you the techniques"
-	cont "that won me my"
-	cont "trophies."
+	para "ROCK SLIDE won me"
+	line "my trophies."
 	done
 
 RetiredChampionBerryJuiceText:
@@ -370,10 +189,7 @@ RetiredChampionBerryJuiceText:
 	para "Still, a gesture"
 	line "is a gesture."
 
-	para "I'll teach you some"
-	line "tricks you won't"
-	cont "find in any move"
-	cont "guide."
+	para "ICE BEAM it is."
 	done
 
 RetiredChampionTeachMoveText:
@@ -385,8 +201,8 @@ RetiredChampionTeachMoveText:
 RetiredChampionTaughtMoveText:
 	text "There you go."
 
-	para "That's a technique"
-	line "from a bygone era."
+	para "That move carried"
+	line "me to the top."
 	cont "Use it well."
 	done
 
