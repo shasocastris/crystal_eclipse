@@ -41,6 +41,12 @@ can't otherwise learn, so the old menus are back (Mimic, Pay Day in;
 X-Scissor, Poison Jab, Icicle Crash, Seed Bomb out of tutoring). Parties
 that relied on the tutor got their pre-2026-11-22 moves back.
 
+SWAPPED 2026-12-01: the Gen 1 TM moves went to the Goldenrod coin tutor.
+The drink tutor now teaches Thunderbolt, Flamethrower, Rock Slide and Ice
+Beam, and lives in the Route 16 house (maps/Route16FuchsiaSpeechHouse.asm)
+with no Trainer House gate; the POKé FLUTE Super Nerd moved into the
+Viridian house in exchange.
+
 Drink        now                                      proposed
 Fresh Water  Seismic Toss, Counter, Mimic, Reflect    Seismic Toss, Counter, Reflect, Substitute
 Soda Pop     Body Slam, Substitute, Tri Attack,       Body Slam, Tri Attack, Mega Punch, X_SCISSOR
