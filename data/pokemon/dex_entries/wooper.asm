@@ -1,7 +1,7 @@
 	db "WATER FISH@" ; species name
 	dw 104, 19 ; height, weight
 
-	db   "A mucous"
+	dtxt "A mucous"
 	next "membrane covers"
 	next "its body. Touching"
 

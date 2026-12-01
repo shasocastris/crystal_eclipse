@@ -1,7 +1,7 @@
 	db "LONG BODY@" ; species name
 	dw 511, 72 ; height, weight
 
-	db   "It lives in narrow"
+	dtxt "It lives in narrow"
 	next "burrows that fit"
 	next "its slim body. The"
 

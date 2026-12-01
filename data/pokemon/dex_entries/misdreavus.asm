@@ -1,7 +1,7 @@
 	db "SCREECH@" ; species name
 	dw 204, 2 ; height, weight
 
-	db   "It loves to watch"
+	dtxt "It loves to watch"
 	next "people it's scar-"
 	next "ed. It frightens"
 

@@ -1,7 +1,7 @@
 	db "MOUSE@" ; species name
 	dw 200, 26 ; height, weight
 
-	db   "It prefers dry,"
+	dtxt "It prefers dry,"
 	next "sandy places"
 	next "because it uses"
 

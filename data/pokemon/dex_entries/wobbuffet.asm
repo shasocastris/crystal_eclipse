@@ -1,7 +1,7 @@
 	db "PATIENT@" ; species name
 	dw 403, 63 ; height, weight
 
-	db   "In order to con-"
+	dtxt "In order to con-"
 	next "ceal its black"
 	next "tail, it lives in"
 

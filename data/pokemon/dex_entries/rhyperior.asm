@@ -1,7 +1,7 @@
 	db "DRILL@" ; species name
 	dw 710, 624 ; height, weight
 
-	db   "It puts rocks in"
+	dtxt "It puts rocks in"
 	next "holes in its palms"
 	next "and uses muscles"
 

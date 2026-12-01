@@ -1,7 +1,7 @@
 	db "JELLYFISH@" ; species name
 	dw 211, 100 ; height, weight
 
-	db   "As it floats along"
+	dtxt "As it floats along"
 	next "on the waves, it"
 	next "uses its toxic"
 

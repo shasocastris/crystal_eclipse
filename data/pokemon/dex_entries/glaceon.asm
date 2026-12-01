@@ -1,7 +1,7 @@
 	db "FRESH SNOW@" ; species name
 	dw 207, 57 ; height, weight
 
-	db   "As a protective"
+	dtxt "As a protective"
 	next "technique, it can"
 	next "completely freeze"
 

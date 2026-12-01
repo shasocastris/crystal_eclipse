@@ -1,7 +1,7 @@
 	db "WOOL@" ; species name
 	dw 207, 29 ; height, weight
 
-	db   "Because of its"
+	dtxt "Because of its"
 	next "rubbery, electric-"
 	next "ity-resistant"
 

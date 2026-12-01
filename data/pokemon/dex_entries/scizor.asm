@@ -1,7 +1,7 @@
 	db "SCISSORS@" ; species name
 	dw 511, 260 ; height, weight
 
-	db   "This #MON's"
+	dtxt "This #MON's"
 	next "pincers, which"
 	next "contain steel, can"
 

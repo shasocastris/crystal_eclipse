@@ -1,7 +1,7 @@
 	db "RAGEMONKEY@" ; species name
 	dw 311, 126 ; height, weight
 
-	db   "Opponents struck"
+	dtxt "Opponents struck"
 	next "by the rage kept"
 	next "hidden in its"
 

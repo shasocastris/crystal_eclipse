@@ -1,7 +1,7 @@
 	db "MOLD@" ; species name
 	dw 200, 45 ; height, weight
 
-	db   "The fluid secreted"
+	dtxt "The fluid secreted"
 	next "by its toes carves"
 	next "holes in rocks for"
 

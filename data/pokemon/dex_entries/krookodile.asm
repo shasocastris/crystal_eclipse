@@ -1,7 +1,7 @@
 	db "INTIMIDATE@" ; species name
 	dw 411, 2123 ; height, weight
 
-	db   "It never lets prey"
+	dtxt "It never lets prey"
 	next "escape. Its jaws"
 	next "can crush a car,"
 

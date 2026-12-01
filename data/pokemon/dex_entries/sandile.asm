@@ -1,7 +1,7 @@
 	db "DESERT CROC@" ; species name
 	dw 204, 335 ; height, weight
 
-	db   "It buries itself"
+	dtxt "It buries itself"
 	next "in warm sand with"
 	next "only its eyes and"
 

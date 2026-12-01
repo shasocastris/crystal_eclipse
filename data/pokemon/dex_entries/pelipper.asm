@@ -1,7 +1,7 @@
 	db "WATER BIRD@" ; species name
 	dw 311, 617 ; height, weight
 
-	db   "It skims the sea"
+	dtxt "It skims the sea"
 	next "with its huge bill"
 	next "and ferries prey"
 

@@ -1,7 +1,7 @@
 	db "COCOON@" ; species name
 	dw 200, 22 ; height, weight
 
-	db   "Nearly incapable"
+	dtxt "Nearly incapable"
 	next "of movement, it"
 	next "leans against"
 

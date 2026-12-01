@@ -1,7 +1,7 @@
 	db "FIRE MOUSE@" ; species name
 	dw 108, 17 ; height, weight
 
-	db   "The fire that"
+	dtxt "The fire that"
 	next "spouts from its"
 	next "back burns hottest"
 

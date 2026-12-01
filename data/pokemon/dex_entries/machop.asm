@@ -1,7 +1,7 @@
 	db "SUPERPOWER@" ; species name
 	dw 207, 43 ; height, weight
 
-	db   "It trains by"
+	dtxt "It trains by"
 	next "lifting rocks in"
 	next "the mountains. It"
 

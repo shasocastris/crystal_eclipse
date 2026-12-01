@@ -1,7 +1,7 @@
 	db "EGG@" ; species name
 	dw 307, 76 ; height, weight
 
-	db   "People try to"
+	dtxt "People try to"
 	next "catch it for its"
 	next "extremely"
 

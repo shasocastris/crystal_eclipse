@@ -1,7 +1,7 @@
 	db "WEED@" ; species name
 	dw 207, 19 ; height, weight
 
-	db   "The smell from its"
+	dtxt "The smell from its"
 	next "drool-like syrup"
 	next "and the pollen on"
 

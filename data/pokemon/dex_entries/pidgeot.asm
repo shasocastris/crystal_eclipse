@@ -1,7 +1,7 @@
 	db "BIRD@" ; species name
 	dw 411, 87 ; height, weight
 
-	db   "Its outstanding"
+	dtxt "Its outstanding"
 	next "vision allows it"
 	next "to spot splashing"
 

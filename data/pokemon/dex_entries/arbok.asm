@@ -1,7 +1,7 @@
 	db "COBRA@" ; species name
 	dw 1106, 143 ; height, weight
 
-	db   "To intimidate"
+	dtxt "To intimidate"
 	next "foes, it spreads"
 	next "its chest wide and"
 

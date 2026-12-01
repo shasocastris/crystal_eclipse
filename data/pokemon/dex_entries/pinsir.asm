@@ -1,7 +1,7 @@
 	db "STAGBEETLE@" ; species name
 	dw 411, 121 ; height, weight
 
-	db   "When the tempera-"
+	dtxt "When the tempera-"
 	next "ture drops at"
 	next "night, it sleeps"
 

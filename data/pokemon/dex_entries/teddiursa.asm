@@ -1,7 +1,7 @@
 	db "LITTLE BEAR@" ; species name
 	dw 200, 19 ; height, weight
 
-	db   "It always licks"
+	dtxt "It always licks"
 	next "honey. Its palm"
 	next "tastes sweet"
 

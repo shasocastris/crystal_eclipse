@@ -1,7 +1,7 @@
 	db "POISON PIN@" ; species name
 	dw 207, 44 ; height, weight
 
-	db   "It has a docile"
+	dtxt "It has a docile"
 	next "nature. If it is"
 	next "threatened with"
 

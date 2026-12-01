@@ -1,7 +1,7 @@
 	db "DRAGON@" ; species name
 	dw 104, 18 ; height, weight
 
-	db   "When they're in a"
+	dtxt "When they're in a"
 	next "safe location,"
 	next "they can be seen"
 

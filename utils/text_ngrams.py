@@ -16,12 +16,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "constants", "text_ngrams.asm")
 
 # Macros in macros/scripts/text.asm that switch to the dialogue charmap.
-MACROS = ("text", "line", "cont", "para", "page", "next")
-# Byte values free for n-grams: unused kana, retired Japanese text codes
-# and blank font tiles.
-CODE_RANGES = ((0x01, 0x13), (0x18, 0x1e), (0x23, 0x23), (0x26, 0x37), (0x3a, 0x3e), (0x40, 0x48), (0xc0, 0xcd))
-NUM_SLOTS = 68
-MAX_LEN = 10
+MACROS = ("text", "line", "cont", "para", "page", "next", "dtxt")
+# Byte values free for n-grams: unused kana, retired Japanese text codes,
+# battle-font tiles that are only placed directly, and blank font tiles.
+CODE_RANGES = (
+	(0x01, 0x13), (0x17, 0x1e), (0x20, 0x21), (0x23, 0x23), (0x26, 0x37), (0x3a, 0x3e),
+	(0x40, 0x48), (0x4d, 0x4d), (0x60, 0x6d), (0x6f, 0x6f), (0x76, 0x7e), (0xc0, 0xcd),
+)
+NUM_SLOTS = sum(hi - lo + 1 for lo, hi in CODE_RANGES)
+MAX_LEN = 12
 SKIP_DIRS = {".git", "docs", "tools", "utils"}
 
 

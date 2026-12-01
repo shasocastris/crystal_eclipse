@@ -1,7 +1,7 @@
 	db "UNIQUE HORN@" ; species name
 	dw 507, 176 ; height, weight
 
-	db   "It gallops through"
+	dtxt "It gallops through"
 	next "the forest on"
 	next "light hooves. Its"
 

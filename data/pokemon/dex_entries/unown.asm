@@ -1,7 +1,7 @@
 	db "SYMBOL@" ; species name
 	dw 108, 11 ; height, weight
 
-	db   "Because different"
+	dtxt "Because different"
 	next "types of UNOWN"
 	next "exist, it is said"
 

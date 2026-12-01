@@ -1,7 +1,7 @@
 	db "BUBBLE JET@" ; species name
 	dw 303, 64 ; height, weight
 
-	db   "As it uses the"
+	dtxt "As it uses the"
 	next "fins on the tip"
 	next "of its tail to"
 

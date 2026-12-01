@@ -1,7 +1,7 @@
 	db "BIRD@" ; species name
 	dw 307, 66 ; height, weight
 
-	db   "It slowly flies in"
+	dtxt "It slowly flies in"
 	next "a circular pat-"
 	next "tern, all the"
 

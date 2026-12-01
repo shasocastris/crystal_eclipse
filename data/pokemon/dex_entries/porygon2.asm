@@ -1,7 +1,7 @@
 	db "VIRTUAL@" ; species name
 	dw 200, 72 ; height, weight
 
-	db   "This manmade"
+	dtxt "This manmade"
 	next "#MON evolved"
 	next "from the latest"
 

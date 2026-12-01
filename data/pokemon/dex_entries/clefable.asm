@@ -1,7 +1,7 @@
 	db "FAIRY@" ; species name
 	dw 403, 88 ; height, weight
 
-	db   "Said to live in"
+	dtxt "Said to live in"
 	next "quiet, remote"
 	next "mountains, this"
 

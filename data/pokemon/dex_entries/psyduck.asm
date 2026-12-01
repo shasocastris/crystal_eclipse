@@ -1,7 +1,7 @@
 	db "DUCK@" ; species name
 	dw 207, 43 ; height, weight
 
-	db   "The only time it"
+	dtxt "The only time it"
 	next "can use its psy-"
 	next "chic power is when"
 

@@ -1,7 +1,7 @@
 	db "POISON PIN@" ; species name
 	dw 108, 20 ; height, weight
 
-	db   "It constantly"
+	dtxt "It constantly"
 	next "moves its large"
 	next "ears in many"
 

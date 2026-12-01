@@ -1,7 +1,7 @@
 	db "PSI@" ; species name
 	dw 403, 125 ; height, weight
 
-	db   "When it closes its"
+	dtxt "When it closes its"
 	next "eyes, twice as"
 	next "many alpha parti-"
 

@@ -1,7 +1,7 @@
 	db "PINCER@" ; species name
 	dw 403, 132 ; height, weight
 
-	db   "Its oversized claw"
+	dtxt "Its oversized claw"
 	next "is very powerful,"
 	next "but when it's not"
 

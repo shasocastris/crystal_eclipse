@@ -1,7 +1,7 @@
 	db "BIG BOSS@" ; species name
 	dw 211, 60 ; height, weight
 
-	db   "HONCHKROW commands"
+	dtxt "HONCHKROW commands"
 	next "flocks of MURKROW"
 	next "as a boss. It"
 

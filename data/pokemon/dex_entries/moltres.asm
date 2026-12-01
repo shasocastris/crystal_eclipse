@@ -1,7 +1,7 @@
 	db "FLAME@" ; species name
 	dw 607, 132 ; height, weight
 
-	db   "Legendary bird"
+	dtxt "Legendary bird"
 	next "#MON. It is"
 	next "said to migrate"
 

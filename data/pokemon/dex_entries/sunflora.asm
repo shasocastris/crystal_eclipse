@@ -1,7 +1,7 @@
 	db "SUN@" ; species name
 	dw 207, 19 ; height, weight
 
-	db   "As the hot season"
+	dtxt "As the hot season"
 	next "approaches, the"
 	next "petals on this"
 

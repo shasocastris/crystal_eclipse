@@ -1,7 +1,7 @@
 	db "FLYCATCHER@" ; species name
 	dw 303, 14 ; height, weight
 
-	db   "When it's hungry,"
+	dtxt "When it's hungry,"
 	next "it swings its"
 	next "razor-sharp"
 

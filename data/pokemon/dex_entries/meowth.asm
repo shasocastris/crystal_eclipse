@@ -1,7 +1,7 @@
 	db "SCRATCHCAT@" ; species name
 	dw 104, 9 ; height, weight
 
-	db   "It loves things"
+	dtxt "It loves things"
 	next "that sparkle. When"
 	next "it sees a shiny"
 

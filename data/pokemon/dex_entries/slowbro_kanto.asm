@@ -1,7 +1,7 @@
 	db "HERMIT CRAB@" ; species name
 	dw 503, 155 ; height, weight
 
-	db   "A SHELLDER bit its"
+	dtxt "A SHELLDER bit its"
 	next "arm instead of its"
 	next "tail. It fires the"
 

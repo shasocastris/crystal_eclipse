@@ -1,7 +1,7 @@
 	db "FLOATING@" ; species name
 	dw 703, 2976 ; height, weight
 
-	db   "Its body is mostly"
+	dtxt "Its body is mostly"
 	next "seawater. Ships"
 	next "that stray into"
 

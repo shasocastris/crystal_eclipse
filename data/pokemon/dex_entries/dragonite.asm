@@ -1,7 +1,7 @@
 	db "DRAGON@" ; species name
 	dw 703, 463 ; height, weight
 
-	db   "It is said that"
+	dtxt "It is said that"
 	next "somewhere in the"
 	next "ocean lies an"
 

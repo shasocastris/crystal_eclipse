@@ -1,7 +1,7 @@
 	db "ANGLER@" ; species name
 	dw 108, 26 ; height, weight
 
-	db   "Its antennae, whi-"
+	dtxt "Its antennae, whi-"
 	next "ch evolved from a"
 	next "fin, have both po-"
 

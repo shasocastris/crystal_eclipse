@@ -1,7 +1,7 @@
 	db "TOXIC MOUTH@" ; species name
 	dw 204, 507 ; height, weight
 
-	db   "Its cheek sacs"
+	dtxt "Its cheek sacs"
 	next "hold poison. It"
 	next "croaks loudly to"
 

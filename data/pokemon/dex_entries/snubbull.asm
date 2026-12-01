@@ -1,7 +1,7 @@
 	db "FAIRY@" ; species name
 	dw 200, 17 ; height, weight
 
-	db   "In truth, it is a"
+	dtxt "In truth, it is a"
 	next "cowardly #MON."
 	next "It growls eagerly"
 
