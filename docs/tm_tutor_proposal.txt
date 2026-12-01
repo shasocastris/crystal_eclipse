@@ -36,6 +36,11 @@ DARK_PULSE (special Dark is also level-up only).
 
 2. VIRIDIAN DRINK TUTOR (unlocks after the trainer house; endgame)
 ------------------------------------------------------------------
+REVERTED 2026-12-01: the drink tutor teaches Gen 1 TM moves the player
+can't otherwise learn, so the old menus are back (Mimic, Pay Day in;
+X-Scissor, Poison Jab, Icicle Crash, Seed Bomb out of tutoring). Parties
+that relied on the tutor got their pre-2026-11-22 moves back.
+
 Drink        now                                      proposed
 Fresh Water  Seismic Toss, Counter, Mimic, Reflect    Seismic Toss, Counter, Reflect, Substitute
 Soda Pop     Body Slam, Substitute, Tri Attack,       Body Slam, Tri Attack, Mega Punch, X_SCISSOR
