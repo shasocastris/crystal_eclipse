@@ -24,8 +24,8 @@ map can use any number of distinct sprites. The budgets that matter:
 
 | Budget | Limit | New Bark | Route 29 |
 |---|---|---|---|
-| `object_event` entries | 17 | 13 (was 3) | 15 (was 10) |
-| Free for later story NPCs | | 4 | 2 |
+| `object_event` entries | 17 | 12 (was 3) | 15 (was 10) |
+| Free for later story NPCs | | 5 | 2 |
 | NPCs present at once (excl. fixed) | 11 active slots | max 5 | max 5 |
 
 Band hours change with the season (`engine/rtc/rtc.asm`). For example,
@@ -42,13 +42,13 @@ Box colours: yellow = story, orange = moved, magenta = new.
 |---|---|---|---|---|---|
 | NB1 | Teacher (story) | 6,8 | all | all | Unchanged. Runs the "don't leave without a #MON" scene. Hidden once `EVENT_GOT_A_POKEMON_FROM_ELM` is set |
 | NB2 | Teacher (daily) | 6,8 | M D | all | Same script as NB1. Hidden by a new flag until the starter |
-| NB3 | Fisher | 17,7 → | M E | Sp Su Au | **Moved** from 12,9 to the pond. Fishes at dawn and dusk; the pond is too cold in winter |
+| NB3 | Fisher | 17,7 → | M E | Sp Su Au | **Moved** from 12,9 to the pond. Fishes at dawn and dusk; the pond is too cold in winter. Route 27 has a script-less copy at -3,7 with the same schedule, so he stays visible across the east connection |
 | NB4 | Rival | 3,2 | all | all | Unchanged |
 | NB5 | Gramps | 10,6 ↔ | M | all | Morning walk, text changes by season |
 | NB6 | Granny | 2,13 ← | D | Sp Su Au | Tends the flower bed by the neighbour's house |
 | NB7 | Twin | 8,10 wander | D E | all | Plays outside after school |
 | NB8 | Bug Catcher | 16,12 → | D | Su | Waits by the Headbutt trees for a bug to drop |
-| NB9 | Swimmer ♂ | 17,7 → | D | Su | Swimming out to Route 27. **Shares the Fisher's tile; their bands never overlap** |
+| ~~NB9~~ | ~~Swimmer ♂~~ | | | | Cut after the build |
 | NB10 | Scientist | 6,5 | E | all | Elm's aide off shift, outside the lab door |
 | NB11 | Officer | 12,7 ↔ | N | all | Night patrol |
 | NB12 | Stargazer (Youngster) | 15,14 ↑ | N | Au Wi | Long nights |
@@ -59,7 +59,7 @@ Headcount after the starter (NB1/NB4 excluded):
 | | Spring | Summer | Autumn | Winter |
 |---|---|---|---|---|
 | Morn | 4: NB2 NB3 NB5 NB13 | 4: NB2 NB3 NB5 NB13 | 3: NB2 NB3 NB5 | 2: NB2 NB5 |
-| Day | 3: NB2 NB6 NB7 | 5: NB2 NB6 NB7 NB8 NB9 | 3: NB2 NB6 NB7 | 2: NB2 NB7 |
+| Day | 3: NB2 NB6 NB7 | 4: NB2 NB6 NB7 NB8 | 3: NB2 NB6 NB7 | 2: NB2 NB7 |
 | Eve | 3: NB3 NB7 NB10 | 3: NB3 NB7 NB10 | 3: NB3 NB7 NB10 | 2: NB7 NB10 |
 | Nite | 1: NB11 | 1: NB11 | 2: NB11 NB12 | 2: NB11 NB12 |
 
@@ -91,7 +91,6 @@ Summer days are the busiest; winter and nights are quiet on purpose.
 	object_event  2, 13, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, NewBarkTownGrannyScript, -1, SPRING | SUMMER | AUTUMN
 	object_event  8, 10, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, DAY | EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTwinScript, -1
 	object_event 16, 12, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownBugCatcherScript, -1, SUMMER
-	object_event 17,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownSwimmerScript, -1, SUMMER
 	object_event  6,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownScientistScript, -1
 	object_event 12,  7, SPRITE_OFFICER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownOfficerScript, -1
 	object_event 15, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, NITE, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownStargazerScript, -1, AUTUMN | WINTER
@@ -111,7 +110,6 @@ Granny (checkseason)
   AUTUMN  "The last of the" / "flowers this year."
 Twin       "Tag! You're it!" // "…Aww, you're" / "too busy?"
 BugCatcher "Bug #MON hide" / "in trees like" / "this one!"
-Swimmer    "The sea is just" / "past this pond." // "I'm swimming to" / "ROUTE 27!"
 Scientist  "Another long day" / "at the LAB." // "PROF.ELM won't go" / "home till dark."
 Officer    "Quiet night." / "Just the way I" / "like it."
 Stargazer  "Long nights are" / "great for" / "stargazing!"
