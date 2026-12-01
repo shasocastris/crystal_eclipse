@@ -1,7 +1,7 @@
 	db "STARSHAPE@" ; species name
 	dw 207, 76 ; height, weight
 
-	db   "When the stars"
+	dtxt "When the stars"
 	next "twinkle at night,"
 	next "it floats up from"
 

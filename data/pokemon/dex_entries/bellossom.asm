@@ -1,7 +1,7 @@
 	db "FLOWER@" ; species name
 	dw 104, 13 ; height, weight
 
-	db   "When these dance"
+	dtxt "When these dance"
 	next "together, their"
 	next "petals rub against"
 

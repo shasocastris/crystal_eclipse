@@ -1,7 +1,7 @@
 	db "VINE@" ; species name
 	dw 607, 284 ; height, weight
 
-	db   "It ensnares prey"
+	dtxt "It ensnares prey"
 	next "by extending arms"
 	next "made of vines."
 

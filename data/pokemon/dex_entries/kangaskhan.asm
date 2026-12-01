@@ -1,7 +1,7 @@
 	db "PARENT@" ; species name
 	dw 703, 176 ; height, weight
 
-	db   "To avoid"
+	dtxt "To avoid"
 	next "crushing the"
 	next "baby it carries in"
 

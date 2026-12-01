@@ -1,7 +1,7 @@
 	db "FIVE STAR@" ; species name
 	dw 303, 24 ; height, weight
 
-	db   "It is timid and"
+	dtxt "It is timid and"
 	next "clusters together"
 	next "with others. The"
 

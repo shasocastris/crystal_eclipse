@@ -1,7 +1,7 @@
 	db "DRILL@" ; species name
 	dw 403, 132 ; height, weight
 
-	db   "The hard scales"
+	dtxt "The hard scales"
 	next "that cover its"
 	next "strong body serve"
 

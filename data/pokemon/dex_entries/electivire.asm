@@ -1,7 +1,7 @@
 	db "THNDRBOLT@" ; species name
 	dw 511, 306 ; height, weight
 
-	db   "It pushes the tips"
+	dtxt "It pushes the tips"
 	next "of its two tails"
 	next "against the foe,"
 

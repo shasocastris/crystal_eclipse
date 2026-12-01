@@ -1,7 +1,7 @@
 	db "ELECTRIC@" ; species name
 	dw 503, 116 ; height, weight
 
-	db   "Legendary bird"
+	dtxt "Legendary bird"
 	next "#MON. They say"
 	next "lightning caused"
 

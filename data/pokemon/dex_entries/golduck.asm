@@ -1,7 +1,7 @@
 	db "DUCK@" ; species name
 	dw 507, 169 ; height, weight
 
-	db   "It swims grace-"
+	dtxt "It swims grace-"
 	next "fully along on the"
 	next "quiet, slow-moving"
 

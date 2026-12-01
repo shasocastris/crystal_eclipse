@@ -1,7 +1,7 @@
 	db "IRON ARMOR@" ; species name
 	dw 104, 1323 ; height, weight
 
-	db   "It eats iron ore"
+	dtxt "It eats iron ore"
 	next "deep in mountains."
 	next "It may chew on"
 

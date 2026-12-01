@@ -1,7 +1,7 @@
 	db "BALL@" ; species name
 	dw 108, 23 ; height, weight
 
-	db   "During the study"
+	dtxt "During the study"
 	next "of this #MON,"
 	next "it was discovered"
 

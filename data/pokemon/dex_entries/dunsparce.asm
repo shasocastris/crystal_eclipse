@@ -1,7 +1,7 @@
 	db "LAND SNAKE@" ; species name
 	dw 411, 31 ; height, weight
 
-	db   "It hides deep"
+	dtxt "It hides deep"
 	next "inside caves where"
 	next "no light ever"
 

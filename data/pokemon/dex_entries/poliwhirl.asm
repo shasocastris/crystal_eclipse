@@ -1,7 +1,7 @@
 	db "TADPOLE@" ; species name
 	dw 303, 44 ; height, weight
 
-	db   "Though it is"
+	dtxt "Though it is"
 	next "skilled at walk-"
 	next "ing, it prefers to"
 

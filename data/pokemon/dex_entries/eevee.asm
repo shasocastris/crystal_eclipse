@@ -1,7 +1,7 @@
 	db "EVOLUTION@" ; species name
 	dw 100, 14 ; height, weight
 
-	db   "Its ability to"
+	dtxt "Its ability to"
 	next "evolve into many"
 	next "forms allows it to"
 

@@ -1,7 +1,7 @@
 	db "LONG NECK@" ; species name
 	dw 411, 91 ; height, weight
 
-	db   "When it is in"
+	dtxt "When it is in"
 	next "danger, its tail"
 	next "uses some sort of"
 

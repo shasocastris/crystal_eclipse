@@ -1,7 +1,7 @@
 	db "SUPERPOWER@" ; species name
 	dw 503, 287 ; height, weight
 
-	db   "With four arms"
+	dtxt "With four arms"
 	next "that react more"
 	next "quickly than it"
 

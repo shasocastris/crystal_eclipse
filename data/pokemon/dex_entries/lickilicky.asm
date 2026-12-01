@@ -1,7 +1,7 @@
 	db "LICKING@" ; species name
 	dw 507, 309 ; height, weight
 
-	db   "The long tongue is"
+	dtxt "The long tongue is"
 	next "always soggy with"
 	next "slobber. The"
 

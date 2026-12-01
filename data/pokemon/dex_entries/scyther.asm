@@ -1,7 +1,7 @@
 	db "MANTIS@" ; species name
 	dw 411, 123 ; height, weight
 
-	db   "It's very proud of"
+	dtxt "It's very proud of"
 	next "its speed. It"
 	next "moves so fast that"
 

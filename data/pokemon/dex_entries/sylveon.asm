@@ -1,7 +1,7 @@
 	db "INTERTWIN@" ; species name
 	dw 303, 52 ; height, weight
 
-	db   "It sends an aura"
+	dtxt "It sends an aura"
 	next "that radiates from"
 	next "its ribbonlike"
 

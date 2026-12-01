@@ -1,7 +1,7 @@
 	db "FROG@" ; species name
 	dw 307, 75 ; height, weight
 
-	db   "When it expands"
+	dtxt "When it expands"
 	next "its throat to"
 	next "croak out a tune,"
 

@@ -1,7 +1,7 @@
 	db "HERMITCRAB@" ; species name
 	dw 503, 173 ; height, weight
 
-	db   "An attached"
+	dtxt "An attached"
 	next "SHELLDER won't let"
 	next "go because of the"
 

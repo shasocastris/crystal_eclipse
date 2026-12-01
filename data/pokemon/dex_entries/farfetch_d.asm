@@ -1,7 +1,7 @@
 	db "WILD DUCK@" ; species name
 	dw 207, 33 ; height, weight
 
-	db   "In order to pre-"
+	dtxt "In order to pre-"
 	next "vent their"
 	next "extinction, more"
 

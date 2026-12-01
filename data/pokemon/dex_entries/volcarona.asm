@@ -1,7 +1,7 @@
 	db "SUN@" ; species name
 	dw 503, 1014 ; height, weight
 
-	db   "Its burning wings"
+	dtxt "Its burning wings"
 	next "shed scales of"
 	next "fire. When a cold"
 

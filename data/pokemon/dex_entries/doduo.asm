@@ -1,7 +1,7 @@
 	db "TWIN BIRD@" ; species name
 	dw 407, 86 ; height, weight
 
-	db   "It lives on a"
+	dtxt "It lives on a"
 	next "grassy plain where"
 	next "it can see a long"
 

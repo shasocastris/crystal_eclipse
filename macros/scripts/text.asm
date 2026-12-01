@@ -1,25 +1,44 @@
 MACRO text
+	pushc dialogue
 	db TX_START, \# ; Start writing text
+	popc
+ENDM
+
+MACRO dtxt
+; db with n-grams, for description and Pokédex text that starts without a text command
+	pushc dialogue
+	db \#
+	popc
 ENDM
 
 MACRO next
+	pushc dialogue
 	db "<NEXT>", \# ; Move a line down
+	popc
 ENDM
 
 MACRO line
+	pushc dialogue
 	db "<LINE>", \# ; Start writing at the bottom line
+	popc
 ENDM
 
 MACRO page
+	pushc dialogue
 	db "@", \# ; Start a new Pokédex page
+	popc
 ENDM
 
 MACRO para
+	pushc dialogue
 	db "<PARA>", \# ; Start a new paragraph
+	popc
 ENDM
 
 MACRO cont
+	pushc dialogue
 	db "<CONT>", \# ; Scroll to the next line
+	popc
 ENDM
 
 MACRO done

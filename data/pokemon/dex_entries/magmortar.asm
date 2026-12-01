@@ -1,7 +1,7 @@
 	db "BLAST@" ; species name
 	dw 503, 150 ; height, weight
 
-	db   "The cannons launch"
+	dtxt "The cannons launch"
 	next "fireballs from the"
 	next "ends of its arms."
 

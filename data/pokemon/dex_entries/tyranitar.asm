@@ -1,7 +1,7 @@
 	db "ARMOR@" ; species name
 	dw 607, 445 ; height, weight
 
-	db   "In just one of its"
+	dtxt "In just one of its"
 	next "mighty hands, it"
 	next "has the power to"
 

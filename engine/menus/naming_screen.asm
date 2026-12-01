@@ -77,7 +77,7 @@ NamingScreenJumptable:
 	dw .Rival
 	dw .Mom
 	dw .Box
-	dw .Friend
+	dw .Pokemon
 	dw .Pokemon
 	dw .Pokemon
 	assert_table_length NUM_NAMING_SCREEN_TYPES
@@ -162,7 +162,7 @@ NamingScreenJumptable:
 	hlcoord 5, 2
 	ld de, .MomNameString
 	rst PlaceString
-	jmp .StoreSpriteIconParams
+	jr .StoreSpriteIconParams
 
 .MomNameString:
 	db "MOTHER'S NAME?@"
@@ -189,15 +189,6 @@ NamingScreenJumptable:
 
 .BoxNameString:
 	db "BOX NAME?@"
-
-.Friend:
-	hlcoord 3, 2
-	ld de, .FriendsNameString
-	rst PlaceString
-	jr .StoreSpriteIconParams
-
-.FriendsNameString:
-	db "おともだち　の　なまえは？@"
 
 .LoadSprite:
 	push de

@@ -1,7 +1,7 @@
 	db "LEGENDARY@" ; species name
 	dw 603, 342 ; height, weight
 
-	db   "An ancient picture"
+	dtxt "An ancient picture"
 	next "scroll shows that"
 	next "people were"
 

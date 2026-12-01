@@ -1,7 +1,7 @@
 	db "CLEAR WING@" ; species name
 	dw 311, 84 ; height, weight
 
-	db   "It can see in all"
+	dtxt "It can see in all"
 	next "directions without"
 	next "moving its big"
 

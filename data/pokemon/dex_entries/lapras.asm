@@ -1,7 +1,7 @@
 	db "TRANSPORT@" ; species name
 	dw 802, 485 ; height, weight
 
-	db   "This gentle"
+	dtxt "This gentle"
 	next "#MON loves to"
 	next "give people rides"
 

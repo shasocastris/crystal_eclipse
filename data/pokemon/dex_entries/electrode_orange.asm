@@ -1,7 +1,7 @@
 	db "SPHERE@" ; species name
 	dw 311, 157 ; height, weight
 
-	db   "Seeds sprout from"
+	dtxt "Seeds sprout from"
 	next "its wooden shell."
 	next "It sends out"
 

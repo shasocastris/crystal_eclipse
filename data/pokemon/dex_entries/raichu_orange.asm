@@ -1,7 +1,7 @@
 	db "MOUSE@" ; species name
 	dw 207, 46 ; height, weight
 
-	db   "It rides its own"
+	dtxt "It rides its own"
 	next "tail like a board,"
 	next "held aloft by the"
 

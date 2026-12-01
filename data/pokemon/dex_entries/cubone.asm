@@ -1,7 +1,7 @@
 	db "LONELY@" ; species name
 	dw 104, 14 ; height, weight
 
-	db   "It lost its mother"
+	dtxt "It lost its mother"
 	next "after its birth."
 	next "It wears its"
 

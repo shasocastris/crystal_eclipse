@@ -1,7 +1,7 @@
 	db "OWL@" ; species name
 	dw 503, 90 ; height, weight
 
-	db   "Its extremely soft"
+	dtxt "Its extremely soft"
 	next "feathers make no"
 	next "sound in flight."
 

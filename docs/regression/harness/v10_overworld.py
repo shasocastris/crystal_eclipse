@@ -1274,7 +1274,10 @@ def _unstick(g, limit=300):
         if g.read('wBattleMode'):
             _battle(g, win=True, limit=300)
             continue
-        if _textbox_open(g):
+        rows = text_rows(g)
+        if any(r.strip('·| >') == 'YES' for r in rows) and any(r.strip('·| >') == 'NO' for r in rows):
+            btn = 'a'  # a yes/no that loops on NO (Elm's intro) would otherwise depend on press timing
+        elif _textbox_open(g):
             btn = 'a' if i % 10 == 9 else 'b'
         else:
             btn = 'b' if i % 3 else 'a'

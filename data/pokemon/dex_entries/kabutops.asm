@@ -1,7 +1,7 @@
 	db "SHELLFISH@" ; species name
 	dw 403, 89 ; height, weight
 
-	db   "It was able to"
+	dtxt "It was able to"
 	next "swim quickly thro-"
 	next "ugh the water by"
 

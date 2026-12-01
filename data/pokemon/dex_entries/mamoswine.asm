@@ -1,7 +1,7 @@
 	db "TWIN TUSK@" ; species name
 	dw 802, 642 ; height, weight
 
-	db   "The impressive"
+	dtxt "The impressive"
 	next "twin tusks of ice"
 	next "regrow if broken."
 

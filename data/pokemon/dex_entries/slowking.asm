@@ -1,7 +1,7 @@
 	db "ROYAL@" ; species name
 	dw 607, 175 ; height, weight
 
-	db   "Every time it ya-"
+	dtxt "Every time it ya-"
 	next "wns, SHELLDER"
 	next "injects more poi-"
 

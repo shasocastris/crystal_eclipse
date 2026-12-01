@@ -1,7 +1,7 @@
 	db "DRAGON@" ; species name
 	dw 511, 335 ; height, weight
 
-	db   "It stores energy"
+	dtxt "It stores energy"
 	next "by sleeping at"
 	next "underwater depths"
 

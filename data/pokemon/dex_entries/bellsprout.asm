@@ -1,7 +1,7 @@
 	db "FLOWER@" ; species name
 	dw 204, 9 ; height, weight
 
-	db   "If it notices"
+	dtxt "If it notices"
 	next "anything that"
 	next "moves, it"
 

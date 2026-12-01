@@ -45,72 +45,18 @@ CheckStringForErrors:
 	and a
 	ret
 
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-; Parameter: [wScriptVar] = 0..1
-;
-; if [wScriptVar] == FALSE
-;    Show japanese menu options
-;    - News - News - ??? - Cancel
-; if [wScriptVar] == TRUE
-;    Show BattleTower-Menu with 3 options in english language
-;    - Challenge - Explanation - Cancel
 Menu_ChallengeExplanationCancel:
-	ld a, [wScriptVar]
-	and a
-	jr nz, .English
-	ld a, $4
-	ld [wScriptVar], a
-	ld hl, MenuHeader_17d26a ; Japanese Menu, where you can choose 'News' as an option
-	jr .Load_Interpret
-
-.English:
-	ld a, $4
-	ld [wScriptVar], a
-	ld hl, MenuHeader_ChallengeExplanationCancel ; English Menu
-
-.Load_Interpret:
+; Battle Tower menu: Challenge, Explanation, Cancel.
+; Returns the choice in [wScriptVar], or 4 if cancelled.
+	ld hl, MenuHeader_ChallengeExplanationCancel
 	call LoadMenuHeader
-	call Function17d246
-	jmp CloseWindow
-
-Function17d246:
 	call VerticalMenu
-	jr c, .Exit
-	ld a, [wScriptVar]
-	cp $5
-	jr nz, .UsewMenuCursorY
 	ld a, [wMenuCursorY]
-	cp $3
-	ret z
-	jr c, .UsewMenuCursorY
-	dec a
-	jr .LoadToScriptVar
-
-.UsewMenuCursorY:
-	ld a, [wMenuCursorY]
-
-.LoadToScriptVar:
+	jr nc, .got_choice
+	ld a, 4
+.got_choice
 	ld [wScriptVar], a
-	ret
-
-.Exit:
-	ld a, $4
-	ld [wScriptVar], a
-	ret
-
-MenuHeader_17d26a:
-	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 0, 14, 9
-	dw MenuData_17d272
-	db 1 ; default option
-
-MenuData_17d272:
-	db STATICMENU_CURSOR | STATICMENU_WRAP ; flags
-	db 4
-	db "ニュース<WO>よみこむ@"
-	db "ニュース<WO>みる@"
-	db "せつめい@"
-	db "やめる@"
+	jmp CloseWindow
 
 MenuHeader_ChallengeExplanationCancel:
 	db MENU_BACKUP_TILES ; flags

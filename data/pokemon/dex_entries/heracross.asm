@@ -1,7 +1,7 @@
 	db "SINGLEHORN@" ; species name
 	dw 411, 119 ; height, weight
 
-	db   "With its Herculean"
+	dtxt "With its Herculean"
 	next "powers, it can"
 	next "easily throw arou-"
 

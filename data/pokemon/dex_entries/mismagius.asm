@@ -1,7 +1,7 @@
 	db "MAGICAL@" ; species name
 	dw 211, 10 ; height, weight
 
-	db   "Its cries sound"
+	dtxt "Its cries sound"
 	next "like incantations."
 	next "Those hearing it"
 

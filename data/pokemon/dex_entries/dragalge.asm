@@ -1,7 +1,7 @@
 	db "MOCK KELP@" ; species name
 	dw 511, 1797 ; height, weight
 
-	db   "Its poison can"
+	dtxt "Its poison can"
 	next "melt the hull of a"
 	next "tanker. Sailors"
 

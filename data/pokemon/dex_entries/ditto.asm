@@ -1,7 +1,7 @@
 	db "TRANSFORM@" ; species name
 	dw 100, 9 ; height, weight
 
-	db   "When it encount-"
+	dtxt "When it encount-"
 	next "ers another DITTO,"
 	next "it will move"
 

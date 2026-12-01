@@ -1,7 +1,7 @@
 	db "DAUNTING@" ; species name
 	dw 611, 2998 ; height, weight
 
-	db   "A hot-tempered"
+	dtxt "A hot-tempered"
 	next "brawler with a"
 	next "kind heart. It"
 

@@ -1,7 +1,7 @@
 	db "BECKON@" ; species name
 	dw 503, 675 ; height, weight
 
-	db   "Its hollow body"
+	dtxt "Its hollow body"
 	next "draws in any"
 	next "spirit that drifts"
 

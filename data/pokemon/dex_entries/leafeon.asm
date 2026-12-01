@@ -1,7 +1,7 @@
 	db "VERDANT@" ; species name
 	dw 303, 56 ; height, weight
 
-	db   "It basically does"
+	dtxt "It basically does"
 	next "not fight. With"
 	next "cells similar to"
 

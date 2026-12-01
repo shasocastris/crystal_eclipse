@@ -1,7 +1,7 @@
 	db "TINY BIRD@" ; species name
 	dw 100, 4 ; height, weight
 
-	db   "It rapidly flaps"
+	dtxt "It rapidly flaps"
 	next "its wings in the"
 	next "grass, stirring up"
 

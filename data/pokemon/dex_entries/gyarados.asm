@@ -1,7 +1,7 @@
 	db "ATROCIOUS@" ; species name
 	dw 2104, 518 ; height, weight
 
-	db   "It appears when-"
+	dtxt "It appears when-"
 	next "ever there is"
 	next "world conflict,"
 

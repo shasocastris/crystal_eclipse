@@ -1,7 +1,7 @@
 	db "FOX@" ; species name
 	dw 307, 44 ; height, weight
 
-	db   "Calm and gentle,"
+	dtxt "Calm and gentle,"
 	next "but it will freeze"
 	next "any foe solid if"
 

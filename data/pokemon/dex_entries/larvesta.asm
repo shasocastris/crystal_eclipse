@@ -1,7 +1,7 @@
 	db "TORCH@" ; species name
 	dw 307, 635 ; height, weight
 
-	db   "Long ago, people"
+	dtxt "Long ago, people"
 	next "thought it was"
 	next "born from the sun."
 

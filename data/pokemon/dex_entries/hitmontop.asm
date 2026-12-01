@@ -1,7 +1,7 @@
 	db "HANDSTAND@" ; species name
 	dw 407, 106 ; height, weight
 
-	db   "After doing a"
+	dtxt "After doing a"
 	next "handstand to"
 	next "throw off the"
 

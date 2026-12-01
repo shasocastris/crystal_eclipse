@@ -1,7 +1,7 @@
 	db "FLAME@" ; species name
 	dw 211, 55 ; height, weight
 
-	db   "Once it has stored"
+	dtxt "Once it has stored"
 	next "up enough heat,"
 	next "this #MON's"
 

@@ -1,7 +1,7 @@
 	db "ROCK@" ; species name
 	dw 303, 232 ; height, weight
 
-	db   "It travels by rol-"
+	dtxt "It travels by rol-"
 	next "ling on mountain"
 	next "paths. If it gains"
 

@@ -1,7 +1,7 @@
 	db "DOPEY@" ; species name
 	dw 311, 79 ; height, weight
 
-	db   "It is always so"
+	dtxt "It is always so"
 	next "absent-minded that"
 	next "it won't react,"
 

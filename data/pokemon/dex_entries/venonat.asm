@@ -1,7 +1,7 @@
 	db "INSECT@" ; species name
 	dw 303, 66 ; height, weight
 
-	db   "The small bugs it"
+	dtxt "The small bugs it"
 	next "eats appear only"
 	next "at night, so it"
 

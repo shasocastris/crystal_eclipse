@@ -1,7 +1,7 @@
 	db "LONG NECK@" ; species name
 	dw 1006, 353 ; height, weight
 
-	db   "The sync between"
+	dtxt "The sync between"
 	next "the head and the"
 	next "tail means its"
 
