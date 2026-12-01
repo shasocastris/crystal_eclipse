@@ -14,6 +14,8 @@
 	const ROUTE29_SENTRET
 	const ROUTE29_HOOTHOOT
 	const ROUTE29_POKEFAN_M
+	const ROUTE29_GRANNY_COPY
+	const ROUTE29_BEAUTY
 
 Route29_MapScripts:
 	def_scene_scripts
@@ -89,6 +91,9 @@ Route29PokefanMScript:
 	waitbutton
 	closetext
 	end
+
+Route29BeautyScript:
+	jumptextfaceplayer Route29BeautyText
 
 Route29SentretScript:
 	opentext
@@ -213,6 +218,14 @@ Route29PokefanMMornText:
 Route29PokefanMEveText:
 	text "Home to NEW BARK"
 	line "at last!"
+	done
+
+Route29BeautyText:
+	text "It's too warm to"
+	line "sleep tonight."
+
+	para "A walk under the"
+	line "stars is nicer!"
 	done
 
 Route29SentretText:
@@ -348,3 +361,4 @@ Route29_MapEvents:
 	object_event 20, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, MORN | EVE, 0, OBJECTTYPE_SCRIPT, 0, Route29PokefanMScript, -1
 	; New Bark's Granny (2,13 there), seen across the east connection
 	object_event 62, 13, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_PURPLE, 0, 0, 0, -1, SPRING | SUMMER | AUTUMN
+	object_event 27,  3, SPRITE_BEAUTY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, Route29BeautyScript, -1, SPRING | SUMMER

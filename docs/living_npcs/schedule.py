@@ -51,6 +51,8 @@ ROUTE_29 = [
 	('R13', 'Sentret', 46, 8, 'following/sentret', 'brown', 'down', (M, D), (SP, SU, AU), 'new'),
 	('R14', 'Hoothoot', 11, 2, 'following/hoothoot', 'brown', 'down', (N,), ALLS, 'new'),
 	('R15', 'Pokéfan M', 20, 14, 'sprites/pokefan_m', 'brown', 'down', (M, E), ALLS, 'new'),
+	('R16', 'Granny (edge copy)', 62, 13, None, None, None, (D,), (SP, SU, AU), 'fixed'),
+	('R17', 'Beauty', 27, 3, 'sprites/beauty', 'red', 'down', (N,), (SP, SU), 'new'),
 ]
 
 PAL_ORDER = ['red', 'blue', 'green', 'brown', 'purple', 'gray', 'pink', 'teal',
