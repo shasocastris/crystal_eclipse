@@ -20,16 +20,11 @@ DEF SAFARI_TUTOR_ALREADY_KNOWS   EQU 3
 DEF SAFARI_TUTOR_NO_ROOM         EQU 4
 DEF SAFARI_TUTOR_CANCEL          EQU 5
 
-ExtremespeedMoveTutor:
-; Same flow and result codes, but teaches EXTREMESPEED to the species in
-; ExtremespeedTutorSpecies with no evolution-line gate.
-	ld a, 2
-	jr SafariZoneMoveTutor.start
-
-OutrageMoveTutor:
-; Same flow and result codes, but teaches OUTRAGE to the species in
-; OutrageTutorSpecies with no evolution-line gate.
-	ld a, TRUE
+DragonMoveTutor:
+; wScriptVar: DRAGONTUTOR_* move choice. Same flow and result codes, but
+; teaches that move to the species in its DragonTutorMoves list with no
+; evolution-line gate.
+	ld a, [wScriptVar]
 	jr SafariZoneMoveTutor.start
 
 SafariZoneMoveTutor:
@@ -73,18 +68,25 @@ SafariZoneMoveTutor:
 	and a
 	jr z, .safari
 	dec a
-	jr nz, .extremespeed
-	ld hl, OutrageTutorSpecies
+	add a
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, DragonTutorMoves
+	add hl, de
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a ; de = species list
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a ; hl = move index
+	push hl
+	ld h, d
+	ld l, e
 	call CheckTutorSpeciesList
+	pop de ; de = move index
 	jr nc, .no_move
-	ld de, OUTRAGE
-	jr .teach
-
-.extremespeed
-	ld hl, ExtremespeedTutorSpecies
-	call CheckTutorSpeciesList
-	jr nc, .no_move
-	ld de, EXTREMESPEED
 	jr .teach
 
 .safari
@@ -250,12 +252,23 @@ OutrageTutorSpecies:
 	dw TYRANITAR
 	dw -1
 
-ExtremespeedTutorSpecies:
+ExtremespeedTutorSpecies: ; falls through into the Dratini line
+	dw ARCANINE
+	dw ARCANINE_ORANGE
+BarrierTutorSpecies:
 	dw DRATINI
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw DRAGONITE_KANTO
 	dw -1
+
+DragonTutorMoves:
+; indexed by DRAGONTUTOR_* - 1: species list, move
+	table_width 4
+	dw OutrageTutorSpecies,      OUTRAGE
+	dw ExtremespeedTutorSpecies, EXTREMESPEED
+	dw BarrierTutorSpecies,      BARRIER
+	assert_table_length NUM_DRAGONTUTOR_MOVES
 
 ; Check that every species in a given evolutionary line has been caught.
 ; Input: b = LINE_* id

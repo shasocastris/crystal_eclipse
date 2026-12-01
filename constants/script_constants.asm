@@ -300,6 +300,13 @@ DEF NUM_DECODESCS EQU const_value
 	const DEITYTUTOR_KNOWS     ; 4
 	const DEITYTUTOR_DECLINED  ; 5
 
+; DragonMoveTutor move choices (Ice Path Hollow menu order)
+	const_def 1
+	const DRAGONTUTOR_OUTRAGE      ; 1
+	const DRAGONTUTOR_EXTREMESPEED ; 2
+	const DRAGONTUTOR_BARRIER      ; 3
+DEF NUM_DRAGONTUTOR_MOVES EQU const_value - 1
+
 ; PerfectMonSelect return values
 	const_def
 	const PERFECTMON_CANCEL  ; 0
