@@ -24,8 +24,8 @@ map can use any number of distinct sprites. The budgets that matter:
 
 | Budget | Limit | New Bark | Route 29 |
 |---|---|---|---|
-| `object_event` entries | 17 | 12 (was 3) | 15 (was 10) |
-| Free for later story NPCs | | 5 | 2 |
+| `object_event` entries | 17 | 12 (was 3) | 16 (was 10) |
+| Free for later story NPCs | | 5 | 1 |
 | NPCs present at once (excl. fixed) | 11 active slots | max 5 | max 5 |
 
 Band hours change with the season (`engine/rtc/rtc.asm`). For example,
@@ -45,9 +45,9 @@ Box colours: yellow = story, orange = moved, magenta = new.
 | NB3 | Fisher | 17,7 → | M E | Sp Su Au | **Moved** from 12,9 to the pond. Fishes at dawn and dusk; the pond is too cold in winter. Route 27 has a script-less copy at -3,7 with the same schedule, so he stays visible across the east connection |
 | NB4 | Rival | 3,2 | all | all | Unchanged |
 | NB5 | Gramps | 10,6 ↔ | M | all | Morning walk, text changes by season |
-| NB6 | Granny | 2,13 ← | D | Sp Su Au | Tends the flower bed by the neighbour's house |
+| NB6 | Granny | 2,13 ← | D | Sp Su Au | Tends the flower bed by the neighbour's house. Route 29 has a script-less copy at 62,13 |
 | NB7 | Twin | 8,10 wander | D E | all | Plays outside after school |
-| NB8 | Bug Catcher | 16,12 → | D | Su | Waits by the Headbutt trees for a bug to drop |
+| NB8 | Bug Catcher | 16,12 → | D | Su | Waits by the Headbutt trees for a bug to drop. Route 27 has a script-less copy at -4,12 |
 | ~~NB9~~ | ~~Swimmer ♂~~ | | | | Cut after the build |
 | NB10 | Scientist | 6,5 | E | all | Elm's aide off shift, outside the lab door |
 | NB11 | Officer | 12,7 ↔ | N | all | Night patrol |
@@ -235,6 +235,24 @@ PokefanM (checktime)
    is replaced.
 4. Route 29's two unnamed off-map fruit trees got consts
    (`ROUTE29_FRUIT_TREE_WEST_1/2`), so the new consts line up.
+
+## Edge copies
+
+A map only loads its own objects, so an NPC standing within about 5 tiles of
+a connection disappears the moment the player crosses it. That's the screen's
+reach: 4 tiles to the left of the player, 5 to the right, 4 up and down.
+Each NPC near an edge gets a script-less copy on the neighbouring map, with the
+same sprite, palette, facing and masks. It is placed at that map's coordinates,
+which is negative or past the map's width.
+
+| NPC | Real | Copy |
+|---|---|---|
+| Fisher | New Bark 17,7 | Route 27 -3,7 |
+| Bug Catcher | New Bark 16,12 | Route 27 -4,12 |
+| Granny | New Bark 2,13 | Route 29 62,13 |
+
+Route 29's existing -3,3 / -5,3 fruit trees are the same trick for Cherrygrove.
+Keep the copies' masks in step if a schedule changes.
 
 ## Decisions (2026-11-30)
 
