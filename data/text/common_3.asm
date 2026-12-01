@@ -695,8 +695,8 @@ _PokegearAskWhoCallText::
 
 _PokegearPressButtonText::
 IF DEF(_DEBUG)
-	text "SEL: Sets Clock"
-	line "B: Exits #GEAR"
+	text "SEL: Set clock"
+	line "START: Season"
 ELSE
 	text "Press any button"
 	line "to exit."
