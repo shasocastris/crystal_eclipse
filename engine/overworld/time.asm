@@ -87,6 +87,24 @@ ResetClockKeepSeason::
 	pop bc ; b = the season before the reset
 	jr AlignStartDayToSeason
 
+IF DEF(_DEBUG)
+DebugNextSeason::
+; One week forward is one season forward, same weekday. Moving wStartDay rather
+; than poking wSeason keeps it through the next midnight rollover.
+	ld a, [wStartDay]
+	add 7
+	cp SEASON_CYCLE_DAYS * 7 ; whole weeks and whole season cycles
+	jr c, .ok
+	sub SEASON_CYCLE_DAYS * 7
+.ok
+	ld [wStartDay], a
+	call UpdateTime
+	call GetSeason
+	xor a
+	ld [wSeasonalFlags], a ; as a real season change would
+	jmp UpdateTime ; the time-of-day bands depend on the season
+ENDC
+
 ClearDailyTimers:
 	xor a
 	ld [wLuckyNumberDayTimer], a
