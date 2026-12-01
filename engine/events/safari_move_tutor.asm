@@ -252,9 +252,15 @@ OutrageTutorSpecies:
 	dw TYRANITAR
 	dw -1
 
-ExtremespeedTutorSpecies: ; falls through into the Dratini line
+ExtremespeedTutorSpecies:
 	dw ARCANINE
 	dw ARCANINE_ORANGE
+	dw DRATINI
+	dw DRAGONAIR
+	dw DRAGONITE
+	dw DRAGONITE_KANTO
+	dw -1
+
 BarrierTutorSpecies:
 	dw DRATINI
 	dw DRAGONAIR
