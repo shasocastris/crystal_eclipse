@@ -24,8 +24,8 @@ map can use any number of distinct sprites. The budgets that matter:
 
 | Budget | Limit | New Bark | Route 29 |
 |---|---|---|---|
-| `object_event` entries | 17 | 12 (was 3) | 16 (was 10) |
-| Free for later story NPCs | | 5 | 1 |
+| `object_event` entries | 17 | 12 (was 3) | 17 (was 10) |
+| Free for later story NPCs | | 5 | 0 |
 | NPCs present at once (excl. fixed) | 11 active slots | max 5 | max 5 |
 
 Band hours change with the season (`engine/rtc/rtc.asm`). For example,
@@ -142,6 +142,8 @@ Box colours: grey = fixed, blue = existing with a new schedule, magenta = new.
 | R13 | Sentret | 46,8 | M D | Sp Su Au | Ambient; **needs `SPRITE_SENTRET`** |
 | R14 | Hoothoot | 11,2 | N | all | Ambient; **needs `SPRITE_HOOTHOOT`** |
 | R15 | Pokéfan M | 20,14 ↔ | M E | all | Commuter: to Cherrygrove in the morning, home to New Bark in the evening |
+| R16 | Granny (copy) | 62,13 | D | Sp Su Au | Edge copy of NB6, see Edge copies |
+| R17 | Beauty | 27,3 ↔ | N | Sp Su | Night walk by the Route 46 gate: "It's too warm to sleep tonight." |
 
 Headcount after the Zephyr Badge (R1, R4, R7-R10 excluded). Before it, add R2
 and R3 to every cell:
@@ -151,7 +153,7 @@ and R3 to every cell:
 | Morn | 3: R3 R13 R15 | 4: R3 R11 R13 R15 | 3: R3 R13 R15 | 1: R15 |
 | Day | 5: R2 R3 R5 R12 R13 | 5: R2 R3 R5 R11 R13 | 4: R2 R3 R5 R13 | 2: R2 R5 |
 | Eve | 4: R2 R5 R6 R15 | 4: R2 R5 R6 R15 | 4: R2 R5 R6 R15 | 3: R2 R5 R15 |
-| Nite | 2: R6 R14 | 2: R6 R14 | 2: R6 R14 | 1: R14 |
+| Nite | 3: R6 R14 R17 | 3: R6 R14 R17 | 2: R6 R14 | 1: R14 |
 
 ![schedule](route29_schedule.png)
 
