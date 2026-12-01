@@ -1122,8 +1122,30 @@ Copyright:
 	lb bc, BANK(CopyrightGFX), 29
 	call Request2bpp
 	hlcoord 2, 7
+	; fallthrough
+
+PlaceCopyrightTiles::
+; Copy CopyrightString to hl as raw tiles. PlaceString would expand
+; $60-$7c as text n-grams.
 	ld de, CopyrightString
-	jmp PlaceString
+	ld b, h
+	ld c, l
+.loop
+	ld a, [de]
+	inc de
+	cp '@'
+	ret z
+	cp '<NEXT>'
+	jr z, .next
+	ld [hli], a
+	jr .loop
+
+.next
+	ld hl, SCREEN_WIDTH * 2
+	add hl, bc
+	ld b, h
+	ld c, l
+	jr .loop
 
 CopyrightString:
 	; ©1995-2001 Nintendo
