@@ -56,6 +56,7 @@ StdScripts::
 	add_stdscript MysteryGiftCarrieScript
 	add_stdscript DeityTutorScript
 	add_stdscript RelockUnownSetsScript ; CHANGED
+	add_stdscript GoldenrodMoveTutorOutsideScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -2039,4 +2040,38 @@ RelockUnownSetsScript:
 	iftrue .Done
 	clearflag ENGINE_UNLOCKED_UNOWNS_X_TO_Z
 .Done:
+	end
+
+GoldenrodMoveTutorOutsideScript:
+; TRUE if the Goldenrod move tutor stands outside the Game Corner. After a
+; lesson he stays inside until the time of day changes or the day rolls over.
+	checkitem COIN_CASE
+	iffalse .inside
+	checkflag ENGINE_DAILY_MOVE_TUTOR
+	iffalse .outside
+	readvar VAR_TIMEOFDAY
+	ifequal MORN_F, .morn
+	ifequal DAY_F, .day
+	ifequal NITE_F, .nite
+	checkevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_EVE
+	sjump .left
+
+.morn:
+	checkevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_MORN
+	sjump .left
+
+.day:
+	checkevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_DAY
+	sjump .left
+
+.nite:
+	checkevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_NITE
+.left:
+	iftrue .inside
+.outside:
+	setval TRUE
+	end
+
+.inside:
+	setval FALSE
 	end

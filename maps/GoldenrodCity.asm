@@ -20,18 +20,13 @@ GoldenrodCityFlypointAndFloriaCallback:
 	endcallback
 
 GoldenrodCityMoveTutorCallback:
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iffalse .MoveTutorDone
-	checkitem COIN_CASE
-	iftrue .MoveTutorAppear
-	disappear GOLDENRODCITY_MOVETUTOR
+	callstd GoldenrodMoveTutorOutsideScript
+	iffalse .MoveTutorInside
+	appear GOLDENRODCITY_MOVETUTOR
 	endcallback
 
-.MoveTutorAppear:
-	checkflag ENGINE_DAILY_MOVE_TUTOR
-	iftrue .MoveTutorDone
-	appear GOLDENRODCITY_MOVETUTOR
-.MoveTutorDone:
+.MoveTutorInside:
+	disappear GOLDENRODCITY_MOVETUTOR
 	endcallback
 
 MoveTutorScript:
@@ -42,80 +37,253 @@ MoveTutorScript:
 	iffalse .Refused
 
 	readvar VAR_DEXCAUGHT
-	ifless 50, .NotEnoughPokemon
+	ifless 25, .NotEnoughPokemon
+	ifless 50, .MoreAt50
+	ifless 75, .MoreAt75
+	ifless 100, .MoreAt100
+	sjump .ChooseLesson
 
-	special DisplayCoinCaseBalance
-	writetext GoldenrodCityMoveTutorAsk4000CoinsOkayText
-	yesorno
-	iffalse .Refused2
-	checkcoins 4000
-	ifequal HAVE_LESS, .NotEnoughMoney
-	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
-	loadmenu .MoveMenuHeader
+.MoreAt50:
+	writetext GoldenrodCityMoveTutorCatch50Text
+	sjump .MoreHint
+
+.MoreAt75:
+	writetext GoldenrodCityMoveTutorCatch75Text
+	sjump .MoreHint
+
+.MoreAt100:
+	writetext GoldenrodCityMoveTutorCatch100Text
+.MoreHint:
+	promptbutton
+.ChooseLesson:
+	writetext GoldenrodCityMoveTutorWhichLessonText
+	readvar VAR_DEXCAUGHT
+	ifgreater 99, .FourLessons
+	ifgreater 74, .ThreeLessons
+	ifgreater 49, .TwoLessons
+	loadmenu .OneLessonMenuHeader
 	verticalmenu
 	closewindow
-	ifequal 1, .Flamethrower
-	ifequal 2, .Thunderbolt
-	ifequal 3, .IceBeam
+	ifequal 1, .Lesson500
+	sjump .Refused
+
+.TwoLessons:
+	loadmenu .TwoLessonsMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .Lesson500
+	ifequal 2, .Lesson1000
+	sjump .Refused
+
+.ThreeLessons:
+	loadmenu .ThreeLessonsMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .Lesson500
+	ifequal 2, .Lesson1000
+	ifequal 3, .Lesson1500
+	sjump .Refused
+
+.FourLessons:
+	loadmenu .FourLessonsMenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .Lesson500
+	ifequal 2, .Lesson1000
+	ifequal 3, .Lesson1500
+	ifequal 4, .Lesson2000
+	sjump .Refused
+
+.Lesson500:
+	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
+	loadmenu .Lesson500MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .PayDay
+	ifequal 2, .Teleport
+	ifequal 3, .Nourishment
 	sjump .Incompatible
 
-.Flamethrower:
-	loadmoveindex FLAMETHROWER
+.PayDay:
+	scall .Pay500
+	loadmoveindex PAY_DAY
+	sjump .Teach500
+
+.Teleport:
+	scall .Pay500
+	loadmoveindex TELEPORT
+	sjump .Teach500
+
+.Nourishment:
+	scall .Pay500
+	loadmoveindex NOURISHMENT
+.Teach500:
 	writetext GoldenrodCityMoveTutorMoveText
 	special MoveTutor
-	ifequal FALSE, .TeachMove
+	iftrue .Incompatible
+	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
+	promptbutton
+	takecoins 500
+	sjump .Paid
+
+.Lesson1000:
+	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
+	loadmenu .Lesson1000MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .SeismicToss
+	ifequal 2, .Counter
+	ifequal 3, .Mimic
+	ifequal 4, .Reflect
 	sjump .Incompatible
 
-.Thunderbolt:
-	loadmoveindex THUNDERBOLT
+.SeismicToss:
+	scall .Pay1000
+	loadmoveindex SEISMIC_TOSS
+	sjump .Teach1000
+
+.Counter:
+	scall .Pay1000
+	loadmoveindex COUNTER
+	sjump .Teach1000
+
+.Mimic:
+	scall .Pay1000
+	loadmoveindex MIMIC
+	sjump .Teach1000
+
+.Reflect:
+	scall .Pay1000
+	loadmoveindex REFLECT
+.Teach1000:
 	writetext GoldenrodCityMoveTutorMoveText
 	special MoveTutor
-	ifequal FALSE, .TeachMove
+	iftrue .Incompatible
+	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
+	promptbutton
+	takecoins 1000
+	sjump .Paid
+
+.Lesson1500:
+	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
+	loadmenu .Lesson1500MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .BodySlam
+	ifequal 2, .Substitute
+	ifequal 3, .TriAttack
+	ifequal 4, .MegaPunch
 	sjump .Incompatible
 
-.IceBeam:
-	loadmoveindex ICE_BEAM
+.BodySlam:
+	scall .Pay1500
+	loadmoveindex BODY_SLAM
+	sjump .Teach1500
+
+.Substitute:
+	scall .Pay1500
+	loadmoveindex SUBSTITUTE
+	sjump .Teach1500
+
+.TriAttack:
+	scall .Pay1500
+	loadmoveindex TRI_ATTACK
+	sjump .Teach1500
+
+.MegaPunch:
+	scall .Pay1500
+	loadmoveindex MEGA_PUNCH
+.Teach1500:
 	writetext GoldenrodCityMoveTutorMoveText
 	special MoveTutor
-	ifequal FALSE, .TeachMove
+	iftrue .Incompatible
+	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
+	promptbutton
+	takecoins 1500
+	sjump .Paid
+
+.Lesson2000:
+	writetext GoldenrodCityMoveTutorWhichMoveShouldITeachText
+	loadmenu .Lesson2000MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .SwordsDance
+	ifequal 2, .DoubleEdge
+	ifequal 3, .MegaKick
 	sjump .Incompatible
 
-.MoveMenuHeader:
-	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
-	dw .MenuData
-	db 1 ; default option
+.SwordsDance:
+	scall .Pay2000
+	loadmoveindex SWORDS_DANCE
+	sjump .Teach2000
 
-.MenuData:
-	db STATICMENU_CURSOR ; flags
-	db 4 ; items
-	db "FLAMETHROWER@"
-	db "THUNDERBOLT@"
-	db "ICE BEAM@"
-	db "CANCEL@"
+.DoubleEdge:
+	scall .Pay2000
+	loadmoveindex DOUBLE_EDGE
+	sjump .Teach2000
 
-.NotEnoughPokemon:
-	writetext GoldenrodCityMoveTutorNeedMorePokemonText
-	waitbutton
-	closetext
+.MegaKick:
+	scall .Pay2000
+	loadmoveindex MEGA_KICK
+.Teach2000:
+	writetext GoldenrodCityMoveTutorMoveText
+	special MoveTutor
+	iftrue .Incompatible
+	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
+	promptbutton
+	takecoins 2000
+	sjump .Paid
+
+; Returns only if the player agrees to pay and has the coins.
+.Pay500:
+	special DisplayCoinCaseBalance
+	writetext GoldenrodCityMoveTutorAsk500CoinsText
+	yesorno
+	iffalse .DeclinedPrice
+	checkcoins 500
+	ifequal HAVE_LESS, .NotEnoughMoney
 	end
 
-.Refused:
-	writetext GoldenrodCityMoveTutorAwwButTheyreAmazingText
-	waitbutton
-	closetext
+.Pay1000:
+	special DisplayCoinCaseBalance
+	writetext GoldenrodCityMoveTutorAsk1000CoinsText
+	yesorno
+	iffalse .DeclinedPrice
+	checkcoins 1000
+	ifequal HAVE_LESS, .NotEnoughMoney
 	end
 
-.Refused2:
+.Pay1500:
+	special DisplayCoinCaseBalance
+	writetext GoldenrodCityMoveTutorAsk1500CoinsText
+	yesorno
+	iffalse .DeclinedPrice
+	checkcoins 1500
+	ifequal HAVE_LESS, .NotEnoughMoney
+	end
+
+.Pay2000:
+	special DisplayCoinCaseBalance
+	writetext GoldenrodCityMoveTutorAsk2000CoinsText
+	yesorno
+	iffalse .DeclinedPrice
+	checkcoins 2000
+	ifequal HAVE_LESS, .NotEnoughMoney
+	end
+
+.DeclinedPrice:
 	writetext GoldenrodCityMoveTutorHmTooBadText
 	waitbutton
 	closetext
-	end
+	endall
 
-.TeachMove:
-	writetext GoldenrodCityMoveTutorIfYouUnderstandYouveMadeItText
-	promptbutton
-	takecoins 4000
+.NotEnoughMoney:
+	writetext GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText
+	waitbutton
+	closetext
+	endall
+
+.Paid:
 	waitsfx
 	playsound SFX_TRANSACTION
 	special DisplayCoinCaseBalance
@@ -132,9 +300,41 @@ MoveTutorScript:
 .GoInside:
 	playsound SFX_ENTER_DOOR
 	disappear GOLDENRODCITY_MOVETUTOR
-	clearevent EVENT_GOLDENROD_GAME_CORNER_MOVE_TUTOR
 	setflag ENGINE_DAILY_MOVE_TUTOR
+	clearevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_MORN
+	clearevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_DAY
+	clearevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_NITE
+	clearevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_EVE
 	waitsfx
+	readvar VAR_TIMEOFDAY
+	ifequal MORN_F, .LeftInMorning
+	ifequal DAY_F, .LeftInDay
+	ifequal NITE_F, .LeftAtNight
+	setevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_EVE
+	end
+
+.LeftInMorning:
+	setevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_MORN
+	end
+
+.LeftInDay:
+	setevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_DAY
+	end
+
+.LeftAtNight:
+	setevent EVENT_GOLDENROD_MOVE_TUTOR_LEFT_NITE
+	end
+
+.NotEnoughPokemon:
+	writetext GoldenrodCityMoveTutorNeedMorePokemonText
+	waitbutton
+	closetext
+	end
+
+.Refused:
+	writetext GoldenrodCityMoveTutorAwwButTheyreAmazingText
+	waitbutton
+	closetext
 	end
 
 .Incompatible:
@@ -143,11 +343,117 @@ MoveTutorScript:
 	closetext
 	end
 
-.NotEnoughMoney:
-	writetext GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText
-	waitbutton
-	closetext
-	end
+.OneLessonMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 6, 15, TEXTBOX_Y - 1
+	dw .OneLessonMenuData
+	db 1 ; default option
+
+.OneLessonMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 2 ; items
+	db "500 COINS@"
+	db "CANCEL@"
+
+.TwoLessonsMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 4, 15, TEXTBOX_Y - 1
+	dw .TwoLessonsMenuData
+	db 1 ; default option
+
+.TwoLessonsMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 3 ; items
+	db "500 COINS@"
+	db "1000 COINS@"
+	db "CANCEL@"
+
+.ThreeLessonsMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .ThreeLessonsMenuData
+	db 1 ; default option
+
+.ThreeLessonsMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "500 COINS@"
+	db "1000 COINS@"
+	db "1500 COINS@"
+	db "CANCEL@"
+
+.FourLessonsMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 15, TEXTBOX_Y - 1
+	dw .FourLessonsMenuData
+	db 1 ; default option
+
+.FourLessonsMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 5 ; items
+	db "500 COINS@"
+	db "1000 COINS@"
+	db "1500 COINS@"
+	db "2000 COINS@"
+	db "CANCEL@"
+
+.Lesson500MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .Lesson500MenuData
+	db 1 ; default option
+
+.Lesson500MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "PAY DAY@"
+	db "TELEPORT@"
+	db "NOURISHMENT@"
+	db "CANCEL@"
+
+.Lesson1000MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 15, TEXTBOX_Y - 1
+	dw .Lesson1000MenuData
+	db 1 ; default option
+
+.Lesson1000MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 5 ; items
+	db "SEISMIC TOSS@"
+	db "COUNTER@"
+	db "MIMIC@"
+	db "REFLECT@"
+	db "CANCEL@"
+
+.Lesson1500MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 0, 15, TEXTBOX_Y - 1
+	dw .Lesson1500MenuData
+	db 1 ; default option
+
+.Lesson1500MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 5 ; items
+	db "BODY SLAM@"
+	db "SUBSTITUTE@"
+	db "TRI ATTACK@"
+	db "MEGA PUNCH@"
+	db "CANCEL@"
+
+.Lesson2000MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .Lesson2000MenuData
+	db 1 ; default option
+
+.Lesson2000MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "SWORDS DANCE@"
+	db "DOUBLE-EDGE@"
+	db "MEGA KICK@"
+	db "CANCEL@"
 
 GoldenrodCityPokefanMScript:
 	jumptextfaceplayer GoldenrodCityPokefanMText
@@ -418,9 +724,24 @@ GoldenrodCityMoveTutorAskTeachAMoveText:
 	line "new move?"
 	done
 
-GoldenrodCityMoveTutorAsk4000CoinsOkayText:
+GoldenrodCityMoveTutorAsk500CoinsText:
 	text "It will cost you"
-	line "4000 coins. Okay?"
+	line "500 coins. Okay?"
+	done
+
+GoldenrodCityMoveTutorAsk1000CoinsText:
+	text "It will cost you"
+	line "1000 coins. Okay?"
+	done
+
+GoldenrodCityMoveTutorAsk1500CoinsText:
+	text "It will cost you"
+	line "1500 coins. Okay?"
+	done
+
+GoldenrodCityMoveTutorAsk2000CoinsText:
+	text "It will cost you"
+	line "2000 coins. Okay?"
 	done
 
 GoldenrodCityMoveTutorNeedMorePokemonText:
@@ -435,13 +756,45 @@ GoldenrodCityMoveTutorNeedMorePokemonText:
 	
 	para "Come back when"
 	line "you've caught at"
-	cont "least 50 different"
+	cont "least 25 different"
 	cont "#MON species!"
 	
 	para "Experience with"
 	line "many #MON will"
 	cont "help you use these"
 	cont "moves effectively."
+	done
+
+GoldenrodCityMoveTutorCatch50Text:
+	text "I've got more up"
+	line "my sleeve, too!"
+
+	para "Catch 50 kinds of"
+	line "#MON, and I'll"
+	cont "teach you more!"
+	done
+
+GoldenrodCityMoveTutorCatch75Text:
+	text "I've got more up"
+	line "my sleeve, too!"
+
+	para "Catch 75 kinds of"
+	line "#MON, and I'll"
+	cont "teach you more!"
+	done
+
+GoldenrodCityMoveTutorCatch100Text:
+	text "I've got more up"
+	line "my sleeve, too!"
+
+	para "Catch 100 kinds of"
+	line "#MON, and I'll"
+	cont "teach you more!"
+	done
+
+GoldenrodCityMoveTutorWhichLessonText:
+	text "Which lesson will"
+	line "it be?"
 	done
 
 GoldenrodCityMoveTutorAwwButTheyreAmazingText:
@@ -539,4 +892,4 @@ GoldenrodCity_MapEvents:
 	object_event 19, 17, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodCityYoungster2Script, -1
 	object_event 17, 10, SPRITE_LASS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityLassScript, -1
 	object_event 11, 27, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodCityGrampsScript, -1
-	object_event 12, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MoveTutorScript, -1
+	object_event 12, 22, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MoveTutorScript, EVENT_GOLDENROD_CITY_MOVE_TUTOR
