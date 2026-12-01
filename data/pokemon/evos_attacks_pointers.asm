@@ -341,4 +341,5 @@ EvosAttacksPointers3::
 	dw SlowbroKantoEvosAttacks
 	dw SlowkingKantoEvosAttacks
 	dw WeezingKantoEvosAttacks
+	dw DragoniteOrangeEvosAttacks
 .IndirectEnd::

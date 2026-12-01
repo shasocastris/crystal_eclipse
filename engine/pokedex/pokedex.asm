@@ -458,16 +458,15 @@ Pokedex_UpdateDexEntryScreen:
 	ret
 
 .toggle_form
-; Swap between the base species and its variant. Unlike the shiny toggle this
-; changes tiles as well as palettes -- sprite, dex entry text, classification
-; and dimensions all differ -- so it needs the full entry redraw, not just a
+; Step to the species' next form, wrapping back to the base after the last
+; (Pokedex_GetDisplayedMon does the wrap). Unlike the shiny toggle this changes
+; tiles as well as palettes -- sprite, dex entry text, classification and
+; dimensions all differ -- so it needs the full entry redraw, not just a
 ; palette refresh.
 	call Pokedex_SelectedMonHasVariant
 	jr nc, .no_form
 	ld hl, wPokedexVariantToggle
-	ld a, [hl]
-	xor 1
-	ld [hl], a
+	inc [hl]
 	call Pokedex_GetDisplayedMon
 	ld [wCurPartySpecies], a
 	xor a
@@ -1839,6 +1838,8 @@ Pokedex_GetDisplayedMon:
 ; As Pokedex_GetSelectedMon, but yields the variant when the form view is on.
 ; Only the dex entry screen's *display* path uses this. The listing, its
 ; seen-checks and the footprint must keep seeing the base species.
+; A toggle past the species' last variant is reset to 0 here, which is what
+; makes START wrap back round to the base form.
 ; out: a = 8-bit ID, hl = 16-bit index, wTempSpecies = the 8-bit ID
 	call Pokedex_GetSelectedMon
 	ld a, [wPokedexVariantToggle]
@@ -1847,9 +1848,9 @@ Pokedex_GetDisplayedMon:
 	ld d, h
 	ld e, l
 	push hl
-	call GetSpeciesVariant
+	call Pokedex_GetNthVariant
 	pop hl
-	jr nc, .base
+	jr nc, .wrap
 	ld h, d
 	ld l, e
 	push hl
@@ -1858,8 +1859,50 @@ Pokedex_GetDisplayedMon:
 	pop hl
 	ret
 
+.wrap
+	xor a
+	ld [wPokedexVariantToggle], a
 .base
 	ld a, [wTempSpecies]
+	ret
+
+Pokedex_GetNthVariant:
+; As GetSpeciesVariant, but finds the nth variant rather than the first, so a
+; base with several (DRAGONITE) can show them all.
+; in:  de = 16-bit base species index, a = which variant, 1-based
+; out: carry set and de = that variant's index, if the species has that many;
+;      carry clear and de unchanged if not
+; preserves bc; clobbers a and hl
+	push bc
+	ld b, a
+	ld hl, VariantBaseSpecies
+	ld c, 0
+.loop
+	ld a, [hli]
+	cp e
+	jr nz, .next
+	ld a, [hl]
+	cp d
+	jr nz, .next
+	dec b
+	jr z, .found
+.next
+	inc hl
+	inc c
+	ld a, c
+	cp NUM_VARIANTS
+	jr nz, .loop
+	pop bc
+	and a ; carry clear: no such variant
+	ret
+
+.found
+	ld a, c
+	add LOW(VARIANTS_START)
+	ld e, a
+	ld d, HIGH(VARIANTS_START) ; no carry: GetVariantBase asserts one high byte
+	pop bc
+	scf
 	ret
 
 Pokedex_SelectedMonHasVariant:

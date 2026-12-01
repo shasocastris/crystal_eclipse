@@ -336,4 +336,5 @@ BitmasksPointers:
 	dw SlowbroKantoBitmasks
 	dw SlowkingKantoBitmasks
 	dw WeezingKantoBitmasks
+	dw DragoniteBitmasks
 	assert_table_length NUM_POKEMON_AND_VARIANTS
