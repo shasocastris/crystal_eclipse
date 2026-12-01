@@ -181,7 +181,8 @@ def parse_safari_tutor(src):
 
 
 # Fixed-list tutors in engine/events/safari_move_tutor.asm: species list -> move.
-LIST_TUTORS = {'OutrageTutorSpecies': 'OUTRAGE', 'ExtremespeedTutorSpecies': 'EXTREMESPEED'}
+LIST_TUTORS = {'OutrageTutorSpecies': 'OUTRAGE', 'ExtremespeedTutorSpecies': 'EXTREMESPEED',
+	'BarrierTutorSpecies': 'BARRIER'}
 
 
 def parse_list_tutors(src, tutor):
