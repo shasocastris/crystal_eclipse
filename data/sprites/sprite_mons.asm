@@ -65,3 +65,5 @@ SpriteMons:
 	dw FORRETRESS
 	dw RAIKOU
 	dw ENTEI
+	dw SENTRET
+	dw HOOTHOOT
