@@ -303,10 +303,6 @@ ParseCredits:
 	hlcoord 0, 6
 	jr .print
 
-.copyright
-	hlcoord 2, 6
-	jr .print
-
 .staff
 	hlcoord 0, 6
 
@@ -380,6 +376,14 @@ ParseCredits:
 	ld a, HIGH(MUSIC_POST_CREDITS)
 	ld [wMusicFadeID + 1], a
 	ret
+
+.copyright
+	hlcoord 2, 6
+	call .get
+	ld bc, SCREEN_WIDTH * 2
+	rst AddNTimes
+	farcall PlaceCopyrightTiles
+	jmp .loop
 
 .get
 ; Get byte wCreditsPos from CreditsScript
