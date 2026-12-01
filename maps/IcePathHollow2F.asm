@@ -187,9 +187,12 @@ IcePathHollowTutorScript:
 
 .CanPay:
 	writetext IcePathHollowTutorAskText
-	yesorno
+	loadmenu .TutorMenuHeader
+	verticalmenu
+	closewindow
 	iffalse .Refused
-	special OutrageMoveTutor
+	ifgreater NUM_DRAGONTUTOR_MOVES, .Refused
+	special DragonMoveTutor
 	ifequal FALSE, .Taught
 	ifequal 1, .NoMove
 	ifequal 3, .AlreadyKnows
@@ -231,6 +234,20 @@ IcePathHollowTutorScript:
 	waitbutton
 	closetext
 	end
+
+.TutorMenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	dw .TutorMenuData
+	db 1 ; default option
+
+.TutorMenuData:
+	db STATICMENU_CURSOR ; flags
+	db 4 ; items
+	db "OUTRAGE@"
+	db "EXTREMESPEED@"
+	db "BARRIER@"
+	db "CANCEL@"
 
 IcePathHollowMedicScript:
 	faceplayer
@@ -529,10 +546,12 @@ IcePathHollowTutorIntroText:
 	line "SHRINE for forty"
 	cont "years."
 
-	para "OUTRAGE is the one"
-	line "move the ELDER"
-	cont "forbids us to"
-	cont "teach."
+	para "The ELDER keeps"
+	line "his clan's moves"
+	cont "for CHAMPIONS."
+
+	para "OUTRAGE, he won't"
+	line "teach at all."
 
 	para "I don't serve the"
 	line "SHRINE anymore."
@@ -550,8 +569,8 @@ IcePathHollowTutorAskText:
 	text "One SCALE or FANG"
 	line "for one lesson."
 
-	para "Shall I teach"
-	line "OUTRAGE?"
+	para "Which move shall"
+	line "I teach?"
 	done
 
 IcePathHollowTutorRefusedText:
@@ -566,15 +585,13 @@ IcePathHollowTutorTaughtText:
 	done
 
 IcePathHollowTutorNoMoveText:
-	text "That one has no"
-	line "dragon's temper"
-	cont "in it. I can't."
+	text "That one can't"
+	line "learn it from me."
 	done
 
 IcePathHollowTutorAlreadyKnowsText:
 	text "It already knows"
-	line "how to lose its"
-	cont "temper."
+	line "that one."
 	done
 
 IcePathHollowTutorNoRoomText:
