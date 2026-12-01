@@ -95,6 +95,8 @@ Route29SentretScript:
 	writetext Route29SentretText
 	cry SENTRET
 	waitbutton
+	loadmonindex 0, SENTRET
+	special ShowPokedexEntry
 	closetext
 	end
 
@@ -103,6 +105,8 @@ Route29HoothootScript:
 	writetext Route29HoothootText
 	cry HOOTHOOT
 	waitbutton
+	loadmonindex 0, HOOTHOOT
+	special ShowPokedexEntry
 	closetext
 	end
 
