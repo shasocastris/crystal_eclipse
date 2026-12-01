@@ -442,7 +442,14 @@ PokegearClock_Joypad:
 	call .UpdateClock
 	ld hl, hJoyLast
 	ld a, [hl]
+IF DEF(_DEBUG)
+	and PAD_SELECT
+	jr nz, .clockreset
+	ld a, [hl]
+	and PAD_A | PAD_B | PAD_START
+ELSE
 	and PAD_A | PAD_B | PAD_START | PAD_SELECT
+ENDC
 	jr nz, .quit
 
 	ld a, [hl]
@@ -453,6 +460,13 @@ PokegearClock_Joypad:
 	jr z, .no_map_card
 	lb bc, POKEGEARCARD_MAP, POKEGEARSTATE_MAPCHECKREGION
 	jr .done
+
+IF DEF(_DEBUG)
+.clockreset
+	farcall RestartClock
+	lb bc, POKEGEARCARD_CLOCK, POKEGEARSTATE_CLOCKINIT ; redraws the card
+	jr .done
+ENDC
 
 .no_map_card
 	ld a, [wPokegearFlags]
