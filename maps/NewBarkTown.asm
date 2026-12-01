@@ -179,6 +179,8 @@ NewBarkTownPidgeyScript:
 	writetext NewBarkTownPidgeyText
 	cry PIDGEY
 	waitbutton
+	loadmonindex 0, PIDGEY
+	special ShowPokedexEntry
 	closetext
 	end
 
