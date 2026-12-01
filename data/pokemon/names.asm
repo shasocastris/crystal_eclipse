@@ -340,4 +340,5 @@ PokemonNames::
 	dname "SLOWBRO"
 	dname "SLOWKING"
 	dname "WEEZING"
+	dname "DRAGONITE"
 	assert_table_length NUM_POKEMON_AND_VARIANTS

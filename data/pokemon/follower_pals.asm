@@ -356,4 +356,5 @@ FollowerPals:
 	follower_pals PINK,         PURPLE        ; SLOWBRO_KANTO
 	follower_pals PINK,         BLUE          ; SLOWKING_KANTO
 	follower_pals GRAY,         GREEN         ; WEEZING_KANTO
+	follower_pals BLUE,         TEAL          ; DRAGONITE_ORANGE
 	assert_table_length NUM_POKEMON_AND_VARIANTS

@@ -342,4 +342,5 @@ PokemonCries::
 	mon_cry CRY_GROWLITHE,     16,  256 ; SLOWBRO_KANTO
 	mon_cry CRY_SLOWKING,     276,  512 ; SLOWKING_KANTO
 	mon_cry CRY_GOLEM,        243,  383 ; WEEZING_KANTO
+	mon_cry CRY_BULBASAUR,    20,  352 ; DRAGONITE_ORANGE
 	assert_table_length NUM_POKEMON_AND_VARIANTS

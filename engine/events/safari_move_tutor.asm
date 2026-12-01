@@ -244,6 +244,7 @@ OutrageTutorSpecies:
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw DRAGONITE_KANTO
+	dw DRAGONITE_ORANGE
 	dw HORSEA
 	dw SEADRA
 	dw KINGDRA
@@ -259,6 +260,7 @@ ExtremespeedTutorSpecies:
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw DRAGONITE_KANTO
+	dw DRAGONITE_ORANGE
 	dw -1
 
 BarrierTutorSpecies:
@@ -266,6 +268,7 @@ BarrierTutorSpecies:
 	dw DRAGONAIR
 	dw DRAGONITE
 	dw DRAGONITE_KANTO
+	dw DRAGONITE_ORANGE
 	dw -1
 
 DragonTutorMoves:

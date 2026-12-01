@@ -402,6 +402,7 @@ DEF VARIANTS_START EQU const_value
 	const SLOWBRO_KANTO
 	const SLOWKING_KANTO
 	const WEEZING_KANTO
+	const DRAGONITE_ORANGE ; Dragon/Fairy; from a Dragonair that levels in the Orange Islands
 
 ; --- RESERVED ROSTER (Bryan's final list) ---
 ; Names only. A variant is not a `const` until every species-indexed table has a
@@ -430,17 +431,17 @@ DEF VARIANTS_START EQU const_value
 ;   MAROWAK_ORANGE [done]
 ;   VOLTORB_ORANGE [done]
 ;   ELECTRODE_ORANGE [done]
-;   DRAGONITE_ORANGE
+;   DRAGONITE_ORANGE [done]
 ;
 ; A name may reference a region that does not exist yet -- it is just an
 ; identifier. ORANGE_REGION itself arrives with M3; until then an _ORANGE form
 ; can be defined but not region-gated, and has no way to be obtained.
 ;
 ; ⚠️ DRAGONITE is the only base with TWO variants. GetSpeciesVariant returns the
-; FIRST match and stops, so the Pokedex form toggle can only ever reach one of
-; them. Catching, stats, typing and type lists are all fine; only the dex view
-; is limited. Cycling needs a "next variant after this one" helper -- worth
-; doing when DRAGONITE_ORANGE lands, not before.
+; FIRST match, so wVariantBaseCaught keeps base Dragonite's bit in
+; DRAGONITE_KANTO's slot; SetVariantCaught and CheckCaughtFormIndex agree on
+; that, so it is consistent. The Pokedex form view uses Pokedex_GetNthVariant
+; instead and cycles base -> Kanto -> Orange.
 ;
 ; RAICHU_ORANGE is obtained where it belongs as of M3: Pikachu's EVOLVE_REGION
 ; gate names ORANGE_REGION, and Pikachu is catchable on Shamouti Island. Only

@@ -336,4 +336,5 @@ AnimationIdlePointers:
 	dw SlowbroKantoAnimationIdle
 	dw SlowkingKantoAnimationIdle
 	dw WeezingKantoAnimationIdle
+	dw DragoniteAnimationIdle
 	assert_table_length NUM_POKEMON_AND_VARIANTS

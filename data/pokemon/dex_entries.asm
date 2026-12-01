@@ -350,3 +350,4 @@ SlowpokeKantoPokedexEntry::  INCLUDE "data/pokemon/dex_entries/slowpoke_kanto.as
 SlowbroKantoPokedexEntry::   INCLUDE "data/pokemon/dex_entries/slowbro_kanto.asm"
 SlowkingKantoPokedexEntry::  INCLUDE "data/pokemon/dex_entries/slowking_kanto.asm"
 WeezingKantoPokedexEntry::   INCLUDE "data/pokemon/dex_entries/weezing_kanto.asm"
+DragoniteOrangePokedexEntry:: INCLUDE "data/pokemon/dex_entries/dragonite_orange.asm"
