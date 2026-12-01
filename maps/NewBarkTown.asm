@@ -7,7 +7,6 @@
 	const NEWBARKTOWN_GRANNY
 	const NEWBARKTOWN_TWIN
 	const NEWBARKTOWN_BUG_CATCHER
-	const NEWBARKTOWN_SWIMMER
 	const NEWBARKTOWN_SCIENTIST
 	const NEWBARKTOWN_OFFICER
 	const NEWBARKTOWN_STARGAZER
@@ -165,9 +164,6 @@ NewBarkTownTwinScript:
 
 NewBarkTownBugCatcherScript:
 	jumptextfaceplayer NewBarkTownBugCatcherText
-
-NewBarkTownSwimmerScript:
-	jumptextfaceplayer NewBarkTownSwimmerText
 
 NewBarkTownScientistScript:
 	jumptextfaceplayer NewBarkTownScientistText
@@ -389,14 +385,6 @@ NewBarkTownBugCatcherText:
 	cont "this one!"
 	done
 
-NewBarkTownSwimmerText:
-	text "The sea is just"
-	line "past this pond."
-
-	para "I'm swimming to"
-	line "ROUTE 27!"
-	done
-
 NewBarkTownScientistText:
 	text "Another long day"
 	line "at the LAB."
@@ -469,7 +457,6 @@ NewBarkTown_MapEvents:
 	object_event  2, 13, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, NewBarkTownGrannyScript, -1, SPRING | SUMMER | AUTUMN
 	object_event  8, 10, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, DAY | EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTwinScript, -1
 	object_event 16, 12, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownBugCatcherScript, -1, SUMMER
-	object_event 17,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownSwimmerScript, -1, SUMMER
 	object_event  6,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownScientistScript, -1
 	object_event 12,  7, SPRITE_OFFICER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownOfficerScript, -1
 	object_event 15, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, NITE, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownStargazerScript, -1, AUTUMN | WINTER

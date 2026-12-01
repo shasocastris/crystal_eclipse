@@ -29,7 +29,6 @@ NEW_BARK = [
 	('NB6', 'Granny', 2, 13, 'sprites/granny', 'purple', 'left', (D,), (SP, SU, AU), 'new'),
 	('NB7', 'Twin', 8, 10, 'sprites/twin', 'red', 'down', (D, E), ALLS, 'new'),
 	('NB8', 'Bug Catcher', 16, 12, 'sprites/bug_catcher', 'blue', 'right', (D,), (SU,), 'new'),
-	('NB9', 'Swimmer', 17, 7, 'sprites/swimmer_guy', 'blue', 'right', (D,), (SU,), 'new'),
 	('NB10', 'Scientist', 6, 5, 'sprites/scientist', 'blue', 'down', (E,), ALLS, 'new'),
 	('NB11', 'Officer', 12, 7, 'sprites/officer', 'blue', 'down', (N,), ALLS, 'new'),
 	('NB12', 'Stargazer', 15, 14, 'sprites/youngster', 'green', 'up', (N,), (AU, WI), 'new'),
