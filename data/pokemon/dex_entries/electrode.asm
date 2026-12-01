@@ -1,7 +1,7 @@
 	db "BALL@" ; species name
 	dw 311, 147 ; height, weight
 
-	db   "The more energy it"
+	dtxt "The more energy it"
 	next "charges up, the"
 	next "faster it gets."
 

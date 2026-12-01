@@ -1,7 +1,7 @@
 	db "MOUSE@" ; species name
 	dw 311, 121 ; height, weight
 
-	db   "Its quills are"
+	dtxt "Its quills are"
 	next "steel coated in"
 	next "ice. It digs them"
 

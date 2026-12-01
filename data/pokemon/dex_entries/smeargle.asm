@@ -1,7 +1,7 @@
 	db "PAINTER@" ; species name
 	dw 311, 128 ; height, weight
 
-	db   "The color of the"
+	dtxt "The color of the"
 	next "mysterious fluid"
 	next "secreted from its"
 

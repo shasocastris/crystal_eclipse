@@ -1,7 +1,7 @@
 	db "BEAK@" ; species name
 	dw 311, 84 ; height, weight
 
-	db   "It uses its long"
+	dtxt "It uses its long"
 	next "beak to attack. It"
 	next "has a surprisingly"
 

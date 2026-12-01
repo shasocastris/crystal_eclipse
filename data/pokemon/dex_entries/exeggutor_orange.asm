@@ -1,7 +1,7 @@
 	db "COCONUT@" ; species name
 	dw 3509, 916 ; height, weight
 
-	db   "The tropical sun"
+	dtxt "The tropical sun"
 	next "made it grow"
 	next "impossibly tall."
 

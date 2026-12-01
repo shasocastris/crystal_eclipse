@@ -1,7 +1,7 @@
 	db "BIG HORN@" ; species name
 	dw 407, 157 ; height, weight
 
-	db   "The round balls"
+	dtxt "The round balls"
 	next "found on the"
 	next "fallen antlers can"
 

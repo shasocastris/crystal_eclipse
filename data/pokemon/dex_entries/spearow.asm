@@ -1,7 +1,7 @@
 	db "TINY BIRD@" ; species name
 	dw 100, 4 ; height, weight
 
-	db   "To protect its"
+	dtxt "To protect its"
 	next "territory, it"
 	next "flies around"
 

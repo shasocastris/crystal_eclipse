@@ -1,7 +1,7 @@
 	db "CLASSY CAT@" ; species name
 	dw 303, 71 ; height, weight
 
-	db   "Behind its lithe,"
+	dtxt "Behind its lithe,"
 	next "elegant appearance"
 	next "lies a barbaric"
 

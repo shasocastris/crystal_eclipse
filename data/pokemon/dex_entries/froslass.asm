@@ -1,7 +1,7 @@
 	db "SNOW LAND@" ; species name
 	dw 403, 586 ; height, weight
 
-	db   "Its breath is far"
+	dtxt "Its breath is far"
 	next "colder than ice."
 	next "It is said to keep"
 

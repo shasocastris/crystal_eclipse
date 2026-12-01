@@ -1,7 +1,7 @@
 	db "VIRTUAL@" ; species name
 	dw 211, 75 ; height, weight
 
-	db   "Additional code"
+	dtxt "Additional code"
 	next "was installed to"
 	next "make it a better"
 

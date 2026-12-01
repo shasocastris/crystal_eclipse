@@ -1,7 +1,7 @@
 	db "BONEKEEPER@" ; species name
 	dw 303, 99 ; height, weight
 
-	db   "Somewhere in the"
+	dtxt "Somewhere in the"
 	next "world is a ceme-"
 	next "tery just for"
 

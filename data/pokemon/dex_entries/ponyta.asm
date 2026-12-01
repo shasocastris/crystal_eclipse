@@ -1,7 +1,7 @@
 	db "FIRE HORSE@" ; species name
 	dw 303, 66 ; height, weight
 
-	db   "Training by"
+	dtxt "Training by"
 	next "jumping over grass"
 	next "that grows longer"
 

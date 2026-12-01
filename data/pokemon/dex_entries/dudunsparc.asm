@@ -1,7 +1,7 @@
 	db "LONG BODY@" ; species name
 	dw 1110, 86 ; height, weight
 
-	db   "It uses its hard"
+	dtxt "It uses its hard"
 	next "tail to make its"
 	next "nest by boring"
 

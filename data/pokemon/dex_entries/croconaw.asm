@@ -1,7 +1,7 @@
 	db "BIG JAW@" ; species name
 	dw 307, 55 ; height, weight
 
-	db   "The tips of its"
+	dtxt "The tips of its"
 	next "fangs are slanted"
 	next "backward. Once"
 

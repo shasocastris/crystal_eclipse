@@ -1,7 +1,7 @@
 	db "POISON BEE@" ; species name
 	dw 303, 65 ; height, weight
 
-	db   "It uses sharp,"
+	dtxt "It uses sharp,"
 	next "poisonous stings"
 	next "to defeat prey,"
 

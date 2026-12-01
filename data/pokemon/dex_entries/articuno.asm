@@ -1,7 +1,7 @@
 	db "FREEZE@" ; species name
 	dw 507, 122 ; height, weight
 
-	db   "Legendary bird"
+	dtxt "Legendary bird"
 	next "#MON. As it"
 	next "flies through the"
 

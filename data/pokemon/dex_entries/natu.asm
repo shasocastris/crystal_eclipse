@@ -1,7 +1,7 @@
 	db "LITTLE BIRD@" ; species name
 	dw 8, 4 ; height, weight
 
-	db   "It is extremely"
+	dtxt "It is extremely"
 	next "good at climbing"
 	next "tree trunks and"
 

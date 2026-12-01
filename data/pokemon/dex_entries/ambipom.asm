@@ -1,7 +1,7 @@
 	db "LONG TAIL@" ; species name
 	dw 311, 45 ; height, weight
 
-	db   "Split into two,"
+	dtxt "Split into two,"
 	next "the tails are so"
 	next "adept at handling"
 

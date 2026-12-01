@@ -1,7 +1,7 @@
 	db "DRAGON@" ; species name
 	dw 311, 55 ; height, weight
 
-	db   "The male raises"
+	dtxt "The male raises"
 	next "the young. If it"
 	next "is approached, it"
 

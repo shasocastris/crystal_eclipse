@@ -1,7 +1,7 @@
 	db "SWORD BLADE@" ; species name
 	dw 503, 1543 ; height, weight
 
-	db   "It leads a pack of"
+	dtxt "It leads a pack of"
 	next "PAWNIARD. It keeps"
 	next "its rank only as"
 

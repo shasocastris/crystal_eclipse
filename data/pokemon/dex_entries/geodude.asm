@@ -1,7 +1,7 @@
 	db "ROCK@" ; species name
 	dw 104, 44 ; height, weight
 
-	db   "Proud of their"
+	dtxt "Proud of their"
 	next "sturdy bodies,"
 	next "they bash against"
 

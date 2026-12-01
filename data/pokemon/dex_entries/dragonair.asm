@@ -1,7 +1,7 @@
 	db "DRAGON@" ; species name
 	dw 1301, 36 ; height, weight
 
-	db   "It is called the"
+	dtxt "It is called the"
 	next "divine #MON."
 	next "When its entire"
 

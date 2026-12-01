@@ -1,7 +1,7 @@
 	db "PIG@" ; species name
 	dw 104, 14 ; height, weight
 
-	db   "It uses the tip of"
+	dtxt "It uses the tip of"
 	next "its nose to dig"
 	next "for food. Its nose"
 

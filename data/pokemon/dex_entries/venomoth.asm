@@ -1,7 +1,7 @@
 	db "POISONMOTH@" ; species name
 	dw 411, 28 ; height, weight
 
-	db   "The scales it"
+	dtxt "The scales it"
 	next "scatters will"
 	next "paralyze anyone"
 

@@ -1,7 +1,7 @@
 	db "PIG MONKEY@" ; species name
 	dw 108, 62 ; height, weight
 
-	db   "It lives in groups"
+	dtxt "It lives in groups"
 	next "in the treetops."
 	next "If it loses sight"
 

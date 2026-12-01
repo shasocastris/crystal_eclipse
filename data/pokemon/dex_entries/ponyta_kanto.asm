@@ -1,7 +1,7 @@
 	db "UNIQUE HORN@" ; species name
 	dw 207, 53 ; height, weight
 
-	db   "It lives in quiet"
+	dtxt "It lives in quiet"
 	next "woods and gazes"
 	next "into others' eyes"
 

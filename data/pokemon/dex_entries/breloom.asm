@@ -1,7 +1,7 @@
 	db "MUSHROOM@" ; species name
 	dw 311, 864 ; height, weight
 
-	db   "Its short arms"
+	dtxt "Its short arms"
 	next "stretch out to"
 	next "land quick, heavy"
 

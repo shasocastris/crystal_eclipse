@@ -1,7 +1,7 @@
 	db "GOLDFISH@" ; species name
 	dw 200, 33 ; height, weight
 
-	db   "During spawning"
+	dtxt "During spawning"
 	next "season, they swim"
 	next "gracefully in the"
 

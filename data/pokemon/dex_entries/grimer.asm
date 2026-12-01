@@ -1,7 +1,7 @@
 	db "SLUDGE@" ; species name
 	dw 211, 66 ; height, weight
 
-	db   "When two of these"
+	dtxt "When two of these"
 	next "#MON's bodies"
 	next "are combined"
 

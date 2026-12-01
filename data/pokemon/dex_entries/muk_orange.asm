@@ -1,7 +1,7 @@
 	db "SLUDGE@" ; species name
 	dw 303, 115 ; height, weight
 
-	db   "Its bright colors"
+	dtxt "Its bright colors"
 	next "come from the"
 	next "toxins it eats."
 

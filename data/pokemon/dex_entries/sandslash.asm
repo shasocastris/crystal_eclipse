@@ -1,7 +1,7 @@
 	db "MOUSE@" ; species name
 	dw 303, 65 ; height, weight
 
-	db   "Adept at climbing"
+	dtxt "Adept at climbing"
 	next "trees, it rolls"
 	next "into a spiny ball,"
 

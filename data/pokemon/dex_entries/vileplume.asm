@@ -1,7 +1,7 @@
 	db "FLOWER@" ; species name
 	dw 311, 41 ; height, weight
 
-	db   "By shaking its big"
+	dtxt "By shaking its big"
 	next "petals, it scat-"
 	next "ters toxic pollen"
 

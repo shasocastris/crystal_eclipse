@@ -1,7 +1,7 @@
 	db "HERB@" ; species name
 	dw 511, 222 ; height, weight
 
-	db   "Anyone who stands"
+	dtxt "Anyone who stands"
 	next "beside it becomes"
 	next "refreshed, just as"
 

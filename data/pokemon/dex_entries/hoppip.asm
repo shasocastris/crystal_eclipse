@@ -1,7 +1,7 @@
 	db "COTTONWEED@" ; species name
 	dw 104, 1 ; height, weight
 
-	db   "It can be carried"
+	dtxt "It can be carried"
 	next "away on even the"
 	next "gentlest breeze."
 

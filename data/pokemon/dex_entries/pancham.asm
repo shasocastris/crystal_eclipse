@@ -1,7 +1,7 @@
 	db "PLAYFUL@" ; species name
 	dw 200, 176 ; height, weight
 
-	db   "It tries hard to"
+	dtxt "It tries hard to"
 	next "look tough, but"
 	next "when it is patted"
 

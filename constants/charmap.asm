@@ -413,3 +413,16 @@ pushc
 	charmap "\n", $0a
 	charmap "\r", $0d
 popc
+
+; Dialogue charmap, for the text macros: main plus n-grams (see home/text.asm)
+INCLUDE "constants/text_ngrams.asm"
+pushc
+	newcharmap dialogue, main
+	for r, NUM_NGRAM_RANGES
+		for j, NGRAM_RANGE_{d:r}_COUNT
+			DEF n = NGRAM_RANGE_{d:r}_BASE + j
+			charmap "{NGRAM_{d:n}}", NGRAM_RANGE_{d:r}_FIRST + j
+		endr
+	endr
+	PURGE n
+popc

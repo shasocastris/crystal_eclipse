@@ -1,7 +1,7 @@
 	db "FIVE STAR@" ; species name
 	dw 407, 78 ; height, weight
 
-	db   "In the daytime"
+	dtxt "In the daytime"
 	next "when it gets warm,"
 	next "it curls up inside"
 

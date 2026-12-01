@@ -1,7 +1,7 @@
 	db "DRILL@" ; species name
 	dw 603, 265 ; height, weight
 
-	db   "By lightly spin-"
+	dtxt "By lightly spin-"
 	next "ning its drill-"
 	next "like horn, it can"
 

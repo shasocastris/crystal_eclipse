@@ -1,7 +1,7 @@
 	db "THUNDER@" ; species name
 	dw 603, 392 ; height, weight
 
-	db   "This rough #MON"
+	dtxt "This rough #MON"
 	next "stores energy"
 	next "inside its body,"
 

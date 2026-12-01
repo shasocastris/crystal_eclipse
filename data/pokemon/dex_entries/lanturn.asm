@@ -1,7 +1,7 @@
 	db "LIGHT@" ; species name
 	dw 311, 50 ; height, weight
 
-	db   "This #MON uses"
+	dtxt "This #MON uses"
 	next "the bright part of"
 	next "its body, which"
 

@@ -1,7 +1,7 @@
 	db "BIVALVE@" ; species name
 	dw 411, 292 ; height, weight
 
-	db   "Even a missile"
+	dtxt "Even a missile"
 	next "can't break the"
 	next "spikes it uses to"
 

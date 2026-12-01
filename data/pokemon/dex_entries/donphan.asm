@@ -1,7 +1,7 @@
 	db "ARMOR@" ; species name
 	dw 307, 265 ; height, weight
 
-	db   "Because this"
+	dtxt "Because this"
 	next "#MON's skin is"
 	next "so tough, a normal"
 

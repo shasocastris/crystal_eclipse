@@ -1,7 +1,7 @@
 	db "FIRE HORSE@" ; species name
 	dw 507, 209 ; height, weight
 
-	db   "It just loves to"
+	dtxt "It just loves to"
 	next "gallop. The faster"
 	next "it goes, the long-"
 

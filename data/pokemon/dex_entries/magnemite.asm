@@ -1,7 +1,7 @@
 	db "MAGNET@" ; species name
 	dw 100, 13 ; height, weight
 
-	db   "The electricity"
+	dtxt "The electricity"
 	next "emitted by the"
 	next "units on each side"
 

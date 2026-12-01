@@ -1,7 +1,7 @@
 	db "NEW SPECIE@" ; species name
 	dw 104, 9 ; height, weight
 
-	db   "Because it can"
+	dtxt "Because it can"
 	next "learn any move,"
 	next "some people began"
 

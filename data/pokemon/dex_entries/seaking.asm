@@ -1,7 +1,7 @@
 	db "GOLDFISH@" ; species name
 	dw 403, 86 ; height, weight
 
-	db   "When autumn comes,"
+	dtxt "When autumn comes,"
 	next "the males patrol"
 	next "the area around"
 

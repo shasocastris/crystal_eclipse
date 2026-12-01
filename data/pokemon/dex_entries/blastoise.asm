@@ -1,7 +1,7 @@
 	db "SHELLFISH@" ; species name
 	dw 503, 189 ; height, weight
 
-	db   "It firmly plants"
+	dtxt "It firmly plants"
 	next "its feet on the"
 	next "ground before"
 

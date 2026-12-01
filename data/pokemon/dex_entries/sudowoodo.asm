@@ -1,7 +1,7 @@
 	db "IMITATION@" ; species name
 	dw 311, 84 ; height, weight
 
-	db   "If a tree branch"
+	dtxt "If a tree branch"
 	next "shakes when there"
 	next "is no wind, it's a"
 

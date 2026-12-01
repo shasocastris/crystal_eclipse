@@ -1,7 +1,7 @@
 	db "WORM@" ; species name
 	dw 100, 6 ; height, weight
 
-	db   "It crawls into"
+	dtxt "It crawls into"
 	next "foliage where it"
 	next "camouflages itself"
 

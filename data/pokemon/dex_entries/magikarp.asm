@@ -1,7 +1,7 @@
 	db "FISH@" ; species name
 	dw 211, 22 ; height, weight
 
-	db   "This weak and"
+	dtxt "This weak and"
 	next "pathetic #MON"
 	next "gets easily pushed"
 

@@ -1,7 +1,7 @@
 	db "TINY MOUSE@" ; species name
 	dw 100, 4 ; height, weight
 
-	db   "It is unskilled at"
+	dtxt "It is unskilled at"
 	next "storing electric"
 	next "power. Any kind of"
 

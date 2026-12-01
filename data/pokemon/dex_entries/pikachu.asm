@@ -1,7 +1,7 @@
 	db "MOUSE@" ; species name
 	dw 104, 13 ; height, weight
 
-	db   "When it is anger-"
+	dtxt "When it is anger-"
 	next "ed, it immediately"
 	next "discharges the"
 

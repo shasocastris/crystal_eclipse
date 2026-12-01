@@ -1,7 +1,7 @@
 	db "FACE@" ; species name
 	dw 411, 5655 ; height, weight
 
-	db   "It freezes the"
+	dtxt "It freezes the"
 	next "moisture in the"
 	next "air around it into"
 

@@ -1,7 +1,7 @@
 	db "FLYSCORPIO@" ; species name
 	dw 307, 143 ; height, weight
 
-	db   "It builds its nest"
+	dtxt "It builds its nest"
 	next "on a steep cliff."
 	next "When it is done"
 

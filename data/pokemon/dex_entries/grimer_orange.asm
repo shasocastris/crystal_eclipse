@@ -1,7 +1,7 @@
 	db "SLUDGE@" ; species name
 	dw 204, 93 ; height, weight
 
-	db   "Brought to the"
+	dtxt "Brought to the"
 	next "islands to eat"
 	next "trash, it now"
 

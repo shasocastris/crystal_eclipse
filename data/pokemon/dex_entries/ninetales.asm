@@ -1,7 +1,7 @@
 	db "FOX@" ; species name
 	dw 307, 44 ; height, weight
 
-	db   "It is said to live"
+	dtxt "It is said to live"
 	next "a thousand years,"
 	next "and each of its"
 

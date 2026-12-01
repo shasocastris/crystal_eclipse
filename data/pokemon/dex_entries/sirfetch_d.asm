@@ -1,7 +1,7 @@
 	db "WILD DUCK@" ; species name
 	dw 207, 258 ; height, weight
 
-	db   "It fights with a"
+	dtxt "It fights with a"
 	next "lance made out of"
 	next "a hard leek."
 

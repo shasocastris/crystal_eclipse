@@ -1,7 +1,7 @@
 	db "BUTTERFLY@" ; species name
 	dw 307, 71 ; height, weight
 
-	db   "It flits from"
+	dtxt "It flits from"
 	next "flower to flower,"
 	next "collecting honey."
 

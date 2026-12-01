@@ -1,7 +1,7 @@
 	db "COCONUT@" ; species name
 	dw 607, 265 ; height, weight
 
-	db   "Living in a good"
+	dtxt "Living in a good"
 	next "environment makes"
 	next "it grow lots of"
 
