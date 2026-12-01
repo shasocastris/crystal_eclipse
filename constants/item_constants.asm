@@ -385,9 +385,11 @@ DEF MT01 EQU const_value
 	add_mt THUNDERBOLT
 	add_mt ICE_BEAM
 	add_mt NOURISHMENT
+	add_mt PAY_DAY
 	add_mt TELEPORT
 	add_mt SEISMIC_TOSS
 	add_mt COUNTER
+	add_mt MIMIC
 	add_mt REFLECT
 	add_mt BODY_SLAM
 	add_mt SUBSTITUTE
@@ -396,10 +398,6 @@ DEF MT01 EQU const_value
 	add_mt SWORDS_DANCE
 	add_mt DOUBLE_EDGE
 	add_mt MEGA_KICK
-	add_mt X_SCISSOR
-	add_mt POISON_JAB
-	add_mt ICICLE_CRASH
-	add_mt SEED_BOMB
 DEF NUM_TUTORS = __tmhm_value__ - NUM_TMS - NUM_HMS - 1
 
 DEF NUM_TM_HM_TUTOR EQU NUM_TMS + NUM_HMS + NUM_TUTORS
