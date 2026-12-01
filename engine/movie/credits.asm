@@ -187,7 +187,10 @@ Credits_LoopBack:
 	ret
 
 Credits_PrepBGMapUpdate:
-	xor a
+; A palette update takes a VBlank from the BG map; wait for its last third.
+	ldh a, [hBGMapThird]
+	and a
+	ret nz
 	ldh [hBGMapMode], a
 	jr Credits_Next
 
