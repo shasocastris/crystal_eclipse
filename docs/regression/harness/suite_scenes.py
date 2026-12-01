@@ -579,10 +579,13 @@ def _tower_talk(g):
     for _ in range(2):  # first visit: "hear about the Battle Tower?" NO
         hit = None
         for _ in range(100):
-            hit = g.run_until_any(['Menu_ChallengeExplanationCancel.Load_Interpret', 'YesNoBox'], 20)
+            # hold B inside the watch, so the menu routine can't start unobserved during a press
+            g.hold('b', True)
+            hit = g.run_until_any(['Menu_ChallengeExplanationCancel', 'YesNoBox'], 3)
+            g.hold('b', False)
+            hit = hit or g.run_until_any(['Menu_ChallengeExplanationCancel', 'YesNoBox'], 20)
             if hit:
                 break
-            g.press('b', hold=3, after=0)
         check(hit, 'receptionist never reached the menu')
         if hit != 'YesNoBox':
             break

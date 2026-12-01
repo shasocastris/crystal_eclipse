@@ -369,7 +369,7 @@ WonderTradeGreetingText:
 
 BulletinHeaderText:
 	text "#COM BULLETIN"
-	line "ーーーーーーーーーーーーーーー"
+	line "---------------"
 
 	para "Ranger field"
 	line "reports and local"
@@ -537,7 +537,7 @@ BulletinBuenaLaterText:
 	done
 
 BulletinFooterText:
-	text "ーーーーーーーーーーーーーーー"
+	text "---------------"
 	line "END OF BULLETIN"
 
 	para "Check back for"
