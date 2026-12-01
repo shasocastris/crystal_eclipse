@@ -203,6 +203,8 @@ DEF SPRITE_POKEMON EQU const_value
 	const SPRITE_FORRETRESS ; cc
 	const SPRITE_RAIKOU_MON ; cd
 	const SPRITE_ENTEI_MON ; ce
+	const SPRITE_SENTRET ; cf
+	const SPRITE_HOOTHOOT ; d0
 DEF NUM_POKEMON_SPRITES EQU const_value - SPRITE_POKEMON
 
 ; special GetMonSprite values (see engine/overworld/overworld.asm)

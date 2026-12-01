@@ -2,6 +2,16 @@
 	const NEWBARKTOWN_TEACHER
 	const NEWBARKTOWN_FISHER
 	const NEWBARKTOWN_RIVAL
+	const NEWBARKTOWN_TEACHER_DAILY
+	const NEWBARKTOWN_GRAMPS
+	const NEWBARKTOWN_GRANNY
+	const NEWBARKTOWN_TWIN
+	const NEWBARKTOWN_BUG_CATCHER
+	const NEWBARKTOWN_SWIMMER
+	const NEWBARKTOWN_SCIENTIST
+	const NEWBARKTOWN_OFFICER
+	const NEWBARKTOWN_STARGAZER
+	const NEWBARKTOWN_PIDGEY
 
 NewBarkTown_MapScripts:
 	def_scene_scripts
@@ -107,6 +117,74 @@ NewBarkTownTeacherScript:
 
 NewBarkTownFisherScript:
 	jumptextfaceplayer Text_ElmDiscoveredNewMon
+
+NewBarkTownGrampsScript:
+	faceplayer
+	opentext
+	checkseason SPRING
+	iftrue .Spring
+	checkseason SUMMER
+	iftrue .Summer
+	checkseason AUTUMN
+	iftrue .Autumn
+	writetext NewBarkTownGrampsWinterText
+	sjump .Done
+
+.Spring:
+	writetext NewBarkTownGrampsSpringText
+	sjump .Done
+
+.Summer:
+	writetext NewBarkTownGrampsSummerText
+	sjump .Done
+
+.Autumn:
+	writetext NewBarkTownGrampsAutumnText
+.Done:
+	waitbutton
+	closetext
+	end
+
+NewBarkTownGrannyScript:
+	faceplayer
+	opentext
+	checkseason AUTUMN
+	iftrue .Autumn
+	writetext NewBarkTownGrannyText
+	sjump .Done
+
+.Autumn:
+	writetext NewBarkTownGrannyAutumnText
+.Done:
+	waitbutton
+	closetext
+	end
+
+NewBarkTownTwinScript:
+	jumptextfaceplayer NewBarkTownTwinText
+
+NewBarkTownBugCatcherScript:
+	jumptextfaceplayer NewBarkTownBugCatcherText
+
+NewBarkTownSwimmerScript:
+	jumptextfaceplayer NewBarkTownSwimmerText
+
+NewBarkTownScientistScript:
+	jumptextfaceplayer NewBarkTownScientistText
+
+NewBarkTownOfficerScript:
+	jumptextfaceplayer NewBarkTownOfficerText
+
+NewBarkTownStargazerScript:
+	jumptextfaceplayer NewBarkTownStargazerText
+
+NewBarkTownPidgeyScript:
+	opentext
+	writetext NewBarkTownPidgeyText
+	cry PIDGEY
+	waitbutton
+	closetext
+	end
 
 NewBarkTownRivalScript:
 	opentext
@@ -265,6 +343,84 @@ NewBarkTownRivalText2:
 	line "staring at?"
 	done
 
+NewBarkTownGrampsSpringText:
+	text "Morning! The wind"
+	line "smells of blossom"
+	cont "today."
+	done
+
+NewBarkTownGrampsSummerText:
+	text "I walk before it"
+	line "gets too hot."
+	done
+
+NewBarkTownGrampsAutumnText:
+	text "Leaves everywhere!"
+	line "Sweeping them is"
+	cont "half my morning."
+	done
+
+NewBarkTownGrampsWinterText:
+	text "Brr! Cold or not,"
+	line "an old man needs"
+	cont "his morning walk."
+	done
+
+NewBarkTownGrannyText:
+	text "These flowers want"
+	line "water every day."
+	done
+
+NewBarkTownGrannyAutumnText:
+	text "The last of the"
+	line "flowers this year."
+	done
+
+NewBarkTownTwinText:
+	text "Tag! You're it!"
+
+	para "…Aww, you're"
+	line "too busy?"
+	done
+
+NewBarkTownBugCatcherText:
+	text "Bug #MON hide"
+	line "in trees like"
+	cont "this one!"
+	done
+
+NewBarkTownSwimmerText:
+	text "The sea is just"
+	line "past this pond."
+
+	para "I'm swimming to"
+	line "ROUTE 27!"
+	done
+
+NewBarkTownScientistText:
+	text "Another long day"
+	line "at the LAB."
+
+	para "PROF.ELM won't go"
+	line "home till dark."
+	done
+
+NewBarkTownOfficerText:
+	text "Quiet night."
+	line "Just the way I"
+	cont "like it."
+	done
+
+NewBarkTownStargazerText:
+	text "Long nights are"
+	line "great for"
+	cont "stargazing!"
+	done
+
+NewBarkTownPidgeyText:
+	text "PIDGEY: Pijo!"
+	done
+
 NewBarkTownSignText:
 	text "NEW BARK TOWN"
 
@@ -305,6 +461,16 @@ NewBarkTown_MapEvents:
 	bg_event  9, 13, BGEVENT_READ, NewBarkTownElmsHouseSign
 
 	def_object_events
-	object_event  6,  8, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, -1
-	object_event 12,  9, SPRITE_FISHER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownFisherScript, -1
+	object_event  6,  8, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, EVENT_GOT_A_POKEMON_FROM_ELM
+	object_event 17,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, MORN | EVE, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownFisherScript, -1, SPRING | SUMMER | AUTUMN
 	object_event  3,  2, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownRivalScript, EVENT_RIVAL_NEW_BARK_TOWN
+	object_event  6,  8, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 1, 0, -1, MORN | DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTeacherScript, EVENT_NEW_BARK_TOWN_TEACHER_OUT
+	object_event 10,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, MORN, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownGrampsScript, -1
+	object_event  2, 13, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, DAY, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, NewBarkTownGrannyScript, -1, SPRING | SUMMER | AUTUMN
+	object_event  8, 10, SPRITE_TWIN, SPRITEMOVEDATA_WANDER, 1, 1, -1, DAY | EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownTwinScript, -1
+	object_event 16, 12, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownBugCatcherScript, -1, SUMMER
+	object_event 17,  7, SPRITE_SWIMMER_GUY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, DAY, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownSwimmerScript, -1, SUMMER
+	object_event  6,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, EVE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownScientistScript, -1
+	object_event 12,  7, SPRITE_OFFICER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, NITE, 0, OBJECTTYPE_SCRIPT, 0, NewBarkTownOfficerScript, -1
+	object_event 15, 14, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, NITE, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NewBarkTownStargazerScript, -1, AUTUMN | WINTER
+	object_event 10,  4, SPRITE_PIDGEY, SPRITEMOVEDATA_POKEMON, 0, 0, -1, MORN, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, NewBarkTownPidgeyScript, -1, SPRING | SUMMER

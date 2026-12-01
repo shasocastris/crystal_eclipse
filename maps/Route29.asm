@@ -7,14 +7,39 @@
 	const ROUTE29_COOLTRAINER_M2
 	const ROUTE29_TUSCANY
 	const ROUTE29_POKE_BALL
+	const ROUTE29_FRUIT_TREE_WEST_1
+	const ROUTE29_FRUIT_TREE_WEST_2
+	const ROUTE29_BUG_CATCHER
+	const ROUTE29_LASS
+	const ROUTE29_SENTRET
+	const ROUTE29_HOOTHOOT
+	const ROUTE29_POKEFAN_M
 
 Route29_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
-	callback MAPCALLBACK_OBJECTS, Route29TuscanyCallback
+	callback MAPCALLBACK_OBJECTS, Route29ObjectsCallback
 
-Route29TuscanyCallback:
+Route29ObjectsCallback:
+; The tutorial NPCs keep their schedule in flags rather than time masks, so
+; they can stay out at all hours until the first badge. (This callback runs
+; before LoadObjectMasks, so an appear here can't override a time mask.)
+	clearevent EVENT_ROUTE_29_YOUNGSTER_AWAY
+	clearevent EVENT_ROUTE_29_TEACHER_AWAY
+	checkflag ENGINE_ZEPHYRBADGE
+	iffalse .Tuscany
+	checktime DAY | EVE
+	iftrue .YoungsterOut
+	setevent EVENT_ROUTE_29_YOUNGSTER_AWAY
+.YoungsterOut:
+	checkseason WINTER
+	iftrue .TeacherAway
+	checktime MORN | DAY
+	iftrue .Tuscany
+.TeacherAway:
+	setevent EVENT_ROUTE_29_TEACHER_AWAY
+.Tuscany:
 	checkflag ENGINE_POKEDEX
 	iftrue .TuscanyAppears
 	disappear ROUTE29_TUSCANY
@@ -42,20 +67,41 @@ Route29FisherScript:
 	jumptextfaceplayer Route29FisherText
 
 Route29CooltrainerMScript:
+	jumptextfaceplayer Route29CooltrainerMText
+
+Route29BugCatcherScript:
+	jumptextfaceplayer Route29BugCatcherText
+
+Route29LassScript:
+	jumptextfaceplayer Route29LassText
+
+Route29PokefanMScript:
 	faceplayer
 	opentext
-	checktime DAY
-	iftrue .day_morn
-	checktime EVE | NITE
-	iftrue .nite
-.day_morn
-	writetext Route29CooltrainerMText_WaitingForNight
+	checktime MORN
+	iftrue .Morn
+	writetext Route29PokefanMEveText
+	sjump .Done
+
+.Morn:
+	writetext Route29PokefanMMornText
+.Done:
 	waitbutton
 	closetext
 	end
 
-.nite
-	writetext Route29CooltrainerMText_WaitingForMorning
+Route29SentretScript:
+	opentext
+	writetext Route29SentretText
+	cry SENTRET
+	waitbutton
+	closetext
+	end
+
+Route29HoothootScript:
+	opentext
+	writetext Route29HoothootText
+	cry HOOTHOOT
 	waitbutton
 	closetext
 	end
@@ -136,21 +182,41 @@ Route29FisherText:
 	line "progress."
 	done
 
-Route29CooltrainerMText_WaitingForNight:
-	text "I'm waiting for"
-	line "#MON that"
+Route29CooltrainerMText:
+	text "I'm camping out"
+	line "to see HOOTHOOT."
 
-	para "appear only in"
-	line "the evening or"
-	cont "at night."
+	para "They only come"
+	line "out at night."
 	done
 
-Route29CooltrainerMText_WaitingForMorning:
-	text "I'm waiting for"
-	line "#MON that"
+Route29BugCatcherText:
+	text "Bugs are out"
+	line "everywhere in"
+	cont "summer!"
+	done
 
-	para "appear only in the"
-	line "morning."
+Route29LassText:
+	text "A spring picnic!"
+	line "Want a sandwich?"
+	done
+
+Route29PokefanMMornText:
+	text "Off to work in"
+	line "CHERRYGROVE."
+	done
+
+Route29PokefanMEveText:
+	text "Home to NEW BARK"
+	line "at last!"
+	done
+
+Route29SentretText:
+	text "SENTRET: Sen!"
+	done
+
+Route29HoothootText:
+	text "HOOTHOOT: Hoo!"
 	done
 
 CooltrainermAndySeenText:
@@ -262,12 +328,17 @@ Route29_MapEvents:
 
 	def_object_events
 	object_event 50, 12, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, 0, OBJECTTYPE_TRAINER, 4, TrainerCooltrainermAndy, -1
-	object_event 27, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29YoungsterScript, -1
-	object_event 15, 11, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29TeacherScript, -1
+	object_event 27, 16, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29YoungsterScript, EVENT_ROUTE_29_YOUNGSTER_AWAY
+	object_event 15, 11, SPRITE_TEACHER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 1, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, Route29TeacherScript, EVENT_ROUTE_29_TEACHER_AWAY
 	object_event 12,  2, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route29FruitTree, -1
-	object_event 25,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FisherScript, -1
-	object_event 13,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1
+	object_event 25,  3, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, DAY | EVE, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FisherScript, -1
+	object_event 13,  4, SPRITE_COOLTRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, EVE | NITE, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1, SPRING | SUMMER | AUTUMN
 	object_event 29, 12, SPRITE_TEACHER, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TuscanyScript, EVENT_ROUTE_29_TUSCANY_OF_TUESDAY
 	object_event 48,  2, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, Route29Potion, EVENT_ROUTE_29_POTION
 	object_event -3,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, 0, 0, 0, -1
 	object_event -5,  3, SPRITE_FRUIT_TREE, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, 0, 0, 0, -1
+	object_event 21,  4, SPRITE_BUG_CATCHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, MORN | DAY, 0, OBJECTTYPE_SCRIPT, 0, Route29BugCatcherScript, -1, SUMMER
+	object_event 24, 11, SPRITE_LASS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, DAY, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, Route29LassScript, -1, SPRING
+	object_event 46,  8, SPRITE_SENTRET, SPRITEMOVEDATA_POKEMON, 0, 0, -1, MORN | DAY, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route29SentretScript, -1, SPRING | SUMMER | AUTUMN
+	object_event 11,  2, SPRITE_HOOTHOOT, SPRITEMOVEDATA_POKEMON, 0, 0, -1, NITE, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, Route29HoothootScript, -1
+	object_event 20, 14, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 2, 0, -1, MORN | EVE, 0, OBJECTTYPE_SCRIPT, 0, Route29PokefanMScript, -1

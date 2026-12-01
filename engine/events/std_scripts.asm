@@ -501,6 +501,7 @@ InitializeEventsScript:
 	setevent EVENT_RIVAL_TEAM_ROCKET_BASE
 	setevent EVENT_LAV_RADIO_TOWER_RANGER_HIDDEN
 	setevent EVENT_RUINS_OF_ALPH_OUTSIDE_EXECUTIVES
+	setevent EVENT_NEW_BARK_TOWN_TEACHER_OUT
 	; CHANGED: Team Rocket solved the four Alph chambers and looted them before the game starts
 	setevent EVENT_SOLVED_KABUTO_PUZZLE
 	setevent EVENT_SOLVED_OMANYTE_PUZZLE
