@@ -168,13 +168,13 @@ def eviolite_saturation(g):
 # --- holding it at all -------------------------------------------------------------------------
 @test(S)
 def eviolite_can_be_given(g):
-    """EVIOLITE stays CANT_TOSS (never tossed/sold); giving it is covered by v10_eviolite_give."""
+    """EVIOLITE is a normal held item since 32a72e3df: tossable like LEFTOVERS; giving it is covered by v10_eviolite_give."""
     out = {}
     for item in ('EVIOLITE', 'LEFTOVERS'):
         g.write('wCurItem', _item_id(g, item))
         g.call('CheckTossableItem')
         out[item] = g.read('wItemAttributeValue')
-    check(out == {'EVIOLITE': 1, 'LEFTOVERS': 0}, 'tossable flags changed', out=out)
+    check(out == {'EVIOLITE': 0, 'LEFTOVERS': 0}, 'tossable flags changed', out=out)
     return out
 
 
