@@ -336,4 +336,5 @@ FramesPointers:
 	dba SlowbroKantoFrames
 	dba SlowkingKantoFrames
 	dba WeezingKantoFrames
+	dba DragoniteFrames
 	assert_table_length NUM_POKEMON_AND_VARIANTS

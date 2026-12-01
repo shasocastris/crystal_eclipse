@@ -346,4 +346,5 @@ MonMenuIconPals:
 	icon_pals PINK,   PURPLE ; SLOWBRO_KANTO
 	icon_pals PINK,   BLUE   ; SLOWKING_KANTO
 	icon_pals GRAY,   GREEN  ; WEEZING_KANTO
+	icon_pals BLUE,   TEAL   ; DRAGONITE_ORANGE (Kanto's colours for now)
 	assert_table_length NUM_POKEMON_AND_VARIANTS

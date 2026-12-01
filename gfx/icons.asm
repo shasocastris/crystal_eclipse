@@ -349,3 +349,4 @@ SlowpokeKantoIcon::      INCBIN "gfx/icons/slowpoke_kanto.2bpp"
 SlowbroKantoIcon::       INCBIN "gfx/icons/slowbro_kanto.2bpp"
 SlowkingKantoIcon::      INCBIN "gfx/icons/slowking_kanto.2bpp"
 WeezingKantoIcon::       INCBIN "gfx/icons/weezing_kanto.2bpp"
+DragoniteOrangeIcon::    INCBIN "gfx/icons/dragonite_orange.2bpp" ; copy of Kanto's

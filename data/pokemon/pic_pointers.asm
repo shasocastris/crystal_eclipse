@@ -688,4 +688,6 @@ PokemonPicPointers::
 	dba SlowkingKantoBackpic
 	dba WeezingKantoFrontpic
 	dba WeezingKantoBackpic
+	dba DragoniteFrontpic ; shares Dragonite's sprite, as DRAGONITE_KANTO does
+	dba DragoniteBackpic
 	assert_table_length NUM_POKEMON_AND_VARIANTS + 1
