@@ -1533,7 +1533,10 @@
 	const EVENT_RANG_CLEAR_BELL_2
 	const_skip
 	const EVENT_GOLDENROD_GAME_CORNER_MOVE_TUTOR
-; Unused: next 0 events
+	const EVENT_NEW_BARK_TOWN_TEACHER_OUT
+	const EVENT_ROUTE_29_YOUNGSTER_AWAY
+	const EVENT_ROUTE_29_TEACHER_AWAY
+; Unused: next 5 events
 ; (In pokegold the previous 4 event flags were not defined,
 ; but in pokecrystal the 'const_next 1900' is redundant.)
 

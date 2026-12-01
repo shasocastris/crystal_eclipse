@@ -29,12 +29,18 @@ GameCornerPrizeMonCheckDex:
 ShowPokedexEntry:
 	ld a, [wScriptVar]
 	call SetSeenMon
+; without a Pokédex the sighting is only recorded
+	ld de, ENGINE_POKEDEX
+	ld b, CHECK_FLAG
+	farcall EngineFlagAction
+	ld a, c
+	and a
+	ret z
 	call FadeToMenu
 	ld a, [wScriptVar]
 	ld [wNamedObjectIndex], a
 	farcall NewPokedexEntry
-	call ExitAllMenus
-	ret
+	jmp ExitAllMenus
 
 UnusedSetSeenMon:
 	ld a, [wScriptVar]
