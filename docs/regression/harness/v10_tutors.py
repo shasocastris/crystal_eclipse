@@ -1,4 +1,4 @@
-"""Goldenrod coin tutor (dex-tiered lessons) and Viridian drink tutor, driven through the real menus.
+"""Goldenrod coin tutor (dex-tiered lessons) and the Route 16 drink tutor, driven through the real menus.
 
     runner.py v10_tutors --jobs 1
 """
@@ -339,29 +339,29 @@ def goldenrod_lesson_sends_him_inside(g):
     return dict(now=now, flags=flags, outside=outside, inside=inside)
 
 
-# --- Viridian -------------------------------------------------------------------------------
+# --- Route 16 drink tutor ----------------------------------------------------------------
 DRINKS = [('FRESH_WATER', 'THUNDERBOLT', 2), ('SODA_POP', 'FLAMETHROWER', 0),
           ('LEMONADE', 'ROCK_SLIDE', 4), ('BERRY_JUICE', 'ICE_BEAM', 2)]
 
 
-def _viridian(g, drink):
-    set_event(g, 'EVENT_VIRIDIAN_TRAINER_HOUSE_CLEARED')
+def _drink_tutor(g, drink):
+    set_event(g, 'EVENT_VIRIDIAN_TRAINER_HOUSE_CLEARED', False)  # no longer a gate
     for d, _, _ in DRINKS:
         set_item(g, d, 0)
     set_item(g, drink, 2)
-    warp(g, 'VIRIDIAN_RETIRED_CHAMPION_HOUSE', 3, 4)
+    warp(g, 'ROUTE_16_FUCHSIA_SPEECH_HOUSE', 3, 4)
     interact(g, 'left')
 
 
 @test(S)
-def viridian_drinks(g):
+def drink_tutor_moves(g):
     """Each drink teaches its one move and is used up only on success."""
     base = g.state()
     res = {}
     for row, (drink, move, slot) in enumerate(DRINKS):
         g.load(base)
         _free_slots(g, slot)
-        _viridian(g, drink)
+        _drink_tutor(g, drink)
         out = drive(g, menu=[row], party=[slot], shots=['drinks'] if row == 0 else None)
         out['moves'] = [hex(m) for m in _moves(g, slot)]
         out['left'] = item_qty(g, drink)
@@ -375,12 +375,29 @@ def viridian_drinks(g):
 
 
 @test(S)
-def viridian_incompatible_keeps_drink(g):
+def drink_tutor_incompatible_keeps_drink(g):
     """Ursaluna can't learn THUNDERBOLT: the party menu says so, B backs out, the water stays."""
-    _viridian(g, 'FRESH_WATER')
+    _drink_tutor(g, 'FRESH_WATER')
     out = drive(g, menu=[0], party=[4, 'b'])
     out['left'] = item_qty(g, 'FRESH_WATER')
     check(out['parties'] == 2, 'party menu did not reopen after the refusal', **out)
     check(out['left'] == 2, 'drink used without a lesson', **out)
     check('RetiredChampionIncompatibleText' in out['texts'], 'no come-back text', **out)
     return out
+
+
+@test(S)
+def viridian_poke_flute(g):
+    """The POKé FLUTE Super Nerd now lives in the Viridian house: YES gives the flute, then the
+    explanation; talking again skips to the explanation."""
+    set_event(g, 'EVENT_GOT_POKE_FLUTE', False)
+    warp(g, 'VIRIDIAN_RETIRED_CHAMPION_HOUSE', 2, 4)
+    interact(g, 'up')
+    out = drive(g, yes=[True])
+    check(event(g, 'EVENT_GOT_POKE_FLUTE'), 'flute event not set', **out)
+    check('PokeFluteNerdMtSilverText' in out['texts'] and 'PokeFluteExplanationText' in out['texts'],
+          'flute texts missing', **out)
+    interact(g, 'up')
+    again = drive(g)
+    check(again['texts'] == ['PokeFluteExplanationText'], 'second talk not just the explanation', **again)
+    return dict(first=out, again=again)
