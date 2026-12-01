@@ -204,8 +204,8 @@ OaksPKMNTalk4:
 	maskbits NUM_DAYTIMES
 	cp EVE_F
 	jr z, .loop2
-	; Point hl to the list of Pokémon for that time of day, skipping the map ID and the percentages
-	ld bc, 5
+	; Point hl to the list of Pokémon for that time of day, skipping the map ID and the rate
+	ld bc, 2 + 1
 	add hl, bc
 	ld c, 3 * NUM_GRASSMON
 	rst AddNTimes
