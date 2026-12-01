@@ -1,7 +1,7 @@
 	db "LAVA@" ; species name
 	dw 204, 77 ; height, weight
 
-	db   "These group to-"
+	dtxt "These group to-"
 	next "gether in areas"
 	next "that are hotter"
 

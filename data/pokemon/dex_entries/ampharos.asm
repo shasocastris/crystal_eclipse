@@ -1,7 +1,7 @@
 	db "LIGHT@" ; species name
 	dw 407, 136 ; height, weight
 
-	db   "When it gets dark,"
+	dtxt "When it gets dark,"
 	next "the light from its"
 	next "bright, shiny tail"
 

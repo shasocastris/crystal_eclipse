@@ -1,7 +1,7 @@
 	db "SEAGULL@" ; species name
 	dw 200, 209 ; height, weight
 
-	db   "It rides sea winds"
+	dtxt "It rides sea winds"
 	next "on stiff wings and"
 	next "rests on the waves"
 

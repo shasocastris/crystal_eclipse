@@ -1,7 +1,7 @@
 	db "AQUAMOUSE@" ; species name
 	dw 104, 19 ; height, weight
 
-	db   "The fur on its"
+	dtxt "The fur on its"
 	next "body naturally"
 	next "repels water. It"
 

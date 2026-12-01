@@ -1,7 +1,7 @@
 	db "TADPOLE@" ; species name
 	dw 403, 119 ; height, weight
 
-	db   "It can use its"
+	dtxt "It can use its"
 	next "well-developed"
 	next "arms and legs to"
 

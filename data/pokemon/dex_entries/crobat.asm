@@ -1,7 +1,7 @@
 	db "BAT@" ; species name
 	dw 511, 165 ; height, weight
 
-	db   "As a result of its"
+	dtxt "As a result of its"
 	next "pursuit of faster,"
 	next "yet more silent"
 

@@ -1,7 +1,7 @@
 	db "WATER FISH@" ; species name
 	dw 407, 165 ; height, weight
 
-	db   "Its body is always"
+	dtxt "Its body is always"
 	next "slimy. It often"
 	next "bangs its head on"
 

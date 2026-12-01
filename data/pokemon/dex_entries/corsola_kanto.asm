@@ -1,7 +1,7 @@
 	db "CORAL@" ; species name
 	dw 200, 1 ; height, weight
 
-	db   "What looks like a"
+	dtxt "What looks like a"
 	next "stone could be"
 	next "this #MON."
 

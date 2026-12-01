@@ -1,7 +1,7 @@
 	db "SNAKE@" ; species name
 	dw 607, 15 ; height, weight
 
-	db   "It flutters the"
+	dtxt "It flutters the"
 	next "tip of its tongue"
 	next "to seek out the"
 

@@ -1,7 +1,7 @@
 	db "BAGWORM@" ; species name
 	dw 200, 16 ; height, weight
 
-	db   "It spits out a"
+	dtxt "It spits out a"
 	next "fluid that it uses"
 	next "to glue tree bark"
 

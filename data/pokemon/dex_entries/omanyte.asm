@@ -1,7 +1,7 @@
 	db "SPIRAL@" ; species name
 	dw 104, 17 ; height, weight
 
-	db   "In prehistoric"
+	dtxt "In prehistoric"
 	next "times, it swam on"
 	next "the sea floor,"
 

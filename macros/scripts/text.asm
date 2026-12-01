@@ -4,6 +4,13 @@ MACRO text
 	popc
 ENDM
 
+MACRO dtxt
+; db with n-grams, for description and Pokédex text that starts without a text command
+	pushc dialogue
+	db \#
+	popc
+ENDM
+
 MACRO next
 	pushc dialogue
 	db "<NEXT>", \# ; Move a line down

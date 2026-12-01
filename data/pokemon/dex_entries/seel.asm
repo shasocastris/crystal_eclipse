@@ -1,7 +1,7 @@
 	db "SEA LION@" ; species name
 	dw 307, 198 ; height, weight
 
-	db   "The light blue fur"
+	dtxt "The light blue fur"
 	next "that covers it"
 	next "keeps it protected"
 

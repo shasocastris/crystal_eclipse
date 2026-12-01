@@ -1,7 +1,7 @@
 	db "RAT@" ; species name
 	dw 100, 8 ; height, weight
 
-	db   "This #MON's"
+	dtxt "This #MON's"
 	next "impressive vital-"
 	next "ity allows it to"
 

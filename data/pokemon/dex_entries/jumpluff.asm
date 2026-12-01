@@ -1,7 +1,7 @@
 	db "COTTONWEED@" ; species name
 	dw 207, 7 ; height, weight
 
-	db   "Even in the fierc-"
+	dtxt "Even in the fierc-"
 	next "est wind, it can"
 	next "control its fluff"
 

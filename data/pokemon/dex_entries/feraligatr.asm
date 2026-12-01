@@ -1,7 +1,7 @@
 	db "BIG JAW@" ; species name
 	dw 707, 196 ; height, weight
 
-	db   "Although it has a"
+	dtxt "Although it has a"
 	next "massive body, its"
 	next "powerful hind legs"
 

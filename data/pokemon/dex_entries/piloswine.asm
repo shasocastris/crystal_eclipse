@@ -1,7 +1,7 @@
 	db "SWINE@" ; species name
 	dw 307, 123 ; height, weight
 
-	db   "Although its legs"
+	dtxt "Although its legs"
 	next "are short, its"
 	next "rugged hooves"
 

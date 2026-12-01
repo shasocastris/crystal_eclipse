@@ -261,17 +261,29 @@ ENDM
 	dict '<ENEMY>',   PlaceEnemysName
 	dict '<PLAY_G>',  PrintPlayerName
 
-	; n-gram ranges, highest first; a becomes the 1-based n-gram index
-for r, NUM_NGRAM_RANGES - 1, -1, -1
-	cp NGRAM_RANGE_{d:r}_FIRST + NGRAM_RANGE_{d:r}_COUNT
-	jr nc, .print
-	cp NGRAM_RANGE_{d:r}_FIRST
-	jr c, .below_ngram_range_{d:r}
-	sub NGRAM_RANGE_{d:r}_FIRST - NGRAM_RANGE_{d:r}_BASE - 1
+	; n-gram? walk NgramRanges, highest first
+	ld c, a
+	push hl
+	ld hl, NgramRanges
+.range_loop
+	ld a, c
+	cp [hl] ; end
+	jr nc, .not_ngram
+	inc hl
+	sub [hl] ; first
+	inc hl
+	jr nc, .ngram
+	inc hl
+	jr .range_loop
+
+.ngram
+	add [hl] ; 1-based index of the range's first n-gram
+	pop hl
 	jr PlaceNgram
-.below_ngram_range_{d:r}
-endr
-.print
+
+.not_ngram
+	pop hl
+	ld a, c
 	ld [hli], a
 	call PrintLetterDelay
 	jmp NextChar
@@ -369,6 +381,15 @@ PlaceCommandCharacter::
 	ld l, c
 	pop de
 	jmp NextChar
+
+NgramRanges:
+; end, first, 1-based index of first; highest range first
+for r, NUM_NGRAM_RANGES - 1, -1, -1
+	db NGRAM_RANGE_{d:r}_FIRST + NGRAM_RANGE_{d:r}_COUNT
+	db NGRAM_RANGE_{d:r}_FIRST
+	db NGRAM_RANGE_{d:r}_BASE + 1
+endr
+	db 0 ; nothing is below the last range: print
 
 NgramStrings:
 for i, NUM_NGRAMS

@@ -1,7 +1,7 @@
 	db "TURTLE@" ; species name
 	dw 303, 50 ; height, weight
 
-	db   "Its long, furry"
+	dtxt "Its long, furry"
 	next "tail is a symbol"
 	next "of longevity,"
 

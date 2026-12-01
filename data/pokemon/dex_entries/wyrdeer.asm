@@ -1,7 +1,7 @@
 	db "BIG HORN@" ; species name
 	dw 511, 210 ; height, weight
 
-	db   "The black orbs"
+	dtxt "The black orbs"
 	next "shine with an"
 	next "uncanny light"
 

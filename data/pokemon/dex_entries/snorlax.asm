@@ -1,7 +1,7 @@
 	db "SLEEPING@" ; species name
 	dw 611, 1014 ; height, weight
 
-	db   "This #MON's"
+	dtxt "This #MON's"
 	next "stomach is so"
 	next "strong, even"
 

@@ -1,7 +1,7 @@
 	db "IRON SNAKE@" ; species name
 	dw 3002, 882 ; height, weight
 
-	db   "The many small"
+	dtxt "The many small"
 	next "metal particles"
 	next "that cover this"
 

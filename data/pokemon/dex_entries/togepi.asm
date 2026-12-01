@@ -1,7 +1,7 @@
 	db "SPIKE BALL@" ; species name
 	dw 100, 3 ; height, weight
 
-	db   "It is considered"
+	dtxt "It is considered"
 	next "to be a symbol of"
 	next "good luck. Its"
 

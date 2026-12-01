@@ -1,7 +1,7 @@
 	db "SHARP CLAW@" ; species name
 	dw 211, 62 ; height, weight
 
-	db   "This cunning"
+	dtxt "This cunning"
 	next "#MON hides"
 	next "under the cover"
 

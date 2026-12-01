@@ -1,7 +1,7 @@
 	db "STARSHAPE@" ; species name
 	dw 100, 7 ; height, weight
 
-	db   "If the impact site"
+	dtxt "If the impact site"
 	next "of a meteorite is"
 	next "found, this"
 

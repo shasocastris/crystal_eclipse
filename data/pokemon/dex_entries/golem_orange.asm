@@ -1,7 +1,7 @@
 	db "MEGATON@" ; species name
 	dw 507, 697 ; height, weight
 
-	db   "It loads charged"
+	dtxt "It loads charged"
 	next "rocks onto its"
 	next "back and fires"
 

@@ -1,7 +1,7 @@
 	db "FAIRY@" ; species name
 	dw 200, 17 ; height, weight
 
-	db   "Though rarely"
+	dtxt "Though rarely"
 	next "seen, it becomes"
 	next "easier to spot,"
 

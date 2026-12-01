@@ -1,7 +1,7 @@
 	db "ROCK@" ; species name
 	dw 104, 45 ; height, weight
 
-	db   "Its body is"
+	dtxt "Its body is"
 	next "charged with"
 	next "static. Iron sand"
 

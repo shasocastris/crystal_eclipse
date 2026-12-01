@@ -1,7 +1,7 @@
 	db "POISON PIN@" ; species name
 	dw 104, 15 ; height, weight
 
-	db   "Small and very"
+	dtxt "Small and very"
 	next "docile, it pro-"
 	next "tects itself with"
 

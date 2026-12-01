@@ -1,7 +1,7 @@
 	db "WILD BULL@" ; species name
 	dw 407, 195 ; height, weight
 
-	db   "These violent"
+	dtxt "These violent"
 	next "#MON fight"
 	next "with other mem-"
 

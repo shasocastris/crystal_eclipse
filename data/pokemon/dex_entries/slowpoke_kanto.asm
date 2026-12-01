@@ -1,7 +1,7 @@
 	db "DOPEY@" ; species name
 	dw 311, 79 ; height, weight
 
-	db   "It eats herbs that"
+	dtxt "It eats herbs that"
 	next "grow in Kanto's"
 	next "rivers, and its"
 

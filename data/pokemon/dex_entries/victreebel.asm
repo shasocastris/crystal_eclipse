@@ -1,7 +1,7 @@
 	db "FLYCATCHER@" ; species name
 	dw 507, 34 ; height, weight
 
-	db   "Once ingested into"
+	dtxt "Once ingested into"
 	next "this #MON's"
 	next "body, even the"
 

@@ -1,7 +1,7 @@
 	db "MUSHROOM@" ; species name
 	dw 100, 12 ; height, weight
 
-	db   "The tochukaso"
+	dtxt "The tochukaso"
 	next "growing on this"
 	next "#MON's back"
 

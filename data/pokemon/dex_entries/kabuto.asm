@@ -1,7 +1,7 @@
 	db "SHELLFISH@" ; species name
 	dw 108, 25 ; height, weight
 
-	db   "Three hundred"
+	dtxt "Three hundred"
 	next "million years ago,"
 	next "it hid on the sea"
 

@@ -1,7 +1,7 @@
 	db "DELIVERY@" ; species name
 	dw 211, 35 ; height, weight
 
-	db   "It always carries"
+	dtxt "It always carries"
 	next "its food with it,"
 	next "wherever it goes."
 

@@ -1,7 +1,7 @@
 	db "BALLOON@" ; species name
 	dw 303, 26 ; height, weight
 
-	db   "The rich, fluffy"
+	dtxt "The rich, fluffy"
 	next "fur that covers"
 	next "its body feels so"
 

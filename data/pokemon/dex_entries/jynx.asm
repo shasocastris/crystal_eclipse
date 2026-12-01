@@ -1,7 +1,7 @@
 	db "HUMANSHAPE@" ; species name
 	dw 407, 90 ; height, weight
 
-	db   "It has several"
+	dtxt "It has several"
 	next "different cry pat-"
 	next "terns, each of"
 

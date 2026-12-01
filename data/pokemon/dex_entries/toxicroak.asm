@@ -1,7 +1,7 @@
 	db "TOXIC MOUTH@" ; species name
 	dw 403, 979 ; height, weight
 
-	db   "The claws on its"
+	dtxt "The claws on its"
 	next "knuckles drip a"
 	next "poison that can"
 

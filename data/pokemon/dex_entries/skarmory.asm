@@ -1,7 +1,7 @@
 	db "ARMOR BIRD@" ; species name
 	dw 507, 111 ; height, weight
 
-	db   "The feathers that"
+	dtxt "The feathers that"
 	next "it sheds are very"
 	next "sharp. It is said"
 

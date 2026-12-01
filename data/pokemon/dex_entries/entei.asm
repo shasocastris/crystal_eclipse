@@ -1,7 +1,7 @@
 	db "VOLCANO@" ; species name
 	dw 607, 437 ; height, weight
 
-	db   "This brawny"
+	dtxt "This brawny"
 	next "#MON courses"
 	next "around the earth,"
 

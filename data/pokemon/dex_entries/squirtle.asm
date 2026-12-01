@@ -1,7 +1,7 @@
 	db "TINYTURTLE@" ; species name
 	dw 108, 20 ; height, weight
 
-	db   "When it feels"
+	dtxt "When it feels"
 	next "threatened, it"
 	next "draws its legs"
 

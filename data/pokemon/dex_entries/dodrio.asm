@@ -1,7 +1,7 @@
 	db "TRIPLEBIRD@" ; species name
 	dw 511, 188 ; height, weight
 
-	db   "An enemy that"
+	dtxt "An enemy that"
 	next "takes its eyes off"
 	next "any of the three"
 

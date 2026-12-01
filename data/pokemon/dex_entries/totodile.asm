@@ -1,7 +1,7 @@
 	db "BIG JAW@" ; species name
 	dw 200, 21 ; height, weight
 
-	db   "This rough critter"
+	dtxt "This rough critter"
 	next "chomps at any"
 	next "moving object it"
 

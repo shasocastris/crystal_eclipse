@@ -1,7 +1,7 @@
 	db "BALLOON@" ; species name
 	dw 100, 2 ; height, weight
 
-	db   "Instead of walking"
+	dtxt "Instead of walking"
 	next "with its short"
 	next "legs, it moves"
 

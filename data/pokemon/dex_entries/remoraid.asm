@@ -1,7 +1,7 @@
 	db "JET@" ; species name
 	dw 200, 26 ; height, weight
 
-	db   "To escape from an"
+	dtxt "To escape from an"
 	next "attacker, it may"
 	next "shoot water out of"
 

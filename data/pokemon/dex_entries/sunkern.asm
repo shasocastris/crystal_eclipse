@@ -1,7 +1,7 @@
 	db "SEED@" ; species name
 	dw 100, 4 ; height, weight
 
-	db   "It is very weak."
+	dtxt "It is very weak."
 	next "Its only means of"
 	next "defense is to"
 

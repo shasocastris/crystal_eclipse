@@ -1,7 +1,7 @@
 	db "LONG TAIL@" ; species name
 	dw 207, 25 ; height, weight
 
-	db   "It uses its tail"
+	dtxt "It uses its tail"
 	next "to hang on to tree"
 	next "branches. It uses"
 

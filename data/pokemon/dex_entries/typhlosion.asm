@@ -1,7 +1,7 @@
 	db "VOLCANO@" ; species name
 	dw 507, 175 ; height, weight
 
-	db   "When heat from its"
+	dtxt "When heat from its"
 	next "body causes the"
 	next "air around it to"
 

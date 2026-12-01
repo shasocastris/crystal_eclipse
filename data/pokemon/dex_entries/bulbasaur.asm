@@ -1,7 +1,7 @@
 	db "SEED@" ; species name
 	dw 204, 15 ; height, weight
 
-	db   "While it is young,"
+	dtxt "While it is young,"
 	next "it uses the"
 	next "nutrients that are"
 

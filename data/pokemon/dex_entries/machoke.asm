@@ -1,7 +1,7 @@
 	db "SUPERPOWER@" ; species name
 	dw 411, 155 ; height, weight
 
-	db   "This tough #MON"
+	dtxt "This tough #MON"
 	next "always stays in"
 	next "the zone. Its"
 

@@ -1,7 +1,7 @@
 	db "ELESPIDER@" ; species name
 	dw 207, 317 ; height, weight
 
-	db   "It spins webs of"
+	dtxt "It spins webs of"
 	next "charged thread."
 	next "Foes caught in one"
 

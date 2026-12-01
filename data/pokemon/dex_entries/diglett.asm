@@ -1,7 +1,7 @@
 	db "MOLE@" ; species name
 	dw 8, 2 ; height, weight
 
-	db   "It digs under-"
+	dtxt "It digs under-"
 	next "ground and chews"
 	next "on tree roots,"
 

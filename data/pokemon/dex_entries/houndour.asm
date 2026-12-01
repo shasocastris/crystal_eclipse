@@ -1,7 +1,7 @@
 	db "DARK@" ; species name
 	dw 200, 24 ; height, weight
 
-	db   "Around dawn, its"
+	dtxt "Around dawn, its"
 	next "ominous howl"
 	next "echoes through the"
 

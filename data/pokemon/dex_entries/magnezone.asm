@@ -1,7 +1,7 @@
 	db "MAGNETAREA@" ; species name
 	dw 311, 397 ; height, weight
 
-	db   "It evolved to emit"
+	dtxt "It evolved to emit"
 	next "powerful magnetic"
 	next "fields that draw"
 

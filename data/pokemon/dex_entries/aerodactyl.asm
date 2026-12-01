@@ -1,7 +1,7 @@
 	db "FOSSIL@" ; species name
 	dw 511, 130 ; height, weight
 
-	db   "In prehistoric"
+	dtxt "In prehistoric"
 	next "times, this"
 	next "#MON flew"
 

@@ -1,7 +1,7 @@
 	db "MOLE@" ; species name
 	dw 204, 73 ; height, weight
 
-	db   "These DIGLETT"
+	dtxt "These DIGLETT"
 	next "triplets dig over"
 	next "60 miles below sea"
 
