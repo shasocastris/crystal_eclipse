@@ -336,4 +336,5 @@ AnimationPointers:
 	dw SlowbroKantoAnimation
 	dw SlowkingKantoAnimation
 	dw WeezingKantoAnimation
+	dw DragoniteAnimation
 	assert_table_length NUM_POKEMON_AND_VARIANTS

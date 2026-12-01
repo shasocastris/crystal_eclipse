@@ -337,6 +337,7 @@ FollowingSpritePointers:
 	dba SlowbroFollowerGFX       ; SLOWBRO_KANTO (borrowed, needs art)
 	dba SlowkingFollowerGFX      ; SLOWKING_KANTO (borrowed, needs art)
 	dba WeezingFollowerGFX       ; WEEZING_KANTO (borrowed, needs art)
+	dba DragoniteFollowerGFX     ; DRAGONITE_ORANGE (borrowed, needs art)
 	assert_table_length NUM_POKEMON_AND_VARIANTS
 
 UnownFollowingSpritePointers:

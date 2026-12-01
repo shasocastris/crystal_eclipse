@@ -1,4 +1,4 @@
-VariantBaseSpecies:
+VariantBaseSpecies::
 ; The species each variant varies, in VARIANTS_START order. Indexed directly by
 ; (species index - VARIANTS_START), so the order here must match the order of
 ; the variant const block in constants/pokemon_constants.asm. The
@@ -29,4 +29,5 @@ VariantBaseSpecies:
 	dw SLOWBRO ; SLOWBRO_KANTO
 	dw SLOWKING ; SLOWKING_KANTO
 	dw WEEZING ; WEEZING_KANTO
+	dw DRAGONITE ; DRAGONITE_ORANGE
 	assert_table_length NUM_VARIANTS

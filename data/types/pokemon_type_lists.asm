@@ -523,6 +523,7 @@ DragonTypeSpecies:
 	dw TURTONATOR
 	dw DRAGONITE_KANTO
 	dw EXEGGUTOR_ORANGE
+	dw DRAGONITE_ORANGE
 	dw -1
 
 DarkTypeSpecies:
@@ -572,4 +573,5 @@ FairyTypeSpecies:
 	dw NINETALES_ORANGE
 	dw RAPIDASH_KANTO
 	dw WEEZING_KANTO
+	dw DRAGONITE_ORANGE
 	dw -1

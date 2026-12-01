@@ -372,4 +372,5 @@ INCLUDE "data/pokemon/base_stats/slowpoke_kanto.asm"
 INCLUDE "data/pokemon/base_stats/slowbro_kanto.asm"
 INCLUDE "data/pokemon/base_stats/slowking_kanto.asm"
 INCLUDE "data/pokemon/base_stats/weezing_kanto.asm"
+INCLUDE "data/pokemon/base_stats/dragonite_orange.asm"
 .IndirectEnd::

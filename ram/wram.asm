@@ -660,7 +660,7 @@ wBackupDexListingPage:: dw
 wDexCurLocation:: db
 wPokedexStatus:: db
 wPokedexShinyToggle:: db
-wPokedexVariantToggle:: db ; nonzero = showing the variant form, not the base
+wPokedexVariantToggle:: db ; 0 = the base form, n = its nth variant
 wPokedexDisplayNumber:: dw
 wDexLastSeenIndex:: db ; index into wPokedexSeen containing the last non-zero value
 wDexLastSeenValue:: db ; value at index

@@ -595,8 +595,9 @@ authority**, this is the rationale.
 > the **first** match and stops, so the Pokédex form toggle can only reach one of them.
 > Catching, stats, typing, type lists and the caught markers are unaffected — because
 > `SetVariantCaught` and `CheckCaughtFormIndex` both take that same first match and so
-> stay consistent with each other. Only the dex view is limited. Cycling needs a "next
-> variant after this one" helper; write it when `DRAGONITE_ORANGE` lands, not before.
+> stay consistent with each other. The dex view used to be limited to the first; since
+> `DRAGONITE_ORANGE` (branch 138) START cycles every form via `Pokedex_GetNthVariant`,
+> with `wPokedexVariantToggle` holding n (0 = base).
 
 > **A constant name may reference a region that does not exist yet** — it is just an
 > identifier. Only the `EVOLVE_REGION` gate operand, `RegionCheck` and `wCurRegion`
@@ -610,6 +611,15 @@ authority**, this is the rationale.
 
 21 of the remaining 22 are in; **`DRAGONITE_ORANGE` is deferred** (no design or art yet) and
 `MEWTWO_KANTO` stays out of scope. `NUM_VARIANTS` is 24, indexes `$139`-`$150`.
+
+**`DRAGONITE_ORANGE` — added 2026-12-01, branch `138-dragonite-orange`.** Index `$151`,
+`NUM_VARIANTS` 25. Dragon/Fairy, otherwise Kanto Dragonite's stats and TMs; Moonblast
+replaces Wing Attack as the evolution move and at Lv54. Only source: Dragonair levelling
+to 55 in `ORANGE_REGION` (gate ahead of Kanto's in `DragonairEvosAttacks`). Graphics are
+Kanto's: Dragonite's pics by pointer, copies of Kanto's palettes and icon, borrowed
+follower. In the Dragon and Fairy type lists, so Dragon completion now wants all three
+Dragonites, and in the three Dragon tutor species lists. Tests: harness
+`suite_dragonite_orange`.
 
 - **Stats/types** are the canon Alolan/Hisuian/Galarian forms. Learnsets are the Eclipse base
   form's with type swaps; TM lists are the base's plus/minus type TMs.

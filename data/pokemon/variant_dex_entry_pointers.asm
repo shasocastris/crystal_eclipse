@@ -30,4 +30,5 @@ VariantPokedexEntries:
 	dba SlowbroKantoPokedexEntry
 	dba SlowkingKantoPokedexEntry
 	dba WeezingKantoPokedexEntry
+	dba DragoniteOrangePokedexEntry
 	assert_table_length NUM_VARIANTS

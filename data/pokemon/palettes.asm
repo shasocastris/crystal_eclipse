@@ -709,4 +709,6 @@ INCLUDE "gfx/pokemon/slowking_kanto/normal.pal"
 INCLUDE "gfx/pokemon/slowking_kanto/shiny.pal"
 INCLUDE "gfx/pokemon/weezing_kanto/normal.pal"
 INCLUDE "gfx/pokemon/weezing_kanto/shiny.pal"
+INCLUDE "gfx/pokemon/dragonite_orange/normal.pal"
+INCLUDE "gfx/pokemon/dragonite_orange/shiny.pal"
 	assert_table_length NUM_POKEMON_AND_VARIANTS + 1
