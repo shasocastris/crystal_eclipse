@@ -2047,11 +2047,11 @@ GeodudeEvosAttacks:
 	dbw 6, DEFENSE_CURL
 	dbw 11, ROCK_THROW
 	dbw 16, MAGNITUDE
-	dbw 21, SELFDESTRUCT
-	dbw 26, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 26, SELFDESTRUCT
 	dbw 31, EARTHQUAKE
 	dbw 36, ROCK_SLIDE
-	dbw 46, MEGA_PUNCH
+	dbw 41, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 GravelerEvosAttacks:
@@ -2066,11 +2066,11 @@ GravelerEvosAttacks:
 	dbw 6, DEFENSE_CURL
 	dbw 11, ROCK_THROW
 	dbw 16, MAGNITUDE
-	dbw 21, SELFDESTRUCT
-	dbw 30, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 30, SELFDESTRUCT
 	dbw 36, EARTHQUAKE
 	dbw 43, ROCK_SLIDE
-	dbw 55, MEGA_PUNCH
+	dbw 50, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 GolemEvosAttacks:
@@ -2085,12 +2085,12 @@ GolemEvosAttacks:
 	dbw 6, DEFENSE_CURL
 	dbw 11, ROCK_THROW
 	dbw 16, MAGNITUDE
-	dbw 21, SELFDESTRUCT
-	dbw 30, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 30, SELFDESTRUCT
 	dbw 33, BODY_SLAM
 	dbw 36, EARTHQUAKE
 	dbw 43, ROCK_SLIDE
-	dbw 55, MEGA_PUNCH
+	dbw 50, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 GeodudeOrangeEvosAttacks:
@@ -2106,11 +2106,11 @@ GeodudeOrangeEvosAttacks:
 	dbw 8, THUNDERSHOCK
 	dbw 11, ROCK_THROW
 	dbw 16, SPARK
-	dbw 21, SELFDESTRUCT
-	dbw 26, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 26, SELFDESTRUCT
 	dbw 31, THUNDERPUNCH
 	dbw 36, ROCK_SLIDE
-	dbw 46, MEGA_PUNCH
+	dbw 41, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 GravelerOrangeEvosAttacks:
@@ -2126,11 +2126,11 @@ GravelerOrangeEvosAttacks:
 	dbw 8, THUNDERSHOCK
 	dbw 11, ROCK_THROW
 	dbw 16, SPARK
-	dbw 21, SELFDESTRUCT
-	dbw 30, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 30, SELFDESTRUCT
 	dbw 36, THUNDERPUNCH
 	dbw 43, ROCK_SLIDE
-	dbw 55, MEGA_PUNCH
+	dbw 50, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 GolemOrangeEvosAttacks:
@@ -2147,12 +2147,12 @@ GolemOrangeEvosAttacks:
 	dbw 8, THUNDERSHOCK
 	dbw 11, ROCK_THROW
 	dbw 16, SPARK
-	dbw 21, SELFDESTRUCT
-	dbw 30, ROLLOUT
+	dbw 21, ROLLOUT
+	dbw 30, SELFDESTRUCT
 	dbw 33, BODY_SLAM
 	dbw 36, THUNDERPUNCH
 	dbw 43, ROCK_SLIDE
-	dbw 55, MEGA_PUNCH
+	dbw 50, MEGA_PUNCH
 	db 0 ; no more level-up moves
 
 
@@ -2173,12 +2173,12 @@ PonytaEvosAttacks:
 	dbw 23, FLAME_WHEEL
 	dbw 26, FIRE_SPIN
 	dbw 30, HYPNOSIS
-	dbw 34, WILL_O_WISP
-	dbw 39, TAKE_DOWN
-	dbw 42, CHARM
-	dbw 47, AGILITY
-	dbw 59, THRASH
-	dbw 67, FIRE_BLAST
+	dbw 34, TAKE_DOWN
+	dbw 38, WILL_O_WISP
+	dbw 43, AGILITY
+	dbw 48, CHARM
+	dbw 53, FIRE_BLAST
+	dbw 58, THRASH
 	db 0 ; no more level-up moves
 
 RapidashEvosAttacks:
@@ -2187,7 +2187,7 @@ RapidashEvosAttacks:
 ; HM: -
 ; Tutor: FLAMETHROWER, BODY_SLAM, SUBSTITUTE, DOUBLE_EDGE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, FURY_STRIKES
+	dbw LEARN_EVO_MOVE, HORN_ATTACK
 	dbw 1, SCRATCH
 	dbw 4, GROWL
 	dbw 8, LEER
@@ -2198,13 +2198,14 @@ RapidashEvosAttacks:
 	dbw 23, FLAME_WHEEL
 	dbw 26, FIRE_SPIN
 	dbw 30, HYPNOSIS
-	dbw 34, WILL_O_WISP
-	dbw 39, TAKE_DOWN
-	dbw 45, CHARM
-	dbw 50, AGILITY
-	dbw 58, FLARE_BLITZ
+	dbw 34, TAKE_DOWN
+	dbw 38, WILL_O_WISP
+	dbw 39, HORN_ATTACK
+	dbw 45, AGILITY
+	dbw 50, CHARM
+	dbw 58, FIRE_BLAST
 	dbw 62, THRASH
-	dbw 68, FIRE_BLAST
+	dbw 68, FLARE_BLITZ
 	db 0 ; no more level-up moves
 
 PonytaKantoEvosAttacks:
@@ -2224,8 +2225,8 @@ PonytaKantoEvosAttacks:
 	dbw 23, PSYBEAM
 	dbw 26, DISARM_VOICE
 	dbw 30, HYPNOSIS
-	dbw 34, HEAL_BELL
-	dbw 39, TAKE_DOWN
+	dbw 34, TAKE_DOWN
+	dbw 39, HEAL_BELL
 	dbw 42, CHARM
 	dbw 47, AGILITY
 	dbw 59, THRASH
@@ -2238,7 +2239,7 @@ RapidashKantoEvosAttacks:
 ; HM: FLASH
 ; Tutor: REFLECT, BODY_SLAM, SUBSTITUTE, DOUBLE_EDGE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, FURY_STRIKES
+	dbw LEARN_EVO_MOVE, HORN_ATTACK
 	dbw 1, SCRATCH
 	dbw 4, GROWL
 	dbw 8, LEER
@@ -2249,8 +2250,9 @@ RapidashKantoEvosAttacks:
 	dbw 23, PSYBEAM
 	dbw 26, DISARM_VOICE
 	dbw 30, HYPNOSIS
-	dbw 34, HEAL_BELL
-	dbw 39, TAKE_DOWN
+	dbw 34, TAKE_DOWN
+	dbw 39, HEAL_BELL
+	dbw 39, HORN_ATTACK
 	dbw 45, CHARM
 	dbw 50, AGILITY
 	dbw 58, MOONBLAST
@@ -2463,18 +2465,18 @@ MagnezoneEvosAttacks:
 	db 0 ; no more evolutions
 	dbw LEARN_EVO_MOVE, ZAP_CANNON
 	dbw 1, SCRATCH
-	dbw 1, THUNDERSHOCK
-	dbw 9, THUNDER_WAVE
-	dbw 17, SUPERSONIC
-	dbw 25, THUNDERBOLT
+	dbw 5, SPARK
+	dbw 9, SUPERSONIC
+	dbw 13, SONICBOOM
+	dbw 17, THUNDER_WAVE
+	dbw 22, FLASH
 	dbw 26, LOCK_ON
-	dbw 32, TRI_ATTACK
-	dbw 33, SCREECH
-	dbw 40, FLASH_CANNON
-	dbw 48, THUNDER
-	dbw 55, FLASH
-	dbw 70, ZAP_CANNON
-	dbw 80, HYPER_BEAM
+	dbw 31, TRI_ATTACK
+	dbw 33, FLASH_CANNON
+	dbw 38, SWIFT
+	dbw 43, SCREECH
+	dbw 49, SPIKE_CANNON
+	dbw 65, ZAP_CANNON
 	db 0 ; no more level-up moves
 
 
@@ -2521,7 +2523,6 @@ SirfetchdEvosAttacks:
 	dbw 43, IRON_HEAD
 	dbw 50, CROSS_CHOP
 	dbw 55, AGILITY
-	dbw 65, HYPER_BEAM
 	db 0 ; no more level-up moves
 
 
@@ -2563,7 +2564,7 @@ DodrioEvosAttacks:
 	dbw 21, WING_ATTACK
 	dbw 25, RAGE
 	dbw 29, FAINT_ATTACK
-	dbw 33, TRI_ATTACK
+	dbw 30, TRI_ATTACK
 	dbw 38, DRILL_PECK
 	dbw 43, HAZE
 	dbw 55, AGILITY
@@ -2762,7 +2763,7 @@ CloysterEvosAttacks:
 	dbw 35, SPIKES
 	dbw 45, SPIKE_CANNON
 	dbw 55, ICE_BEAM
-	dbw 70, BLIZZARD
+	dbw 65, BLIZZARD
 	db 0 ; no more level-up moves
 
 
@@ -2894,11 +2895,10 @@ SteelixEvosAttacks:
 	dbw 34, DRAGONBREATH
 	dbw 38, CURSE
 	dbw 42, IRON_HEAD
-	dbw 46, IRON_TAIL
-	dbw 50, CRUNCH
-	dbw 54, EARTHQUAKE
-	dbw 58, BODY_SLAM
-	dbw 62, SKULL_BASH
+	dbw 46, CRUNCH
+	dbw 50, EARTHQUAKE
+	dbw 54, BODY_SLAM
+	dbw 58, SKULL_BASH
 	db 0 ; no more level-up moves
 
 
@@ -3129,9 +3129,8 @@ ExeggutorOrangeEvosAttacks:
 	dbw 1, CONFUSION
 	dbw 25, STOMP
 	dbw 31, MEGA_DRAIN
-	dbw 37, DRAGON_CLAW
-	dbw 43, DRAGON_PULSE
-	dbw 50, OUTRAGE
+	dbw 37, ANCIENTPOWER
+	dbw 43, OUTRAGE
 	db 0 ; no more level-up moves
 
 
@@ -3233,10 +3232,6 @@ TyrogueEvosAttacks:
 	dbbbw EVOLVE_STAT, 20, ATK_EQ_DEF, HITMONTOP
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 25, RAPID_SPIN
-	dbw 30, HI_JUMP_KICK
-	dbw 35, MACH_PUNCH
-	dbw 40, LOCK_ON
 	db 0 ; no more level-up moves
 
 HitmonleeEvosAttacks:
@@ -3334,21 +3329,25 @@ LickitungEvosAttacks:
 	db 0 ; no more level-up moves
 
 LickilickyEvosAttacks:
-; TM: HEADBUTT, CURSE, ROLLOUT, TOXIC, PSYCH_UP, HIDDEN_POWER, SUNNY_DAY, HYPER_BEAM, PROTECT,
-;     RAIN_DANCE, ENDURE, PAIN_SPLIT, RETURN, SHADOW_BALL, DOUBLE_TEAM, SWAGGER, SLEEP_TALK,
-;     FIRE_BLAST, SWIFT, DREAM_EATER, DETECT, REST, ATTRACT
-; HM: -
-; Tutor: FLAMETHROWER, COUNTER, REFLECT, BODY_SLAM, SUBSTITUTE, MEGA_PUNCH
+; TM: DYNAMICPUNCH, HEADBUTT, CURSE, ROLLOUT, TOXIC, PSYCH_UP, HIDDEN_POWER, SUNNY_DAY, BLIZZARD,
+;     HYPER_BEAM, ICY_WIND, PROTECT, RAIN_DANCE, ENDURE, PAIN_SPLIT, IRON_TAIL, THUNDER, EARTHQUAKE,
+;     RETURN, SHADOW_BALL, MUD_SLAP, DOUBLE_TEAM, ICE_PUNCH, SWAGGER, SLEEP_TALK, SANDSTORM,
+;     FIRE_BLAST, THUNDERPUNCH, DREAM_EATER, REST, ATTRACT, THIEF, FIRE_PUNCH
+; HM: CUT, SURF, STRENGTH, ROCK_SMASH
+; Tutor: FLAMETHROWER, THUNDERBOLT, ICE_BEAM, SEISMIC_TOSS, COUNTER, MIMIC, REFLECT, BODY_SLAM,
+;        SUBSTITUTE, MEGA_PUNCH
 	db 0 ; no more evolutions
 	dbw 1, LICK
 	dbw 7, SUPERSONIC
-	dbw 15, STOMP
-	dbw 22, DISABLE
-	dbw 29, WRAP
-	dbw 36, SCREECH
-	dbw 44, ROLLOUT
-	dbw 52, SLAM
-	dbw 58, BODY_SLAM
+	dbw 13, DEFENSE_CURL
+	dbw 16, MAGNITUDE
+	dbw 19, STOMP
+	dbw 22, BELLY_DRUM
+	dbw 25, WRAP
+	dbw 28, HEADBUTT
+	dbw 31, DISABLE
+	dbw 37, BODY_SLAM
+	dbw 43, SCREECH
 	db 0 ; no more level-up moves
 
 
@@ -3374,8 +3373,7 @@ KoffingEvosAttacks:
 	dbw 33, HAZE
 	dbw 37, PAIN_SPLIT
 	dbw 41, SELFDESTRUCT
-	dbw 45, DESTINY_BOND
-	dbw 50, PSYBEAM
+	dbw 45, PSYBEAM
 	db 0 ; no more level-up moves
 
 WeezingEvosAttacks:
@@ -3398,8 +3396,7 @@ WeezingEvosAttacks:
 	dbw 33, HAZE
 	dbw 39, PAIN_SPLIT
 	dbw 44, SELFDESTRUCT
-	dbw 51, DESTINY_BOND
-	dbw 54, PSYBEAM
+	dbw 51, PSYBEAM
 	db 0 ; no more level-up moves
 
 WeezingKantoEvosAttacks:
@@ -3422,7 +3419,7 @@ WeezingKantoEvosAttacks:
 	dbw 33, HAZE
 	dbw 39, PAIN_SPLIT
 	dbw 44, SELFDESTRUCT
-	dbw 51, DESTINY_BOND
+	dbw 51, MOONBLAST
 	dbw 54, SLUDGE_BOMB
 	db 0 ; no more level-up moves
 
@@ -3537,18 +3534,17 @@ BlisseyEvosAttacks:
 	dbw 1, SCRATCH
 	dbw 5, GROWL
 	dbw 9, LEER
-	dbw 13, FURY_STRIKES
-	dbw 18, NOURISHMENT
-	dbw 23, PRESENT
-	dbw 28, MINIMIZE
-	dbw 33, BODY_SLAM
-	dbw 38, SING
-	dbw 43, ICE_BEAM
-	dbw 48, METRONOME
-	dbw 53, DOUBLE_EDGE
-	dbw 58, DEFENSE_CURL
-	dbw 68, HEAL_BELL
-	dbw 73, LIGHT_SCREEN
+	dbw 13, NOURISHMENT
+	dbw 18, FURY_STRIKES
+	dbw 23, MINIMIZE
+	dbw 28, SING
+	dbw 33, PRESENT
+	dbw 38, BODY_SLAM
+	dbw 43, METRONOME
+	dbw 48, DEFENSE_CURL
+	dbw 53, HEAL_BELL
+	dbw 58, LIGHT_SCREEN
+	dbw 68, DOUBLE_EDGE
 	db 0 ; no more level-up moves
 
 
@@ -3583,7 +3579,7 @@ TangrowthEvosAttacks:
 ; HM: FLASH
 ; Tutor: BODY_SLAM, SUBSTITUTE, MEGA_PUNCH
 	db 0 ; no more evolutions
-	dbw 1, BIND
+	dbw 1, CONSTRICT
 	dbw 1, GROWTH
 	dbw 9, MEGA_DRAIN
 	dbw 17, SLAM
@@ -3591,7 +3587,6 @@ TangrowthEvosAttacks:
 	dbw 33, GIGA_DRAIN
 	dbw 41, STUN_SPORE
 	dbw 45, SEED_BOMB
-	dbw 49, LEECH_SEED
 	dbw 57, SOLARBEAM
 	db 0 ; no more level-up moves
 
