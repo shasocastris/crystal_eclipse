@@ -10,25 +10,22 @@ BulbasaurEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, IVYSAUR
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, LEECH_SEED
-	dbw 9, VINE_WHIP
-	dbw 12, POISONPOWDER
-	dbw 15, RAZOR_WIND
-	dbw 18, LIGHT_SCREEN
+	dbw 4, GROWL
+	dbw 7, LEECH_SEED
+	dbw 10, VINE_WHIP
+	dbw 15, POISONPOWDER
+	dbw 15, SLEEP_POWDER
+	dbw 18, CHARM
 	dbw 21, RAZOR_LEAF
-	dbw 24, SWEET_SCENT
-	dbw 27, SLUDGE
-	dbw 30, SLEEP_POWDER
-	dbw 33, SLUDGE_BOMB
-	dbw 36, SAFEGUARD
-	dbw 39, PETAL_DANCE
-	dbw 42, CHARM
-	dbw 45, SOLARBEAM
-	dbw 48, SUNNY_DAY
-	dbw 51, SKULL_BASH
-	dbw 54, GROWTH
-	dbw 60, SYNTHESIS
+	dbw 25, SWEET_SCENT
+    dbw 28, RAZOR_WIND
+	dbw 32, GROWTH
+	dbw 35, PETAL_DANCE
+	dbw 39, SYNTHESIS
+	dbw 43, SAFEGUARD
+	dbw 46, SOLARBEAM
+	dbw 50, LIGHT_SCREEN
+	dbw 53, SKULL_BASH
 	db 0 ; no more level-up moves
 
 IvysaurEvosAttacks:
@@ -40,25 +37,22 @@ IvysaurEvosAttacks:
 	dbbw EVOLVE_LEVEL, 32, VENUSAUR
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, LEECH_SEED
-	dbw 9, VINE_WHIP
-	dbw 12, POISONPOWDER
-	dbw 15, RAZOR_WIND
-	dbw 19, LIGHT_SCREEN
-	dbw 23, RAZOR_LEAF
-	dbw 27, SWEET_SCENT
-	dbw 30, SLUDGE
-	dbw 34, SLEEP_POWDER
-	dbw 38, SLUDGE_BOMB
-	dbw 42, SAFEGUARD
-	dbw 46, PETAL_DANCE
-	dbw 50, CHARM
-	dbw 54, SOLARBEAM
-	dbw 58, SUNNY_DAY
-	dbw 62, SKULL_BASH
-	dbw 66, GROWTH
-	dbw 74, SYNTHESIS
+	dbw 4, GROWL
+	dbw 7, LEECH_SEED
+	dbw 10, VINE_WHIP
+	dbw 15, POISONPOWDER
+	dbw 15, SLEEP_POWDER
+	dbw 19, CHARM
+	dbw 22, RAZOR_LEAF
+	dbw 29, SWEET_SCENT
+    dbw 34, RAZOR_WIND
+	dbw 38, GROWTH
+	dbw 42, PETAL_DANCE
+	dbw 47, SYNTHESIS
+	dbw 51, SAFEGUARD
+	dbw 56, SOLARBEAM
+	dbw 60, LIGHT_SCREEN
+	dbw 64, SKULL_BASH
 	db 0 ; no more level-up moves
 
 VenusaurEvosAttacks:
@@ -70,25 +64,23 @@ VenusaurEvosAttacks:
 	db 0 ; no more evolutions
 	dbw LEARN_EVO_MOVE, STRENGTH
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, LEECH_SEED
-	dbw 9, VINE_WHIP
-	dbw 12, POISONPOWDER
-	dbw 15, RAZOR_WIND
-	dbw 19, LIGHT_SCREEN
-	dbw 23, RAZOR_LEAF
-	dbw 27, SWEET_SCENT
-	dbw 30, SLUDGE
-	dbw 35, SLEEP_POWDER
-	dbw 40, SLUDGE_BOMB
-	dbw 45, SAFEGUARD
-	dbw 50, PETAL_DANCE
-	dbw 55, CHARM
-	dbw 60, SOLARBEAM
-	dbw 65, SUNNY_DAY
-	dbw 70, SKULL_BASH
-	dbw 75, GROWTH
-	dbw 85, SYNTHESIS
+	dbw 4, GROWL
+	dbw 7, LEECH_SEED
+	dbw 10, VINE_WHIP
+	dbw 15, POISONPOWDER
+	dbw 15, SLEEP_POWDER
+	dbw 19, CHARM
+	dbw 22, RAZOR_LEAF
+	dbw 29, SWEET_SCENT
+    dbw 34, RAZOR_WIND
+    dbw 35, STRENGTH
+	dbw 41, GROWTH
+	dbw 47, PETAL_DANCE
+	dbw 53, SYNTHESIS
+	dbw 59, SAFEGUARD
+	dbw 65, SOLARBEAM
+	dbw 71, LIGHT_SCREEN
+	dbw 76, SKULL_BASH
 	db 0 ; no more level-up moves
 
 
@@ -102,24 +94,22 @@ CharmanderEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, CHARMELEON
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, EMBER
-	dbw 9, SMOKESCREEN
-	dbw 12, BITE
-	dbw 15, RAGE
-	dbw 18, FAINT_ATTACK
-	dbw 21, SCARY_FACE
-	dbw 24, FIRE_SPIN
-	dbw 27, BELLY_DRUM
-	dbw 30, FLAMETHROWER
-	dbw 33, SLASH
-	dbw 36, ROCK_SLIDE
-	dbw 39, DRAGON_RAGE
-	dbw 42, DRAGON_CLAW
-	dbw 45, ANCIENTPOWER
-	dbw 48, AIR_SLASH
-	dbw 51, OUTRAGE
-	dbw 54, FIRE_BLAST
+	dbw 1, GROWL
+	dbw 7, EMBER
+	dbw 10, BITE
+	dbw 13, SMOKESCREEN
+	dbw 18, RAGE
+	dbw 22, ANCIENTPOWER
+	dbw 25, SCARY_FACE
+	dbw 29, FLAMETHROWER
+	dbw 33, ROCK_SLIDE
+	dbw 37, SLASH
+	dbw 40, BELLY_DRUM
+	dbw 43, DRAGON_RAGE
+	dbw 46, DRAGON_CLAW
+	dbw 49, FIRE_SPIN
+	dbw 52, OUTRAGE
+	dbw 55, FLARE_BLITZ
 	db 0 ; no more level-up moves
 
 CharmeleonEvosAttacks:
@@ -132,24 +122,22 @@ CharmeleonEvosAttacks:
 	dbbw EVOLVE_LEVEL, 36, CHARIZARD
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, EMBER
-	dbw 9, SMOKESCREEN
-	dbw 12, BITE
-	dbw 15, RAGE
-	dbw 19, FAINT_ATTACK
-	dbw 23, SCARY_FACE
-	dbw 27, FIRE_SPIN
-	dbw 31, BELLY_DRUM
-	dbw 35, FLAMETHROWER
-	dbw 39, SLASH
-	dbw 43, ROCK_SLIDE
-	dbw 47, DRAGON_RAGE
-	dbw 51, DRAGON_CLAW
-	dbw 55, ANCIENTPOWER
-	dbw 59, AIR_SLASH
-	dbw 63, OUTRAGE
-	dbw 67, FIRE_BLAST
+	dbw 1, GROWL
+	dbw 7, EMBER
+	dbw 10, BITE
+	dbw 13, SMOKESCREEN
+	dbw 18, RAGE
+	dbw 22, ANCIENTPOWER
+	dbw 25, SCARY_FACE
+	dbw 29, FLAMETHROWER
+	dbw 33, ROCK_SLIDE
+	dbw 37, SLASH
+	dbw 40, BELLY_DRUM
+	dbw 43, DRAGON_RAGE
+	dbw 46, DRAGON_CLAW
+	dbw 49, FIRE_SPIN
+	dbw 52, OUTRAGE
+	dbw 55, FLARE_BLITZ
 	db 0 ; no more level-up moves
 
 CharizardEvosAttacks:
@@ -163,24 +151,24 @@ CharizardEvosAttacks:
 	db 0 ; no more evolutions
 	dbw LEARN_EVO_MOVE, FLY
 	dbw 1, SCRATCH
-	dbw 3, GROWL
-	dbw 6, EMBER
-	dbw 9, SMOKESCREEN
-	dbw 12, BITE
-	dbw 15, RAGE
-	dbw 19, FAINT_ATTACK
-	dbw 23, SCARY_FACE
-	dbw 27, FIRE_SPIN
-	dbw 31, BELLY_DRUM
-	dbw 35, FLAMETHROWER
+	dbw 1, GROWL
+	dbw 7, EMBER
+	dbw 10, BITE
+	dbw 13, SMOKESCREEN
+	dbw 18, RAGE
+	dbw 22, ANCIENTPOWER
+	dbw 25, SCARY_FACE
+	dbw 29, FLAMETHROWER
+	dbw 33, ROCK_SLIDE
+	dbw 35, FLY
 	dbw 40, SLASH
-	dbw 45, ROCK_SLIDE
-	dbw 50, DRAGON_RAGE
-	dbw 55, DRAGON_CLAW
-	dbw 60, ANCIENTPOWER
-	dbw 65, AIR_SLASH
-	dbw 70, OUTRAGE
-	dbw 75, FIRE_BLAST
+	dbw 44, BELLY_DRUM
+    dbw 49, AIR_SLASH
+	dbw 54, DRAGON_RAGE
+	dbw 58, DRAGON_CLAW
+	dbw 64, FIRE_SPIN
+	dbw 69, OUTRAGE
+	dbw 74, FLARE_BLITZ
 	db 0 ; no more level-up moves
 
 
@@ -194,24 +182,23 @@ SquirtleEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, WARTORTLE
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, LEER
-	dbw 6, BUBBLE
-	dbw 9, HARDEN
-	dbw 12, WATER_GUN
-	dbw 15, BITE
-	dbw 18, HAZE
+	dbw 4, LEER
+	dbw 7, BUBBLE
+	dbw 10, HARDEN
+	dbw 13, WATER_GUN
+	dbw 15, HAZE
+	dbw 15, MIST
+	dbw 18, BITE
 	dbw 21, CONFUSION
-	dbw 24, MIST
-	dbw 27, RAPID_SPIN
-	dbw 30, PROTECT
-	dbw 33, FLAIL
-	dbw 36, RAIN_DANCE
-	dbw 39, IRON_HEAD
-	dbw 42, FORESIGHT
-	dbw 45, SKULL_BASH
-	dbw 48, MIRROR_COAT
-	dbw 51, HYDRO_PUMP
-	dbw 54, FLASH_CANNON
+	dbw 23, RAPID_SPIN
+	dbw 26, FLAIL
+	dbw 28, PROTECT
+	dbw 31, FLASH_CANNON
+	dbw 33, RAIN_DANCE
+	dbw 37, MIRROR_COAT
+	dbw 40, SKULL_BASH
+	dbw 44, FORESIGHT
+	dbw 47, HYDRO_PUMP
 	db 0 ; no more level-up moves
 
 WartortleEvosAttacks:
@@ -224,24 +211,23 @@ WartortleEvosAttacks:
 	dbbw EVOLVE_LEVEL, 36, BLASTOISE
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
-	dbw 3, LEER
-	dbw 6, BUBBLE
-	dbw 9, HARDEN
-	dbw 12, WATER_GUN
-	dbw 15, BITE
-	dbw 19, HAZE
-	dbw 23, CONFUSION
-	dbw 27, MIST
-	dbw 31, RAPID_SPIN
-	dbw 35, PROTECT
-	dbw 39, FLAIL
-	dbw 43, RAIN_DANCE
-	dbw 47, IRON_HEAD
-	dbw 51, FORESIGHT
-	dbw 55, SKULL_BASH
-	dbw 59, MIRROR_COAT
-	dbw 63, HYDRO_PUMP
-	dbw 67, FLASH_CANNON
+	dbw 4, LEER
+	dbw 7, BUBBLE
+	dbw 10, HARDEN
+	dbw 13, WATER_GUN
+	dbw 15, HAZE
+	dbw 15, MIST
+	dbw 19, BITE
+	dbw 22, CONFUSION
+	dbw 25, RAPID_SPIN
+	dbw 28, FLAIL
+	dbw 31, PROTECT
+	dbw 34, FLASH_CANNON
+	dbw 37, RAIN_DANCE
+	dbw 41, MIRROR_COAT
+	dbw 45, SKULL_BASH
+	dbw 49, FORESIGHT
+	dbw 53, HYDRO_PUMP
 	db 0 ; no more level-up moves
 
 BlastoiseEvosAttacks:
@@ -254,26 +240,25 @@ BlastoiseEvosAttacks:
 	db 0 ; no more evolutions
 	dbw LEARN_EVO_MOVE, SURF
 	dbw 1, SCRATCH
-	dbw 3, LEER
-	dbw 6, BUBBLE
-	dbw 9, HARDEN
-	dbw 12, WATER_GUN
-	dbw 15, BITE
-	dbw 19, HAZE
-	dbw 23, CONFUSION
-	dbw 27, MIST
-	dbw 31, RAPID_SPIN
-	dbw 35, PROTECT
-	dbw 40, FLAIL
-	dbw 45, RAIN_DANCE
-	dbw 50, IRON_HEAD
-	dbw 55, FORESIGHT
-	dbw 60, SKULL_BASH
-	dbw 65, MIRROR_COAT
-	dbw 70, HYDRO_PUMP
-	dbw 75, FLASH_CANNON
+	dbw 4, LEER
+	dbw 7, BUBBLE
+	dbw 10, HARDEN
+	dbw 13, WATER_GUN
+	dbw 15, HAZE
+	dbw 15, MIST
+	dbw 19, BITE
+	dbw 22, CONFUSION
+	dbw 25, RAPID_SPIN
+	dbw 28, FLAIL
+	dbw 31, PROTECT
+	dbw 34, FLASH_CANNON
+	dbw 35, SURF
+	dbw 42, RAIN_DANCE
+	dbw 48, MIRROR_COAT
+	dbw 55, SKULL_BASH
+	dbw 62, FORESIGHT
+	dbw 68, HYDRO_PUMP
 	db 0 ; no more level-up moves
-
 
 CaterpieEvosAttacks:
 ; TM: -
