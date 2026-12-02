@@ -765,16 +765,17 @@ NidoranFEvosAttacks:
 	dbbw EVOLVE_LEVEL, 16, NIDORINA
 	db 0 ; no more evolutions
 	dbw 1, GROWL
+	dbw 1, POISON_STING
 	dbw 4, SUPERSONIC
 	dbw 8, SCRATCH
 	dbw 10, DISABLE
 	dbw 12, DOUBLE_KICK
 	dbw 15, CHARM
-	dbw 17, POISON_STING
-	dbw 20, TAKE_DOWN
+	dbw 17, HORN_ATTACK
+	dbw 20, HORN_ATTACK
 	dbw 23, LEER
 	dbw 27, FOCUS_ENERGY
-	dbw 30, BITE
+	dbw 30, TAKE_DOWN
 	dbw 34, POISON_JAB
 	dbw 38, FURY_STRIKES
 	dbw 48, FAINT_ATTACK
@@ -791,16 +792,17 @@ NidorinaEvosAttacks:
 	dbww EVOLVE_ITEM, MOON_STONE, NIDOQUEEN
 	db 0 ; no more evolutions
 	dbw 1, GROWL
+	dbw 1, POISON_STING
 	dbw 4, SUPERSONIC
 	dbw 8, SCRATCH
 	dbw 10, DISABLE
 	dbw 12, DOUBLE_KICK
 	dbw 15, CHARM
-	dbw 19, POISON_STING
-	dbw 23, TAKE_DOWN
+	dbw 19, HORN_ATTACK
+	dbw 23, BITE
 	dbw 27, LEER
 	dbw 31, FOCUS_ENERGY
-	dbw 36, BITE
+	dbw 36, TAKE_DOWN
 	dbw 41, POISON_JAB
 	dbw 46, FURY_STRIKES
 	dbw 57, FAINT_ATTACK
@@ -1091,7 +1093,7 @@ JigglypuffEvosAttacks:
 	dbw 22, PERISH_SONG
 	dbw 24, FURY_STRIKES
 	dbw 29, REST
-	dbw 32, PRESENT
+	dbw 32, PRESENTRAPIDA
 	dbw 36, BODY_SLAM
 	dbw 40, MEGA_PUNCH
 	dbw 51, MOONBLAST
@@ -1250,10 +1252,9 @@ VileplumeEvosAttacks:
 	dbw 1, PETAL_DANCE
 	dbw 29, LEECH_SEED
 	dbw 35, SEED_BOMB
-	dbw 41, FAINT_ATTACK
+	dbw 41, DARK_PULSE
 	dbw 53, PETAL_DANCE
 	dbw 65, SOLARBEAM
-	dbw 79, DARK_PULSE
 	db 0 ; no more level-up moves
 
 BellossomEvosAttacks:
@@ -1299,7 +1300,6 @@ ParasEvosAttacks:
 	dbw 43, GIGA_DRAIN
 	dbw 46, COUNTER
 	dbw 59, FLAIL
-	dbw 65, LEECH_SEED
 	db 0 ; no more level-up moves
 
 ParasectEvosAttacks:
@@ -1310,6 +1310,7 @@ ParasectEvosAttacks:
 ; Tutor: SUBSTITUTE
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
+	dbw 4, LEECH_SEED
 	dbw 7, STUN_SPORE
 	dbw 10, LIGHT_SCREEN
 	dbw 13, POISONPOWDER
@@ -1326,7 +1327,6 @@ ParasectEvosAttacks:
 	dbw 55, GIGA_DRAIN
 	dbw 60, COUNTER
 	dbw 68, FLAIL
-	dbw 72, LEECH_SEED
 	db 0 ; no more level-up moves
 
 
@@ -1364,7 +1364,7 @@ VenomothEvosAttacks:
 ; HM: FLASH
 ; Tutor: SUBSTITUTE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, PIN_MISSILE
+	dbw LEARN_EVO_MOVE, BUG_BUZZ
 	dbw 1, SCRATCH
 	dbw 1, DISABLE
 	dbw 1, FORESIGHT
@@ -1376,13 +1376,12 @@ VenomothEvosAttacks:
 	dbw 25, LEECH_LIFE
 	dbw 28, STUN_SPORE
 	dbw 30, GIGA_DRAIN
-	dbw 30, PIN_MISSILE
+	dbw 30, BUG_BUZZ
 	dbw 36, PSYBEAM
 	dbw 42, SLEEP_POWDER
 	dbw 52, PSYCHIC_M
 	dbw 57, POISON_JAB
-	dbw 63, BUG_BUZZ
-	dbw 69, SLUDGE_BOMB
+	dbw 63, SLUDGE_BOMB
 	db 0 ; no more level-up moves
 
 
@@ -1441,18 +1440,18 @@ MeowthEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, SCRATCH
 	dbw 1, GROWL
+    dbw 6, FURY_STRIKES
 	dbw 11, BITE
 	dbw 15, HYPNOSIS
 	dbw 20, PAY_DAY
 	dbw 24, CHARM
 	dbw 28, FAINT_ATTACK
 	dbw 32, SPITE
-	dbw 35, FURY_STRIKES
-	dbw 38, AMNESIA
-	dbw 41, SLASH
-	dbw 46, SCREECH
-	dbw 51, CRUNCH
-	dbw 57, METAL_CLAW
+	dbw 35, AMNESIA
+	dbw 38, SLASH
+	dbw 41, SCREECH
+	dbw 46, CRUNCH
+	dbw 51, METAL_CLAW
 	db 0 ; no more level-up moves
 
 PersianEvosAttacks:
@@ -1467,6 +1466,7 @@ PersianEvosAttacks:
 	dbw LEARN_EVO_MOVE, SWIFT
 	dbw 1, SCRATCH
 	dbw 1, GROWL
+    dbw 6, FURY_STRIKES
 	dbw 11, BITE
 	dbw 15, HYPNOSIS
 	dbw 20, PAY_DAY
@@ -1474,12 +1474,11 @@ PersianEvosAttacks:
 	dbw 27, SWIFT
 	dbw 29, FAINT_ATTACK
 	dbw 34, SPITE
-	dbw 38, FURY_STRIKES
-	dbw 42, AMNESIA
-	dbw 46, SLASH
-	dbw 53, SCREECH
-	dbw 59, CRUNCH
-	dbw 66, METAL_CLAW
+	dbw 38, AMNESIA
+	dbw 42, SLASH
+	dbw 46, SCREECH
+	dbw 53, CRUNCH
+	dbw 59, METAL_CLAW
 	db 0 ; no more level-up moves
 
 
@@ -1495,7 +1494,7 @@ PsyduckEvosAttacks:
 	dbw 5, LEER
 	dbw 7, HYPNOSIS
 	dbw 10, DISABLE
-	dbw 13, FORESIGHT
+	dbw 13, WATER_GUN
 	dbw 16, CONFUSION
 	dbw 20, LIGHT_SCREEN
 	dbw 23, SCREECH
@@ -1520,7 +1519,7 @@ GolduckEvosAttacks:
 	dbw 5, LEER
 	dbw 7, HYPNOSIS
 	dbw 10, DISABLE
-	dbw 13, FORESIGHT
+	dbw 13, WATER_GUN
 	dbw 16, CONFUSION
 	dbw 20, LIGHT_SCREEN
 	dbw 23, SCREECH
@@ -1605,7 +1604,7 @@ AnnihilapeEvosAttacks:
 	dbw 9, KARATE_CHOP
 	dbw 17, MACH_PUNCH
 	dbw 25, SEISMIC_TOSS
-	dbw 33, SHADOW_CLAW
+	dbw 33, SCREECH
 	dbw 41, RAGE
 	dbw 49, CROSS_CHOP
 	dbw 57, SUBMISSION
