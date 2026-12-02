@@ -175,7 +175,7 @@ def goldenrod_tier_thresholds(g):
 def goldenrod_move_menus(g):
     """Each lesson lists its moves (5-row menus fit above the text box)."""
     base = g.state()
-    want = [['PAY DAY', 'TELEPORT', 'NOURISHMENT', 'CANCEL'],
+    want = [['PAY DAY', 'TELEPORT', 'NOURISHMENT', 'BUBBLEBEAM', 'CANCEL'],
             ['SEISMIC TOSS', 'COUNTER', 'MIMIC', 'REFLECT', 'CANCEL'],
             ['BODY SLAM', 'SUBSTITUTE', 'TRI ATTACK', 'MEGA PUNCH', 'CANCEL'],
             ['SWORDS DANCE', 'DOUBLE-EDGE', 'MEGA KICK', 'CANCEL']]
@@ -216,6 +216,19 @@ def goldenrod_teach_lowest_lesson(g):
     out['coins'] = g.read16('wCoins')
     check(value('PAY_DAY') in _moves(g, 0), 'Mewtwo did not learn PAY DAY', **out)
     check(out['coins'] == 100, 'wrong price', **out)
+    return out
+
+
+@test(S)
+def goldenrod_teach_bubblebeam(g):
+    """30 caught, 600 coins: BUBBLEBEAM (4th 500-coin move) to Mewtwo costs 500."""
+    _free_slots(g, 0)
+    _goldenrod(g, 30, 600)
+    out = drive(g, yes=[True, True], menu=[0, 3], party=[0])
+    out['coins'] = g.read16('wCoins')
+    check(value('BUBBLEBEAM') in _moves(g, 0), 'Mewtwo did not learn BUBBLEBEAM', **out)
+    check(out['coins'] == 100, 'wrong price', **out)
+    check(engine(g, 'ENGINE_DAILY_MOVE_TUTOR'), 'daily flag not set', **out)
     return out
 
 

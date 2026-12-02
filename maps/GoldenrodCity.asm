@@ -102,6 +102,7 @@ MoveTutorScript:
 	ifequal 1, .PayDay
 	ifequal 2, .Teleport
 	ifequal 3, .Nourishment
+	ifequal 4, .Bubblebeam
 	sjump .Incompatible
 
 .PayDay:
@@ -117,6 +118,11 @@ MoveTutorScript:
 .Nourishment:
 	scall .Pay500
 	loadmoveindex NOURISHMENT
+	sjump .Teach500
+
+.Bubblebeam:
+	scall .Pay500
+	loadmoveindex BUBBLEBEAM
 .Teach500:
 	writetext GoldenrodCityMoveTutorMoveText
 	special MoveTutor
@@ -399,16 +405,17 @@ MoveTutorScript:
 
 .Lesson500MenuHeader:
 	db MENU_BACKUP_TILES ; flags
-	menu_coords 0, 2, 15, TEXTBOX_Y - 1
+	menu_coords 0, 0, 15, TEXTBOX_Y - 1
 	dw .Lesson500MenuData
 	db 1 ; default option
 
 .Lesson500MenuData:
 	db STATICMENU_CURSOR ; flags
-	db 4 ; items
+	db 5 ; items
 	db "PAY DAY@"
 	db "TELEPORT@"
 	db "NOURISHMENT@"
+	db "BUBBLEBEAM@"
 	db "CANCEL@"
 
 .Lesson1000MenuHeader:
