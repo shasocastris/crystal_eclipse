@@ -324,7 +324,7 @@ MonMenuIconPals:
 	icon_pals GREEN,  RED    ; TURTONATOR
 	icon_pals GRAY,   PURPLE ; CORSOLA_KANTO
 	icon_pals BROWN,  RED    ; RAICHU_ORANGE
-	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO (blue; whole body takes the accent)
+	icon_pals BLUE,   TEAL   ; DRAGONITE_KANTO
 	icon_pals BLUE,   TEAL   ; SANDSHREW_ORANGE
 	icon_pals BLUE,   TEAL   ; SANDSLASH_ORANGE
 	icon_pals BLUE,   TEAL   ; VULPIX_ORANGE
@@ -346,5 +346,5 @@ MonMenuIconPals:
 	icon_pals PINK,   PURPLE ; SLOWBRO_KANTO
 	icon_pals PINK,   BLUE   ; SLOWKING_KANTO
 	icon_pals GRAY,   GREEN  ; WEEZING_KANTO
-	icon_pals BLUE,   TEAL   ; DRAGONITE_ORANGE (Kanto's colours for now)
+	icon_pals PINK,   GRAY   ; DRAGONITE_ORANGE
 	assert_table_length NUM_POKEMON_AND_VARIANTS
