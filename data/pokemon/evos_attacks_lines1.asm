@@ -260,6 +260,7 @@ BlastoiseEvosAttacks:
 	dbw 68, HYDRO_PUMP
 	db 0 ; no more level-up moves
 
+
 CaterpieEvosAttacks:
 ; TM: -
 ; HM: -
@@ -339,20 +340,19 @@ BeedrillEvosAttacks:
 ; HM: CUT
 ; Tutor: SUBSTITUTE
 	db 0 ; no more evolutions
-	dbw LEARN_EVO_MOVE, FURY_STRIKES
+	dbw LEARN_EVO_MOVE, TWINEEDLE
 	dbw 1, POISON_STING
 	dbw 1, STRING_SHOT
 	dbw 1, HARDEN
+	dbw 1, TWINEEDLE
 	dbw 15, FOCUS_ENERGY
-	dbw 20, TWINEEDLE
-	dbw 25, RAGE
-	dbw 30, PURSUIT
-	dbw 35, PIN_MISSILE
-	dbw 40, POISON_JAB
-	dbw 45, AGILITY
-	dbw 50, X_SCISSOR
-	dbw 55, BUG_BUZZ
-	dbw 60, SWORDS_DANCE
+	dbw 20, RAGE
+	dbw 25, PURSUIT
+	dbw 30, PIN_MISSILE
+	dbw 35, POISON_JAB
+	dbw 40, AGILITY
+	dbw 45, X_SCISSOR
+	dbw 50, SWORDS_DANCE
 	db 0 ; no more level-up moves
 
 
@@ -534,11 +534,11 @@ EkansEvosAttacks:
 	dbw 15, BITE
 	dbw 18, SLAM
 	dbw 23, GLARE
-	dbw 26, CRUNCH
+	dbw 26, FAINT_ATTACK
 	dbw 29, SCREECH
 	dbw 33, SPITE
 	dbw 37, ACID
-	dbw 40, FAINT_ATTACK
+	dbw 40, CRUNCH
 	dbw 48, POISON_JAB
 	dbw 56, HAZE
 	db 0 ; no more level-up moves
@@ -559,11 +559,11 @@ ArbokEvosAttacks:
 	dbw 18, SLAM
 	dbw 21, SLUDGE
 	dbw 25, GLARE
-	dbw 28, CRUNCH
+	dbw 28, FAINT_ATTACK
 	dbw 33, SCREECH
 	dbw 38, SPITE
 	dbw 43, ACID
-	dbw 47, FAINT_ATTACK
+	dbw 47, CRUNCH
 	dbw 51, POISON_JAB
 	dbw 57, HAZE
 	db 0 ; no more level-up moves
@@ -607,13 +607,13 @@ PikachuEvosAttacks:
 	dbw 11, QUICK_ATTACK
 	dbw 13, FURY_STRIKES
 	dbw 15, DOUBLE_TEAM
-	dbw 17, ENCORE
+	dbw 17, SPARK
 	dbw 20, SLAM
 	dbw 23, REVERSAL
 	dbw 26, THUNDERBOLT
 	dbw 34, IRON_TAIL
 	dbw 38, AGILITY
-	dbw 42, SPARK
+	dbw 42, ENCORE
 	dbw 46, THUNDER
 	dbw 50, PRESENT
 	dbw 56, LIGHT_SCREEN
@@ -645,9 +645,8 @@ RaichuOrangeEvosAttacks:
 	dbw LEARN_EVO_MOVE, PSYCHIC_M
 	dbw 1, THUNDER_WAVE
 	dbw 1, DOUBLE_TEAM
-	dbw 1, IRON_TAIL
+	dbw 1, PSYCHIC_M
 	dbw 1, THUNDERBOLT
-	dbw 1, CONFUSION
 	db 0 ; no more level-up moves
 
 
