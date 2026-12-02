@@ -323,10 +323,9 @@ DragalgeIcon::    INCBIN "gfx/icons/dragalge.2bpp"
 TurtonatorIcon::    INCBIN "gfx/icons/turtonator.2bpp"
 CorsolaKantoIcon::    INCBIN "gfx/icons/corsola_kanto.2bpp" ; PLACEHOLDER: copy of corsola.png, needs its own art
 RaichuOrangeIcon::    INCBIN "gfx/icons/raichu_orange.2bpp" ; PLACEHOLDER: copy of raichu.png, needs its own art
-; Dragonite's icon art with its shared-orange pixels folded into the accent, so
-; PAL_ICON_BLUE colours the whole body. It needs its own copy rather than
-; reusing DragoniteIcon because GetIconBank derives the bank from the species
-; index, and index 279 resolves to "Mon Icons 3" while DragoniteIcon is in 1.
+; A copy of Dragonite's icon, not a reuse of DragoniteIcon, because GetIconBank
+; derives the bank from the species index, and index 279 resolves to
+; "Mon Icons 3" while DragoniteIcon is in 1.
 DragoniteKantoIcon:: INCBIN "gfx/icons/dragonite_kanto.2bpp"
 SandshrewOrangeIcon::    INCBIN "gfx/icons/sandshrew_orange.2bpp"
 SandslashOrangeIcon::    INCBIN "gfx/icons/sandslash_orange.2bpp"
@@ -349,4 +348,4 @@ SlowpokeKantoIcon::      INCBIN "gfx/icons/slowpoke_kanto.2bpp"
 SlowbroKantoIcon::       INCBIN "gfx/icons/slowbro_kanto.2bpp"
 SlowkingKantoIcon::      INCBIN "gfx/icons/slowking_kanto.2bpp"
 WeezingKantoIcon::       INCBIN "gfx/icons/weezing_kanto.2bpp"
-DragoniteOrangeIcon::    INCBIN "gfx/icons/dragonite_orange.2bpp" ; copy of Kanto's
+DragoniteOrangeIcon::    INCBIN "gfx/icons/dragonite_orange.2bpp" ; copy of Dragonite's
