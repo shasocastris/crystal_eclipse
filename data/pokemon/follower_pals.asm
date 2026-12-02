@@ -334,7 +334,7 @@ FollowerPals:
 	follower_pals GREEN,        RED           ; TURTONATOR
 	follower_pals WHITE,        WHITE_PURPLE  ; CORSOLA_KANTO
 	follower_pals BROWN,        RED           ; RAICHU_ORANGE
-	follower_pals BLUE,         TEAL          ; DRAGONITE_KANTO
+	follower_pals AZURE_BLUE,   TEAL_PURPLE   ; DRAGONITE_KANTO
 	follower_pals BLUE,         TEAL          ; SANDSHREW_ORANGE
 	follower_pals BLUE,         TEAL          ; SANDSLASH_ORANGE
 	follower_pals WHITE,        BLUE          ; VULPIX_ORANGE
@@ -356,5 +356,5 @@ FollowerPals:
 	follower_pals PINK,         PURPLE        ; SLOWBRO_KANTO
 	follower_pals PINK,         BLUE          ; SLOWKING_KANTO
 	follower_pals GRAY,         GREEN         ; WEEZING_KANTO
-	follower_pals BLUE,         TEAL          ; DRAGONITE_ORANGE
+	follower_pals PINK_PURPLE,  WHITE_PINK    ; DRAGONITE_ORANGE
 	assert_table_length NUM_POKEMON_AND_VARIANTS

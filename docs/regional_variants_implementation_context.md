@@ -215,8 +215,9 @@ Change each `assert_table_length NUM_POKEMON` (or `+ 1`) to `NUM_POKEMON_AND_VAR
 > orange plus one `PAL_ICON_*` accent, and the nibble in `MonMenuIconPals` is a
 > **hardware OBJ palette index**, so a ninth palette cannot be added. To recolour a
 > variant's icon, redraw it so the body pixels use the accent index instead of the
-> shared one. `gfx/icons/dragonite_kanto.png` is Dragonite's icon with exactly that
-> change: its 86 shared-orange pixels folded into the accent, silhouette untouched.
+> shared one. That loses the icon's shading: `dragonite_kanto.png` was once folded that
+> way, but since 2026-12-01 both Kanto and Orange Dragonite use plain copies of
+> Dragonite's icon, keeping the shading with the belly and horns in the shared orange.
 
 **Bank headroom.** `BaseData` uses a single `indirect_entries NUM_POKEMON, BaseData1` group, unlike `EvosAttacksPointers`' three. Adding entries may overflow its bank; the assembler will say so. If it does, split it the way `evos_attacks.asm` is split rather than shuffling unrelated data.
 
@@ -615,11 +616,13 @@ authority**, this is the rationale.
 **`DRAGONITE_ORANGE` — added 2026-12-01, branch `138-dragonite-orange`.** Index `$151`,
 `NUM_VARIANTS` 25. Dragon/Fairy, otherwise Kanto Dragonite's stats and TMs; Moonblast
 replaces Wing Attack as the evolution move and at Lv54. Only source: Dragonair levelling
-to 55 in `ORANGE_REGION` (gate ahead of Kanto's in `DragonairEvosAttacks`). Graphics are
-Kanto's: Dragonite's pics by pointer, copies of Kanto's palettes and icon, borrowed
-follower. In the Dragon and Fairy type lists, so Dragon completion now wants all three
-Dragonites, and in the three Dragon tutor species lists. Tests: harness
-`suite_dragonite_orange`.
+to 55 in `ORANGE_REGION` (gate ahead of Kanto's in `DragonairEvosAttacks`). Graphics:
+Dragonite's pics by pointer, a pastel pink palette (RGB 31,20,25 / 20,10,21; shiny silver
+and rose 24,24,26 / 26,7,17), a copy of Dragonite's icon in PINK/GRAY (belly and horns
+stay the shared icon orange), Dragonite's follower in two-hue PINK_PURPLE/WHITE_PINK
+(Kanto Dragonite's is two-hue too; the rest match their icons). In the Dragon and Fairy
+type lists, so Dragon completion now wants all three Dragonites, and in the three Dragon
+tutor species lists. Tests: harness `suite_dragonite_orange`.
 
 - **Stats/types** are the canon Alolan/Hisuian/Galarian forms. Learnsets are the Eclipse base
   form's with type swaps; TM lists are the base's plus/minus type TMs.
@@ -823,8 +826,9 @@ Nothing blocking. M1 phases 1-10 are complete and play-tested.
 - **Test scaffolding is all reverted** — the working tree has no tracked changes. The
   Route 19 slots, the debug Dratini and the Bug Contest entry are gone.
 - **Art, deferred by shasocastris**: placeholder icons for `corsola_kanto` and
-  `raichu_orange`, and Cursola's footprint. Kanto Dragonite's icon is real, if
-  flat-shaded. `gfx/pokemon/pikachu_surf/` is drawn, unreferenced and unclaimed.
+  `raichu_orange`, and Cursola's footprint. Kanto Dragonite's icon is a copy of
+  Dragonite's in BLUE/TEAL; its follower is two-hue AZURE_BLUE/TEAL_PURPLE.
+  `gfx/pokemon/pikachu_surf/` is drawn, unreferenced and unclaimed.
 - **Base stats are accepted as they stand** (shasocastris) — Cursola re-tuned toward defence
   like its pre-evolution, Orange Raichu and Kanto Dragonite straight from their
   originals.
