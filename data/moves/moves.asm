@@ -122,7 +122,7 @@ MovesPart1:
 	move EFFECT_NORMAL_HIT,         60, FLYING,        PHYSICAL, 100, 35,   0      ;WING_ATTACK
 	move EFFECT_NORMAL_HIT,         35, FLYING,        PHYSICAL, 100, 35,   0      ;PECK
 	move EFFECT_HURRICANE,         110, FLYING,        SPECIAL,   70, 10,  30      ;HURRICANE
-	move EFFECT_FLINCH_HIT,         75, FLYING,        SPECIAL,   95, 15,  30      ;AIR_SLASH
+	move EFFECT_FLINCH_HIT,         75, FLYING,        SPECIAL,  100, 15,  30      ;AIR_SLASH
 	move EFFECT_GUST,               40, FLYING,        SPECIAL,  100, 35,   0      ;GUST
 	move EFFECT_TRAP_TARGET,        15, FLYING,        SPECIAL,  100, 20,   0      ;RAZOR_WIND
 	move EFFECT_MIRROR_MOVE,         0, FLYING,        STATUS,   100, 20,   0      ;MIRROR_MOVE

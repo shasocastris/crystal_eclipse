@@ -387,6 +387,7 @@ DEF MT01 EQU const_value
 	add_mt NOURISHMENT
 	add_mt PAY_DAY
 	add_mt TELEPORT
+	add_mt BUBBLEBEAM
 	add_mt SEISMIC_TOSS
 	add_mt COUNTER
 	add_mt MIMIC
