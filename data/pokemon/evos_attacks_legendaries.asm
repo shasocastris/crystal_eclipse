@@ -147,7 +147,7 @@ MewEvosAttacks:
 	dbw 30, METRONOME
 	dbw 31, RAZOR_LEAF
 	dbw 32, FLAME_WHEEL
-	dbw 33, BUBBLEBEAM
+	dbw 33, OCTAZOOKA
 	dbw 34, SPARK
 	dbw 35, AURORA_BEAM
 	dbw 36, FAINT_ATTACK
