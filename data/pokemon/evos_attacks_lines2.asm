@@ -86,8 +86,8 @@ GoldeenEvosAttacks:
 	dbw 24, FLAIL
 	dbw 27, HAZE
 	dbw 29, FURY_STRIKES
-	dbw 38, HYDRO_PUMP
-	dbw 43, BODY_SLAM
+	dbw 38, BODY_SLAM
+	dbw 43, HYDRO_PUMP
 	dbw 52, AGILITY
 	db 0 ; no more level-up moves
 
@@ -108,8 +108,8 @@ SeakingEvosAttacks:
 	dbw 27, HAZE
 	dbw 29, FURY_STRIKES
 	dbw 32, WATERFALL
-	dbw 41, HYDRO_PUMP
-	dbw 49, BODY_SLAM
+	dbw 41, BODY_SLAM
+	dbw 49, HYDRO_PUMP
 	dbw 61, AGILITY
 	db 0 ; no more level-up moves
 
@@ -268,7 +268,6 @@ JynxEvosAttacks:
 	dbw 13, POWDER_SNOW
 	dbw 17, MEDITATE
 	dbw 21, HAIL
-	dbw 23, ICE_SHARD
 	dbw 25, ICE_PUNCH
 	dbw 30, PSYBEAM
 	dbw 35, MEAN_LOOK
@@ -329,13 +328,10 @@ ElectivireEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, QUICK_ATTACK
 	dbw 1, LEER
-	dbw 9, THUNDERPUNCH
-	dbw 17, LIGHT_SCREEN
-	dbw 25, SWIFT
-	dbw 33, SCREECH
-	dbw 41, THUNDERBOLT
-	dbw 49, CROSS_CHOP
-	dbw 57, THUNDER
+	dbw 1, THUNDERPUNCH
+	dbw 1, KARATE_CHOP
+	dbw 60, CROSS_CHOP
+	dbw 70, THUNDER
 	db 0 ; no more level-up moves
 
 
@@ -390,14 +386,11 @@ MagmortarEvosAttacks:
 ; Tutor: FLAMETHROWER, THUNDERBOLT, SEISMIC_TOSS, COUNTER, BODY_SLAM, SUBSTITUTE, MEGA_PUNCH
 	db 0 ; no more evolutions
 	dbw 1, EMBER
-	dbw 7, LEER
-	dbw 13, SLUDGE
-	dbw 19, FIRE_PUNCH
-	dbw 25, SMOKESCREEN
-	dbw 33, FLAMETHROWER
-	dbw 41, SUNNY_DAY
-	dbw 49, CROSS_CHOP
-	dbw 57, FIRE_BLAST
+	dbw 1, LEER
+	dbw 1, SLUDGE
+	dbw 1, FIRE_PUNCH
+	dbw 60, CROSS_CHOP
+	dbw 70, FIRE_BLAST
 	db 0 ; no more level-up moves
 
 
@@ -413,10 +406,10 @@ PinsirEvosAttacks:
 	dbw 13, BIND
 	dbw 16, CUT
 	dbw 19, SEISMIC_TOSS
-	dbw 22, FURY_STRIKES
+	dbw 22, TWINEEDLE
 	dbw 25, HARDEN
 	dbw 28, FLAIL
-	dbw 31, TWINEEDLE
+	dbw 31, METAL_CLAW
 	dbw 34, X_SCISSOR
 	dbw 37, SUBMISSION
 	dbw 43, SWORDS_DANCE
@@ -669,14 +662,12 @@ UmbreonEvosAttacks:
 	dbw 20, FLAIL
 	dbw 23, QUICK_ATTACK
 	dbw 27, CHARM
-	dbw 31, FAINT_ATTACK
-	dbw 35, CONFUSE_RAY
-	dbw 39, MOONBLAST
-	dbw 43, MEAN_LOOK
-	dbw 47, SHADOW_CLAW
-	dbw 51, SCREECH
-	dbw 55, DARK_PULSE
-	dbw 59, MOONLIGHT
+	dbw 30, FAINT_ATTACK
+	dbw 33, CONFUSE_RAY
+	dbw 36, MOONBLAST
+	dbw 42, DARK_PULSE
+	dbw 47, CURSE
+	dbw 52, MOONLIGHT
 	db 0 ; no more level-up moves
 
 LeafeonEvosAttacks:
@@ -692,11 +683,13 @@ LeafeonEvosAttacks:
 	dbw 9, MUD_SLAP
 	dbw 17, RAZOR_LEAF
 	dbw 25, SWIFT
-	dbw 33, LEECH_SEED
-	dbw 41, GIGA_DRAIN
-	dbw 44, SEED_BOMB
-	dbw 49, SYNTHESIS
-	dbw 57, SOLARBEAM
+	dbw 27, QUICK_ATTACK
+	dbw 30, LEECH_SEED
+	dbw 33, GIGA_DRAIN
+	dbw 36, DOUBLE_KICK
+	dbw 42, SEED_BOMB
+	dbw 47, SYNTHESIS
+	dbw 52, SOLARBEAM
 	db 0 ; no more level-up moves
 
 GlaceonEvosAttacks:
@@ -710,11 +703,13 @@ GlaceonEvosAttacks:
 	dbw 1, LEER
 	dbw 9, ICY_WIND
 	dbw 17, BITE
-	dbw 25, AURORA_BEAM
+	dbw 25, SWIFT
+	dbw 30, AURORA_BEAM
 	dbw 33, DOUBLE_TEAM
-	dbw 41, ICE_BEAM
-	dbw 49, BARRIER
-	dbw 57, BLIZZARD
+	dbw 36, ICE_BEAM
+	dbw 42, BARRIER
+	dbw 47, SUDDEN_CHILL
+	dbw 52, BLIZZARD
 	db 0 ; no more level-up moves
 
 SylveonEvosAttacks:
@@ -730,10 +725,12 @@ SylveonEvosAttacks:
 	dbw 9, MUD_SLAP
 	dbw 17, SWIFT
 	dbw 25, QUICK_ATTACK
-	dbw 33, PSYCH_UP
-	dbw 41, PSYCHIC_M
-	dbw 49, BARRIER
-	dbw 57, MOONBLAST
+	dbw 30, PSYCH_UP
+	dbw 33, MOONBLAST
+	dbw 36, SWEET_KISS
+	dbw 42, PSYCHIC_M
+	dbw 47, BARRIER
+	dbw 52, EXTREMESPEED
 	db 0 ; no more level-up moves
 
 
