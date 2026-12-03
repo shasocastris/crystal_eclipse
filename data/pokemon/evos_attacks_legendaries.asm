@@ -70,7 +70,7 @@ MoltresEvosAttacks:
 	dbw 55, SOLARBEAM
 	dbw 61, SAFEGUARD
 	dbw 67, REST
-	dbw 73, SKY_ATTACK
+	dbw 73, HURRICANE
 	dbw 80, FIRE_BLAST
 	db 0 ; no more level-up moves
 
@@ -137,6 +137,7 @@ UnownEvosAttacks:
 	dbw 1, HIDDEN_POWER
 	dbw 1, PSYWAVE
 	dbw 1, ANCIENTPOWER
+	dbw 1, DISABLE
 	db 0 ; no more level-up moves
 
 
@@ -169,17 +170,17 @@ EnteiEvosAttacks:
 ; Tutor: FLAMETHROWER, SUBSTITUTE
 	db 0 ; no more evolutions
 	dbw 1, LEER
-	dbw 1, FLAME_WHEEL
+	dbw 1, EMBER
 	dbw 11, BITE
 	dbw 21, HEADBUTT
 	dbw 31, FIRE_SPIN
-	dbw 41, FLAMETHROWER
+	dbw 41, FLAME_WHEEL
 	dbw 51, WILL_O_WISP
-	dbw 56, FLARE_BLITZ
+	dbw 56, FLAMETHROWER
 	dbw 61, SWAGGER
-	dbw 71, FIRE_BLAST
+	dbw 71, FLARE_BLITZ
 	dbw 81, SOLARBEAM
-	dbw 91, SACRED_FIRE
+	dbw 91, FIRE_BLAST
 	db 0 ; no more level-up moves
 
 
@@ -214,7 +215,7 @@ LugiaEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, GUST
 	dbw 11, SAFEGUARD
-	dbw 22, AEROBLAST
+	dbw 22, OUTRAGE
 	dbw 33, RECOVER
 	dbw 44, PSYCHIC_M
 	dbw 55, ANCIENTPOWER
@@ -234,7 +235,7 @@ HoOhEvosAttacks:
 	db 0 ; no more evolutions
 	dbw 1, GUST
 	dbw 11, SAFEGUARD
-	dbw 22, SACRED_FIRE
+	dbw 22, FLAMETHROWER
 	dbw 33, RECOVER
 	dbw 44, MOONBLAST
 	dbw 55, ANCIENTPOWER
