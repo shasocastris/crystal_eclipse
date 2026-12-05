@@ -168,4 +168,5 @@
 	tilecoll WALL, FLOOR, WALL, FLOOR ; a7
 	tilecoll WALL, HEADBUTT_TREE, WALL, HEADBUTT_TREE ; a8
 	tilecoll WALL, WALL, WALL, WALL ; a9
-	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; aa
+	tilecoll WALL, WALL, WALL, WALL ; aa
+	tilecoll WALL, WALL, WALL, WALL ; ab
