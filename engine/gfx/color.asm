@@ -648,6 +648,7 @@ LoadMapPals:
 	cp ROUTE
 	ret nz
 .outside
+	call CeladonGlassPalette
 ; Roofs are seasonal. Only reached for TOWN and ROUTE, which is also why no
 ; darkness guard is needed -- no TOWN or ROUTE map sets IN_DARKNESS.
 	; The Fast Ship is drawn on PAL_BG_ROOF; every harbour shows it alike.
@@ -694,6 +695,46 @@ LoadMapPals:
 	ld bc, 4
 	ld a, BANK(wBGPals1)
 	jmp FarCopyWRAM
+
+CeladonGlassPalette:
+; Celadon City's greenhouse glass is PAL_BG_RED made lavender: gray colour 0,
+; then water colours 0, 2 and 3. Water's own colour 0 animates, so not there.
+	ld a, [wMapGroup]
+	cp GROUP_CELADON_CITY
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_CELADON_CITY
+	ret nz
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1 palette PAL_BG_GRAY color 0
+	ld de, wBGPals1 palette PAL_BG_RED color 0
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hl]
+	ld [de], a
+	inc de
+	ld hl, wBGPals1 palette PAL_BG_WATER color 0
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld a, [hli]
+	ld [de], a
+	inc de
+	ld hl, wBGPals1 palette PAL_BG_WATER color 2
+	ld c, 2 * COLOR_SIZE
+.copy
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .copy
+	pop af
+	ldh [rWBK], a
+	ret
 
 GetPaletteSeason:
 ; The Orange Islands are tropical: always summer palettes.

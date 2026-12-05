@@ -234,7 +234,7 @@ CeladonCity_MapEvents:
 	warp_event 23, 19, CELADON_GAME_CORNER_PRIZE_ROOM, 1
 	warp_event 12, 29, CELADON_GYM, 1
 	warp_event 25, 29, CELADON_CAFE, 1
-	warp_event  4, 29, CELADON_GREENHOUSE, 1
+	warp_event  6, 29, CELADON_GREENHOUSE, 1
 
 	def_coord_events
 

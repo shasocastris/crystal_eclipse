@@ -89,7 +89,7 @@ The running summary of results and bugs found is in `docs/regression/results.md`
 | `docs/compression/ab_layouts.py <old.gbc> <new.gbc>` | Applies every `SCGB_*` layout on two debug ROMs and compares the palette buffers and attrmap. Used to check the SGB removal. |
 | `docs/compression/ab_tower_menu.py <old.gbc> <new.gbc>` | Drives the Battle Tower level menu on two debug ROMs and compares the screens that hold still: scrolling, cancel, and 50 level/party combinations. Takes about 15 minutes. |
 
-## Celadon greenhouse exterior (shelved on branch `96-celadon-greenhouse`)
+## Celadon greenhouse exterior (branch `142-celadon-glasshouse`; earlier attempts shelved on `96-celadon-greenhouse`)
 
 | Script | What it does |
 |---|---|
@@ -102,6 +102,7 @@ The running summary of results and bugs found is in `docs/regression/results.md`
 | `docs/greenhouse_previews/wire3.py` | Writes draft3 (lavender glass, glass roof; 24 VRAM bank 1 tiles, blocks `$84-$89`, door at step 4). It restores the tileset files from before `03a767715`, so it can be re-run. The warp edits were made by hand. |
 | `docs/greenhouse_previews/luster.py <out.png>` | Greenhouse options composed from Polished Coral's Luster City blocks (`../polishedcoral`), rendered in Celadon with CE palettes. |
 | `docs/greenhouse_previews/wire4.py` | Writes `luster.py` option 2 (47 VRAM bank 1 tiles, blocks `$84-$89`, doors at steps 4 and 5). Committed as `c1972de23` on the shelved branch. |
+| `docs/greenhouse_previews/cianwood.py preview OUT.png` / `wire` | The glasshouse cut from `../eclipse_unversioned/cianwood-city-cropped.png` (branch 142). `preview` renders Celadon with the glass on PAL_BG_RED as `CeladonGlassPalette` recolours it, day and nite. `wire` writes 39 VRAM bank 1 tiles, blocks `$84-$89` and the door at step (6,29); run it once on a `kanto.png` with no bank 1 tiles. |
 
 Scripts find the repo from their own location (`_REPO_ROOT`; sibling repos such as `../SameBoy` via `_ROMHACKS`). Some read files from the old session scratchpad (`cur.json`, `.opt.old`). Check before re-running.
 | docs/party_review/view.py | Annotated party view (types, Atk/SpA lean, legality, best moves): `view.py Falkner -v` |
