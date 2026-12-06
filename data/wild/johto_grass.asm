@@ -1099,7 +1099,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 76, MAGCARGO
 	dbw 77, MAGMORTAR
-	dbw 77, GOLEM
+	dbw 77, TURTONATOR
 	dbw 79, HOUNDOOM
 	dbw 76, WEEZING
 	dbw 78, FLAREON
@@ -1108,13 +1108,13 @@ JohtoGrassWildMons:
 	dbw 76, MAGMORTAR
 	dbw 77, MAGCARGO
 	dbw 77, WEEZING
-	dbw 79, GOLEM
+	dbw 79, TURTONATOR
 	dbw 76, HOUNDOOM
 	dbw 78, FLAREON
 	dbw 78, FLAREON
 	; nite
 	dbw 76, HOUNDOOM
-	dbw 77, GOLEM
+	dbw 77, TURTONATOR
 	dbw 77, MAGCARGO
 	dbw 79, WEEZING
 	dbw 75, MAGMORTAR
@@ -1661,7 +1661,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, MAGCARGO
 	dbw 35, DONPHAN
-	dbw 31, PAWNIARD
+	dbw 31, SKARMORY
 	dbw 42, RHYDON
 	dbw 43, RHYDON
 	; day
@@ -1669,7 +1669,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, MAGCARGO
 	dbw 35, DONPHAN
-	dbw 31, PAWNIARD
+	dbw 31, SKARMORY
 	dbw 42, RHYDON
 	dbw 43, RHYDON
 	; nite
@@ -1677,7 +1677,7 @@ JohtoGrassWildMons:
 	dbw 33, GLIGAR
 	dbw 34, PILOSWINE
 	dbw 35, SKARMORY
-	dbw 31, PAWNIARD
+	dbw 31, PRIMEAPE
 	dbw 42, GOLEM
 	dbw 43, GOLEM
 	end_grass_wildmons

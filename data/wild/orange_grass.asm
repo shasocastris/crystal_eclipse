@@ -42,7 +42,7 @@ OrangeGrassWildMons:
 	; morn
 	dbw 28, ZUBAT
 	dbw 28, GEODUDE_ORANGE
-	dbw 30, MACHOP
+	dbw 30, PAWNIARD
 	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
@@ -50,7 +50,7 @@ OrangeGrassWildMons:
 	; day
 	dbw 28, ZUBAT
 	dbw 28, GEODUDE_ORANGE
-	dbw 30, MACHOP
+	dbw 30, PAWNIARD
 	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
@@ -58,7 +58,7 @@ OrangeGrassWildMons:
 	; nite
 	dbw 28, ZUBAT
 	dbw 28, GEODUDE_ORANGE
-	dbw 30, ZUBAT
+	dbw 30, PAWNIARD
 	dbw 30, GEODUDE_ORANGE
 	dbw 32, SLOWPOKE
 	dbw 32, ONIX
