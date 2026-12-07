@@ -33,14 +33,6 @@ Tileset0vTiles4GFX::
 TilesetJohtovTiles4GFX::
 INCBIN "gfx/tilesets/johto.2bpp.vtiles4.lz"
 
-Tileset0Meta::
-TilesetJohtoMeta::
-INCBIN "data/tilesets/johto_metatiles.bin.lz"
-
-Tileset0Coll::
-TilesetJohtoColl::
-INCLUDE "data/tilesets/johto_collision.asm"
-
 TilesetIcePathvTiles2GFX::
 INCBIN "gfx/tilesets/ice_path.2bpp.vtiles2.lz"
 
@@ -687,3 +679,14 @@ INCBIN "gfx/tilesets/seasonal/park_winter.2bpp"
 
 WinterKantoGFX::
 INCBIN "gfx/tilesets/seasonal/kanto_winter.2bpp"
+
+; Johto's blocks float free of its graphics, which fill bank 6.
+SECTION "Tileset Data Johto Blocks", ROMX
+
+Tileset0Meta::
+TilesetJohtoMeta::
+INCBIN "data/tilesets/johto_metatiles.bin.lz"
+
+Tileset0Coll::
+TilesetJohtoColl::
+INCLUDE "data/tilesets/johto_collision.asm"
