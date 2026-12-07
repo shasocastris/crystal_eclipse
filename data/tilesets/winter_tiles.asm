@@ -135,11 +135,17 @@ WinterBlockPatches:
 ; block, winter block
 WinterBlockSwapsJohto:
 	db $04, $ae ; flowers
-	db $2c, $b0 ; traditional roofs: top and ridge rows
-	db $2d, $b1
-	db $2a, $b2
-	db $96, $b3
-	db $97, $b4
+	db $2c, $bf ; traditional roofs: top and ridge rows
+	db $2d, $c1
+	db $2a, $c0
+	db $96, $be
+	db $97, $c2
+	db $b0, $b2 ; pagoda
+	db $b1, $b3
+	db $b4, $b6
+	db $b5, $b7
+	db $b8, $ba
+	db $b9, $bb
 	db -1
 
 WinterBlockSwapsKanto:
