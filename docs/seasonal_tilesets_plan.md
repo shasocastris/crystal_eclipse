@@ -1,0 +1,179 @@
+# Seasonal tilesets: plan
+
+**Written 2026-12-07.** Nothing in this plan is built yet.
+
+## Goal
+
+Replace the winter patching done at load time with whole winter tilesets.
+Each outdoor tileset gets a winter twin. Each twin has its own PNG, metatiles
+and attributes. In winter, the game loads the twin in place of the normal
+tileset. Maps don't change. Collision stays shared.
+
+Start with winter. Autumn changes palettes only. It would get a tileset only
+if it ever needs its own art, such as bare trees or leaf piles.
+
+## How winter works today
+
+Every piece runs at map load, gated by `IsOutdoorWinter`
+(`engine/tilesets/mapgroup_roofs.asm`). That is a TOWN or ROUTE environment,
+outside the Orange Islands, with `wSeason` set to winter.
+
+| Piece | Where | What it does |
+|---|---|---|
+| Tile runs | `WinterTilesJohto`, `WinterTilesKanto`, `WinterTilesPark`, `WinterTilesJohtoModern` | Copy art from `gfx/tilesets/seasonal/*_winter.png` over vTiles2 slots |
+| Bank-1 runs | `WinterTilesJohtoVRAM1` | Copy the cherry tree's winter art (`johto_winter_cherry.png`) into vTiles5 |
+| Block swaps | `WinterBlockSwaps*` | Copy a winter block over its summer block in WRAM (metatiles and attributes) |
+| Recolor | `WinterRecolor*` | Move bank-0 BROWN cells of listed tiles to PAL_BG_GREEN (the icy ramp) |
+| Block cache | `CheckWinterBlocks` / `ApplyWinterBlocks`, `wWinterBlocksState` | Skip the decompress when the patched blocks still suit the map |
+| Roofs | `LoadMapGroupRoof` | `ROOF_SNOW` over vTiles2 $0a–$12 in winter |
+
+It has these costs:
+
+- **No layout freedom.** A tile run can only turn a slot into one winter
+  tile. Anything whose winter shape differs from summer needs a spare block
+  in the summer blockset. The pagoda used 6 blocks and 53 tiles in the third
+  VRAM slot; the old house roofs used 5 blocks.
+- **Hidden from the tools.** Polished Map++ and `render_overworld.py` never
+  show winter. Every winter preview so far has needed a script that copies
+  the runtime tables.
+- **About 200 lines of tables** in `winter_tiles.asm`, plus the patch and
+  cache code in `mapgroup_roofs.asm`.
+
+## The design
+
+### Data
+
+For each outdoor tileset X with a winter look:
+
+- `gfx/tilesets/winter/X.png`: a full 3-slot PNG in the same layout as
+  `gfx/tilesets/X.png`.
+- `data/tilesets/winter/X_metatiles.bin` and `X_attributes.bin`: the same
+  block count and the same block ids as summer. Winter colours are baked into
+  the attributes, so the recolor tables go away.
+- **Collision:** none of its own. The twin points at summer's `XColl`.
+- **Animation:** none of its own. The twin uses summer's `XAnim`.
+
+The twins:
+
+- Johto
+- Johto Modern
+- Kanto
+- Park
+- Battle Tower Outside, which shares Johto Modern's graphics and has its
+  own blocks.
+
+Using the same block ids keeps every `.ablk`, `field_move_blocks.asm` and
+collision lookup working unchanged.
+
+### Tileset table
+
+Add a `WinterTilesets` table next to `Tilesets` in `data/tilesets.asm`. Each
+row holds a tileset id and a `tileset`-style entry (graphics, metatiles,
+attributes; collision and animation reuse summer's). It ends in -1.
+
+`wMapTileset` keeps the summer id. Every `cp TILESET_JOHTO` in the engine
+keeps working: roofs, palettes, field moves.
+
+### Loading
+
+- **`LoadMapTileset`** (`home/map.asm`): after copying the `Tilesets` entry,
+  if `IsOutdoorWinter` and the tileset has a row in `WinterTilesets`, copy
+  the twin's graphics, metatiles and attributes pointers over it.
+  `IsOutdoorWinter` must move to home or be farcalled; it is in ROMX now.
+- **The early return.** `LoadMapTileset` returns early when the tileset is
+  unchanged. `DeferredLoadMapGraphics` (`warp_connection.asm`) calls it after
+  a season change on a connection, so that early return has to look at the
+  season too. Otherwise the summer pointers stay loaded.
+- **Replace `wWinterBlocksState`** with a byte that records which variant's
+  blocks are decompressed. `DecompressMetatiles` then re-decompresses when
+  the variant changes. Same idea, no patching.
+- **Roofs stay as they are.** `ROOF_SNOW` still goes over vTiles2 $0a–$12, so
+  the twin's PNG can leave those slots blank.
+- **Animated tiles stay in their summer slots.** Water at $14 and flowers at
+  $77 are written by slot number, so the twin must keep them there.
+
+### Code that goes away
+
+- In `winter_tiles.asm`: all the run tables, `WinterBlockPatches`, the swap
+  and recolor tables.
+- In `mapgroup_roofs.asm`: `LoadWinterTiles`, `CheckWinterBlocks` and
+  `ApplyWinterBlocks`.
+- The `Winter Tiles GFX` section and the `seasonal/*_winter.png` files.
+- The pagoda's winter blocks $b2/$b3/$b6/$b7/$ba/$bb and the old roof winter
+  blocks $be–$c2 in the **summer** blockset. They become the twin's own
+  versions of $b0… and the roof blocks, freeing 11 summer blocks.
+- The 53 pagoda winter tiles in summer `johto.png`'s third slot. They move to
+  the twin, which can use whichever of its slots summer art no longer needs.
+
+ROM: the twins compress to about 4.5 KB (Johto), 3.4 KB (Modern), 2.5 KB
+(Kanto) and 1.8 KB (Park), plus Battle Tower Outside's blocks. That is about
+13 KB in total. About 6.5 KB of uncompressed `seasonal/*.2bpp` goes away, and
+350 KB is free.
+
+## Migration: same pixels first, then switch
+
+1. **Generate the twins from today's runtime.** Write
+   `utils/make_winter_tilesets.py`. It applies the current tables offline:
+   tile runs, bank-1 runs, block swaps, recolor. It writes the twins' PNGs
+   and blocksets. `preview2.py` from the pagoda work already copies this
+   logic and is the starting point.
+2. **Prove they match.** Render every TOWN/ROUTE map on these tilesets:
+   - the old way (runtime tables, emulated);
+   - the new way (twin files rendered directly).
+
+   They must match pixel-for-pixel. Then a SameBoy pass in winter: one map
+   per tileset, plus a season change across a connection, a battle and
+   Bill's PC.
+3. **Switch the loader**, keeping the old tables for one commit, and repeat
+   the SameBoy pass.
+4. **Delete the old path:** tables, patch code, seasonal PNGs, and the spare
+   summer blocks and tiles. After deleting the spare summer blocks, renumber
+   (if wanted) in both blocksets together.
+5. **Teach `render_overworld.py` a `--season winter`** that loads the twins.
+   Winter previews then come from real data.
+
+Steps 1–3 are one branch. Step 4 can be a second commit on it. Commit after
+each step that builds.
+
+## Keeping the twins in step
+
+This is the ongoing cost. A block added, moved or deleted in one blockset
+must match in the other.
+
+- **Lint (required).** Add `utils/winter_tileset_lint.py`, run from the
+  Makefile. It fails when a twin's block count differs from summer's.
+  - **Warning:** a summer block changed since the twin was last synced (by a
+    stored hash per block). This would catch "edited summer, forgot winter".
+- **Sync helper (recommended).** Add `utils/winter_sync.py <tileset>`. For
+  blocks the twin hasn't hand-edited, it regenerates the twin block from the
+  summer block with the slot-to-winter-tile mapping, the same rule the runtime
+  uses today. Hand-edited blocks such as the pagoda and the roofs are listed
+  and left alone. In practice: edit summer in Polished Map++, run the helper,
+  and touch winter by hand only where winter is different.
+
+## Things to watch
+
+- **Indoor-flagged outdoor maps.** Silver Cave's outside is INDOOR on
+  purpose and must stay summer. Keeping `IsOutdoorWinter` as the only gate
+  keeps today's behaviour.
+- **Orange Islands:** excluded by `IsOutdoorWinter` already.
+- **Midnight rollover while on a map:** the season changes Sat→Sun. Today the
+  next load re-patches. With twins, the next load picks the other variant.
+  Same timing.
+- **Battle Tower Outside.** Its graphics are Johto Modern's, so its twin
+  points at Modern's winter graphics with its own winter blocks.
+- **Bank placement.** Johto's graphics already fill bank 6. Twins go in their
+  own floating sections, as Johto's blocks did in `03b12979c`.
+- **Save compatibility:** unaffected. Nothing tileset-related is saved
+  except `wMapTileset`, which keeps its meaning.
+
+## Open questions
+
+1. **Editing winter in Polished Map++.** How do you want to open a map with
+   the winter twin? PM++ reads the tileset from the map's header. Options: a
+   project setting or a scratch copy of the header. Needs checking against
+   how PM++ picks tilesets.
+2. **Sync helper or hand-maintained twins?** The plan above recommends the
+   helper. Without it, every summer block edit must be redone in winter by
+   hand.
+3. **Autumn.** Leave it palette-only for now?
