@@ -1,6 +1,12 @@
 # Seasonal tilesets: plan
 
-**Written 2026-12-07.** Nothing in this plan is built yet.
+**Written 2026-12-07.** Migration steps 1–4 are built on branch
+144-winter-tilesets: winter loads whole twins through `SeasonalTilesets` and
+`LoadSeasonalTileset`, and the load-time patching is gone. Freed summer
+blocks were blanked or truncated, not renumbered: Johto $ae, $b2, $b3, $b6,
+$b7, $ba and $bb and Park $44–$46 are blank and free. Johto ends at $bd and
+Kanto at $82. Still to do: step 5, the lint, the sync helper, and the Polished
+Map++ scratch header. `suite_winter_tilesets.py` checks the loader in SameBoy.
 
 ## Goal
 
