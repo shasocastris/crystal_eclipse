@@ -310,12 +310,12 @@ johto block $b2 de8a847b de8a847b
 johto block $b3 de8a847b de8a847b
 johto block $b4 e1f87f15 666ce3b7
 johto block $b5 a74f68b5 ffd11748
-johto block $b6 de8a847b de8a847b
-johto block $b7 de8a847b de8a847b
+johto block $b6 fb8335cb c4bf0230
+johto block $b7 2f87be2b cfd686dc
 johto block $b8 79fb003d 2477de2f
 johto block $b9 2fa83607 ae1f1728
-johto block $ba de8a847b de8a847b
-johto block $bb de8a847b de8a847b
+johto block $ba 0b258c13 24e528e7
+johto block $bb 1b4c77dd 57b8e276
 johto block $bc a76d6cf3 a76d6cf3
 johto block $bd 24dbc77d 24dbc77d
 johto tile $00 e129f27c e129f27c

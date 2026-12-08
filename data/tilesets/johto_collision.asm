@@ -180,11 +180,11 @@
 	tilecoll WALL, WALL, WALL, WALL ; b3
 	tilecoll WALL, WALL, WALL, WALL ; b4
 	tilecoll WALL, WALL, WALL, WALL ; b5
-	tilecoll WALL, WALL, WALL, WALL ; b6
-	tilecoll WALL, WALL, WALL, WALL ; b7
+	tilecoll FLOOR, FLOOR, WALL, WALL ; b6
+	tilecoll FLOOR, FLOOR, WALL, WALL ; b7
 	tilecoll WALL, WALL, WALL, WALL ; b8
 	tilecoll WALL, WALL, WALL, WALL ; b9
-	tilecoll WALL, WALL, WALL, WALL ; ba
+	tilecoll WALL, WALL, WALL, DOOR ; ba
 	tilecoll WALL, WALL, WALL, WALL ; bb
 	tilecoll WALL, DOOR, WALL, FLOOR ; bc
 	tilecoll WALL, WALL, WALL, WALL ; bd

@@ -34,6 +34,9 @@ tiles $01 $04 $0c-$12 $1c-$22 $2c $2f-$32 $3a-$3c $3f $4a-$4b
 keep $04 ; flowers
 keep $2a $2c $2d $96 $97 ; traditional roofs
 keep $b0 $b1 $b4 $b5 $b8 $b9 ; pagoda
+example $b6 $b7 ; one-storey pagoda in Violet and Ecruteak
+example $ba like $b8 ; with the pagoda's upper eave
+example $bb like $b9
 recolor $0a-$12 ROOF GREEN ; snow roofs, which walls share in some towns
 recolor $20-$21 BROWN GREEN ; traditional roofs
 recolor $30-$36 BROWN GREEN ; and flat roofs
