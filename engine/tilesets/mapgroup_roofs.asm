@@ -1,5 +1,4 @@
 LoadMapGroupRoof::
-	call LoadWinterTiles
 	; These tilesets support dynamic per-mapgroup roof tiles.
 	ld a, [wMapTileset]
 	cp TILESET_JOHTO
@@ -34,23 +33,69 @@ LoadMapGroupRoof::
 	jmp Get2bpp
 
 IsOutdoorWinter:
-; Returns z if so. Not the Orange Islands -- they are tropical.
+; Returns z if so.
+	call GetOutdoorSeason
+	jr nc, .got_season
+	ld a, -1
+.got_season
+	cp WINTER_F
+	ret
+
+GetOutdoorSeason:
+; Returns nc and the season in a on a TOWN or ROUTE map, c elsewhere. Not the
+; Orange Islands -- they are tropical.
 	ld a, [wEnvironment]
 	cp TOWN
 	jr z, .outdoor
 	cp ROUTE
-	ret nz
+	jr nz, .no_season
 .outdoor
 	ld a, [wCurRegion]
 	cp ORANGE_REGION
-	jr z, .tropical
+	jr z, .no_season
 	ld a, [wSeason]
 	maskbits NUM_SEASONS
-	cp WINTER_F
+	and a ; nc
 	ret
 
-.tropical
-	or 1 ; nz
+.no_season
+	scf
+	ret
+
+LoadSeasonalTileset::
+; Point wTileset at this season's twin of the tileset, if it has one. Collision
+; and animation stay the tileset's own.
+	call GetOutdoorSeason
+	ret c
+	ld c, a
+	ld a, [wMapTileset]
+	ld b, a
+	ld hl, SeasonalTilesets
+	ld de, SEASONAL_TILESET_LENGTH - 1
+.find
+	ld a, [hli]
+	cp -1
+	ret z
+	cp c
+	jr nz, .next
+	ld a, [hl]
+	cp b
+	jr z, .found
+.next
+	add hl, de
+	jr .find
+
+.found
+	inc hl
+	ld de, wTilesetGFXBank
+	ld bc, wTilesetBlocksBank - wTilesetGFXBank
+	rst CopyBytes
+	ld de, wTilesetBlocksBank
+	ld bc, 3
+	rst CopyBytes
+	ld de, wTilesetAttributesBank
+	ld bc, 3
+	rst CopyBytes
 	ret
 
 LoadWinterTiles:
@@ -276,3 +321,4 @@ ApplyWinterBlocks::
 
 INCLUDE "data/maps/roofs.asm"
 INCLUDE "data/tilesets/winter_tiles.asm"
+INCLUDE "data/tilesets/seasonal_tilesets.asm"
