@@ -6,6 +6,10 @@
 ;   tiles        png tile slots holding winter art; sync leaves them alone
 ; [blocks NAME]  data/tilesets/winter/NAME_{metatiles,attributes}.bin
 ;   keep         blocks drawn by hand in the twin; sync leaves them alone
+;   example      blocks built from the keep blocks: each cell takes the winter
+;                cell at the same spot of the same summer layout on a map.
+;                `example B like K`: cells of B equal to keep block K's at the
+;                same spot take K's winter cell
 ;   recolor      TILES FROM TO: cells of these bank-0 tiles drawn in palette
 ;                FROM are drawn in TO in winter. Later lines win.
 

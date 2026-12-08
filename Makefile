@@ -151,7 +151,8 @@ winter_blocks := $(wildcard data/tilesets/winter/*.bin)
 $(roms): $(winter_lint)
 $(winter_lint): utils/winter_tileset_lint.py utils/winter_sync.py data/tilesets/winter/sync.txt \
 		$(wildcard data/tilesets/winter/sync_hashes.txt) \
-		$(winter_gfx) $(subst /winter/,/,$(winter_gfx)) $(winter_blocks) $(subst /winter/,/,$(winter_blocks))
+		$(winter_gfx) $(subst /winter/,/,$(winter_gfx)) $(winter_blocks) $(subst /winter/,/,$(winter_blocks)) \
+		$(wildcard maps/*.ablk)
 	python3 utils/winter_tileset_lint.py
 	@touch $@
 
