@@ -37,6 +37,9 @@ gfx/pokemon/*/*/frames.asm
 # IDE settings
 /.idea/
 
+# winter tileset lint stamp
+data/tilesets/winter/.lint
+
 # precompiled python
 *.pyc
 *$py.class

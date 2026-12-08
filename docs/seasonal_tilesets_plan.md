@@ -1,12 +1,13 @@
 # Seasonal tilesets: plan
 
-**Written 2026-12-07.** Migration steps 1–4 are built on branch
-144-winter-tilesets: winter loads whole twins through `SeasonalTilesets` and
+**Written 2026-12-07.** All five migration steps, the lint and the sync
+helper are built on branch 144-winter-tilesets. Winter loads whole twins through `SeasonalTilesets` and
 `LoadSeasonalTileset`, and the load-time patching is gone. Freed summer
 blocks were blanked or truncated, not renumbered: Johto $ae, $b2, $b3, $b6,
 $b7, $ba and $bb and Park $44–$46 are blank and free. Johto ends at $bd and
-Kanto at $82. Still to do: step 5, the lint, the sync helper, and the Polished
-Map++ scratch header. `suite_winter_tilesets.py` checks the loader in SameBoy.
+Kanto at $82. Still to do: the Polished Map++ scratch header, and autumn
+twins if autumn ever needs art. `suite_winter_tilesets.py` checks the loader
+in SameBoy.
 
 ## Goal
 
@@ -146,16 +147,30 @@ each step that builds.
 This is the ongoing cost. A block added, moved or deleted in one blockset
 must match in the other.
 
-- **Lint (required).** Add `utils/winter_tileset_lint.py`, run from the
-  Makefile. It fails when a twin's block count differs from summer's.
-  - **Warning:** a summer block changed since the twin was last synced (by a
-    stored hash per block). This would catch "edited summer, forgot winter".
-- **Sync helper (recommended).** Add `utils/winter_sync.py <tileset>`. For
-  blocks the twin hasn't hand-edited, it regenerates the twin block from the
-  summer block with the slot-to-winter-tile mapping, the same rule the runtime
-  uses today. Hand-edited blocks such as the pagoda and the roofs are listed
-  and left alone. In practice: edit summer in Polished Map++, run the helper,
-  and touch winter by hand only where winter is different.
+Built as follows:
+
+- **`data/tilesets/winter/sync.txt`** lists how each twin differs from
+  summer: the png slots that hold winter art (`tiles`), the blocks drawn by
+  hand (`keep`), and the palette moves for every other block (`recolor`,
+  the old runtime recolor tables). Everything else in a twin is summer's.
+- **`utils/winter_sync.py [NAME…]`** copies summer's tiles into the other
+  slots and rebuilds the other blocks from summer with the palette moves.
+  It adds blocks summer gained and drops ones it lost. It records a hash of
+  each summer and twin item in `sync_hashes.txt`. With both hashes it can tell
+  a summer edit from a winter one: a twin item edited by hand but not listed
+  is left alone and reported. `--force` overwrites it; `--dry-run` writes
+  nothing.
+- **`utils/winter_tileset_lint.py`** runs from the Makefile through the
+  stamp `data/tilesets/winter/.lint`, whenever a twin, its summer tileset or
+  the rules change. It fails on a block-count mismatch, a broken `sync.txt`
+  or a listed block past summer's end. It warns when the twin is out of date,
+  was edited without being listed, or a summer item under a hand-drawn
+  winter one changed. It reads the built `.2bpp` files, so the build doesn't
+  need PIL.
+
+In practice: edit summer in Polished Map++, run `winter_sync.py`, and edit
+the twin by hand only where winter differs, adding those blocks or slots to
+`sync.txt`.
 
 ## Things to watch
 
