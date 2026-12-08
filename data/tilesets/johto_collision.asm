@@ -188,8 +188,3 @@
 	tilecoll WALL, WALL, WALL, WALL ; bb
 	tilecoll WALL, DOOR, WALL, FLOOR ; bc
 	tilecoll WALL, WALL, WALL, WALL ; bd
-	tilecoll WALL, WALL, WALL, WALL ; be
-	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, WALL, WALL ; bf
-	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, WALL, WALL ; c0
-	tilecoll HEADBUTT_TREE, HEADBUTT_TREE, WALL, WALL ; c1
-	tilecoll WALL, WALL, WALL, WALL ; c2

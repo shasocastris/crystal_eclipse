@@ -665,22 +665,6 @@ TilesetMuseumAttr::
 INCBIN "data/tilesets/museum_attributes.bin.lz"
 
 
-; Aligned so Get2bpp takes the GDMA path, which the bank 1 cherry copy needs.
-SECTION "Winter Tiles GFX", ROMX, ALIGN[4]
-
-WinterTilesGFX::
-INCBIN "gfx/tilesets/seasonal/johto_winter.2bpp"
-
-WinterCherryGFX::
-INCBIN "gfx/tilesets/seasonal/johto_winter_cherry.2bpp"
-
-WinterParkGFX::
-INCBIN "gfx/tilesets/seasonal/park_winter.2bpp"
-
-WinterKantoGFX::
-INCBIN "gfx/tilesets/seasonal/kanto_winter.2bpp"
-
-
 ; Winter twins load in place of the tilesets above (data/tilesets/seasonal_tilesets.asm).
 SECTION "Winter Tileset GFX Johto", ROMX
 
