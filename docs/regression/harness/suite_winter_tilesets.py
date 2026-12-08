@@ -52,12 +52,14 @@ def map_of(name):
 
 
 def match(g, tag, winter):
-    """Live tiles and blocks vs the files for this season; screenshot as `tag`."""
-    for _ in range(120):  # a connection's deferred tileset load spans frames
+    """Live tiles and blocks vs the files for this season; screenshot as `tag`.
+    The player stands still while the deferred tileset load of a connection finishes."""
+    for _ in range(120):
         if not g.read('wPendingOverworldGraphics'):
             break
         g.frames(1)
-    check(not g.read('wPendingOverworldGraphics'), 'deferred tileset load never finished', tag=tag)
+    check(not g.read('wPendingOverworldGraphics'), 'deferred tileset load never finished standing still',
+          tag=tag, step_direction=g.read('wPlayerStepDirection'))
     ts = g.read('wMapTileset')
     blocks, gfx = TS[ts]
     folder = 'winter/' if winter else ''
@@ -119,14 +121,19 @@ def season_change_over_connection(g):
     warp(g, 'VIOLET_CITY', 14, 34, weather='none', season=SUMMER)
     g.write('wSeason', WINTER)
     check(walk(g, 'down') == map_of('ROUTE_32'), 'did not cross to Route 32', at=where(g))
-    g.press('down', after=40)  # the deferred load only advances while walking
-    settle(g)
     match(g, 'connection_to_winter', winter=True)
     g.write('wSeason', SUMMER)
     check(walk(g, 'up') == map_of('VIOLET_CITY'), 'did not cross back to Violet', at=where(g))
-    g.press('up', after=40)
-    settle(g)
     match(g, 'connection_back_to_summer', winter=False)
+
+
+@test('winter_tilesets')
+def tileset_change_over_connection(g):
+    """Goldenrod (Johto Modern) -> Route 35 (Johto), then stand still: the deferred load must finish."""
+    g.render(True)
+    warp(g, 'GOLDENROD_CITY', 14, 2, weather='none', season=SUMMER)
+    check(walk(g, 'up') == map_of('ROUTE_35'), 'did not cross to Route 35', at=where(g))
+    match(g, 'goldenrod_to_route_35', winter=False)
 
 
 @test('winter_tilesets')
