@@ -675,8 +675,12 @@ class Polished(PokecrystalEngine):
 			if line.startswith('special_bg_pal'):
 				a = args_of(line, 'special_bg_pal')
 				kind = a[0]
-				if kind in ('map', 'landmark', 'tileset'):
-					self.special.append((kind, a[1], a[2], a[3]))
+				if kind not in ('map', 'landmark', 'tileset'):
+					continue  # darkness (Flash) and overcast weather are not modelled
+				if len(a) == 4:  # kind, key, PAL_<mode>, source: the first 7 palettes
+					self.special.append((kind, a[1], a[2].removeprefix('PAL_'), 0, 7, a[3]))
+				else:  # kind, key, <mode>, first palette, count, source
+					self.special.append((kind, a[1], a[2], PAL_NAMES.index(a[3]), eval_int(a[4]), a[5]))
 
 	def map_palette(self, hdr):
 		return hdr[7]
@@ -710,26 +714,29 @@ class Polished(PokecrystalEngine):
 			return vram
 		return self.cached(('vram', m['tileset'], m['group'] if roofed else None), build)
 
-	def special_pals(self, m, t):
+	def special_pals(self, m, t, pals):
+		"""Apply the first special_bg_pal entry that matches this map to `pals`."""
 		hdr = m['header']
-		for kind, key, mode, label in self.special:
+		for kind, key, mode, first, count, label in self.special:
 			value = {'map': m['const'], 'landmark': hdr[4], 'tileset': m['tileset']}[kind]
 			if value != key:
 				continue
-			if mode == 'PAL_SPECIAL':
-				return None  # code-driven (Pokecenter, Mart, grotto); all indoors
-			pals = palettes_of(self.colors[label])
-			if mode != 'PAL_SINGLE':  # overcast weather is not modelled
-				pals = pals[t * 8:]
-			return [list(p) for p in pals[:8]]
-		return None
+			if mode == 'SPECIAL':
+				return  # code-driven (Pokecenter, Mart, grotto); all indoors
+			ref = re.fullmatch(r'wBGPals1 palette PAL_BG_(\w+)', label)
+			if ref:  # a copy of another palette of this map
+				src = [list(pals[PAL_NAMES.index(ref.group(1)) + i]) for i in range(count)]
+			else:
+				src = palettes_of(self.colors[label])
+				if mode != 'SINGLE':  # TIMEOFDAY, TIMEWEATHER; overcast weather is not modelled
+					src = src[t * count:]
+			pals[first:first + count] = [list(p) for p in src[:count]]
+			return
 
 	def pals(self, m):
 		t = self.time_of(m)
 		pals = self.env_pals(self.bg_pal, m['env'], t)
-		special = self.special_pals(m, t)
-		if special:
-			pals[:7] = special[:7]
+		self.special_pals(m, t, pals)
 		if m['env'] in self.outdoor_envs and m['tileset'] not in self.NO_ROOF_PAL_TILESETS:
 			base = m['group'] * 6 + {0: 0, 1: 0, 2: 1, 3: 2}[t] * 2  # morn/day, nite, eve
 			pals[6][1:3] = self.roof_pal[base:base + 2]
@@ -1635,6 +1642,10 @@ def main():
 			m['blocks'] = next((os.path.join(d, n) for n in os.listdir(d or '.') if n.lower() == f.lower()), m['blocks'])
 	for k in [k for k, m in maps.items() if not os.path.exists(m['blocks'])]:
 		print(f'  warning: {k}: no block file {maps[k]["blocks"]}, skipped', file=sys.stderr)
+		del maps[k]
+	known = getattr(engine, 'tilesets', None)
+	for k in [k for k, m in maps.items() if known and m['tileset'] not in known]:
+		print(f'  warning: {k}: unknown tileset {maps[k]["tileset"]}, skipped', file=sys.stderr)
 		del maps[k]
 	os.makedirs(args.out, exist_ok=True)
 
