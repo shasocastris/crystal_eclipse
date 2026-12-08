@@ -10,15 +10,23 @@ the other slots and rebuilds the other blocks from summer with the palette
 moves, then records what each tile and block looked like in
 data/tilesets/winter/sync_hashes.txt.
 
+Blocks listed under `example` are built from the hand-drawn (`keep`) blocks
+instead: each cell takes the winter cell found at the same spot of the same
+summer layout on a map, so pieces of a hand-drawn structure rearranged into
+new blocks keep its winter look. Cells with no such match get the plain rule
+and are reported.
+
 The hashes tell a summer edit from a winter one. A twin block that was edited
 by hand but isn't listed under `keep` is left alone and reported; --force
 overwrites it. NAME limits the run to those [gfx]/[blocks] sections.
 """
 
 import hashlib
+import math
 import os
 import re
 import sys
+from collections import Counter
 
 RULES = 'data/tilesets/winter/sync.txt'
 HASHES = 'data/tilesets/winter/sync_hashes.txt'
@@ -50,12 +58,20 @@ def parse_rules(path=RULES):
 			continue
 		m = re.fullmatch(r'\[(gfx|blocks) (\w+)\]', ' '.join(words))
 		if m:
-			cur = sections.setdefault((m.group(1), m.group(2)), {'tiles': set(), 'keep': set(), 'recolor': [None] * 128})
+			cur = sections.setdefault((m.group(1), m.group(2)),
+				{'tiles': set(), 'keep': set(), 'example': set(), 'like': {}, 'recolor': [None] * 128})
 			continue
 		if cur is None:
 			raise SystemExit(f'{path}:{n}: rule before any [section]')
 		key, args = words[0], words[1:]
-		if key in ('tiles', 'keep'):
+		if key == 'example' and 'like' in args:
+			k = args.index('like')
+			if len(args) != k + 2:
+				raise SystemExit(f'{path}:{n}: `example BLOCKS like BLOCK` takes one block after like')
+			blocks = ids(args[:k])
+			cur['example'].update(blocks)
+			cur['like'].update((b, num(args[k + 1])) for b in blocks)
+		elif key in ('tiles', 'keep', 'example'):
 			cur[key].update(ids(args))
 		elif key == 'recolor' and len(args) == 3 and args[1] in PAL and args[2] in PAL:
 			for t in ids(args[:1]):
@@ -64,6 +80,14 @@ def parse_rules(path=RULES):
 				cur['recolor'][t] = (PAL[args[1]], PAL[args[2]])
 		else:
 			raise SystemExit(f'{path}:{n}: cannot read {line.strip()!r}')
+	for (kind, name), rules in sections.items():
+		both = rules['keep'] & rules['example']
+		if both:
+			raise SystemExit(f'{path}: [{kind} {name}] lists ' + ' '.join(f'${b:02x}' for b in sorted(both))
+				+ ' under both keep and example')
+		for b, like in rules['like'].items():
+			if like not in rules['keep']:
+				raise SystemExit(f'{path}: [{kind} {name}] example ${b:02x} like ${like:02x}: ${like:02x} is not a keep block')
 	return sections
 
 
@@ -166,6 +190,120 @@ def winter_block(block, recolor):
 	return bytes(meta) + bytes(attr)
 
 
+# Winter by example
+
+EXAMPLE_MIN_SCORE = 5  # cells of a 4x4 block that must line up with an example layout: a row and one more
+
+
+def map_layouts(blockset):
+	"""Block grids (width, bytes) of every map whose tileset is TILESET_<BLOCKSET>."""
+	tileset = 'TILESET_' + blockset.upper()
+	sizes = {c: (int(w), int(h)) for c, w, h in
+		re.findall(r'^\s*map_const\s+(\w+),\s*(\d+),\s*(\d+)', open('constants/map_constants.asm').read(), re.M)}
+	consts = dict(re.findall(r'^\s*map_attributes\s+(\w+),\s*(\w+)', open('data/maps/attributes.asm').read(), re.M))
+	files, labels = {}, []
+	for line in open('data/maps/blocks.asm'):
+		m = re.match(r'(\w+)_Blocks:', line)
+		if m:
+			labels.append(m.group(1))
+		m = re.search(r'INCBIN "([^"]+)"', line)
+		if m:
+			files.update((label, re.sub(r'\.lz$', '', m.group(1))) for label in labels)
+			labels = []
+	out = []
+	for name, ts in re.findall(r'^\s*map\s+(\w+),\s*(\w+)', open('data/maps/maps.asm').read(), re.M):
+		if ts == tileset and name in files and consts.get(name) in sizes and os.path.exists(files[name]):
+			w, h = sizes[consts[name]]
+			data = open(files[name], 'rb').read()
+			if len(data) == w * h:
+				out.append((name, w, data))
+	return out
+
+
+PRIORITY = 0x80  # attribute bit: draw over sprites; doesn't change how a cell looks
+
+
+def cells(block, look=False):
+	"""The 16 (metatile, attribute) cells of a block; with `look`, without the priority bit."""
+	mask = 0xff & ~PRIORITY if look else 0xff
+	return [(block[j], block[BLOCK + j] & mask) for j in range(BLOCK)]
+
+
+EXAMPLE_MARGIN = 4  # cells around a placed block that also count, to tell look-alike spots apart
+
+
+def example_blocks(name, rules, summer, twin):
+	"""{block: (winter block, unmatched cell indexes)} for the blocks listed under `example`.
+
+	Each map on the tileset is laid out as a grid of cells. Cells of `keep` blocks are the
+	examples. A block is slid over every grid; at each offset, the cells that match summer
+	are scored, over the block and, where the block sits on a map, the cells around it.
+	A match scores by how rare the cell is on the tileset's maps, so a pagoda tile outweighs
+	grass or a common roof cell. A cell takes the winter cell of the offset that best matches
+	its own 3x3 neighbourhood (then the whole window), among the offsets that cover it with a
+	matching example cell and match at least EXAMPLE_MIN_SCORE of the block's own cells.
+	The neighbourhood decides because a rearranged structure lines up at different offsets
+	in different parts of one block."""
+	if not rules['example']:
+		return {}
+	keep = rules['keep']
+	grids = []  # (summer cells, winter cells, example cells, block grid, width) per map
+	for _, w, data in map_layouts(name):
+		S, Wn, M = {}, {}, set()
+		for k, b in enumerate(data):
+			if b >= len(summer) or b >= len(twin):
+				continue
+			sc, wc = cells(summer[b], look=True), cells(twin[b], look=True)
+			for j in range(BLOCK):
+				p = ((k // w) * 4 + j // 4, (k % w) * 4 + j % 4)
+				S[p], Wn[p] = sc[j], wc[j]
+				if b in keep:
+					M.add(p)
+		grids.append((S, Wn, M, data, w))
+	seen = Counter(c for S, _, _, _, _ in grids for c in S.values())
+	total = sum(seen.values()) or 1
+	weight = {c: math.log(total / n) for c, n in seen.items()}
+	span = range(-EXAMPLE_MARGIN, 4 + EXAMPLE_MARGIN)
+	out = {}
+	for i in sorted(rules['example']):
+		if i >= len(summer):
+			continue
+		new = cells(summer[i], look=True)
+		prio = [a & PRIORITY for _, a in cells(summer[i])]
+		plain = cells(winter_block(summer[i], rules['recolor']))
+		# What surrounds the block where it is placed; the block alone if it isn't.
+		contexts = [{(dy, dx): S.get(((k // w) * 4 + dy, (k % w) * 4 + dx)) for dy in span for dx in span}
+			for S, _, _, data, w in grids for k, b in enumerate(data) if b == i]
+		contexts = contexts or [{(j // 4, j % 4): new[j] for j in range(BLOCK)}]
+		best = [((0, 0), None)] * BLOCK  # per cell: ((neighbourhood score, window score), winter cell)
+		for S, Wn, M, _, _ in grids:
+			if not M:
+				continue
+			offsets = {(p[0] - j // 4, p[1] - j % 4) for p in M for j in range(BLOCK) if S[p] == new[j]}
+			for oy, ox in offsets:
+				hits = [j for j in range(BLOCK) if S.get((oy + j // 4, ox + j % 4)) == new[j]]
+				if len(hits) < EXAMPLE_MIN_SCORE:
+					continue
+				for ctx in contexts:
+					got = {d: weight.get(v, 0) for d, v in ctx.items() if v is not None and S.get((oy + d[0], ox + d[1])) == v}
+					total = sum(got.values())
+					for j in hits:
+						p = (oy + j // 4, ox + j % 4)
+						if p not in M:
+							continue
+						near = sum(got.get((j // 4 + y, j % 4 + x), 0) for y in (-1, 0, 1) for x in (-1, 0, 1))
+						if (near, total) > best[j][0]:
+							best[j] = ((near, total), Wn[p])
+		like = rules['like'].get(i)
+		if like is not None and like < len(summer):  # cells equal to the named block's take its winter cell
+			ls, lw = cells(summer[like], look=True), cells(twin[like], look=True)
+			best = [((math.inf, 0), lw[j]) if ls[j] == new[j] else b for j, b in enumerate(best)]
+		got = [(b[1][0], b[1][1] | prio[j]) if b[1] else plain[j] for j, b in enumerate(best)]
+		unmatched = [j for j, b in enumerate(best) if not b[1]]
+		out[i] = (bytes(c[0] for c in got) + bytes(c[1] for c in got), unmatched)
+	return out
+
+
 def plan(kind, name, rules, summer, twin, hashes):
 	"""Compare one twin with summer. Returns (target, fresh, findings): `target` is
 	the twin with every item sync may write brought up to date, `fresh` what each
@@ -188,6 +326,8 @@ def plan(kind, name, rules, summer, twin, hashes):
 		mine = rules['keep']
 		count = len(summer)
 		fresh = [winter_block(b, rules['recolor']) for b in summer]
+		for i, (block, _) in example_blocks(name, rules, summer, twin).items():
+			fresh[i] = block
 		findings += [(i, 'past_end') for i in sorted(mine) if i >= count]
 	target = []
 	for i in range(count):
@@ -267,6 +407,11 @@ def main(argv):
 			continue
 		summer, twin = load_set(kind, name, from_png=True)
 		target, fresh, findings = plan(kind, name, rules, summer, twin, hashes)
+		if kind == 'blocks':
+			for i, (_, unmatched) in example_blocks(name, rules, summer, twin).items():
+				if unmatched:
+					print(f'{name} block ${i:02x}: no hand-drawn example for cells '
+						+ ' '.join(f'({j % 4},{j // 4})' for j in unmatched) + ': plain rule used')
 		blocked = set()
 		for i, status in findings:
 			if status in FORCEABLE:

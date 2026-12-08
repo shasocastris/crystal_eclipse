@@ -153,6 +153,14 @@ Built as follows:
   summer: the png slots that hold winter art (`tiles`), the blocks drawn by
   hand (`keep`), and the palette moves for every other block (`recolor`,
   the old runtime recolor tables). Everything else in a twin is summer's.
+- **`example` blocks** are for pieces of a hand-drawn structure rearranged
+  into new blocks, such as a one-storey pagoda built from Sprout Tower's
+  tiles. Their tiles alone don't say what they become in winter: the same
+  pagoda tile turns into different winter tiles at different spots. The sync
+  lays out every map on the tileset and slides each `example` block over the
+  hand-drawn (`keep`) blocks. Each cell takes the winter cell found where at
+  least 5 of the block's cells line up with summer, ignoring the priority
+  bit. Cells with no match get the plain rule and are reported.
 - **`utils/winter_sync.py [NAME…]`** copies summer's tiles into the other
   slots and rebuilds the other blocks from summer with the palette moves.
   It adds blocks summer gained and drops ones it lost. It records a hash of
