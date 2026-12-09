@@ -87,7 +87,8 @@ tidy:
 	      $(crystal_eclipse_obj) \
 	      $(crystal_eclipse_debug_obj) \
 	      $(crystal_eclipse_vc_obj) \
-	      rgbdscheck.o
+	      rgbdscheck.o \
+	      $(winter_lint)
 	$(MAKE) clean -C tools/
 
 tools:
@@ -140,6 +141,20 @@ crystal_eclipse_vc.gbc:    RGBFIXFLAGS += -i BYTE -n 0
 	$(RGBFIX) $(RGBFIXFLAGS) $@
 	tools/stadium $@
 	tools/bankends -q $(basename $@).map
+
+
+### Winter twin tileset lint
+
+winter_lint := data/tilesets/winter/.lint
+winter_gfx := $(patsubst %.png,%.2bpp,$(wildcard gfx/tilesets/winter/*.png))
+winter_blocks := $(wildcard data/tilesets/winter/*.bin)
+$(roms): $(winter_lint)
+$(winter_lint): utils/winter_tileset_lint.py utils/winter_sync.py data/tilesets/winter/sync.txt \
+		$(wildcard data/tilesets/winter/sync_hashes.txt) \
+		$(winter_gfx) $(subst /winter/,/,$(winter_gfx)) $(winter_blocks) $(subst /winter/,/,$(winter_blocks)) \
+		$(wildcard maps/*.ablk)
+	python3 utils/winter_tileset_lint.py
+	@touch $@
 
 
 ### LZ compression rules

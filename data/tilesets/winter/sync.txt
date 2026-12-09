@@ -1,0 +1,76 @@
+; How each winter twin differs from summer, for utils/winter_sync.py and
+; utils/winter_tileset_lint.py. Everything not listed here is copied from
+; summer by winter_sync.py.
+;
+; [gfx NAME]     gfx/tilesets/winter/NAME.png
+;   tiles        png tile slots holding winter art; sync leaves them alone
+; [blocks NAME]  data/tilesets/winter/NAME_{metatiles,attributes}.bin
+;   keep         blocks drawn by hand in the twin; sync leaves them alone
+;   example      blocks built from the keep blocks: each cell takes the winter
+;                cell at the same spot of the same summer layout on a map.
+;                `example B like K`: cells of B equal to keep block K's at the
+;                same spot take K's winter cell
+;   recolor      TILES FROM TO: cells of these bank-0 tiles drawn in palette
+;                FROM are drawn in TO in winter. Later lines win.
+
+[gfx johto]
+tiles $04-$05 $1e-$21 $2b-$31 $34-$36 $3b-$3f $41 $44 $46-$48 $4b-$4d $51-$54
+tiles $56-$57 $5c
+tiles $c0-$c3 $d0-$d3 $e0-$e3 $f0 $f3 ; cherry tree
+tiles $100-$134 ; pagoda
+
+[gfx johto_modern]
+tiles $04-$05 $13 $15 $1e-$1f $2b-$2d $31-$32 $34 $3b-$3f $41 $44 $46 $4b-$4d
+tiles $51-$52 $54 $5c
+
+[gfx kanto]
+tiles $01-$02 $04-$09 $11-$13 $15-$19 $1e $24-$25 $27 $29 $2c-$2e $30 $33-$38
+tiles $3d-$3e $40-$41 $48-$49 $4c-$4e $50-$54 $58-$59 $5c-$5f $76
+
+[gfx park]
+tiles $01 $04 $0c-$12 $1c-$22 $2c $2f-$32 $3a-$3c $3f $4a-$4b
+
+[blocks johto]
+keep $04 ; flowers
+keep $2a $2c $2d $96 $97 ; traditional roofs
+keep $b0 $b1 $b4 $b5 $b8 $b9 ; pagoda
+example $b6 $b7 ; one-storey pagoda in Violet and Ecruteak
+example $ba like $b8 ; with the pagoda's upper eave
+example $bb like $b9
+recolor $0a-$12 ROOF GREEN ; snow roofs, which walls share in some towns
+recolor $20-$21 BROWN GREEN ; traditional roofs
+recolor $30-$36 BROWN GREEN ; and flat roofs
+recolor $41-$44 BROWN GREEN
+recolor $48 BROWN GREEN
+recolor $51-$54 BROWN GREEN
+
+[blocks johto_modern]
+; The flat roof top sits at $32 and $46; $33, $42, $43, $53 and $48 are other things.
+recolor $0a-$12 ROOF GREEN
+recolor $31-$32 BROWN GREEN
+recolor $34 BROWN GREEN
+recolor $41 BROWN GREEN
+recolor $44 BROWN GREEN
+recolor $46 BROWN GREEN
+recolor $51-$52 BROWN GREEN
+recolor $54 BROWN GREEN
+
+[blocks battle_tower_outside]
+recolor $0a-$12 ROOF GREEN
+recolor $31-$32 BROWN GREEN
+recolor $34 BROWN GREEN
+recolor $41 BROWN GREEN
+recolor $44 BROWN GREEN
+recolor $46 BROWN GREEN
+recolor $51-$52 BROWN GREEN
+recolor $54 BROWN GREEN
+
+[blocks kanto]
+keep $74 ; flowers
+recolor $4c-$4e GRAY GREEN ; flat roofs
+recolor $5a GRAY GREEN
+recolor $5c-$5f GRAY GREEN
+
+[blocks park]
+keep $3c-$3e ; flower beds
+recolor $10-$32 RED GREEN ; gate roof, which shares RED with its walls

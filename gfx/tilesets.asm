@@ -33,14 +33,6 @@ Tileset0vTiles4GFX::
 TilesetJohtovTiles4GFX::
 INCBIN "gfx/tilesets/johto.2bpp.vtiles4.lz"
 
-Tileset0Meta::
-TilesetJohtoMeta::
-INCBIN "data/tilesets/johto_metatiles.bin.lz"
-
-Tileset0Coll::
-TilesetJohtoColl::
-INCLUDE "data/tilesets/johto_collision.asm"
-
 TilesetIcePathvTiles2GFX::
 INCBIN "gfx/tilesets/ice_path.2bpp.vtiles2.lz"
 
@@ -673,17 +665,98 @@ TilesetMuseumAttr::
 INCBIN "data/tilesets/museum_attributes.bin.lz"
 
 
-; Aligned so Get2bpp takes the GDMA path, which the bank 1 cherry copy needs.
-SECTION "Winter Tiles GFX", ROMX, ALIGN[4]
+; Winter twins load in place of the tilesets above (data/tilesets/seasonal_tilesets.asm).
+SECTION "Winter Tileset GFX Johto", ROMX
 
-WinterTilesGFX::
-INCBIN "gfx/tilesets/seasonal/johto_winter.2bpp"
+TilesetJohtoWintervTiles2GFX::
+INCBIN "gfx/tilesets/winter/johto.2bpp.vtiles2.lz"
 
-WinterCherryGFX::
-INCBIN "gfx/tilesets/seasonal/johto_winter_cherry.2bpp"
+TilesetJohtoWintervTiles5GFX::
+INCBIN "gfx/tilesets/winter/johto.2bpp.vtiles5.lz"
 
-WinterParkGFX::
-INCBIN "gfx/tilesets/seasonal/park_winter.2bpp"
+TilesetJohtoWintervTiles4GFX::
+INCBIN "gfx/tilesets/winter/johto.2bpp.vtiles4.lz"
 
-WinterKantoGFX::
-INCBIN "gfx/tilesets/seasonal/kanto_winter.2bpp"
+
+SECTION "Winter Tileset GFX JohtoModern", ROMX
+
+TilesetJohtoModernWintervTiles2GFX::
+TilesetBattleTowerOutsideWintervTiles2GFX::
+INCBIN "gfx/tilesets/winter/johto_modern.2bpp.vtiles2.lz"
+
+TilesetJohtoModernWintervTiles5GFX::
+TilesetBattleTowerOutsideWintervTiles5GFX::
+INCBIN "gfx/tilesets/winter/johto_modern.2bpp.vtiles5.lz"
+
+TilesetJohtoModernWintervTiles4GFX::
+TilesetBattleTowerOutsideWintervTiles4GFX::
+INCBIN "gfx/tilesets/winter/johto_modern.2bpp.vtiles4.lz"
+
+
+SECTION "Winter Tileset GFX Kanto", ROMX
+
+TilesetKantoWintervTiles2GFX::
+INCBIN "gfx/tilesets/winter/kanto.2bpp.vtiles2.lz"
+
+TilesetKantoWintervTiles5GFX::
+INCBIN "gfx/tilesets/winter/kanto.2bpp.vtiles5.lz"
+
+TilesetKantoWintervTiles4GFX::
+INCBIN "gfx/tilesets/winter/kanto.2bpp.vtiles4.lz"
+
+
+SECTION "Winter Tileset GFX Park", ROMX
+
+TilesetParkWintervTiles2GFX::
+INCBIN "gfx/tilesets/winter/park.2bpp.vtiles2.lz"
+
+TilesetParkWintervTiles5GFX::
+INCBIN "gfx/tilesets/winter/park.2bpp.vtiles5.lz"
+
+TilesetParkWintervTiles4GFX::
+INCBIN "gfx/tilesets/winter/park.2bpp.vtiles4.lz"
+
+
+SECTION "Winter Tileset Blocks", ROMX
+
+TilesetJohtoWinterMeta::
+INCBIN "data/tilesets/winter/johto_metatiles.bin.lz"
+
+TilesetJohtoWinterAttr::
+INCBIN "data/tilesets/winter/johto_attributes.bin.lz"
+
+TilesetJohtoModernWinterMeta::
+INCBIN "data/tilesets/winter/johto_modern_metatiles.bin.lz"
+
+TilesetJohtoModernWinterAttr::
+INCBIN "data/tilesets/winter/johto_modern_attributes.bin.lz"
+
+TilesetBattleTowerOutsideWinterMeta::
+INCBIN "data/tilesets/winter/battle_tower_outside_metatiles.bin.lz"
+
+TilesetBattleTowerOutsideWinterAttr::
+INCBIN "data/tilesets/winter/battle_tower_outside_attributes.bin.lz"
+
+TilesetKantoWinterMeta::
+INCBIN "data/tilesets/winter/kanto_metatiles.bin.lz"
+
+TilesetKantoWinterAttr::
+INCBIN "data/tilesets/winter/kanto_attributes.bin.lz"
+
+TilesetParkWinterMeta::
+INCBIN "data/tilesets/winter/park_metatiles.bin.lz"
+
+TilesetParkWinterAttr::
+INCBIN "data/tilesets/winter/park_attributes.bin.lz"
+
+
+; Johto's blocks float free of its graphics, which fill bank 6.
+SECTION "Tileset Data Johto Blocks", ROMX
+
+Tileset0Meta::
+TilesetJohtoMeta::
+INCBIN "data/tilesets/johto_metatiles.bin.lz"
+
+Tileset0Coll::
+TilesetJohtoColl::
+INCLUDE "data/tilesets/johto_collision.asm"

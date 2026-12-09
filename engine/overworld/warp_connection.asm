@@ -316,7 +316,7 @@ LoadMapTimeOfDay:
 
 DeferredLoadMapGraphics:
 ; Crossing a connection keeps the tileset, so this normally skips the reload.
-; A season change still has to re-patch vTiles2, so check that too.
+; A season change swaps in the other twin and roof, so check that too.
 	call TilesetUnchanged
 	jr nz, .reload
 	ld a, [wSeason]

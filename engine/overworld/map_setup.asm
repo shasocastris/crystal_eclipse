@@ -183,10 +183,15 @@ ForceMapMusic:
 .notbiking
 	jmp TryRestartMapMusic
 
+; Where the decompressed blocks came from: wTilesetBlocksBank and address. No
+; tileset reaches block $ff, so its last 3 bytes are free.
+DEF wDecompressedBlocksSource EQUS "(wDecompressedMetatiles + 256 * 16 - 3)"
+
 DecompressMetatiles:
 	call TilesetUnchanged
 	jr nz, .decompress
-	farcall CheckWinterBlocks
+	; A season's twin has blocks of its own.
+	call .CompareSource
 	ret z
 .decompress
 	ld hl, wTilesetBlocksBank
@@ -196,7 +201,53 @@ DecompressMetatiles:
 	ld hl, wTilesetAttributesBank
 	ld c, BANK(wDecompressedAttributes)
 	call .Decompress
-	farjp ApplyWinterBlocks
+
+	; Record where they came from.
+	call .GetSource
+	ldh a, [rSVBK]
+	ld b, a
+	ld a, BANK(wDecompressedMetatiles)
+	ldh [rSVBK], a
+	ld hl, wDecompressedBlocksSource
+	ld a, c
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld [hl], d
+	ld a, b
+	ldh [rSVBK], a
+	ret
+
+.CompareSource:
+; Returns z if the blocks were decompressed from the current tileset's.
+	call .GetSource
+	ldh a, [rSVBK]
+	ld b, a
+	ld a, BANK(wDecompressedMetatiles)
+	ldh [rSVBK], a
+	ld hl, wDecompressedBlocksSource
+	ld a, [hli]
+	cp c
+	jr nz, .compared
+	ld a, [hli]
+	cp e
+	jr nz, .compared
+	ld a, [hl]
+	cp d
+.compared
+	ld a, b
+	ldh [rSVBK], a
+	ret
+
+.GetSource:
+; c:de = the tileset's blocks
+	ld hl, wTilesetBlocksBank
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld e, a
+	ld d, [hl]
+	ret
 
 .Decompress:
 	ld a, [hli]
