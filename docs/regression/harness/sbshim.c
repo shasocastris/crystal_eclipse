@@ -97,6 +97,14 @@ static uint8_t *wram_ptr(sb_t *s, int bank, int addr)
 uint8_t sb_read_wram(sb_t *s, int bank, int addr) { return *wram_ptr(s, bank, addr); }
 void sb_write_wram(sb_t *s, int bank, int addr, int v) { *wram_ptr(s, bank, addr) = v; }
 
+uint8_t sb_read_vram(sb_t *s, int bank, int addr)
+{
+    size_t size; uint16_t cur;
+    uint8_t *vram = GB_get_direct_access(s->gb, GB_DIRECT_ACCESS_VRAM, &size, &cur);
+    size_t off = bank * 0x2000 + (addr - 0x8000);
+    return off < size ? vram[off] : 0xff;
+}
+
 uint8_t sb_read_sram(sb_t *s, int bank, int addr)
 {
     size_t size; uint16_t cur;

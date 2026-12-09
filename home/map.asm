@@ -2029,8 +2029,8 @@ TilesetUnchanged::
 	ret
 
 LoadMapTileset::
-	call TilesetUnchanged
-	ret z
+; No early return on an unchanged tileset: the season may have changed which
+; twin it loads.
 	push hl
 	push bc
 
@@ -2045,6 +2045,7 @@ LoadMapTileset::
 
 	ld a, BANK(Tilesets)
 	call FarCopyBytes
+	farcall LoadSeasonalTileset
 
 	pop bc
 	pop hl

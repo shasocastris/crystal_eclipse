@@ -31,6 +31,7 @@ for name, res, args in [
     ('sb_read_wram', ctypes.c_uint8, [_P, ctypes.c_int, ctypes.c_int]),
     ('sb_write_wram', None, [_P, ctypes.c_int, ctypes.c_int, ctypes.c_int]),
     ('sb_read_sram', ctypes.c_uint8, [_P, ctypes.c_int, ctypes.c_int]),
+    ('sb_read_vram', ctypes.c_uint8, [_P, ctypes.c_int, ctypes.c_int]),
     ('sb_rom_bank', ctypes.c_int, [_P]),
     ('sb_reg', ctypes.c_int, [_P, ctypes.c_int]),
     ('sb_set_reg', None, [_P, ctypes.c_int, ctypes.c_int]),
@@ -210,6 +211,9 @@ class Game:
             else:
                 out.append(_lib.sb_read(self.h, x))
         return out if n else out[0]
+
+    def read_vram(self, bank, addr, n):
+        return bytes(_lib.sb_read_vram(self.h, bank, addr + i) for i in range(n))
 
     def read16(self, label, big=True):
         lo_hi = self.read(label, 2)

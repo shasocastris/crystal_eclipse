@@ -154,11 +154,16 @@ NextOverworldFrame:
 	xor a
 	ldh [hDelayFrameLY], a
 
-	; only allow this if we have time to spare
+	; only allow this if we have time to spare, or the player is standing
+	; still and a long frame can't hitch a step
 	ldh a, [rLY]
 	cp $20
-	jr nc, .gfx_done
+	jr c, .load_gfx
+	ld a, [wPlayerStepDirection]
+	cp STANDING
+	jr nz, .gfx_done
 
+.load_gfx
 	ld a, [wPendingOverworldGraphics]
 	and a
 	jr z, .gfx_done

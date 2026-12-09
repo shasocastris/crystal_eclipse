@@ -408,6 +408,23 @@ def tileset_table(path='constants/tileset_constants.asm'):
 	return dict(zip(consts, names))
 
 
+def parse_seasonal_tilesets(path='data/tilesets/seasonal_tilesets.asm'):
+	"""(season name, TILESET_*) -> twin label stem, e.g. ('winter', 'TILESET_JOHTO') -> 'TilesetJohtoWinter'"""
+	if not os.path.exists(path):
+		return {}
+	rows = (args_of(l, 'seasonal_tileset ') for l in asm_lines(path) if l.startswith('seasonal_tileset '))
+	return {(season.removesuffix('_F').lower(), ts): twin for season, ts, twin in rows}
+
+
+def orange_landmarks(path='constants/landmark_constants.asm'):
+	"""LANDMARK_* constants in the Orange block, which RegionCheck calls tropical."""
+	text = read(path)
+	if 'DEF ORANGE_LANDMARK EQU' not in text:
+		return set()
+	block = text.split('DEF ORANGE_LANDMARK EQU', 1)[1].split('DEF ORANGE_LANDMARK_LAST', 1)[0]
+	return set(re.findall(r'const\s+(LANDMARK_\w+)', block))
+
+
 def tileset_names(path='data/tilesets.asm'):
 	return [m.group(1) for m in (re.match(r'tileset\s+Tileset(\w+)', l) for l in asm_lines(path)) if m]
 
@@ -444,6 +461,10 @@ class PokecrystalEngine:
 	def map_palette(self, hdr):
 		return hdr[6]
 
+	def tileset(self, m):
+		"""The tileset files map m draws with."""
+		return self.tilesets[m['tileset']]
+
 	def time_of(self, m):
 		return FIXED_PALETTES.get(m['palette'], self.time)
 
@@ -470,30 +491,49 @@ class CSE(PokecrystalEngine):
 	def __init__(self, season, time):
 		super().__init__(season, time)
 		files = labelled_incbins('gfx/tilesets.asm')
-		self.tilesets = {}
-		for const, name in tileset_table().items():
-			self.tilesets[const] = {
-				'gfx': gfx_stem(files[f'Tileset{name}vTiles2GFX']),
-				'meta': unlz(files[f'Tileset{name}Meta']),
-				'attr': unlz(files[f'Tileset{name}Attr']),
+		def entry(stem):
+			return {
+				'gfx': gfx_stem(files[f'{stem}vTiles2GFX']),
+				'meta': unlz(files[f'{stem}Meta']),
+				'attr': unlz(files[f'{stem}Attr']),
 			}
+		self.tilesets = {const: entry(f'Tileset{name}') for const, name in tileset_table().items()}
+		# This season's twins (data/tilesets/seasonal_tilesets.asm), for outdoor maps.
+		self.twins = {ts: entry(twin) for (sn, ts), twin in parse_seasonal_tilesets().items() if sn == season}
+		self.orange = orange_landmarks()
+		self.snow_roof = None
+		if season == 'winter' and os.path.exists('data/maps/roofs.asm'):
+			roofs = read('data/maps/roofs.asm')
+			snow = dict(zip(re.findall(r'const ROOF_(\w+)', roofs), re.findall(r'INCBIN "([^"]+)"', roofs))).get('SNOW')
+			self.snow_roof = snow and unlz(snow)
 		self.bg_pal = palettes_of(parse_rgb('gfx/tilesets/bg_tiles.pal'))
 		self.env_colors = parse_env_colors('data/maps/environment_colors.asm')
 		roofs = 'roofs_winter.pal' if season == 'winter' else 'roofs.pal'
 		self.roof_pal = parse_rgb(f'gfx/tilesets/{roofs}')
 		self.roof_groups = parse_roof_groups()
 
+	def seasonal(self, m):
+		"""GetOutdoorSeason: TOWN/ROUTE maps see the season, the tropical Orange Islands don't."""
+		return m['env'] in OUTDOOR_ENVS and m['header'][3] not in self.orange
+
+	def tileset(self, m):
+		twin = self.twins.get(m['tileset']) if self.seasonal(m) else None
+		return twin or self.tilesets[m['tileset']]
+
 	def vram(self, m):
+		ts = self.tileset(m)
+		snow = self.snow_roof if self.seasonal(m) else None
+
 		def build():
-			tiles = load_tiles(self.tilesets[m['tileset']]['gfx'])
+			tiles = load_tiles(ts['gfx'])
 			vram = [None] * 512
 			put(vram, 0, tiles[0:128])  # vTiles2, bank 0
 			put(vram, 256, tiles[128:384])  # vTiles5 then vTiles4, bank 1
 			roof = self.roof_groups[m['group']] if m['group'] < len(self.roof_groups) else None
-			if m['tileset'] in self.ROOF_TILESETS and roof:
-				put(vram, 0x0a, load_2bpp(roof)[:9])
+			if m['tileset'] in self.ROOF_TILESETS and (snow or roof):
+				put(vram, 0x0a, load_2bpp(snow or roof)[:9])
 			return vram
-		key = ('vram', m['tileset'], m['group'] if m['tileset'] in self.ROOF_TILESETS else None)
+		key = ('vram', ts['gfx'], bool(snow), m['group'] if m['tileset'] in self.ROOF_TILESETS else None)
 		return self.cached(key, build)
 
 	def pals(self, m):
@@ -507,7 +547,7 @@ class CSE(PokecrystalEngine):
 		return pals
 
 	def render_inputs(self, m):
-		ts = self.tilesets[m['tileset']]
+		ts = self.tileset(m)
 		meta = self.cached(ts['meta'], lambda: open(ts['meta'], 'rb').read())
 		attr = self.cached(ts['attr'], lambda: open(ts['attr'], 'rb').read())
 		return meta, attr, self.vram(m), self.pals(m)
@@ -635,8 +675,12 @@ class Polished(PokecrystalEngine):
 			if line.startswith('special_bg_pal'):
 				a = args_of(line, 'special_bg_pal')
 				kind = a[0]
-				if kind in ('map', 'landmark', 'tileset'):
-					self.special.append((kind, a[1], a[2], a[3]))
+				if kind not in ('map', 'landmark', 'tileset'):
+					continue  # darkness (Flash) and overcast weather are not modelled
+				if len(a) == 4:  # kind, key, PAL_<mode>, source: the first 7 palettes
+					self.special.append((kind, a[1], a[2].removeprefix('PAL_'), 0, 7, a[3]))
+				else:  # kind, key, <mode>, first palette, count, source
+					self.special.append((kind, a[1], a[2], PAL_NAMES.index(a[3]), eval_int(a[4]), a[5]))
 
 	def map_palette(self, hdr):
 		return hdr[7]
@@ -670,26 +714,29 @@ class Polished(PokecrystalEngine):
 			return vram
 		return self.cached(('vram', m['tileset'], m['group'] if roofed else None), build)
 
-	def special_pals(self, m, t):
+	def special_pals(self, m, t, pals):
+		"""Apply the first special_bg_pal entry that matches this map to `pals`."""
 		hdr = m['header']
-		for kind, key, mode, label in self.special:
+		for kind, key, mode, first, count, label in self.special:
 			value = {'map': m['const'], 'landmark': hdr[4], 'tileset': m['tileset']}[kind]
 			if value != key:
 				continue
-			if mode == 'PAL_SPECIAL':
-				return None  # code-driven (Pokecenter, Mart, grotto); all indoors
-			pals = palettes_of(self.colors[label])
-			if mode != 'PAL_SINGLE':  # overcast weather is not modelled
-				pals = pals[t * 8:]
-			return [list(p) for p in pals[:8]]
-		return None
+			if mode == 'SPECIAL':
+				return  # code-driven (Pokecenter, Mart, grotto); all indoors
+			ref = re.fullmatch(r'wBGPals1 palette PAL_BG_(\w+)', label)
+			if ref:  # a copy of another palette of this map
+				src = [list(pals[PAL_NAMES.index(ref.group(1)) + i]) for i in range(count)]
+			else:
+				src = palettes_of(self.colors[label])
+				if mode != 'SINGLE':  # TIMEOFDAY, TIMEWEATHER; overcast weather is not modelled
+					src = src[t * count:]
+			pals[first:first + count] = [list(p) for p in src[:count]]
+			return
 
 	def pals(self, m):
 		t = self.time_of(m)
 		pals = self.env_pals(self.bg_pal, m['env'], t)
-		special = self.special_pals(m, t)
-		if special:
-			pals[:7] = special[:7]
+		self.special_pals(m, t, pals)
 		if m['env'] in self.outdoor_envs and m['tileset'] not in self.NO_ROOF_PAL_TILESETS:
 			base = m['group'] * 6 + {0: 0, 1: 0, 2: 1, 3: 2}[t] * 2  # morn/day, nite, eve
 			pals[6][1:3] = self.roof_pal[base:base + 2]
@@ -1595,6 +1642,10 @@ def main():
 			m['blocks'] = next((os.path.join(d, n) for n in os.listdir(d or '.') if n.lower() == f.lower()), m['blocks'])
 	for k in [k for k, m in maps.items() if not os.path.exists(m['blocks'])]:
 		print(f'  warning: {k}: no block file {maps[k]["blocks"]}, skipped', file=sys.stderr)
+		del maps[k]
+	known = getattr(engine, 'tilesets', None)
+	for k in [k for k, m in maps.items() if known and m['tileset'] not in known]:
+		print(f'  warning: {k}: unknown tileset {maps[k]["tileset"]}, skipped', file=sys.stderr)
 		del maps[k]
 	os.makedirs(args.out, exist_ok=True)
 
