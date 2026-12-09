@@ -5,8 +5,9 @@ helper are built on branch 144-winter-tilesets. Winter loads whole twins through
 `LoadSeasonalTileset`, and the load-time patching is gone. Freed summer
 blocks were blanked or truncated, not renumbered: Johto $ae, $b2, $b3, $b6,
 $b7, $ba and $bb and Park $44–$46 are blank and free. Johto ends at $bd and
-Kanto at $82. Still to do: the Polished Map++ scratch header, and autumn
-twins if autumn ever needs art. `suite_winter_tilesets.py` checks the loader
+Kanto at $82. Polished Map++ opens winter through `utils/seasonal_pm.py`
+(see "Editing winter in Polished Map++"). Still to do: autumn twins if
+autumn ever needs art. `suite_winter_tilesets.py` checks the loader
 in SameBoy.
 
 ## Goal
@@ -180,11 +181,33 @@ In practice: edit summer in Polished Map++, run `winter_sync.py`, and edit
 the twin by hand only where winter differs, adding those blocks or slots to
 `sync.txt`.
 
+## Editing winter in Polished Map++
+
+PM++ names a map's files after its header's `TILESET_*` constant
+(`gfx/tilesets/johto.png`, `data/tilesets/johto_metatiles.bin`) and has no
+setting to look elsewhere, so a header alone can't point it at `winter/`.
+`utils/seasonal_pm.py [--season winter] [OUT]` builds a scratch project
+(default `../eclipse_unversioned/winter_pm`) out of links:
+
+- For each tileset with a twin, `johto.png` and the metatiles and attributes
+  link to the twin; collision links to summer's. Everything else links to the
+  real files. PM++ saves through the links: tile and block edits land in the
+  twin, map and event edits in `maps/`.
+- Its `data/maps/maps.asm` is a copy. Maps the game keeps in summer (not
+  TOWN/ROUTE, or Orange) point at `TILESET_JOHTO_SUMMER` and so on, which
+  PM++ reads as `johto_summer.png`, a link to the summer files.
+- `bg_tiles.pal` holds the winter outdoor palettes (EVE sits in PM++'s
+  DARKNESS slot) and `roofs.pal` links to `roofs_winter.pal`. Pick the
+  `snow` roof in the open dialog.
+
+Rerun it after adding a map or tileset. After editing a twin, list the new
+winter blocks or slots in `sync.txt`; the lint warns until you do.
+
 ## Things to watch
 
-- **Indoor-flagged outdoor maps.** Silver Cave's outside is INDOOR on
-  purpose and must stay summer. Keeping `IsOutdoorWinter` as the only gate
-  keeps today's behaviour.
+- **Indoor-flagged maps.** The Silver Cave rooms are INDOOR on purpose
+  and stay summer; Silver Cave Outside is TOWN and gets winter. Keeping
+  `IsOutdoorWinter` as the only gate keeps today's behaviour.
 - **Orange Islands:** excluded by `IsOutdoorWinter` already.
 - **Midnight rollover while on a map:** the season changes Sat→Sun. Today the
   next load re-patches. With twins, the next load picks the other variant.
@@ -196,13 +219,10 @@ the twin by hand only where winter differs, adding those blocks or slots to
 - **Save compatibility:** unaffected. Nothing tileset-related is saved
   except `wMapTileset`, which keeps its meaning.
 
-## Open questions
+## Decisions
 
-1. **Editing winter in Polished Map++.** How do you want to open a map with
-   the winter twin? PM++ reads the tileset from the map's header. Options: a
-   project setting or a scratch copy of the header. Needs checking against
-   how PM++ picks tilesets.
-2. **Sync helper or hand-maintained twins?** The plan above recommends the
-   helper. Without it, every summer block edit must be redone in winter by
-   hand.
-3. **Autumn.** Leave it palette-only for now?
+1. **Editing winter in Polished Map++:** a scratch project of links,
+   `utils/seasonal_pm.py` (see above). Checked in PM++ on Violet City.
+2. **Sync helper or hand-maintained twins:** the helper and lint.
+3. **Autumn:** twins are planned, for when autumn needs its own art.
+   Until then autumn changes palettes only.
