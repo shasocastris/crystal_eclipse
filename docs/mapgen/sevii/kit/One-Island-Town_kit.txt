@@ -1,0 +1,14 @@
+One-Island-Town [johto]: 19x9, 37 distinct blocks (0 core, 0 extra), 36 of 684 quadrants differ in collision class, 64 unseen pairs; leaks 5; blocked 16; pixel error 11.0%
+One-Island-Town [core]: 19x9, 39 distinct blocks (12 core, 0 extra), 24 of 684 quadrants differ in collision class, 58 unseen pairs; leaks 13; blocked 10; pixel error 7.9%
+One-Island-Town [core+extras]: 19x9, 43 distinct blocks (5 core, 11 extra), 10 of 684 quadrants differ in collision class, 59 unseen pairs; leaks 2; blocked 7; pixel error 5.1%
+picks: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/recommended.json
+core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/core_recommended.json (30)
+12e 018 01f 019 088 06c 06d 001 001 001 001 001 035 035 034 035 035 035 035
+005 01c 077 01e 088 035 036 035 035 035 035 035 035 035 034 035 035 035 035
+120 167 121 120 03c 033 033 088 035 035 035 035 035 035 034 035 035 035 035
+05c 002 002 002 002 0d5 0d5 088 035 035 035 035 035 035 034 035 035 035 035
+064 033 03e 002 0eb 0da 0db 17b 035 035 035 035 0dd 0dd 034 035 035 035 035
+05c 0d5 03c 002 17b 001 001 001 0dd 035 035 035 001 001 034 035 035 035 035
+060 002 002 03c 14d 0e6 0e6 0e6 0e6 0e7 0e7 039 0ef 0ef 034 035 035 035 035
+167 0eb 0da 0db 151 068 071 071 071 071 069 035 035 035 035 035 035 035 035
+034 035 08a 0fc 035 06c 072 072 072 072 06d 035 035 035 035 035 035 035 035

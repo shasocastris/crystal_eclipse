@@ -1,30 +1,57 @@
-# Sevii: 1:1 island copies, restart notes (end of 2026-12-09)
+# Sevii: island copies, restart notes (end of 2026-12-10)
 
-Design work in `docs/mapgen/sevii/`. Nothing touches the build; nothing from today is committed.
-Routing, grid positions and the new sea routes are in `CONTEXT.md` (unchanged); this file covers today's
-work on copying the FRLG islands, starting with the One Island group.
+Design work in `docs/mapgen/sevii/`. Nothing touches the build; nothing from 2026-12-10 is committed
+(`kit.py` new, `johto_fit.py` refactored, `trace8_all/` new). Routing, grid positions and the new sea routes
+are in `CONTEXT.md` (unchanged).
 
-## Where we stopped
+## Where we stopped (2026-12-10)
 
-Bryan asked how close Mt. Ember gets with **only** the existing Johto blocks, because tracking hundreds
-of new blocks looks like it will be a problem. The answer (`johto_fit/One-Island-Mt-Ember_cmp.png`):
-layout and playability survive, the look does not (rock turns into Johto's striped cliff face, slopes into
-stair-steps; about 50 squares need hand walkability fixes). I proposed a middle path and was waiting for
-a yes/no:
+Bryan's answers on 2026-12-10:
+- **Sevii kit: yes.** The islands are redrawn with Johto blocks + a small set of new blocks, not 1:1 copies.
+- **Winter twins for Sevii tilesets: no.**
+- **Tileset plan: shared core + per-group extras.** A single universal blockset was tested and doesn't fit
+  (below). So every island group's tileset = Johto 190 + the same ~30 **core** blocks at the same ids
+  (that also solves the seams) + ~30 extras for that group (<= 256).
 
-> **Sevii kit**: design ~40-60 new blocks once (rock fill, rock edges and corners in every direction,
-> the diagonal slopes, stairs set into rock, rock-line ledges, the mesa top edge), then redraw the islands
-> with Johto + kit instead of copying every FRLG corner. One tileset for the whole region (190 + kit <= 256),
-> which also removes the cross-tileset seam problem. Cost: FRLG layout and feel, not every corner pixel.
+**Waiting on Bryan:**
+1. Pick the core from `kit/core_candidates_NN.png` (green = recommended 30). Copy
+   `kit/core_recommended.json` to `core_picks.json` in this folder and edit the hex ids.
+2. Then pick One Island's extras from `kit/candidates_NN.png` (ranked by gain *on top of* the core).
+   Copy `kit/recommended.json` to `kit_picks.json` and edit it.
+3. Then rerun `kit.py candidates` and `kit.py fit` on the 4 maps and compare the `_3way.png` panels.
 
-Proposed next steps if Bryan agrees: group the One Island group's 193 new blocks by role, render candidate
-kit blocks for him to pick from (render first, let him pick, then wire; see the render-before-build memory),
-then re-fit Mt. Ember with Johto + picks so all three versions (1:1, Johto-only, kit) can be compared side
-by side.
+Not done yet: no compact ids, no real blockset/.ablk for the kit fit, and no hand fixes of the walkability
+leaks/blocks the fit leaves (red/yellow in the last 3way panel).
 
-Also still unanswered from earlier:
-1. Should Sevii have winter twins? (Orange is excluded from seasons. Every Sevii tileset would need a twin.)
-2. If we stay with per-group tilesets: reserve a shared block-id range for seams now?
+### Results behind the decision
+
+One Island with a 48-block kit of its own (no core): Mt. Ember's pixel error vs 1:1 dropped from 19.1%
+(Johto-only) to 3.7%, collision-class mismatches from 127 to 32 and blocked walkable squares from 33 to 16.
+
+The whole region (`trace8_all/`, 23 maps) needs 1,218 new blocks at 1:1, and the best 66 (all free slots)
+leave 44% of the Johto-only error. Only 17 of One Island's own 48 made the region's top 66. So no single
+blockset of traced blocks covers Sevii.
+
+Shared core: 30 blocks, chosen from the 127 used in >= 3 island groups. That core alone reaches 62% of the
+Johto-only cost region-wide; per group it ranges from One at 52% to Three at 72%. Its 30 blocks are
+13 rock edges, 8 shore, 4 ground, 3 other and 2 rock fill, with no stairs, ledges or slopes; those
+become per-group extras.
+
+One Island with core + 30 extras is at 24.5% of the Johto-only cost.
+
+| Map | Johto-only | + core | + core + extras |
+|---|---|---|---|
+| Mt. Ember pixel error | 19.1% | 8.2% | 3.9% |
+| Mt. Ember coll. mismatches / leaks / blocked | 127 / 17 / 33 | 97 / 37 / 34 | 27 / 6 / 15 |
+| Town pixel error | 11.0% | 7.9% | 5.1% |
+| Kindle Road pixel error | 2.7% | 1.0% | 0.8% |
+| Treasure Beach pixel error | 2.8% | 1.6% | 0.7% |
+
+The core alone raises leaks (rock becomes reachable), and the extras bring them back down.
+
+Caveat: the other groups' traces in `trace8_all/` are rough. Their collision is unreviewed (853 quadrants
+flagged), 121 sheet tiles are only approximated, and no merges are decided. The core ranking may shift
+once those groups get One Island's treatment.
 
 ## Key findings
 
@@ -70,6 +97,27 @@ Sea rock lines stay BUOY. The One Island group's collision review is complete (0
 - `johto_fit.py NAME [--mesa --suffix _mesa]`: Johto-only approximation of a trace8 map into `johto_fit/`
   (`.ablk` opens in Polished Map++ with real Johto ids; `_cmp.png` = 1:1 | fit | walkability problems,
   red = walkable now blocked, yellow = rock now reachable).
+- `trace8_all/`: trace8 run over all 23 Sevii maps (made by importing trace8 and setting `OUT`; see
+  `kit.py`'s defaults). Its `blocks.json` is a superset of `trace8/blocks.json`: ids 190-406 match exactly,
+  only `users` differ. Don't use its One Island grids (Bryan's accepted merges aren't all applied there).
+  Never delete it: core ids >= 0x197 live only here.
+- `kit.py` (output in `kit/`; all paths resolve against this folder):
+  - `kit.py core [--n 30 --min-groups 3]`: ranks blocks used in >= 3 island groups across `trace8_all`.
+    Writes `core_candidates_NN.png` (cards by role; `g 1 2 4` = groups using the block),
+    `core_candidates.txt` (curve, per-group and per-area cost) and `core_recommended.json`.
+  - `kit.py candidates`: one group's extras, ranked by marginal gain on top of the core. The core is read
+    from `core_picks.json`, else `kit/core_recommended.json`; `--no-core` turns it off. Defaults to the One
+    Island maps with grids from `trace8/` and blocks from `trace8_all/`. Cards show `id xUSES collision`,
+    `#rank gain%` and the edge direction; green = recommended, white `PICK` = in `kit_picks.json`.
+    Roles: town & other, ledges, stairs, shore, rock fill, slopes & shade, rock edges, ground, other.
+  - `kit.py fit NAME`: Johto-only / + core / + core + extras with the same weights as `johto_fit.py`.
+    Writes `NAME_3way.png` (1:1 | Johto | +core | +core+extras | walkability overlay) and `NAME_kit.txt`
+    (stats + 16-bit grid). Blocks with cave/sign/roof/pier tiles may only go where the 1:1 cell has one.
+  - Ranking = greedy marginal gain of the johto_fit unary cost (colour + pixels + collision class).
+- `johto_fit.py` is refactored into `fit()` / `unary()` / `fit_stats()` for `kit.py`; its own output is
+  byte-identical to before.
+- Gotcha: importing `trace`/`render_ablk` chdirs to the repo root, so relative paths in these scripts must
+  be anchored to the script's folder.
 - PNGs under `docs/mapgen/` are git-ignored; rerun the scripts to regenerate them.
 - Old `trace.py` / `traced/` are superseded for redraws (they also misalign Outcast, Seven Island and
   Sevault South, whose origins `trace8.py` corrects with `NUDGE`).
@@ -84,6 +132,5 @@ Sea rock lines stay BUOY. The One Island group's collision review is complete (0
 
 ## Resume prompt
 
-> Read `docs/mapgen/sevii/RESTART.md`. We were deciding between 1:1 copies (many blocks), Johto-only
-> (no new blocks, loses the look) and a Sevii kit of ~40-60 designed blocks. [Your answer on the kit, winter
-> twins and seam ids.]
+> Read `docs/mapgen/sevii/RESTART.md`. We chose a shared core of ~30 blocks + ~30 per-group extras.
+> [I've written core_picks.json / kit_picks.json, or: walk me through the core sheet.]

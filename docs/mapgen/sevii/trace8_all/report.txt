@@ -1,0 +1,30 @@
+One-Island-Treasure-Beach               10x18  phase  0, 0  tiles matched  98.6% (39 missing)  blocks used  25 (johto 15, new 10)  boulders 0  wall quadrants to review 0
+One-Island-Town                         19x9   phase  0, 0  tiles matched  99.1% (20 missing)  blocks used  58 (johto 19, new 39)  boulders 0  wall quadrants to review 0
+One-Island-Kindle-Road                  19x41  phase  0, 0  tiles matched  99.1% (60 missing)  blocks used  55 (johto 17, new 38)  boulders 0  wall quadrants to review 0
+One-Island-Mt-Ember                     19x36  phase  0, 0  tiles matched  99.9% (6 missing)  blocks used 142 (johto 10, new 132)  boulders 16  wall quadrants to review 0
+Two-Island-Town                         21x8   phase 16, 0  tiles matched  95.5% (115 missing)  blocks used  89 (johto 18, new 71)  boulders 0  wall quadrants to review 54
+Two-Island-Cape-Brink                   10x12  phase  0, 0  tiles matched  95.6% (85 missing)  blocks used  65 (johto 11, new 54)  boulders 0  wall quadrants to review 15
+Three-Island-Town                       20x26  phase  0, 0  tiles matched  89.5% (555 missing)  blocks used 142 (johto 26, new 116)  boulders 0  wall quadrants to review 175
+Three-Island-Bond-Bridge                42x9   phase 16,16  tiles matched  97.4% (146 missing)  blocks used 111 (johto 21, new 90)  boulders 0  wall quadrants to review 65
+Four-Island-Town                        20x17  phase 16, 0  tiles matched  96.0% (206 missing)  blocks used 132 (johto 18, new 114)  boulders 0  wall quadrants to review 67
+Five-Island-Memorial-Pillar             11x25  phase 16, 0  tiles matched  98.0% (82 missing)  blocks used  85 (johto 13, new 72)  boulders 0  wall quadrants to review 40
+Five-Island-Town-Meadow                 20x18  phase  0,16  tiles matched  96.6% (140 missing)  blocks used 103 (johto 18, new 85)  boulders 0  wall quadrants to review 43
+Five-Island-Water-Labyrinth             31x9   phase 16, 0  tiles matched 100.0% (0 missing)  blocks used  30 (johto 14, new 16)  boulders 0  wall quadrants to review 6
+Five-Island-Resort-Gorgeous             31x9   phase 16, 0  tiles matched  99.2% (35 missing)  blocks used  65 (johto 11, new 54)  boulders 0  wall quadrants to review 74
+Six-Island-Outcast-Island               16x32  phase  0, 0  tiles matched 100.0% (0 missing)  blocks used  67 (johto 16, new 51)  boulders 0  wall quadrants to review 13
+Six-Island-Green-Path                   42x19  phase 16,16  tiles matched  98.0% (164 missing)  blocks used 135 (johto 19, new 116)  boulders 0  wall quadrants to review 22
+Six-Island-Town                         21x13  phase 16, 0  tiles matched  97.2% (121 missing)  blocks used 110 (johto 18, new 92)  boulders 0  wall quadrants to review 45
+Six-Island-Ruin-Valley                  36x23  phase  0,16  tiles matched  99.2% (70 missing)  blocks used 187 (johto 21, new 166)  boulders 0  wall quadrants to review 25
+Seven-Island-Town-Trainer-Tower         19x33  phase 16, 0  tiles matched  97.3% (175 missing)  blocks used 154 (johto 26, new 128)  boulders 0  wall quadrants to review 107
+Seven-Island-Seavault-Canyon-North      27x25  phase  0, 0  tiles matched  98.1% (102 missing)  blocks used 158 (johto 16, new 142)  boulders 0  wall quadrants to review 20
+Seven-Island-Seavault-Canyon-South      13x16  phase 16, 0  tiles matched  97.6% (63 missing)  blocks used 151 (johto 9, new 142)  boulders 0  wall quadrants to review 406
+Seven-Island-Tanoby-Ruins               56x9   phase  0,16  tiles matched  98.1% (146 missing)  blocks used  89 (johto 14, new 75)  boulders 0  wall quadrants to review 92
+Sevii-Islands-Navel-Rock                 8x10  phase 16, 0  tiles matched 100.0% (0 missing)  blocks used  41 (johto 11, new 30)  boulders 0  wall quadrants to review 13
+Sevii-Islands-Birth-Island              13x13  phase  0, 0  tiles matched  98.9% (28 missing)  blocks used  41 (johto 12, new 29)  boulders 0  wall quadrants to review 13
+
+these areas use 1282 distinct blocks (64 Johto, 1218 new) and 105 distinct VRAM tiles; a tileset holds 256 blocks
+merge proposals (<= 4/16 tiles, same collision): 346 (26 rejected, 4 accepted, 316 open), leaving 962 blocks if all open ones were accepted; grids as written use 1278 blocks; no longer proposed: [4, 5, 6, 7, 8, 13, 14, 16, 20, 22, 26, 28, 29, 31, 32, 34, 35, 37, 38, 39, 40, 41, 44, 48, 51, 53, 54, 55, 57, 58]; see merges_NN.png / merges.json
+new-block quadrants set to WALL for review: 853 of 4872 (red in NAME_coll.png)
+imports: kanto stairs -> slot 180, kanto stair edge -> slot 181, port pier -> slot 182
+distinct sheet tiles: 231, matched 110, approximated 121
+variant tiles used: {'water1': 1, 'import:kanto stairs': 1, 'import:port pier': 1, 'import:kanto stair edge': 1, 'roof:goldenrod': 11}

@@ -1,0 +1,23 @@
+One-Island-Treasure-Beach [johto]: 10x18, 17 distinct blocks (0 core, 0 extra), 24 of 720 quadrants differ in collision class, 8 unseen pairs; leaks 7; blocked 6; pixel error 2.8%
+One-Island-Treasure-Beach [core]: 10x18, 20 distinct blocks (5 core, 0 extra), 5 of 720 quadrants differ in collision class, 12 unseen pairs; leaks 1; blocked 4; pixel error 1.6%
+One-Island-Treasure-Beach [core+extras]: 10x18, 19 distinct blocks (2 core, 2 extra), 3 of 720 quadrants differ in collision class, 6 unseen pairs; leaks 0; blocked 3; pixel error 0.7%
+picks: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/recommended.json
+core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/core_recommended.json (30)
+034 035 018 019 035 035 035 035 034 035
+034 035 010 011 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 035 035 035 035 035 034 035
+034 035 035 001 001 035 035 035 034 035
+034 035 001 001 001 001 035 035 034 035
+034 001 001 001 001 001 001 035 034 035
+034 001 001 001 001 001 06a 06b 034 035
+034 001 002 002 002 002 068 069 0dd 035
+06b 002 0bf 0bf 0bf 002 068 069 001 035
+069 0bf 003 003 003 0bf 068 069 001 035
+069 0c1 0c1 0c3 0c1 0c1 068 069 001 035
+071 071 070 070 070 071 071 070 070 06b
+071 071 071 071 071 071 071 071 071 069
