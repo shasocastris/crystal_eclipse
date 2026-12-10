@@ -1,0 +1,41 @@
+# Pillar Current -- sea route, 12x20, ref CianwoodCity. NEW.
+# HOOK: the eastbound current from the Memorial Pillar to Six Island's Green Path.
+#   LANTERN CAY: islanders float lanterns from here for those the Pillar remembers
+#   (proposal: a summer-evening event, 18:00-20:00, NPCs with lanterns).
+# LAYOUT: W edge rows 0-17 = Memorial Pillar; its east reef column opened at rows
+#   7-10 here (traced/...Memorial-Pillar.fix.ablk). E edge rows 10-17 = Green Path's
+#   west sea (its rows 0-9 are reef). A reef cove NE (open to the south) holds an
+#   item; Lantern Cay mid-west; sea stacks; a reef stub.
+# BEATS: Lantern keeper (Old woman), SwimmerM x2, Bird Keeper on the cay.
+ref CianwoodCity
+key ~=35 .=01 o=0a -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45
+grid:
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+~~~~o~~~~~~~
+~~~~~~~~1-2~
+~~~~~~~~[.]~
+~~~~~~~~[.]~
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+~~~...~~~~~~
+~~..o.s~~~~~
+~~~....~~~~~
+~~~~~~~~~~~~
+~~~~~~~~--~~
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+~~~~~o~~~~~~
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+~~~~~~~~~~~~
+end
+exit W 0 16
+exit E 23 28
+obj npc 6 18 LanternKeeper right
+obj trainer 9 20 BirdKeeper up 3
+obj trainer 14 6 SwimmerM down 4
+obj trainer 18 30 SwimmerM2 left 4
+obj item 18 9 CoveItem
+obj hidden 7 21 CayHidden

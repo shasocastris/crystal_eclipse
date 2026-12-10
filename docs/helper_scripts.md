@@ -8,7 +8,7 @@ Paths are relative to the repo root. Regression fixtures and reports, and mapgen
 
 | Script | What it does | Used for |
 |---|---|---|
-| `docs/mapgen/` (see its `README.md`) | Map-making tools: `.ablk` renderer, text-grid map authoring (`amap.py`), layout-first and cave generators, new-map snippet printer (`newmap.py`). | Map design experiments, 2026-10-28 |
+| `docs/mapgen/` (see its `README.md`) | Map-making tools: `.ablk` renderer, text-grid map authoring (`amap.py`), layout-first and cave generators, new-map snippet printer (`newmap.py`); `sevii/` traces Retro Redrawn's Sevii sheet into Johto blocks (`trace.py`) and composes a region on one grid with derived connections (`world.py`). | Map design experiments, 2026-10-28 |
 | `docs/v1_research/reorder_moves.py` | Sorts move constants by type, then category, then power. Rewrites the six positional move tables slot by slot, and writes the `; TYPE` and `; TYPE (continued)` comment lines. `--check` reports whether the order is current; `--stable` keeps the existing order within a type. **Re-run it after adding a move.** | Branch 24 |
 | `docs/move_review/mvlib.py` | Library for the branch-98 move review: cut/take/put a move across the five positional tables (renumbers the constants, drops an orphaned description body, refuses a cut while anything else names the move), plus learnset add/remove/replace and party move swaps. Import it with `sys.path.insert(0, 'docs/move_review')`. | Branch 98 |
 | `docs/move_review/dump.py DIR` + `compare.py A B` | Dumps every move's row from all five source tables keyed by name (`python3 docs/move_review/dump.py docs/move_review > x.json`), then diffs two dumps: removed, added and changed moves. | Branch 98 |
