@@ -1,0 +1,341 @@
+{
+ "_note": "Bryan's merge calls. frm/to are trace8 block ids; ok false = keep 'frm' as its own block.",
+ "decisions": [
+  {
+   "frm": 208,
+   "to": 215,
+   "ok": false,
+   "why": "#1: 'from' makes the proper left edge of the roof"
+  },
+  {
+   "frm": 209,
+   "to": 215,
+   "ok": false,
+   "why": "#2: rejected on merges_01"
+  },
+  {
+   "frm": 200,
+   "to": 302,
+   "ok": false,
+   "why": "#3: rejected on merges_01"
+  },
+  {
+   "frm": 210,
+   "to": 136,
+   "ok": false,
+   "why": "#4: rejected on merges_01"
+  },
+  {
+   "frm": 225,
+   "to": 379,
+   "ok": false,
+   "why": "#5: rejected on merges_01"
+  },
+  {
+   "frm": 236,
+   "to": 337,
+   "ok": false,
+   "why": "#6: rejected on merges_01"
+  },
+  {
+   "frm": 251,
+   "to": 133,
+   "ok": false,
+   "why": "#7: rejected on merges_01"
+  },
+  {
+   "frm": 261,
+   "to": 104,
+   "ok": false,
+   "why": "#8: rejected on merges_01"
+  },
+  {
+   "frm": 263,
+   "to": 298,
+   "ok": false,
+   "why": "#9: rejected on merges_02"
+  },
+  {
+   "frm": 270,
+   "to": 272,
+   "ok": false,
+   "why": "#10: rejected on merges_02"
+  },
+  {
+   "frm": 274,
+   "to": 272,
+   "ok": false,
+   "why": "#11: rejected on merges_02"
+  },
+  {
+   "frm": 281,
+   "to": 339,
+   "ok": false,
+   "why": "#12: rejected on merges_02"
+  },
+  {
+   "frm": 319,
+   "to": 105,
+   "ok": false,
+   "why": "#14: rejected on merges_02"
+  },
+  {
+   "frm": 321,
+   "to": 287,
+   "ok": false,
+   "why": "#15: rejected on merges_02"
+  },
+  {
+   "frm": 330,
+   "to": 109,
+   "ok": false,
+   "why": "#16: rejected on merges_02"
+  },
+  {
+   "frm": 334,
+   "to": 339,
+   "ok": true,
+   "why": "#17: accepted on merges_02"
+  },
+  {
+   "frm": 335,
+   "to": 288,
+   "ok": false,
+   "why": "#18: rejected on merges_03"
+  },
+  {
+   "frm": 342,
+   "to": 288,
+   "ok": false,
+   "why": "#19: rejected on merges_03"
+  },
+  {
+   "frm": 343,
+   "to": 363,
+   "ok": false,
+   "why": "#20: rejected on merges_03"
+  },
+  {
+   "frm": 346,
+   "to": 365,
+   "ok": true,
+   "why": "#21: accepted on merges_03"
+  },
+  {
+   "frm": 348,
+   "to": 316,
+   "ok": false,
+   "why": "#22: rejected on merges_03"
+  },
+  {
+   "frm": 350,
+   "to": 359,
+   "ok": true,
+   "why": "#23: accepted on merges_03"
+  },
+  {
+   "frm": 351,
+   "to": 219,
+   "ok": false,
+   "why": "#24: rejected on merges_03"
+  },
+  {
+   "frm": 367,
+   "to": 338,
+   "ok": false,
+   "why": "#25: rejected on merges_03"
+  },
+  {
+   "frm": 381,
+   "to": 349,
+   "ok": false,
+   "why": "#27: rejected on merges_04"
+  },
+  {
+   "frm": 385,
+   "to": 114,
+   "ok": false,
+   "why": "#28: rejected on merges_04"
+  },
+  {
+   "frm": 388,
+   "to": 138,
+   "ok": false,
+   "why": "#29: rejected on merges_04"
+  },
+  {
+   "frm": 389,
+   "to": 109,
+   "ok": false,
+   "why": "#30: rejected on merges_04"
+  },
+  {
+   "frm": 247,
+   "to": 248,
+   "ok": false,
+   "why": "#31: rejected on merges_04"
+  },
+  {
+   "frm": 322,
+   "to": 287,
+   "ok": false,
+   "why": "#32: rejected on merges_04"
+  },
+  {
+   "frm": 323,
+   "to": 349,
+   "ok": false,
+   "why": "#33: rejected on merges_04"
+  },
+  {
+   "frm": 332,
+   "to": 292,
+   "ok": false,
+   "why": "#34: rejected on merges_04"
+  },
+  {
+   "frm": 353,
+   "to": 363,
+   "ok": false,
+   "why": "#35: rejected on merges_05"
+  },
+  {
+   "frm": 383,
+   "to": 300,
+   "ok": false,
+   "why": "#36: rejected on merges_05"
+  },
+  {
+   "frm": 206,
+   "to": 295,
+   "ok": false,
+   "why": "#37: rejected on merges_05"
+  },
+  {
+   "frm": 207,
+   "to": 224,
+   "ok": false,
+   "why": "#38: rejected on merges_05"
+  },
+  {
+   "frm": 211,
+   "to": 222,
+   "ok": false,
+   "why": "#39: rejected on merges_05"
+  },
+  {
+   "frm": 216,
+   "to": 358,
+   "ok": false,
+   "why": "#40: rejected on merges_05"
+  },
+  {
+   "frm": 227,
+   "to": 224,
+   "ok": false,
+   "why": "#41: rejected on merges_05"
+  },
+  {
+   "frm": 269,
+   "to": 396,
+   "ok": false,
+   "why": "#42: rejected on merges_05"
+  },
+  {
+   "frm": 275,
+   "to": 260,
+   "ok": false,
+   "why": "#43: rejected on merges_06"
+  },
+  {
+   "frm": 276,
+   "to": 338,
+   "ok": false,
+   "why": "#44: rejected on merges_06"
+  },
+  {
+   "frm": 278,
+   "to": 298,
+   "ok": false,
+   "why": "#45: rejected on merges_06"
+  },
+  {
+   "frm": 285,
+   "to": 306,
+   "ok": false,
+   "why": "#46: rejected on merges_06"
+  },
+  {
+   "frm": 303,
+   "to": 364,
+   "ok": false,
+   "why": "#47: rejected on merges_06"
+  },
+  {
+   "frm": 326,
+   "to": 302,
+   "ok": false,
+   "why": "#49: rejected on merges_06"
+  },
+  {
+   "frm": 329,
+   "to": 288,
+   "ok": false,
+   "why": "#50: rejected on merges_06"
+  },
+  {
+   "frm": 344,
+   "to": 362,
+   "ok": false,
+   "why": "#51: rejected on merges_06"
+  },
+  {
+   "frm": 352,
+   "to": 297,
+   "ok": false,
+   "why": "#52: rejected on merges_07/08"
+  },
+  {
+   "frm": 368,
+   "to": 358,
+   "ok": false,
+   "why": "#53: rejected on merges_07/08"
+  },
+  {
+   "frm": 372,
+   "to": 313,
+   "ok": false,
+   "why": "#54: rejected on merges_07/08"
+  },
+  {
+   "frm": 374,
+   "to": 337,
+   "ok": true,
+   "why": "#55: accepted on merges_07/08"
+  },
+  {
+   "frm": 377,
+   "to": 294,
+   "ok": false,
+   "why": "#56: rejected on merges_07/08"
+  },
+  {
+   "frm": 387,
+   "to": 104,
+   "ok": true,
+   "why": "#57: accepted on merges_07/08"
+  },
+  {
+   "frm": 406,
+   "to": 279,
+   "ok": true,
+   "why": "#60: accepted on merges_07/08"
+  },
+  {
+   "frm": 405,
+   "to": 298,
+   "ok": false,
+   "why": "#59: replaced by a copy of the block to its right (block_edits.json)"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "One-Island-Kindle-Road": {
+  "16,70": "HOP_LEFT",
+  "16,71": "HOP_LEFT",
+  "16,72": "HOP_LEFT",
+  "16,73": "WALL",
+  "17,73": "HOP_DOWN",
+  "18,73": "HOP_DOWN",
+  "19,73": "HOP_DOWN",
+  "18,72": "FLOOR",
+  "19,72": "FLOOR",
+  "_note": "Bryan 2026-12-09: pocket ledges; Johto's v v moved down a row onto the rock line"
+ },
+ "One-Island-Mt-Ember": {
+  "20,31": "HOP_DOWN",
+  "21,31": "HOP_DOWN",
+  "13,41": "HOP_DOWN",
+  "14,41": "HOP_DOWN",
+  "15,41": "HOP_DOWN",
+  "16,41": "HOP_DOWN",
+  "17,41": "HOP_DOWN",
+  "15,49": "HOP_LEFT",
+  "15,50": "HOP_LEFT",
+  "15,51": "HOP_LEFT",
+  "16,55": "HOP_DOWN",
+  "17,55": "HOP_DOWN",
+  "18,55": "HOP_DOWN",
+  "_note": "Bryan 2026-12-09: rock lines A (y31), B (y41), D (y55) HOP_DOWN; C (x15) HOP_LEFT"
+ }
+}
