@@ -1,0 +1,46 @@
+# Brink Passage -- sea route, 31x17, ref CianwoodCity. NEW.
+# HOOK: the water between Kindle Road, Cape Brink and Bond Bridge. A reef splits
+#   it into a north lane (open, swimmers) and a south lane (calm, fishers).
+# LAYOUT: W edge = Kindle Road's east sea (all rows); S edge cols 10-19 = Cape
+#   Brink's north sea; E edge rows 9-16 = Bond Bridge's west island, whose path
+#   (Bond row 4, opened in traced/...Bond-Bridge.fix.ablk) continues onto BRAMBLE
+#   ISLE here. Bramble Isle: tall-grass meadow, berry trees, a beach on its west
+#   shore to Surf from, and BRAMBLE GROTTO (SW97 dome-cave stamp, NEW art) on the
+#   north shore -- a small sea cave (proposal: Tentacool/Krabby/Shuckle, TM).
+#   Reef ring NW holds a hidden item (open on its east side).
+# BEATS: SwimmerM in the north lane, SwimmerF by the reef ring, Fisher on the
+#   west cay, Picnicker in the meadow. Items: cay item, hidden in the ring.
+ref CianwoodCity
+key ~=35 .=01 ,=02 "=03 T=05 o=0a -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45 #=61
+grid:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~1--2~~~~~~~~~~~~~~~~~~~~~~~~
+~~~[o.~~~~~~~~~~~~~~~~~TTT~~~~~
+~~~[..o~~~~~~~~~~~~~~TTTTTTTT~~
+~~~3__4~~~~~~~~~~~~~TTTTT.TTTT~
+~~~~~~~~~~~-----~~~~TTTT...TTTT
+~~~~~~~~~~~~~~~~~~~~TTT..,,.TTT
+~~~~~...~~~~~~~~~~~TT."""",.TTT
+~~~~..o..~~~~~~~~~~T.."""",..TT
+~~~~~...~~~~~~~~~~~..,"""",#.TT
+~~~~~~~~~~~~~~~~~~~~..,,,,...TT
+~~~~~~~~----~~~~~~~~~..s......T
+~~~~~~~~~~~~~~~~~~~~~~...,,....
+~~~~~~~~~~~~~~~~~~~~~~~..#,..TT
+~~~~~~~~~~~~~~~~~~~~~~~~...TTTT
+~~~~~~~~~~~~~~~~~~~~~~~~~~~TTTT
+end
+exit W 0 18
+exit S 30 33
+exit BOND 61 26
+exit GROTTO 51 10
+obj trainer 26 6 SwimmerM down 4
+obj trainer 10 2 SwimmerF right 3
+obj trainer 11 18 Fisher left 2
+obj trainer 46 18 Picnicker down 3
+obj item 14 18 CayItem
+obj hidden 9 8 RingHidden
+obj fruit 56 20 BerryTree
+obj fruit 54 28 BerryTree2
+obj sign 46 24 Sign

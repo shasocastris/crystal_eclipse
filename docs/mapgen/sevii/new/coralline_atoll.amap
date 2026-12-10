@@ -1,0 +1,49 @@
+# Coralline Atoll -- ship-only island, 22x18, ref CianwoodCity. NEW. Far south-west.
+# HOOK: a ring of sand around a coral lagoon, a day's sail beyond Seven Island.
+#   A marine station studies the Corsola that only live here. CORAL GROTTO
+#   (SW97 dome-cave stamp, NEW art) on the lagoon's central islet.
+# ACCESS: by ship only (proposal: from Seven Island once the Swim Meet is won,
+#   or a CORAL TICKET from the station's founder in Five Island).
+# LAYOUT: pier on the south rim (ship stamp beside it); the rim is walkable sand
+#   with SW97 palms (stamps, NEW art); coral heads in the lagoon are buoy-rock
+#   stubs; the lagoon mouth on the east rim lets Surf in and out; the central
+#   islet holds the grotto (proposal: Corsola/Luvdisc/Clamperl? -- check dex;
+#   a Water-type tutor inside).
+# BEATS: Station chief (Scientist) in the hut, SwimmerF x2 in the lagoon, Fisher
+#   on the north rim, Beauty on the east rim, Sailor at the pier. Items: rim item,
+#   islet hidden, two hidden on the rim.
+ref CianwoodCity
+key ~=35 .=01 o=0a -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45 P=a3 D=96 E=97 F=9a G=9b
+grid:
+~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~......~~~~~~~~~
+~~~~~...........~~~~~~
+~~~~...~~~~~~~~...~~~~
+~~~...~~~~~~~~~~~..~~~
+~~~..~~~~1_2~~~~~~..~~
+~~..~~~~~~~~~~~~~~~..~
+~~..~~~~~~.oo.~~~~~~~~
+~~..~~--~~....~~~~~~~~
+~~..~~~~~~~..~~~~~~..~
+~~..~~~~~~~~~~~~3_4..~
+~~~..~~~~~~~~~~~~~..~~
+~~~~..~~~~~~~~~~~..~~~
+~~~~~...~~~~~~~...~~~~
+~~~~~~...DE.....~~~~~~
+~~~~~~~..FG..~~~~~~~~~
+~~~~~~~~~~~P~~~~~~~~~~
+~~~~~~~~~~~P~~~~~~~~~~
+end
+exit DOCK 22 35
+exit GROTTO 22 16
+exit STATION 19 30
+obj npc 26 30 StationChief left
+obj trainer 14 12 SwimmerF right 4
+obj trainer 30 20 SwimmerF2 left 3
+obj trainer 18 3 Fisher down 2
+obj trainer 38 24 Beauty left 2
+obj npc 24 31 Sailor left
+obj item 6 12 RimItem
+obj hidden 24 16 IsletHidden
+obj hidden 40 12 RimHidden1
+obj hidden 10 26 RimHidden2

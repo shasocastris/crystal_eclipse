@@ -76,7 +76,7 @@ ul.tight li { margin: 4px 0; }
 	<p class="eyebrow">Crystal Eclipse · map-making experiments · TILESET_JOHTO</p>
 	<h1>New Johto Maps</h1>
 	<p class="lede prose">Four ways to make new routes, towns and caves, each tried by its own agent, then a second batch of twelve outdoor maps and two mansions made the way that worked best, and a third batch of six Goldenrod-style cities. Every image below was drawn from real block data using the game's own tiles and palettes.</p>
-	<p class="prose"><a href="#expanded">Expanded Johto</a> · <a href="#goldenrod">Goldenrod</a> ·<a href="#batch-2">Jump to batch 2</a> · <a href="#batch-3">Jump to batch 3 (cities)</a></p>
+	<p class="prose"><a href="#expanded">Expanded Johto</a> · <a href="#goldenrod">Goldenrod</a> · <a href="#batch-2">Jump to batch 2</a> · <a href="#batch-3">Jump to batch 3 (cities)</a> · <a href="#sevii">Sevii Islands</a></p>
 
 	<div class="verdict">
 		<div class="v"><span class="tag good">Best results</span><h3>Hand design in text</h3><p>One character per block in a text file, rendered in seconds. Gave the most characterful maps.</p></div>
@@ -457,6 +457,87 @@ ul.tight li { margin: 4px 0; }
 		</ul>
 	</div>
 
+	<h2 id="sevii">Sevii Islands · a fourth region, routed</h2>
+	<p class="prose">A routing draft for the Sevii Islands as a new region. All 23 areas from Retro Redrawn's old Sevii sheet sit on one shared block grid, at the positions the sheet gives them. Eight new sea routes join them, and two new islands can only be reached by ship. The sheet is Gen 2-style art at native scale, so <code>trace.py</code> turned each area into Johto blocks automatically. The traced islands are rough base layers that still need redrawing by hand. Four Island and Seven Island are the worst. Every outdoor map uses TILESET_JOHTO so edge connections render cleanly.</p>
+	<figure>
+		<img src="img/sevii_world_day.png" alt="The whole Sevii region on one grid: traced FRLG areas outlined white, new sea routes yellow, ship-only islands pink, Whirlpool gates red, ferry lines dashed" width="1528" height="1832">
+		<figcaption><b>The aggregate overworld</b> (191×229 blocks, quarter scale). White outlines are traced FRLG areas, yellow are new maps and pink are ship-only. Red lines mark the two Whirlpool reefs that hold back Islands 4–7, the way Rainbow Pass did. There are 32 edge connections, at most one per side of a map, and every map fits the connection buffer. Islands 1–3 form one loop and the south forms a larger ring, with Rainbow Shoals as the hub.</figcaption>
+	</figure>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_world_nite.png" alt="The Sevii region at night" width="1528" height="1832">
+			<figcaption><b>At night.</b></figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_trace_three.png" alt="Three Island: Retro Redrawn's art on the left, the traced Johto blocks on the right" width="1288" height="832">
+			<figcaption><b>How tracing looks</b>, using Three Island: the sheet is on the left and the traced blocks are on the right. Coastlines, cliffs and paths carry over well. Houses come out as scraps, because the tileset has no match for those roofs, so towns need redrawing.</figcaption>
+		</figure>
+	</div>
+	<h3 style="margin-top:40px">New sea routes</h3>
+	<p class="prose">Hand-drawn text grids, each checked for reachability. Grey art in the renders is an overlaid preview of SW97 and Gen 1 pieces from the tile sheet: palms, a rock-dome cave, a shrine gate and a boat. None of these has been imported yet.</p>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_brink_passage.png" alt="Brink Passage: reef lanes and a wooded isle with a dome cave" width="1984" height="1088">
+			<figcaption><b>Brink Passage</b> (31×17). Kindle Road to Bond Bridge. The path from Bond Bridge continues onto Bramble Isle, which has a sea cave (Bramble Grotto).</figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_rainbow_channel.png" alt="Rainbow Channel: a whirlpool reef across the top, Prism Cay with a hut, and scattered sea stacks" width="1280" height="1856">
+			<figcaption><b>Rainbow Channel</b> (20×29). The main gate south of Three Island. A whirlpool reef blocks the route, and a warden lives on Prism Cay among the Seven Stacks.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_rainbow_shoals.png" alt="Rainbow Shoals: a lighthouse islet, long sandbars and a beached ferry wreck" width="2048" height="1536">
+			<figcaption><b>Rainbow Shoals</b> (32×24). The central hub. It has the Sevii Beacon lighthouse and sandbars, and the beached S.S. Tangerine wreck is a dungeon you can board.</figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_treasure_strait.png" alt="Treasure Strait: open water with islets and a whirlpool reef near the bottom" width="1280" height="1664">
+			<figcaption><b>Treasure Strait</b> (20×26). The second Whirlpool gate, east of Treasure Beach, with a treasure-map side quest.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_icefall_sound.png" alt="Icefall Sound: a narrow sound with a dome cave" width="896" height="1280">
+			<figcaption><b>Icefall Sound</b> (14×20). Next to Four Island. Frost Grotto is a back door into Icefall Cave's lower floor.</figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_swimmers_narrows.png" alt="Swimmers' Narrows: three buoy-marked swim lanes" width="640" height="1920">
+			<figcaption><b>Swimmers' Narrows</b> (10×30). A three-lane swim-meet course between Water Labyrinth and Five Island.</figcaption>
+		</figure>
+	</div>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_pillar_current.png" alt="Pillar Current: a small lantern cay and a reef cove" width="768" height="1280">
+			<figcaption><b>Pillar Current</b> (12×20). Memorial Pillar to Green Path, with an evening lantern event on Lantern Cay.</figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_tanoby_reach.png" alt="Tanoby Reach: stepping-stone islets of a sunken causeway and a shrine hill" width="1920" height="1856">
+			<figcaption><b>Tanoby Reach</b> (30×29). A sunken causeway of stepping-stone islets joins Tanoby Ruins and Ruin Valley, and a sealed shrine stands halfway.</figcaption>
+		</figure>
+	</div>
+	<h3 style="margin-top:40px">Ship-only islands</h3>
+	<p class="prose">Navel Rock and Birth Island have moved off the grid, since on the sheet they sat where the new routes run. Two new islands join them.</p>
+	<div class="pair">
+		<figure>
+			<img src="img/sevii_umbra_isle.png" alt="Umbra Isle: a shrine at the top, sun and moon pagodas, a circle of standing stones and a pier" width="1408" height="1280">
+			<figcaption><b>Umbra Isle</b> (22×20). An eclipse shrine with a sun pagoda and a moon pagoda, and the Umbra Circle of standing stones. It is the hack's own legend site.</figcaption>
+		</figure>
+		<figure>
+			<img src="img/sevii_coralline_atoll.png" alt="Coralline Atoll: a ring of sand around a lagoon with a grotto islet and a marine station" width="1408" height="1152">
+			<figcaption><b>Coralline Atoll</b> (22×18). A reef lagoon with a grotto islet and a marine station by the dock.</figcaption>
+		</figure>
+	</div>
+	<div class="prose">
+		<h3 style="margin-top:24px">Open decisions</h3>
+		<ul class="tight">
+			<li>Keep FRLG's story (Celio, Rainbow Pass) or only its places?</li>
+			<li>Which island group to redraw first, and how much bigger the towns should get.</li>
+			<li>What lives at Navel Rock and Birth Island, now that Lugia and Ho-Oh are in Johto.</li>
+			<li>Space: 31 outdoor maps is a whole region and likely needs the MBC30 switch.</li>
+		</ul>
+		<p>Files are in <code>sevii/</code>; the handoff is <code>sevii/CONTEXT.md</code>.</p>
+	</div>
+
 	<h2>1 · Hand-designed concepts</h2>
 	<div class="prose">
 		<p>The design agent studied Routes 29–42 and the Johto towns first. Its notes on the house style: tree walls 1–3 blocks thick, a 1-wide path turning every 3–6 blocks, ledges as optional one-way shortcuts, tall grass in small pockets beside the path, and about half of every route as forest padding.</p>
@@ -584,6 +665,7 @@ ul.tight li { margin: 4px 0; }
   structured/ structgen.py, corpus.py, adj.py, best/     layout-first generator (seedable presets)
   caves/     gen.py, cavelib.py, final.py, mine.py      cave generator + cave atlas
   wfc/       wfc.py, mapdata.py, evaluate.py             pattern-learning generator
+  sevii/     trace.py, world.py, mk.py, stamps.py, new/  Sevii region: tracer, world grid, sea routes
   tooling/   newmap.py, report.md                        integration scaffold + checklist
   batch2/    a_routes, b_lakes_coast, c_urban, d_estate_wilds,
              e_mansion_western, f_manor_traditional      12 outdoor maps + 2 mansions
