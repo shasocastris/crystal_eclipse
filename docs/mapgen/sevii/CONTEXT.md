@@ -1,5 +1,7 @@
 # Sevii Islands as a fourth region: routing draft (2026-12-09)
 
+**Resuming the 1:1 island copies (trace8, collision, merges, Johto-only fit)? Read `RESTART.md` first.**
+
 Design only; nothing touches the build. Base: Retro Redrawn's `../retro_redrawn_kanto/sevii_full_old.png`
 (Gen 2-style art at native GBC scale, so one 32 px cell = one block) and its area list `areas_sevii.js`.
 
@@ -24,6 +26,44 @@ full size (191x229 blocks).
    Resort Gorgeous north reef, Treasure Beach east rocks, Four Island east inlet, Water Labyrinth west
    corridor, Memorial Pillar east reef, Tanoby east reef, Ruin Valley south-west water). `world.py` prefers a
    `.fix.ablk` over the plain trace.
+
+## Tile-level trace (`trace8.py`, 2026-12-09): the base for 1:1 copies
+The sheet is real Crystal 8x8 tiles. Matched by shape (any palette, any flip), 97-99% of One Island's tiles hit
+a Johto tile. Water and roof *colours* differ only because those palettes animate or depend on the map group.
+`trace8.py` builds every 32 px cell from its exact 16 tiles, reuses Johto blocks where equal and records new ones
+in `trace8/blocks.json` (with collision per quadrant taken from Johto quadrants with the same 4 tiles; `?` = no such quadrant).
+`trace.py`'s block-level traces in `traced/` are superseded for redraws.
+
+- Three `areas_sevii.js` origins are off the 8 px grid (Outcast +4,0; Seven Island 0,+6; Sevault South +5,+5);
+  `NUDGE` corrects them. `trace.py` never did, so those three old traces are misaligned.
+- **Blocks are the limit, not tiles.** One Island group (Town, Treasure Beach, Kindle Road, Mt. Ember) uses
+  235 distinct blocks (31 Johto + 204 new) from only 55 VRAM tiles; 153 blocks appear once. Merging rare blocks
+  that differ in <= 4/16 tiles with the same collision gives ~168. Whole region: 1287 blocks, so one tileset per
+  island group, not one per region.
+- One Island's 14 missing tiles: Mt. Ember boulders (Strength boulders are objects in Crystal), the mesa top
+  edge, a stair tile (exists in kanto/cave gfx), the pier planks (port gfx), one roof edge.
+- Bryan's decisions (2026-12-09), now in `trace8.py`: stairs (kanto 0x67, 0x37) and pier (port 0x05) are
+  imported tiles (`IMPORTS`, provisional bank-1 slots); Mt. Ember's 16 boulders are Strength objects
+  (`NAME.objects`, floor traced underneath; 16 of the 17 object slots); quadrants with no Johto collision
+  are WALL and flagged (`review` in blocks.json, red in `NAME_coll.png`); merges are proposed, never applied
+  unreviewed (`merges.png` cards, `merges.json` `ok` field: null = undecided).
+- Collision calls live in `collision_decisions.json` (quadrant signature -> collision; `trace8.py` reads it):
+  stairs and pier FLOOR, cliff corners WALL. Per-square calls go in `collision_overrides.json`
+  (map -> "qx,qy" in 16 px steps); a block whose collision changes there gets its own copy, because
+  collision belongs to the block. Kindle Road's pocket: HOP_LEFT down the rock line, HOP_DOWN along its
+  bottom, Johto's grass HOP_DOWN above it made FLOOR. Sea rock lines stay BUOY (WALL_TILE in
+  collision_permissions.asm, so impassable). `NAME_coll.png` shows the full collision overlay;
+  Mt. Ember's rock lines: y31, y41, y55 HOP_DOWN, x15 (y49-51) HOP_LEFT. **One Island group collision is
+  complete (0 flagged).** Merge review DONE 2026-12-09: 6 accepted, 49 rejected; grids in `trace8/NAME.txt`
+  have accepted merges applied -> **223 blocks** (30 Johto + 193 new). Next: build the One Island tileset
+  (compact ids, .ablk for Polished Map++). Review mechanics: `merges_NN.png` cards, calls in `merge_decisions.json`
+  (by block id; numbers in `trace8/merges.json` are frozen, retired ones kept as `gone`). Page 1 and #9-16
+  all rejected: rare-block merges mostly move a visible edge. Hand block edits go in `block_edits.json`
+  (`{"mirror": "bx,by"}` or `{"copy": "bx,by"}`; Mt. Ember (6,15) = mirror of (8,15), (4,28) = copy of (5,28)). Boulder floor is the map-wide
+  majority neighbour tile, not the nearest (that put cliff under boulders against slopes).
+- Before the collision calls: 230 blocks (31 Johto + 199 new), 45 merge proposals -> 185; 108 flagged quadrants, including
+  every imported stair (they need FLOOR). Remaining approximated tiles: the mesa top edge, one roof edge,
+  a few Mt. Ember cliff corners.
 
 ## Routing
 Islands 1-3 (One, Two, Three + Kindle Road, Mt. Ember, Treasure Beach, Cape Brink, Bond Bridge) and
@@ -104,6 +144,6 @@ hill with cave, `08 09/7e 7f/13 0f/1a 11` short lighthouse, `96 97/9a 9b` hut (d
    (`project_extended_johto_space`) before committing to all of it.
 
 ## Next session (one area per session)
-Hand-redraw the traced islands in groups, keeping each map's grid position and connection rows:
+Superseded on 2026-12-09 by the trace8 work: see `RESTART.md`. The original plan was to hand-redraw the traced islands in groups, keeping each map's grid position and connection rows:
 (a) One/Two/Treasure Beach/Kindle Road, (b) Three/Bond Bridge/Cape Brink, (c) Four/Five/Labyrinth/Resort,
 (d) Six/Outcast/Green Path/Ruin Valley, (e) Seven/Sevault/Tanoby. After each, rerun `world.py`.

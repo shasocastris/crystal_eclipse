@@ -1,0 +1,37 @@
+[
+ {
+  "quad": "02d:05 04c:05 03d:05 02d:05",
+  "coll": "WALL",
+  "note": "cliff corner"
+ },
+ {
+  "quad": "014:03 03b:05 014:03 04b:05",
+  "coll": "WALL",
+  "note": "cliff corner at water"
+ },
+ {
+  "quad": "04b:05 04c:05 04c:05 04c:05",
+  "coll": "WALL",
+  "note": "cliff corner"
+ },
+ {
+  "quad": "04c:05 02b:05 02b:05 03b:05",
+  "coll": "WALL",
+  "note": "cliff corner"
+ },
+ {
+  "quad": "180:00 165:00 180:00 165:00",
+  "coll": "FLOOR",
+  "note": "kanto stairs"
+ },
+ {
+  "quad": "182:05 182:05 182:05 182:05",
+  "coll": "FLOOR",
+  "note": "pier / boardwalk"
+ },
+ {
+  "quad": "046:05 046:05 046:05 046:05",
+  "coll": "WALL",
+  "note": "cliff (tile approximated, art wrong)"
+ }
+]

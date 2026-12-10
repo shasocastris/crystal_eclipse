@@ -1,0 +1,11 @@
+{
+ "One-Island-Mt-Ember": {
+  "6,15": {
+   "mirror": "8,15"
+  },
+  "_note": "Bryan 2026-12-09 (merge #13): the mound at (6,15) should be the left-right mirror of (8,15); (4,28) = copy of (5,28) (merge #59)",
+  "4,28": {
+   "copy": "5,28"
+  }
+ }
+}
