@@ -1,0 +1,46 @@
+# Icefall Sound -- sea route, 14x20, ref CianwoodCity. NEW.
+# HOOK: cold water spilling out of Icefall Cave. A rock islet holds FROST GROTTO,
+#   a sea-level back door into Icefall Cave's flooded B1F (FRLG's Surf floor).
+# LAYOUT: N edge cols 0-9 = Treasure Strait (south of its reef). W edge rows 2-18 =
+#   Four Island; its east harbour inlet (rows 8-11 here) opened in
+#   traced/Four-Island-Town.fix.ablk. E edge rows 8-16 = Water Labyrinth; its
+#   bottom corridor opened at row 16 here (traced/...Water-Labyrinth.fix.ablk).
+#   Frost islet NE with the SW97 dome cave stamp (NEW art), two reef stubs,
+#   a south cay.
+# BEATS: SwimmerF x2 (Ice-type teams), Fisher on the south cay, Skier-turned-
+#   sailor NPC at the grotto. Items: south cay item, hidden behind the grotto.
+# Proposal: in winter the Sound carries Seel/Spheal (seasonal table, bank $75).
+ref CianwoodCity
+key ~=35 .=01 o=0a @=07 -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45
+grid:
+~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~o~~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~~~~~.oo.~
+~~~~~~~~~....~
+~~~~~~~~~~..~~
+~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+~~-----~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~~~~~--~~~
+~~~~~~~~~~~~~~
+~~~~o~~~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~
+~~~~~~~~~...~~
+~~~~~~~~.....~
+~~~~~~~~~~~~~~
+end
+exit N 10 0
+exit W 0 18
+exit E 27 33
+exit GROTTO 21 12
+obj trainer 8 14 SwimmerF right 4
+obj trainer 12 30 SwimmerF2 up 4
+obj trainer 20 36 Fisher left 2
+obj npc 24 12 Sailor left
+obj item 24 37 CayItem
+obj hidden 25 11 GrottoHidden

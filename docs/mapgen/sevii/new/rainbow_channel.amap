@@ -1,0 +1,56 @@
+# Rainbow Channel -- sea route, 20x29, ref CianwoodCity. NEW. THE GATE to islands 4-7.
+# HOOK: FRLG's Rainbow Pass becomes a place. A reef wall right under Three Isle
+#   Port has three whirlpools: Whirlpool (HM) is the key to the southern islands.
+# LAYOUT: N edge = Three Island's port sea. Row 4: the Rainbow Reef (31 rock row,
+#   07 whirlpools at cols 3/9/15). Below it W edge rows 5-28 open to Rainbow Shoals.
+#   PRISM CAY mid-channel: the Channel Warden's watch hut (96 97/9a 9b), palms
+#   (SW97 stamp), a sign. THE SEVEN STACKS: seven boulders in an arc; at dawn after
+#   rain the rainbow stands on them (flavour; proposal: a Prism Scale / Milotic hook).
+#   S edge cols 4-19 = Outcast Island's north sea; two reef lanes funnel to it.
+# BEATS: Warden (explains the gate; turns players back if they lack the HM),
+#   SwimmerF x2 between the stacks, Sailor on the cay, Fisher on the south spit.
+#   Items: cay hidden, stack-arc item on the south spit.
+ref CianwoodCity
+key ~=35 .=01 ,=02 o=0a @=07 -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45 D=96 E=97 F=9a G=9b
+grid:
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+---@-----@-----@----
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~...~~~~~~~~~
+~~~~~~~....DE~~~~~~~
+~~~~~~.....FG..~~~~~
+~~~~~~o..s.....~~~~~
+~~~~~~~.......o~~~~~
+~~~~~~~~~....~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~o~~~~~~~~~~~o~~~
+~~~~~~o~~~~~~~o~~~~~
+~~~~~~~~o~~~~o~~~~~~
+~~~~~~~~~~~o~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~...~~~~~~~
+~~~~~~~~~~..o.~~~~~~
+~~~~~~~~~~~..~~~~~~~
+~~~~~~~----~~~~-----
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+end
+exit N 18 0
+exit W 0 30
+exit S 18 57
+exit HUT 22 22
+obj npc 16 24 Warden down
+obj trainer 16 37 SwimmerF right 3
+obj trainer 26 38 SwimmerF2 left 3
+obj npc 24 26 Sailor left
+obj trainer 22 47 Fisher down 2
+obj hidden 14 26 CayHidden
+obj item 27 48 SpitItem

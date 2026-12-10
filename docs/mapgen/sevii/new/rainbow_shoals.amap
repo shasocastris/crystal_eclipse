@@ -1,0 +1,58 @@
+# Rainbow Shoals -- open-sea hub, 32x24, ref CianwoodCity. NEW.
+# HOOK: the shallow heart of the Sevii sea between the two island groups (south
+#   of the Rainbow Reef, so it belongs to islands 4-7). Sandbars, a lighthouse and
+#   a wreck you can board.
+# LAYOUT: SEVII BEACON on the north cay (Olivine's tower cut short: 08 09/7e 7f/
+#   13 0f/1a 11, door step 31,11) -- its light is what ships steer by between the
+#   two groups. THE SHOALS: three long sandbars running NW-SE. THE WRECK of the
+#   S.S. Tangerine (Gen 1 boat stamp, NEW art; 0a under it for collision) beached
+#   on the middle bar; its hull door (step 33,32) leads to a 2-floor wreck dungeon
+#   (proposal: cabins, flooded hold, the captain's log names Umbra Isle).
+#   E edge = Rainbow Channel (all rows); S edge cols 18-23 = gap opened in Resort
+#   Gorgeous's top reef (traced/...Resort-Gorgeous.fix.ablk).
+# BEATS: Beacon keeper (heals for a fee / weather forecast), Sailor x2 on the
+#   wreck bar, SwimmerM/F in the lanes, Fisher on the east cay, a Beauty on the
+#   south bar. Items: east-cay item, two hidden on the bars, wreck hidden.
+ref CianwoodCity
+key ~=35 .=01 o=0a -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45 q=08 w=09 e=7e r=7f t=13 y=0f u=1a i=11
+grid:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~..qw..~~~~~~~~~~~~
+~~~~~~~~~~~~~o..er..o~~~~~~~~~~~
+~~~~~~~~~~~~~...ty...~~~~~~~~~~~
+~~~~~~~~~~~~~o..ui..o~~~~~~~~~~~
+~~~~~~~~~~~~~~...s..~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~..~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~.....~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~......~~~~~~~~~~~~~~~...~~
+~~~~~~~~~~.....~~~~~~~~~~~..o..~
+~~~~~~~~~~~~~....~~~~~~~~~~...~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~...~~~~~~~oooo~~~~~~~~~~~~~
+~~~~~~.....~~~~oooo~~~~~~~~~~~~~
+~~~~~~~~~......................~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~...........~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+end
+exit E 63 20
+exit S 40 47
+exit BEACON 33 11
+exit WRECK 33 32
+obj npc 32 12 Keeper down
+obj trainer 26 33 Sailor right 3
+obj trainer 46 33 Sailor2 left 3
+obj trainer 40 18 SwimmerM down 4
+obj trainer 18 40 SwimmerF right 4
+obj trainer 52 22 Fisher left 2
+obj trainer 24 42 Beauty up 2
+obj item 58 22 CayItem
+obj hidden 14 18 BarHidden
+obj hidden 30 42 BarHidden2
+obj hidden 40 33 WreckHidden
