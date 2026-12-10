@@ -1,0 +1,65 @@
+# derived by world.py: map, direction, neighbour, offset (blocks), overlap
+Bond Bridge          east  Three Island            0    9
+Bond Bridge          west  Brink Passage          -9    8
+Brink Passage        east  Bond Bridge             9    8
+Brink Passage        south Cape Brink             10   10
+Brink Passage        west  Kindle Road           -13   17
+Cape Brink           north Brink Passage         -10   10
+Cape Brink           south Two Island            -10   10
+Five Island          east  Memorial Pillar         7   11
+Five Island          north Water Labyrinth       -21   10
+Five Island          west  Swimmers' Narrows       1   17
+Four Island          east  Icefall Sound          -2   17
+Green Path           north Outcast Island         -2   14
+Green Path           south Six Island             21   21
+Green Path           west  Pillar Current          1   17
+Icefall Sound        east  Water Labyrinth         8    9
+Icefall Sound        north Treasure Strait       -10   10
+Icefall Sound        west  Four Island             2   17
+Kindle Road          east  Brink Passage          13   17
+Kindle Road          north Mt. Ember               0   19
+Kindle Road          south One Island              0   19
+Memorial Pillar      east  Pillar Current          8   18
+Memorial Pillar      west  Five Island            -7   11
+Mt. Ember            south Kindle Road             0   19
+One Island           east  Two Island              1    8
+One Island           north Kindle Road             0   19
+One Island           south Treasure Beach          0   10
+Outcast Island       north Rainbow Channel        -4   16
+Outcast Island       south Green Path              2   14
+Pillar Current       east  Green Path             -1   17
+Pillar Current       west  Memorial Pillar        -8   18
+Rainbow Channel      north Three Island           -1   19
+Rainbow Channel      south Outcast Island          4   16
+Rainbow Channel      west  Rainbow Shoals          5   24
+Rainbow Shoals       east  Rainbow Channel        -5   24
+Rainbow Shoals       south Resort Gorgeous        -5   26
+Resort Gorgeous      north Rainbow Shoals          5   26
+Resort Gorgeous      south Water Labyrinth       -21   10
+Ruin Valley          north Six Island             12   21
+Ruin Valley          west  Tanoby Reach           15    8
+Sevault Canyon N     north Seven Island           -3   16
+Sevault Canyon N     south Sevault Canyon S       11   13
+Sevault Canyon S     north Sevault Canyon N      -11   13
+Sevault Canyon S     south Tanoby Ruins          -19   13
+Seven Island         east  Swimmers' Narrows      -4   26
+Seven Island         south Sevault Canyon N        3   16
+Six Island           north Green Path            -21   21
+Six Island           south Ruin Valley           -12   21
+Swimmers' Narrows    east  Five Island            -1   17
+Swimmers' Narrows    west  Seven Island            4   26
+Tanoby Reach         east  Ruin Valley           -15    8
+Tanoby Reach         west  Tanoby Ruins           20    9
+Tanoby Ruins         east  Tanoby Reach          -20    9
+Tanoby Ruins         north Sevault Canyon S       19   13
+Three Island         south Rainbow Channel         1   19
+Three Island         west  Bond Bridge             0    9
+Treasure Beach       east  Treasure Strait         1   17
+Treasure Beach       north One Island              0   10
+Treasure Strait      south Icefall Sound          10   10
+Treasure Strait      west  Treasure Beach         -1   17
+Two Island           north Cape Brink             10   10
+Two Island           west  One Island             -1    8
+Water Labyrinth      north Resort Gorgeous        21   10
+Water Labyrinth      south Five Island            21   10
+Water Labyrinth      west  Icefall Sound          -8    9

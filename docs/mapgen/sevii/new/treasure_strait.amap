@@ -1,0 +1,51 @@
+# Treasure Strait -- sea route, 20x26, ref CianwoodCity. NEW. Second gate to islands 4-7.
+# HOOK: what washes up on Treasure Beach comes through here. A treasure hunter's
+#   map points at the cays; the reef at row 18 has whirlpools (HM Whirlpool).
+# LAYOUT: W edge rows 0-16 = Treasure Beach's east sea (its boundary rocks opened at
+#   rows 3-8 in traced/...Treasure-Beach.fix.ablk). North half: three cays and sea
+#   stacks (group 1-3 side). Row 18: the Strait Reef, whirlpools at cols 2/10/17.
+#   South of it: the Treasure Cays, then S edge cols 10-19 = Icefall Sound.
+# BEATS: Treasure Hunter on the middle cay (gives the TREASURE MAP: 4 hidden items
+#   across this map and Treasure Beach, the 4th past the reef), SwimmerM x2, a
+#   Fisher on the north cay, Sailor south of the reef.
+ref CianwoodCity
+key ~=35 .=01 o=0a @=07 -=31 _=39 [=34 ]=36 1=30 2=32 3=38 4=3a s=45
+grid:
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~...~~~~~~
+~~~~~~~~~~.o...~~~~~
+~~~~~~~~~~~...~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~o~~~~~~~~~~~~o~~
+~~~~~~~~~--~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~...~~~~~~~~~o~~~~
+~~.....~~~~~~~~~~~~~
+~~~..o.~~~~~~~~~~~~~
+~~~~~~~~~~~~~...~~~~
+~~~~~~~~~~~~..s..~~~
+~~~~~~~~~~~~~...~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+--@-------@------@--
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~o~~~~~~~~~~~~~
+~~~~~~~~~~~...~~~~~~
+~~~~~~~~~~.....~~o~~
+~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+end
+exit W 0 10
+exit S 30 51
+obj npc 26 26 Hunter down
+obj trainer 16 12 SwimmerM right 4
+obj trainer 30 16 SwimmerM2 left 4
+obj trainer 21 6 Fisher left 2
+obj trainer 24 40 Sailor down 3
+obj hidden 4 21 MapHidden1
+obj hidden 30 28 MapHidden2
+obj hidden 22 45 MapHidden3
+obj item 25 5 CayItem

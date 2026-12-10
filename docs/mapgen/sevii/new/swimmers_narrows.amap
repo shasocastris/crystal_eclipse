@@ -1,0 +1,56 @@
+# Swimmers' Narrows -- sea route, 10x30, ref CianwoodCity. NEW.
+# HOOK: the strait between Seven and Five Island is the SEVII SWIM MEET course:
+#   three buoy lanes (34 rock columns) between a start float and a finish float.
+# LAYOUT: W edge rows 4-29 = Seven Island's east sea; E edge rows 7-16 = Five
+#   Island's west sea (rows 0-6 of its edge are reef). Start float (north cay)
+#   with the Meet official; lanes rows 8-22; finish float rows 23-25; open water
+#   south. The lanes are open at both ends, so nothing is sealed.
+# BEATS: one Swimmer per lane facing up the lane (3 x line-of-sight gauntlet:
+#   beat all three, then the official gives a prize -- proposal: Wave Incense/
+#   Mystic Water; weekly rematch on Sundays). SwimmerF at the finish, Fisher on
+#   the finish float. Items: hidden on each float.
+ref CianwoodCity
+key ~=35 .=01 o=0a -=31 _=39 [=34 ]=36 s=45 P=a3
+grid:
+~~~~~~~~~~
+~~~~~~~~~~
+~~o~~~~~~~
+~~~~~~~~~~
+~~~~~~~~~~
+~~~....~~~
+~~~..s.~~~
+~~~~~~~~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~[~~[~~~
+~~~~~~~~~~
+~~~~...~~~
+~~~~.....~
+~~~~~~~~~~
+~~~~~~o~~~
+~~~~~~~~~~
+~~~~~~~~~~
+end
+exit W 0 30
+exit E 19 20
+exit START 8 11
+obj npc 10 10 Official down
+obj trainer 3 36 SwimmerLane1 up 8
+obj trainer 9 40 SwimmerLane2 up 8
+obj trainer 15 34 SwimmerLane3 up 8
+obj trainer 11 46 SwimmerF down 3
+obj trainer 16 50 Fisher up 2
+obj hidden 8 10 StartHidden
+obj hidden 12 50 FinishHidden

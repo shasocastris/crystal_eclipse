@@ -1,0 +1,53 @@
+# Umbra Isle -- ship-only island, 22x20, ref CianwoodCity. NEW. Far east of Six Island.
+# HOOK: Crystal Eclipse's own legend site. Islanders say the sun goes dark here
+#   first. The SHRINE OF THE ECLIPSE (SW97 shrine-gate stamp, NEW art) faces the
+#   UMBRA CIRCLE, a ring of eight standing stones in a meadow, flanked by two
+#   one-storey pagodas (b6 b7/ba bb) and cherry trees (ac).
+# ACCESS: by ship only (proposal: ECLIPSE TICKET from the S.S. Tangerine's captain's
+#   log in the Rainbow Shoals wreck, sailed from One Island's harbour). The ship
+#   docks at the south pier (Gen 1 boat stamp, NEW art).
+# LAYOUT: pier col 10 -> beach -> grass slope with one-way ledges (path gap at col
+#   10 lets you climb) -> the Circle -> shrine terrace. Pagoda doors at the
+#   bottom of ba (W) and bb (E): proposal -- West Pagoda = sun scholar (day
+#   events), East Pagoda = moon scholar (night events).
+# BEATS: Shrine keeper (eclipse lore; a day-of-week legendary/event hook),
+#   Medium x2 in the Circle (Psychic/Ghost), Sage at each pagoda, Sailor at the
+#   pier (sails you back). Items: two in the Circle, hidden behind each pagoda.
+ref CianwoodCity
+key ~=35 .=01 ,=02 "=03 T=05 o=0a K=ac Y=b6 Z=b7 U=ba V=bb ==57 s=45 P=a3
+grid:
+TTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTToooTTTTTTTTTT
+TTTTTYZTToooTTTYZTTTTT
+TTTKTUV,,...,,TUVKTTTT
+TTT,,..,,,.,,,,..,,TTT
+TT,,,,....s.....,,,,TT
+TT,o,,,o,,.,,o,,,o,,TT
+TT,,,,,,,,.,,,,,,,,,TT
+TT,o,,,,,,.,,,,,,,o,TT
+TT,,,,,,,,.,,,,,,,,,TT
+TT,,o,,,,,.,,,,,o,,,TT
+TTT,,,,o,,.,,o,,,,,TTT
+TTTT,,,,,,.,,,,,,,TTTT
+TTTTT==,==.==,==TTTTTT
+TTTT,"""..."""",,TTTTT
+TTT,""""..."""",,TTTTT
+~~....................
+~~~.......P.......~~~~
+~~~~~~~~~~P~~~~~~~~~~~
+~~~~~~~~~~P~~~~~~~~~~~
+end
+exit DOCK 20 39
+exit SHRINE 21 6
+exit WPAGODA 11 7
+exit EPAGODA 31 7
+obj npc 20 8 ShrineKeeper down
+obj trainer 10 14 Medium right 4
+obj trainer 30 18 Medium2 left 4
+obj npc 14 9 SunSage down
+obj npc 32 9 MoonSage down
+obj npc 22 34 Sailor up
+obj item 12 22 CircleItem1
+obj item 32 24 CircleItem2
+obj hidden 8 9 WPagodaHidden
+obj hidden 36 9 EPagodaHidden

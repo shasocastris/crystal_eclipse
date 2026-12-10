@@ -2,7 +2,7 @@
 
 Read this first when picking the new-maps work back up. It covers what exists, how it was made, what is known about the tilesets, and what still has to be decided. Nothing here touches the build: `docs/` is untracked, and no map has been added to the game yet.
 
-- Gallery with renders of everything: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 6). Republish from `docs/mapgen/gallery/index.html`: it is a fragment, so prepend the doctype/skeleton the live page has (read it first) and publish with its `img/` files.
+- Gallery with renders of everything: https://claude.ai/artifact/Gopa3NeqizhH6fJ9GTjpRL (version 7, adds Sevii). Republish from `docs/mapgen/gallery/index.html`: it is a fragment, so prepend the doctype/skeleton the live page has (read it first) and publish with its `img/` files.
 - Tool usage: `docs/mapgen/README.md`. Integration checklist: `docs/mapgen/tooling/report.md`.
 - **Ultimate aim (shasocastris, 2026-11-04):** an *expanded Johto*. Existing maps stay recognisable but get larger, with more to explore in towns and on routes. The new-map batches are a pool of ideas for that. The expanded vanilla maps are the main thread: see `expand/README.md`.
 - **Status: design only, except Ice Path Hollow** (built on branch `88-ice-path-hollow`). shasocastris is deciding where the other maps go in the world. Don't implement them until he picks maps and placements.
@@ -151,6 +151,13 @@ pokefollow (`../pokefollow`) was studied as the model: its Pallet Town, Route 1,
   - `expand/render_other.py` renders maps from other hacks.
   - `expand/rough.py` makes forest edges ragged; rerun `amap.py` afterwards.
 - Block data fits the existing banks: about +1.66 KB in Map Blocks 1 (Routes 29–32 and 36, of 3,382 B free) and +730 B in Map Blocks 2. The cost is in re-pointing warps, coord events, Fly spawns and connection offsets.
+
+## 3c. Sevii Islands region (`sevii/`, 2026-12-09)
+**Full handoff: `sevii/CONTEXT.md`.** FRLG's 23 Sevii areas traced into Johto blocks (rough base layer) and
+placed on one grid by Retro Redrawn's sheet; 8 new sea routes (Brink Passage, Rainbow Channel, Rainbow
+Shoals, Treasure Strait, Icefall Sound, Swimmers' Narrows, Pillar Current, Tanoby Reach) join every island,
+two Whirlpool reefs gate islands 4-7, and Navel Rock, Birth Island, Umbra Isle and Coralline Atoll are
+ship-only. Aggregate: `sevii/world_day_small.png`.
 
 ## 4. Placement ideas proposed so far (not decided)
 - **Mt. Mortar country:**
