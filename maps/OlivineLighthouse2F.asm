@@ -48,7 +48,7 @@ TrainerSailorHuey:
 	winlosstext SailorHueyBeatenText, 0
 	checkflag ENGINE_FLYPOINT_BLACKTHORN
 	iftrue .LoadFight4
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .LoadFight3
 ; fallthrough
 	loadtrainer SAILOR, HUEY2

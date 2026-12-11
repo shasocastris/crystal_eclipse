@@ -13,8 +13,8 @@ IrwinRumorScript:
 	iftrue .EliteFour
 	checkflag ENGINE_RISINGBADGE
 	iftrue .RisingBadge
-	checkevent EVENT_CLEARED_RADIO_TOWER
-	iftrue .RadioTower
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
+	iftrue .RuinsOfAlph
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
 	iftrue .RocketHideout
 	checkevent EVENT_JASMINE_RETURNED_TO_GYM
@@ -42,8 +42,8 @@ IrwinRumorScript:
 	promptbutton
 	sjump PhoneScript_HangUpText_Male
 
-.RadioTower:
-	farwritetext IrwinRadioTowerGossipText
+.RuinsOfAlph:
+	farwritetext IrwinRuinsGossipText
 	promptbutton
 	sjump PhoneScript_HangUpText_Male
 

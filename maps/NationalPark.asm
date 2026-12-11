@@ -115,7 +115,7 @@ TrainerSchoolboyJack1:
 	iftrue .LoadFight4
 	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .LoadFight3
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .LoadFight2
 	checkflag ENGINE_FLYPOINT_OLIVINE
 	iftrue .LoadFight1

@@ -84,14 +84,14 @@ IrwinRocketHideoutGossipText:
 	line "TEAM ROCKET?"
 	done
 
-IrwinRadioTowerGossipText:
+IrwinRuinsGossipText:
 	text "I heard, I heard,"
 	line "I heard!"
 
-	para "About your heroic"
-	line "liberation of the"
+	para "About how you ran"
+	line "TEAM ROCKET out"
 
-	para "RADIO TOWER! You"
+	para "of the RUINS! You"
 	line "rock so hard!"
 	done
 

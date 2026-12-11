@@ -129,7 +129,7 @@ def _set_caught(g, n):
 
 def _goldenrod(g, caught, coins):
     def before(g):
-        set_event(g, 'EVENT_CLEARED_RADIO_TOWER')
+        set_event(g, 'EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS')
         set_engine(g, 'ENGINE_DAILY_MOVE_TUTOR', False)
         set_key_item(g, 'COIN_CASE')
         g.write('wCoins', [coins >> 8, coins & 0xff])
@@ -303,7 +303,7 @@ def _where(g, setup):
 
 def _flags(tower=True, case=True, daily=False, left=None):
     def setup(g):
-        set_event(g, 'EVENT_CLEARED_RADIO_TOWER', tower)
+        set_event(g, 'EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS', tower)
         set_key_item(g, 'COIN_CASE', case)
         set_engine(g, 'ENGINE_DAILY_MOVE_TUTOR', daily)
         for p in PERIODS:
