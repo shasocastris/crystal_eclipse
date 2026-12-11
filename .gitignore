@@ -69,6 +69,7 @@ __pycache__/
 /docs/mapgen/**/*.log
 !/docs/mapgen/*.png
 !/docs/mapgen/gallery/*.png
+!/docs/mapgen/gallery/img/*.png
 
 # utils/render_overworld.py output
 /overworld/
