@@ -13,12 +13,14 @@ Bryan's answers on 2026-12-10:
   (below). So every island group's tileset = Johto 190 + the same ~30 **core** blocks at the same ids
   (that also solves the seams) + ~30 extras for that group (<= 256).
 
-**Waiting on Bryan:**
-1. Pick the core from `kit/core_candidates_NN.png` (green = recommended 30). Copy
-   `kit/core_recommended.json` to `core_picks.json` in this folder and edit the hex ids.
-2. Then pick One Island's extras from `kit/candidates_NN.png` (ranked by gain *on top of* the core).
-   Copy `kit/recommended.json` to `kit_picks.json` and edit it.
-3. Then rerun `kit.py candidates` and `kit.py fit` on the 4 maps and compare the `_3way.png` panels.
+**Core picked (2026-12-10):** `core_picks.json`, 32 blocks: the recommended 30 minus 2fb (all tall grass,
+but one quadrant is FLOOR, a collision slip in the unreviewed traces), plus sea rocks 0fa, 10a and 1d6.
+They rank low but appear in every group, so they're the likeliest blocks on sea seams.
+
+**Waiting on Bryan:** pick One Island's extras from `kit/candidates_NN.png` (ranked by gain on top of the
+core; recommended 30 in green). Copy `kit/recommended.json` to `kit_picks.json` and edit it, then rerun
+`kit.py candidates` and `kit.py fit` on the 4 maps and compare the `_3way.png` panels. With the core plus the
+recommended 30 extras, One Island is at 24.5% of the Johto-only cost.
 
 Not done yet: no compact ids, no real blockset/.ablk for the kit fit, and no hand fixes of the walkability
 leaks/blocks the fit leaves (red/yellow in the last 3way panel).

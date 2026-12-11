@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import johto_fit as J
 E, T, ro = J.E, J.T, J.ro
+REGION = os.path.join(HERE, 'trace8_all')  # all 23 maps; blocks.json ids are a superset of trace8's
 AREAS = ['One-Island-Treasure-Beach', 'One-Island-Town', 'One-Island-Kindle-Road', 'One-Island-Mt-Ember']
 SKIP_JOHTO = {0x07, 0x83}
 
@@ -406,9 +407,9 @@ def main():
 	sub = ap.add_subparsers(dest='cmd', required=True)
 	for nm in ('candidates', 'fit', 'core'):
 		p = sub.add_parser(nm)
-		p.add_argument('--trace-dir', default=E.OUT)
-		p.add_argument('--blocks-dir', default=None, help='where blocks.json is read from (default: trace dir)')
-		p.add_argument('--areas', nargs='+', default=AREAS)
+		p.add_argument('--trace-dir', default=REGION if nm == 'core' else E.OUT)
+		p.add_argument('--blocks-dir', default=None, help='where blocks.json is read from (default: trace8_all, a superset of trace8)')
+		p.add_argument('--areas', nargs='+', default=None, help='default: all Sevii maps for core, the One Island group otherwise')
 		p.add_argument('--out', default=os.path.join(HERE, 'kit'))
 		if nm == 'core':
 			p.add_argument('--n', type=int, default=30)
@@ -421,7 +422,8 @@ def main():
 	a = ap.parse_args()
 	a.out = os.path.abspath(rp(a.out))
 	a.trace_dir = rp(a.trace_dir)
-	a.blocks_dir = rp(a.blocks_dir) or a.trace_dir
+	a.blocks_dir = rp(a.blocks_dir) or (REGION if os.path.exists(os.path.join(REGION, 'blocks.json')) else a.trace_dir)
+	if a.areas is None: a.areas = [x['ident'] for x in T.areas()] if a.cmd == 'core' else AREAS
 	if getattr(a, 'picks', None): a.picks = rp(a.picks)
 	if getattr(a, 'core', None): a.core = rp(a.core)
 	{'candidates': cmd_candidates, 'fit': cmd_fit, 'core': cmd_core}[a.cmd](a)
