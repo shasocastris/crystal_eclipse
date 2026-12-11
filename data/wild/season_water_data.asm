@@ -12,9 +12,9 @@
 	def_season_water ROUTE_41, ANYSEASON & ~SUMMER
 	;          SPRING          SUMMER  AUTUMN           WINTER           ; SUMMER = base
 	seasonrate 15,             -,      15,              9                ; 15
-	seasonmon  28, TENTACOOL,  -, -,   32, TENTACRUEL,  30, TENTACRUEL   ; 30, TENTACRUEL
-	seasonmon  26, CHINCHOU,   -, -,   30, LANTURN,     31, SEEL         ; 27, LANTURN
-	seasonmon  24, MANTINE,    -, -,   28, QWILFISH,    34, DEWGONG      ; 25, MANTINE
+	seasonmon  33, TENTACRUEL, -, -,   32, TENTACRUEL,  31, TENTACRUEL   ; 33, TENTACRUEL
+	seasonmon  33, LANTURN,    -, -,   33, LANTURN,     31, SEEL         ; 33, LANTURN
+	seasonmon  31, MANTINE,    -, -,   31, QWILFISH,    34, DEWGONG      ; 31, MANTINE
 	end_season_water
 
 ; Kanto

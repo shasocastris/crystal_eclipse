@@ -341,29 +341,29 @@ JohtoGrassWildMons:
 	def_grass_wildmons NATIONAL_PARK
 	db 10 percent ; encounter rate
 	; morn
-	dbw 12, NIDORAN_M
-	dbw 12, NIDORAN_F
-	dbw 14, LEDYBA
-	dbw 13, PIDGEY
-	dbw 10, CATERPIE
-	dbw 10, WEEDLE
-	dbw 10, WEEDLE
+	dbw 20, NIDORINO
+	dbw 20, NIDORINA
+	dbw 22, LEDIAN
+	dbw 21, PIDGEOTTO
+	dbw 18, METAPOD
+	dbw 18, KAKUNA
+	dbw 18, KAKUNA
 	; day
-	dbw 12, NIDORAN_F
-	dbw 12, NIDORAN_M
-	dbw 14, SUNKERN
-	dbw 13, PIDGEY
-	dbw 10, CATERPIE
-	dbw 10, WEEDLE
-	dbw 10, WEEDLE
+	dbw 20, NIDORINA
+	dbw 20, NIDORINO
+	dbw 22, SUNKERN
+	dbw 21, PIDGEOTTO
+	dbw 18, METAPOD
+	dbw 18, KAKUNA
+	dbw 18, KAKUNA
 	; nite
-	dbw 12, PSYDUCK
-	dbw 13, HOOTHOOT
-	dbw 14, SPINARAK
-	dbw 15, AIPOM
-	dbw 10, EKANS
-	dbw 12, VENONAT
-	dbw 12, VENONAT
+	dbw 20, PSYDUCK
+	dbw 21, NOCTOWL
+	dbw 22, ARIADOS
+	dbw 22, AIPOM
+	dbw 18, EKANS
+	dbw 20, VENONAT
+	dbw 20, VENONAT
 	end_grass_wildmons
 
 	def_grass_wildmons RUINS_OF_ALPH_OUTSIDE
@@ -427,7 +427,7 @@ JohtoGrassWildMons:
 	; morn
 	dbw 8, GEODUDE
 	dbw 8, SANDSHREW
-	dbw 7, ZUBAT
+	dbw 9, ZUBAT
 	dbw 8, PARAS
 	dbw 9, RATTATA
 	dbw 8, ONIX
@@ -435,7 +435,7 @@ JohtoGrassWildMons:
 	; day
 	dbw 8, GEODUDE
 	dbw 8, SANDSHREW
-	dbw 6, ZUBAT
+	dbw 8, ZUBAT
 	dbw 8, PARAS
 	dbw 9, WOOPER
 	dbw 8, ONIX
@@ -443,7 +443,7 @@ JohtoGrassWildMons:
 	; nite
 	dbw 8, GEODUDE
 	dbw 8, DIGLETT
-	dbw 7, WOOPER
+	dbw 9, WOOPER
 	dbw 8, PARAS
 	dbw 9, ZUBAT
 	dbw 8, ONIX
@@ -484,24 +484,24 @@ JohtoGrassWildMons:
 	dbw 31, GRAVELER
 	dbw 31, SANDSLASH
 	dbw 31, GOLBAT
-	dbw 29, ONIX
-	dbw 28, PARASECT
+	dbw 32, ONIX
+	dbw 31, PARASECT
 	dbw 31, GLOOM
 	dbw 31, GLOOM
 	; day
-	dbw 30, GRAVELER
-	dbw 30, SANDSLASH
-	dbw 30, GOLBAT
-	dbw 29, ONIX
-	dbw 28, PARASECT
+	dbw 33, GRAVELER
+	dbw 33, SANDSLASH
+	dbw 33, GOLBAT
+	dbw 32, ONIX
+	dbw 31, PARASECT
 	dbw 31, GLOOM
 	dbw 31, GLOOM
 	; nite
-	dbw 30, GRAVELER
-	dbw 30, DUGTRIO
-	dbw 30, QUAGSIRE
-	dbw 29, PARASECT
-	dbw 28, GOLBAT
+	dbw 33, GRAVELER
+	dbw 33, DUGTRIO
+	dbw 33, QUAGSIRE
+	dbw 32, PARASECT
+	dbw 31, GOLBAT
 	dbw 31, ONIX
 	dbw 31, ONIX
 	end_grass_wildmons
@@ -537,84 +537,84 @@ JohtoGrassWildMons:
 	def_grass_wildmons SLOWPOKE_WELL_B2F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 21, ZUBAT
-	dbw 23, ZUBAT
-	dbw 19, ZUBAT
-	dbw 21, SLOWPOKE
-	dbw 23, GOLBAT
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, GOLBAT
+	dbw 31, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, SLOWPOKE
 	; day
-	dbw 21, ZUBAT
-	dbw 23, ZUBAT
-	dbw 19, ZUBAT
-	dbw 21, SLOWPOKE
-	dbw 23, GOLBAT
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, GOLBAT
+	dbw 31, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, SLOWPOKE
 	; nite
-	dbw 21, ZUBAT
-	dbw 23, ZUBAT
-	dbw 19, ZUBAT
-	dbw 21, SLOWPOKE
-	dbw 23, GOLBAT
-	dbw 23, SLOWPOKE
-	dbw 23, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, GOLBAT
+	dbw 31, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, GOLBAT
+	dbw 33, SLOWPOKE
+	dbw 33, SLOWPOKE
 	end_grass_wildmons
 
 	def_grass_wildmons ILEX_FOREST
 	db 15 percent ; encounter rate
 	; morn
-	dbw 11, CATERPIE
-	dbw 11, LEDYBA
-	dbw 13, METAPOD
-	dbw 13, PINECO
-	dbw 13, AIPOM
-	dbw 12, SHROOMISH
-	dbw 12, PARAS
+	dbw 14, CATERPIE
+	dbw 14, LEDYBA
+	dbw 16, METAPOD
+	dbw 16, PINECO
+	dbw 16, AIPOM
+	dbw 15, SHROOMISH
+	dbw 15, PARAS
 	; day
-	dbw 11, SPINARAK
-	dbw 11, WEEDLE
-	dbw 13, PINECO
-	dbw 13, KAKUNA
-	dbw 13, AIPOM
-	dbw 12, SHROOMISH
-	dbw 12, PARAS
+	dbw 14, SPINARAK
+	dbw 14, WEEDLE
+	dbw 16, PINECO
+	dbw 16, KAKUNA
+	dbw 16, AIPOM
+	dbw 15, SHROOMISH
+	dbw 15, PARAS
 	; nite
-	dbw 11, ODDISH
-	dbw 11, VENONAT
-	dbw 13, AIPOM
-	dbw 13, PSYDUCK
-	dbw 13, HOOTHOOT
-	dbw 12, SHROOMISH
-	dbw 12, PARAS
+	dbw 14, ODDISH
+	dbw 14, VENONAT
+	dbw 16, AIPOM
+	dbw 16, PSYDUCK
+	dbw 16, HOOTHOOT
+	dbw 15, SHROOMISH
+	dbw 15, PARAS
 	end_grass_wildmons
 
 	def_grass_wildmons MOUNT_MORTAR_1F_OUTSIDE
 	db 20 percent ; encounter rate
 	; morn
-	dbw 22, RATICATE
-	dbw 22, GOLBAT
-	dbw 22, MACHOKE
-	dbw 20, RHYHORN
-	dbw 22, GRAVELER
-	dbw 24, CUBONE
+	dbw 27, RATICATE
+	dbw 27, GOLBAT
+	dbw 27, MACHOKE
+	dbw 25, RHYHORN
+	dbw 27, GRAVELER
+	dbw 28, MAROWAK
 	dbw 28, MAROWAK
 	; day
-	dbw 22, RATICATE
-	dbw 22, GOLBAT
-	dbw 22, MACHOKE
-	dbw 20, RHYHORN
-	dbw 22, GRAVELER
-	dbw 24, CUBONE
+	dbw 27, RATICATE
+	dbw 27, GOLBAT
+	dbw 27, MACHOKE
+	dbw 25, RHYHORN
+	dbw 27, GRAVELER
+	dbw 28, MAROWAK
 	dbw 28, MAROWAK
 	; nite
-	dbw 22, RATICATE
-	dbw 22, GOLBAT
-	dbw 22, AZUMARILL
-	dbw 20, RHYHORN
-	dbw 22, GRAVELER
-	dbw 24, CUBONE
+	dbw 27, RATICATE
+	dbw 27, GOLBAT
+	dbw 27, AZUMARILL
+	dbw 25, RHYHORN
+	dbw 27, GRAVELER
+	dbw 28, MAROWAK
 	dbw 28, MAROWAK
 	end_grass_wildmons
 
@@ -624,24 +624,24 @@ JohtoGrassWildMons:
 	dbw 25, GRAVELER
 	dbw 28, MACHOKE
 	dbw 25, ARON
-	dbw 24, GOLBAT
-	dbw 24, CLEFAIRY
+	dbw 25, GOLBAT
+	dbw 25, CLEFAIRY
 	dbw 28, CLEFABLE
 	dbw 28, KANGASKHAN
 	; day
 	dbw 25, GRAVELER
 	dbw 28, MACHOKE
 	dbw 25, ARON
-	dbw 24, GOLBAT
-	dbw 24, CLEFAIRY
+	dbw 25, GOLBAT
+	dbw 25, CLEFAIRY
 	dbw 28, CLEFABLE
 	dbw 28, KANGASKHAN
 	; nite
 	dbw 25, GRAVELER
 	dbw 28, RHYHORN
 	dbw 25, GOLBAT
-	dbw 24, AZUMARILL
-	dbw 24, CLEFAIRY
+	dbw 25, AZUMARILL
+	dbw 25, CLEFAIRY
 	dbw 28, CLEFABLE
 	dbw 28, KANGASKHAN
 	end_grass_wildmons
@@ -653,7 +653,7 @@ JohtoGrassWildMons:
 	dbw 52, MACHOKE
 	dbw 51, RHYDON
 	dbw 50, DUGTRIO
-	dbw 48, GOLBAT
+	dbw 52, GOLBAT
 	dbw 50, GOLEM
 	dbw 50, GOLEM
 	; day
@@ -661,7 +661,7 @@ JohtoGrassWildMons:
 	dbw 52, MACHOKE
 	dbw 51, RHYDON
 	dbw 50, DUGTRIO
-	dbw 28, GOLBAT
+	dbw 49, GOLBAT
 	dbw 50, MACHAMP
 	dbw 50, MACHAMP
 	; nite
@@ -669,7 +669,7 @@ JohtoGrassWildMons:
 	dbw 51, RHYDON
 	dbw 50, DUGTRIO
 	dbw 50, GOLBAT
-	dbw 48, AZUMARILL
+	dbw 52, AZUMARILL
 	dbw 52, CROBAT
 	dbw 52, CROBAT
 	end_grass_wildmons
@@ -705,365 +705,365 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_1F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 21, SWINUB
-	dbw 22, SEEL
-	dbw 22, SHELLDER
-	dbw 23, DELIBIRD
-	dbw 24, PILOSWINE
-	dbw 22, JYNX
-	dbw 22, JYNX
+	dbw 40, PILOSWINE
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, DELIBIRD
+	dbw 43, PILOSWINE
+	dbw 41, JYNX
+	dbw 41, JYNX
 	; day
-	dbw 21, SWINUB
-	dbw 22, SEEL
-	dbw 22, SHELLDER
-	dbw 23, DELIBIRD
-	dbw 24, PILOSWINE
-	dbw 22, JYNX
-	dbw 22, JYNX
+	dbw 40, PILOSWINE
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, DELIBIRD
+	dbw 43, PILOSWINE
+	dbw 41, JYNX
+	dbw 41, JYNX
 	; nite
-	dbw 21, DELIBIRD
-	dbw 22, SEEL
-	dbw 22, SHELLDER
-	dbw 23, DELIBIRD
-	dbw 24, PILOSWINE
-	dbw 22, SNEASEL
-	dbw 22, SNEASEL
+	dbw 40, DELIBIRD
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, DELIBIRD
+	dbw 43, PILOSWINE
+	dbw 41, SNEASEL
+	dbw 41, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B1F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 22, SWINUB
-	dbw 23, SEEL
-	dbw 23, SHELLDER
-	dbw 24, SNORUNT
-	dbw 25, PILOSWINE
-	dbw 23, JYNX
-	dbw 22, JYNX
+	dbw 40, PILOSWINE
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, GLALIE
+	dbw 43, PILOSWINE
+	dbw 41, JYNX
+	dbw 40, JYNX
 	; day
-	dbw 22, SWINUB
-	dbw 23, SEEL
-	dbw 23, SHELLDER
-	dbw 24, SNORUNT
-	dbw 25, PILOSWINE
-	dbw 23, JYNX
-	dbw 22, JYNX
+	dbw 40, PILOSWINE
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, GLALIE
+	dbw 43, PILOSWINE
+	dbw 41, JYNX
+	dbw 40, JYNX
 	; nite
-	dbw 22, DELIBIRD
-	dbw 23, SEEL
-	dbw 23, SHELLDER
-	dbw 24, SNORUNT
-	dbw 25, PILOSWINE
-	dbw 23, SNEASEL
-	dbw 22, SNEASEL
+	dbw 40, DELIBIRD
+	dbw 41, DEWGONG
+	dbw 41, SHELLDER
+	dbw 42, GLALIE
+	dbw 43, PILOSWINE
+	dbw 41, SNEASEL
+	dbw 40, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B2F_MAHOGANY_SIDE
 	db 10 percent ; encounter rate
 	; morn
-	dbw 23, SWINUB
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, PILOSWINE
-	dbw 26, GOLBAT
-	dbw 22, JYNX
-	dbw 24, JYNX
+	dbw 41, PILOSWINE
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, PILOSWINE
+	dbw 44, GOLBAT
+	dbw 40, JYNX
+	dbw 42, JYNX
 	; day
-	dbw 23, SWINUB
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, PILOSWINE
-	dbw 26, GOLBAT
-	dbw 22, JYNX
-	dbw 24, JYNX
+	dbw 41, PILOSWINE
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, PILOSWINE
+	dbw 44, GOLBAT
+	dbw 40, JYNX
+	dbw 42, JYNX
 	; nite
-	dbw 23, DELIBIRD
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, DELIBIRD
-	dbw 26, GOLBAT
-	dbw 22, SNEASEL
-	dbw 24, SNEASEL
+	dbw 41, DELIBIRD
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, DELIBIRD
+	dbw 44, GOLBAT
+	dbw 40, SNEASEL
+	dbw 42, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B2F_BLACKTHORN_SIDE
 	db 10 percent ; encounter rate
 	; morn
-	dbw 23, SWINUB
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, PILOSWINE
-	dbw 26, GOLBAT
-	dbw 22, JYNX
-	dbw 24, JYNX
+	dbw 41, PILOSWINE
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, PILOSWINE
+	dbw 44, GOLBAT
+	dbw 40, JYNX
+	dbw 42, JYNX
 	; day
-	dbw 23, SWINUB
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, PILOSWINE
-	dbw 26, GOLBAT
-	dbw 22, JYNX
-	dbw 24, JYNX
+	dbw 41, PILOSWINE
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, PILOSWINE
+	dbw 44, GOLBAT
+	dbw 40, JYNX
+	dbw 42, JYNX
 	; nite
-	dbw 23, DELIBIRD
-	dbw 24, SEEL
-	dbw 24, SHELLDER
-	dbw 25, DELIBIRD
-	dbw 26, GOLBAT
-	dbw 22, SNEASEL
-	dbw 24, SNEASEL
+	dbw 41, DELIBIRD
+	dbw 42, DEWGONG
+	dbw 42, SHELLDER
+	dbw 43, DELIBIRD
+	dbw 44, GOLBAT
+	dbw 40, SNEASEL
+	dbw 42, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons ICE_PATH_B3F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 24, SWINUB
-	dbw 25, SEEL
-	dbw 25, SHELLDER
-	dbw 26, PILOSWINE
-	dbw 22, JYNX
-	dbw 24, JYNX
-	dbw 26, JYNX
+	dbw 42, PILOSWINE
+	dbw 43, DEWGONG
+	dbw 43, SHELLDER
+	dbw 44, PILOSWINE
+	dbw 40, JYNX
+	dbw 42, JYNX
+	dbw 44, JYNX
 	; day
-	dbw 24, SWINUB
-	dbw 25, SEEL
-	dbw 25, SHELLDER
-	dbw 26, PILOSWINE
-	dbw 22, JYNX
-	dbw 24, JYNX
-	dbw 26, JYNX
+	dbw 42, PILOSWINE
+	dbw 43, DEWGONG
+	dbw 43, SHELLDER
+	dbw 44, PILOSWINE
+	dbw 40, JYNX
+	dbw 42, JYNX
+	dbw 44, JYNX
 	; nite
-	dbw 24, DELIBIRD
-	dbw 25, SEEL
-	dbw 25, SHELLDER
-	dbw 26, DELIBIRD
-	dbw 22, SNEASEL
-	dbw 24, SNEASEL
-	dbw 26, SNEASEL
+	dbw 42, DELIBIRD
+	dbw 43, DEWGONG
+	dbw 43, SHELLDER
+	dbw 44, DELIBIRD
+	dbw 40, SNEASEL
+	dbw 42, SNEASEL
+	dbw 44, SNEASEL
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_NW
 	db 25 percent ; encounter rate
 	; morn
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, KINGLER
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_NE
 	db 25 percent ; encounter rate
 	; morn
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, KINGLER
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_SW
 	db 25 percent ; encounter rate
 	; morn
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, KINGLER
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_CAVE
 	db 25 percent ; encounter rate
 	; morn
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, KINGLER
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_SE
 	db 25 percent ; encounter rate
 	; morn
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, SEEL
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 22, KRABBY
-	dbw 23, PSYDUCK
-	dbw 22, KINGLER
-	dbw 24, GOLBAT
-	dbw 25, GOLDUCK
-	dbw 24, QUAGSIRE
-	dbw 24, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_B1F
 	db 25 percent ; encounter rate
 	; morn
-	dbw 23, KRABBY
-	dbw 24, PSYDUCK
-	dbw 23, SEEL
-	dbw 25, GOLBAT
-	dbw 26, GOLDUCK
-	dbw 25, QUAGSIRE
-	dbw 25, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 23, KRABBY
-	dbw 24, PSYDUCK
-	dbw 23, SEEL
-	dbw 25, GOLBAT
-	dbw 26, GOLDUCK
-	dbw 25, QUAGSIRE
-	dbw 25, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 23, KRABBY
-	dbw 24, PSYDUCK
-	dbw 23, KINGLER
-	dbw 25, GOLBAT
-	dbw 26, GOLDUCK
-	dbw 25, QUAGSIRE
-	dbw 25, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_B2F
 	db 25 percent ; encounter rate
 	; morn
-	dbw 24, KRABBY
-	dbw 25, PSYDUCK
-	dbw 24, SEEL
-	dbw 26, GOLBAT
-	dbw 27, GOLDUCK
-	dbw 26, QUAGSIRE
-	dbw 26, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 24, KRABBY
-	dbw 25, PSYDUCK
-	dbw 24, SEEL
-	dbw 26, GOLBAT
-	dbw 27, GOLDUCK
-	dbw 26, QUAGSIRE
-	dbw 26, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 24, KRABBY
-	dbw 25, PSYDUCK
-	dbw 24, KINGLER
-	dbw 26, GOLBAT
-	dbw 27, GOLDUCK
-	dbw 26, QUAGSIRE
-	dbw 26, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons WHIRL_ISLAND_LUGIA_CHAMBER
 	db 25 percent ; encounter rate
 	; morn
-	dbw 25, KRABBY
-	dbw 26, PSYDUCK
-	dbw 25, SEEL
-	dbw 27, GOLBAT
-	dbw 28, GOLDUCK
-	dbw 27, QUAGSIRE
-	dbw 27, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; day
-	dbw 25, KRABBY
-	dbw 26, PSYDUCK
-	dbw 25, SEEL
-	dbw 27, GOLBAT
-	dbw 28, GOLDUCK
-	dbw 27, QUAGSIRE
-	dbw 27, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, SEEL
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	; nite
-	dbw 25, KRABBY
-	dbw 26, PSYDUCK
-	dbw 25, KINGLER
-	dbw 27, GOLBAT
-	dbw 28, GOLDUCK
-	dbw 27, QUAGSIRE
-	dbw 27, QUAGSIRE
+	dbw 31, KINGLER
+	dbw 32, PSYDUCK
+	dbw 31, KINGLER
+	dbw 33, GOLBAT
+	dbw 33, GOLDUCK
+	dbw 33, QUAGSIRE
+	dbw 33, QUAGSIRE
 	end_grass_wildmons
 
 	def_grass_wildmons SILVER_CAVE_ROOM_1  ; weather: sand
@@ -1237,29 +1237,29 @@ JohtoGrassWildMons:
 	def_grass_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
 	db 25 percent ; encounter rate
 	; morn
-	dbw 33, GRAVELER
-	dbw 33, GOLBAT
-	dbw 35, ARIADOS
-	dbw 35, URSARING
-	dbw 30, DUNSPARCE
+	dbw 52, GRAVELER
+	dbw 52, GOLBAT
+	dbw 52, ARIADOS
+	dbw 52, URSARING
+	dbw 49, DUDUNSPARC
 	dbw 23, GIBLE
-	dbw 33, WOBBUFFET
+	dbw 52, WOBBUFFET
 	; day
-	dbw 33, GRAVELER
-	dbw 33, GOLBAT
-	dbw 35, ARIADOS
-	dbw 35, RHYHORN
-	dbw 30, DUNSPARCE
+	dbw 52, GRAVELER
+	dbw 52, GOLBAT
+	dbw 52, ARIADOS
+	dbw 52, RHYDON
+	dbw 49, DUDUNSPARC
 	dbw 23, GIBLE
-	dbw 33, WOBBUFFET
+	dbw 52, WOBBUFFET
 	; nite
-	dbw 33, GRAVELER
-	dbw 33, GOLBAT
-	dbw 35, ARIADOS
-	dbw 30, PUPITAR
-	dbw 35, DUNSPARCE
+	dbw 52, GRAVELER
+	dbw 52, GOLBAT
+	dbw 52, ARIADOS
+	dbw 49, PUPITAR
+	dbw 52, DUDUNSPARC
 	dbw 23, GIBLE
-	dbw 33, WOBBUFFET
+	dbw 52, WOBBUFFET
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_29
@@ -1349,26 +1349,26 @@ JohtoGrassWildMons:
 	def_grass_wildmons ROUTE_32
 	db 10 percent ; encounter rate
 	; morn
-	dbw 7, EKANS
-	dbw 6, BELLSPROUT
+	dbw 9, EKANS
+	dbw 8, BELLSPROUT
 	dbw 8, NIDORAN_F
-	dbw 7, CROAGUNK
+	dbw 9, CROAGUNK
 	dbw 8, MAREEP
 	dbw 8, PIDGEY
 	dbw 8, PIDGEY
 	; day
-	dbw 7, EKANS
-	dbw 6, BELLSPROUT
+	dbw 9, EKANS
+	dbw 8, BELLSPROUT
 	dbw 8, NIDORAN_F
-	dbw 7, CROAGUNK
+	dbw 9, CROAGUNK
 	dbw 8, MAREEP
 	dbw 8, PIDGEY
 	dbw 8, PIDGEY
 	; nite
-	dbw 7, WOOPER
-	dbw 6, ODDISH
+	dbw 9, WOOPER
+	dbw 8, ODDISH
 	dbw 8, ZUBAT
-	dbw 7, CROAGUNK
+	dbw 9, CROAGUNK
 	dbw 8, PICHU
 	dbw 8, GASTLY
 	dbw 8, GASTLY
@@ -1405,57 +1405,57 @@ JohtoGrassWildMons:
 	def_grass_wildmons ROUTE_34
 	db 10 percent ; encounter rate
 	; morn
-	dbw 12, SNUBBULL
-	dbw 13, RATTATA
+	dbw 14, SNUBBULL
+	dbw 15, RATTATA
 	dbw 14, PIDGEY
-	dbw 12, ABRA
+	dbw 14, ABRA
 	dbw 14, JIGGLYPUFF
-	dbw 12, MAREEP
-	dbw 12, MAREEP
+	dbw 14, MAREEP
+	dbw 14, MAREEP
 	; day
-	dbw 12, SNUBBULL
-	dbw 13, RATTATA
+	dbw 14, SNUBBULL
+	dbw 15, RATTATA
 	dbw 14, PIDGEY
-	dbw 12, ABRA
+	dbw 14, ABRA
 	dbw 14, JIGGLYPUFF
-	dbw 12, MAREEP
-	dbw 12, MAREEP
+	dbw 14, MAREEP
+	dbw 14, MAREEP
 	; nite
 	dbw 14, DROWZEE
-	dbw 13, RATTATA
+	dbw 15, RATTATA
 	dbw 14, HOOTHOOT
-	dbw 12, ABRA
+	dbw 14, ABRA
 	dbw 14, JIGGLYPUFF
-	dbw 12, MAREEP
-	dbw 12, MAREEP
+	dbw 14, MAREEP
+	dbw 14, MAREEP
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_35
 	db 10 percent ; encounter rate
 	; morn
-	dbw 16, SNUBBULL
+	dbw 20, SNUBBULL
 	dbw 18, MAGNEMITE
-	dbw 17, VULPIX
-	dbw 14, ABRA
-	dbw 16, JIGGLYPUFF
-	dbw 14, YANMA
-	dbw 16, YANMA
+	dbw 21, VULPIX
+	dbw 18, KADABRA
+	dbw 20, JIGGLYPUFF
+	dbw 18, YANMA
+	dbw 20, YANMA
 	; day
-	dbw 16, SNUBBULL
+	dbw 20, SNUBBULL
 	dbw 18, MAGNEMITE
-	dbw 17, GROWLITHE
-	dbw 14, ABRA
-	dbw 16, JIGGLYPUFF
-	dbw 14, YANMA
-	dbw 16, YANMA
+	dbw 21, GROWLITHE
+	dbw 18, KADABRA
+	dbw 20, JIGGLYPUFF
+	dbw 18, YANMA
+	dbw 20, YANMA
 	; nite
-	dbw 16, DROWZEE
+	dbw 20, DROWZEE
 	dbw 18, HOOTHOOT
-	dbw 17, HOUNDOUR
-	dbw 14, ABRA
-	dbw 16, JIGGLYPUFF
-	dbw 14, YANMA
-	dbw 16, YANMA
+	dbw 21, HOUNDOUR
+	dbw 18, KADABRA
+	dbw 20, JIGGLYPUFF
+	dbw 18, YANMA
+	dbw 20, YANMA
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_36
@@ -1517,27 +1517,27 @@ JohtoGrassWildMons:
 	def_grass_wildmons ROUTE_38
 	db 10 percent ; encounter rate
 	; morn
-	dbw 30, PONYTA
-	dbw 30, WEEPINBELL
-	dbw 30, MAGNETON
-	dbw 30, PIDGEOTTO
-	dbw 27, TAUROS
-	dbw 27, MILTANK
-	dbw 27, MILTANK
+	dbw 33, PONYTA
+	dbw 33, WEEPINBELL
+	dbw 33, MAGNETON
+	dbw 33, PIDGEOTTO
+	dbw 31, TAUROS
+	dbw 31, MILTANK
+	dbw 31, MILTANK
 	; day
-	dbw 30, PONYTA
-	dbw 30, WEEPINBELL
-	dbw 30, MAGNETON
-	dbw 30, PIDGEOTTO
-	dbw 27, TAUROS
-	dbw 27, MILTANK
-	dbw 27, MILTANK
+	dbw 33, PONYTA
+	dbw 33, WEEPINBELL
+	dbw 33, MAGNETON
+	dbw 33, PIDGEOTTO
+	dbw 31, TAUROS
+	dbw 31, MILTANK
+	dbw 31, MILTANK
 	; nite
-	dbw 30, PERSIAN
+	dbw 33, PERSIAN
 	dbw 32, GLOOM
-	dbw 30, MAGNETON
+	dbw 33, MAGNETON
 	dbw 32, NOCTOWL
-	dbw 30, MURKROW
+	dbw 33, MURKROW
 	dbw 32, LICKITUNG
 	dbw 32, LICKITUNG
 	end_grass_wildmons
@@ -1549,17 +1549,17 @@ JohtoGrassWildMons:
 	dbw 32, WEEPINBELL
 	dbw 32, MAGNETON
 	dbw 32, PIDGEOTTO
-	dbw 29, MILTANK
-	dbw 29, TAUROS
-	dbw 29, TAUROS
+	dbw 31, MILTANK
+	dbw 31, TAUROS
+	dbw 31, TAUROS
 	; day
 	dbw 32, PONYTA
 	dbw 32, WEEPINBELL
 	dbw 32, MAGNETON
 	dbw 32, PIDGEOTTO
-	dbw 29, MILTANK
-	dbw 29, TAUROS
-	dbw 29, TAUROS
+	dbw 31, MILTANK
+	dbw 31, TAUROS
+	dbw 31, TAUROS
 	; nite
 	dbw 32, PERSIAN
 	dbw 32, GLOOM
@@ -1573,27 +1573,27 @@ JohtoGrassWildMons:
 	def_grass_wildmons ROUTE_42
 	db 10 percent ; encounter rate
 	; morn
-	dbw 22, ARBOK
-	dbw 22, PANCHAM
-	dbw 24, STANTLER
+	dbw 26, ARBOK
+	dbw 26, PANCHAM
+	dbw 28, STANTLER
 	dbw 26, RATICATE
-	dbw 24, SUDOWOODO
-	dbw 22, FEAROW
+	dbw 28, SUDOWOODO
+	dbw 26, FEAROW
 	dbw 26, FEAROW
 	; day
-	dbw 22, ARBOK
-	dbw 22, PANCHAM
-	dbw 24, STANTLER
-	dbw 21, RATICATE
-	dbw 24, SUDOWOODO
-	dbw 22, FEAROW
+	dbw 26, ARBOK
+	dbw 26, PANCHAM
+	dbw 28, STANTLER
+	dbw 25, RATICATE
+	dbw 28, SUDOWOODO
+	dbw 26, FEAROW
 	dbw 26, FEAROW
 	; nite
-	dbw 22, STANTLER
-	dbw 22, PANCHAM
-	dbw 24, RATICATE
+	dbw 26, STANTLER
+	dbw 26, PANCHAM
+	dbw 28, RATICATE
 	dbw 26, AZUMARILL
-	dbw 24, AZUMARILL
+	dbw 28, AZUMARILL
 	dbw 26, GOLBAT
 	dbw 26, GOLBAT
 	end_grass_wildmons
@@ -1657,29 +1657,29 @@ JohtoGrassWildMons:
 	def_grass_wildmons ROUTE_45
 	db 15 percent ; encounter rate
 	; morn
-	dbw 33, GRAVELER
-	dbw 33, GLIGAR
-	dbw 34, MAGCARGO
-	dbw 35, DONPHAN
-	dbw 31, PAWNIARD
-	dbw 42, RHYDON
-	dbw 43, RHYDON
+	dbw 51, GRAVELER
+	dbw 51, GLIGAR
+	dbw 52, MAGCARGO
+	dbw 52, DONPHAN
+	dbw 49, PAWNIARD
+	dbw 52, RHYDON
+	dbw 52, RHYDON
 	; day
-	dbw 33, GRAVELER
-	dbw 33, GLIGAR
-	dbw 34, MAGCARGO
-	dbw 35, DONPHAN
-	dbw 31, PAWNIARD
-	dbw 42, RHYDON
-	dbw 43, RHYDON
+	dbw 51, GRAVELER
+	dbw 51, GLIGAR
+	dbw 52, MAGCARGO
+	dbw 52, DONPHAN
+	dbw 49, PAWNIARD
+	dbw 52, RHYDON
+	dbw 52, RHYDON
 	; nite
-	dbw 33, GRAVELER
-	dbw 33, GLIGAR
-	dbw 34, PILOSWINE
-	dbw 35, SKARMORY
-	dbw 31, PAWNIARD
-	dbw 42, GOLEM
-	dbw 43, GOLEM
+	dbw 51, GRAVELER
+	dbw 51, GLIGAR
+	dbw 52, MAMOSWINE
+	dbw 52, SKARMORY
+	dbw 49, PAWNIARD
+	dbw 52, GOLEM
+	dbw 52, GOLEM
 	end_grass_wildmons
 
 	def_grass_wildmons ROUTE_46

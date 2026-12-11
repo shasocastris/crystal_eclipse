@@ -46,58 +46,58 @@
 	;          SPRING          SUMMER  AUTUMN           WINTER           ; SUMMER = base
 	seasonrate 10,             -,      10,              6                ; 10
 	; morn
-	seasonmon  15, HOPPIP,     -, -,   17, SNUBBULL,    16, SNUBBULL     ; 16, SNUBBULL
-	seasonmon  17, LEDYBA,     -, -,   19, MAGNEMITE,   18, MAGNEMITE    ; 18, MAGNEMITE
-	seasonmon  16, SNUBBULL,   -, -,   18, SKIPLOOM,    17, VULPIX       ; 17, VULPIX
-	seasonmon  14, ABRA,       -, -,   16, ABRA,        15, ABRA         ; 14, ABRA
-	seasonmon  15, JIGGLYPUFF, -, -,   17, JIGGLYPUFF,  16, JIGGLYPUFF   ; 16, JIGGLYPUFF
-	seasonmon  13, YANMA,      -, -,   16, YANMA,       15, MAGNEMITE    ; 14, YANMA
-	seasonmon  15, YANMA,      -, -,   18, YANMA,       17, VULPIX       ; 16, YANMA
+	seasonmon  20, SKIPLOOM,   -, -,   19, SNUBBULL,    19, SNUBBULL     ; 20, SNUBBULL
+	seasonmon  22, LEDIAN,     -, -,   19, MAGNEMITE,   18, MAGNEMITE    ; 18, MAGNEMITE
+	seasonmon  21, SNUBBULL,   -, -,   18, SKIPLOOM,    20, VULPIX       ; 21, VULPIX
+	seasonmon  19, KADABRA,    -, -,   18, ABRA,        18, KADABRA      ; 18, KADABRA
+	seasonmon  20, JIGGLYPUFF, -, -,   19, JIGGLYPUFF,  19, JIGGLYPUFF   ; 20, JIGGLYPUFF
+	seasonmon  18, YANMA,      -, -,   18, YANMA,       18, MAGNEMITE    ; 18, YANMA
+	seasonmon  20, YANMA,      -, -,   18, YANMA,       20, VULPIX       ; 20, YANMA
 	; day
-	seasonmon  15, HOPPIP,     -, -,   17, SNUBBULL,    16, SNUBBULL     ; 16, SNUBBULL
-	seasonmon  17, MAGNEMITE,  -, -,   19, MAGNEMITE,   18, MAGNEMITE    ; 18, MAGNEMITE
-	seasonmon  16, SKIPLOOM,   -, -,   18, GROWLITHE,   17, GROWLITHE    ; 17, GROWLITHE
-	seasonmon  14, ABRA,       -, -,   16, ABRA,        15, ABRA         ; 14, ABRA
-	seasonmon  15, JIGGLYPUFF, -, -,   17, JIGGLYPUFF,  16, JIGGLYPUFF   ; 16, JIGGLYPUFF
-	seasonmon  13, YANMA,      -, -,   16, YANMA,       15, MAGNEMITE    ; 14, YANMA
-	seasonmon  15, YANMA,      -, -,   18, YANMA,       17, GROWLITHE    ; 16, YANMA
+	seasonmon  20, SKIPLOOM,   -, -,   19, SNUBBULL,    19, SNUBBULL     ; 20, SNUBBULL
+	seasonmon  22, MAGNEMITE,  -, -,   19, MAGNEMITE,   18, MAGNEMITE    ; 18, MAGNEMITE
+	seasonmon  21, SKIPLOOM,   -, -,   18, GROWLITHE,   20, GROWLITHE    ; 21, GROWLITHE
+	seasonmon  19, KADABRA,    -, -,   18, ABRA,        18, KADABRA      ; 18, KADABRA
+	seasonmon  20, JIGGLYPUFF, -, -,   19, JIGGLYPUFF,  19, JIGGLYPUFF   ; 20, JIGGLYPUFF
+	seasonmon  18, YANMA,      -, -,   18, YANMA,       18, MAGNEMITE    ; 18, YANMA
+	seasonmon  20, YANMA,      -, -,   18, YANMA,       20, GROWLITHE    ; 20, YANMA
 	; nite
-	seasonmon  15, SPINARAK,   -, -,   17, DROWZEE,     16, DROWZEE      ; 16, DROWZEE
-	seasonmon  17, HOOTHOOT,   -, -,   20, NOCTOWL,     18, HOOTHOOT     ; 18, HOOTHOOT
-	seasonmon  16, DROWZEE,    -, -,   18, HOUNDOUR,    17, HOUNDOUR     ; 17, HOUNDOUR
-	seasonmon  14, ABRA,       -, -,   16, ABRA,        15, ABRA         ; 14, ABRA
-	seasonmon  15, JIGGLYPUFF, -, -,   17, JIGGLYPUFF,  16, JIGGLYPUFF   ; 16, JIGGLYPUFF
-	seasonmon  13, YANMA,      -, -,   16, YANMA,       15, HOOTHOOT     ; 14, YANMA
-	seasonmon  15, YANMA,      -, -,   18, YANMA,       17, HOUNDOUR     ; 16, YANMA
+	seasonmon  20, SPINARAK,   -, -,   19, DROWZEE,     19, DROWZEE      ; 20, DROWZEE
+	seasonmon  22, NOCTOWL,    -, -,   20, NOCTOWL,     18, HOOTHOOT     ; 18, HOOTHOOT
+	seasonmon  21, DROWZEE,    -, -,   18, HOUNDOUR,    20, HOUNDOUR     ; 21, HOUNDOUR
+	seasonmon  19, KADABRA,    -, -,   18, ABRA,        18, KADABRA      ; 18, KADABRA
+	seasonmon  20, JIGGLYPUFF, -, -,   19, JIGGLYPUFF,  19, JIGGLYPUFF   ; 20, JIGGLYPUFF
+	seasonmon  18, YANMA,      -, -,   18, YANMA,       18, HOOTHOOT     ; 18, YANMA
+	seasonmon  20, YANMA,      -, -,   18, YANMA,       20, HOUNDOUR     ; 20, YANMA
 	end_season_grass
 
 	def_season_grass ROUTE_45, ANYSEASON & ~SUMMER
 	;          SPRING         SUMMER  AUTUMN          WINTER          ; SUMMER = base
 	seasonrate 15,            -,      15,             9               ; 15
 	; morn
-	seasonmon  31, GEODUDE,   -, -,   35, GRAVELER,   33, SWINUB      ; 33, GRAVELER
-	seasonmon  32, GEODUDE,   -, -,   36, GRAVELER,   34, SWINUB      ; 33, GLIGAR
-	seasonmon  33, GRAVELER,  -, -,   35, GLIGAR,     34, GRAVELER    ; 34, MAGCARGO
-	seasonmon  33, GLIGAR,    -, -,   36, MAGCARGO,   35, PILOSWINE   ; 35, DONPHAN
-	seasonmon  31, SKARMORY,  -, -,   33, SKARMORY,   33, SNEASEL     ; 31, PAWNIARD
-	seasonmon  41, RHYDON,    -, -,   44, RHYDON,     42, GOLEM       ; 42, RHYDON
-	seasonmon  42, RHYDON,    -, -,   45, RHYDON,     43, GOLEM       ; 43, RHYDON
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
+	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, MAMOSWINE   ; 51, GLIGAR
+	seasonmon  51, GRAVELER,  -, -,   51, GLIGAR,     50, GRAVELER    ; 52, MAGCARGO
+	seasonmon  51, GLIGAR,    -, -,   52, MAGCARGO,   51, MAMOSWINE   ; 52, DONPHAN
+	seasonmon  49, SKARMORY,  -, -,   49, SKARMORY,   49, SNEASEL     ; 49, PAWNIARD
+	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
+	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	; day
-	seasonmon  31, GEODUDE,   -, -,   35, GRAVELER,   33, SWINUB      ; 33, GRAVELER
-	seasonmon  32, GEODUDE,   -, -,   36, GRAVELER,   34, SWINUB      ; 33, GLIGAR
-	seasonmon  33, GRAVELER,  -, -,   35, GLIGAR,     34, GRAVELER    ; 34, MAGCARGO
-	seasonmon  33, GLIGAR,    -, -,   36, MAGCARGO,   35, PILOSWINE   ; 35, DONPHAN
-	seasonmon  31, SKARMORY,  -, -,   37, DONPHAN,    33, SNEASEL     ; 31, PAWNIARD
-	seasonmon  41, RHYDON,    -, -,   44, RHYDON,     42, GOLEM       ; 42, RHYDON
-	seasonmon  42, RHYDON,    -, -,   45, RHYDON,     43, GOLEM       ; 43, RHYDON
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
+	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, MAMOSWINE   ; 51, GLIGAR
+	seasonmon  51, GRAVELER,  -, -,   51, GLIGAR,     50, GRAVELER    ; 52, MAGCARGO
+	seasonmon  51, GLIGAR,    -, -,   52, MAGCARGO,   51, MAMOSWINE   ; 52, DONPHAN
+	seasonmon  49, SKARMORY,  -, -,   52, DONPHAN,    49, SNEASEL     ; 49, PAWNIARD
+	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
+	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	; nite
-	seasonmon  31, GEODUDE,   -, -,   35, GRAVELER,   33, SWINUB      ; 33, GRAVELER
-	seasonmon  33, GRAVELER,  -, -,   36, GRAVELER,   34, SNEASEL     ; 33, GLIGAR
-	seasonmon  33, GLIGAR,    -, -,   36, PILOSWINE,  35, SNEASEL     ; 34, PILOSWINE
-	seasonmon  35, SKARMORY,  -, -,   37, SKARMORY,   35, PILOSWINE   ; 35, SKARMORY
-	seasonmon  37, PRIMEAPE,  -, -,   39, PRIMEAPE,   34, DELIBIRD    ; 31, PAWNIARD
-	seasonmon  41, GOLEM,     -, -,   44, GOLEM,      42, GOLEM       ; 42, GOLEM
-	seasonmon  42, GOLEM,     -, -,   45, GOLEM,      43, GOLEM       ; 43, GOLEM
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
+	seasonmon  51, GRAVELER,  -, -,   52, GRAVELER,   50, SNEASEL     ; 51, GLIGAR
+	seasonmon  51, GLIGAR,    -, -,   52, MAMOSWINE,  51, SNEASEL     ; 52, MAMOSWINE
+	seasonmon  52, SKARMORY,  -, -,   52, SKARMORY,   51, MAMOSWINE   ; 52, SKARMORY
+	seasonmon  52, PRIMEAPE,  -, -,   52, PRIMEAPE,   50, DELIBIRD    ; 49, PAWNIARD
+	seasonmon  52, GOLEM,     -, -,   52, GOLEM,      52, GOLEM       ; 52, GOLEM
+	seasonmon  52, GOLEM,     -, -,   52, GOLEM,      52, GOLEM       ; 52, GOLEM
 	end_season_grass
 
 ; Kanto

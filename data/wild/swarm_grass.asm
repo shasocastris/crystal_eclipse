@@ -6,56 +6,56 @@ SwarmGrassWildMons:
 	map_id DARK_CAVE_VIOLET_ENTRANCE
 	db 4 percent ; encounter rate
 	; morn
-	dbw 3, GEODUDE
-	dbw 3, DUNSPARCE
-	dbw 2, ZUBAT
-	dbw 2, GEODUDE
-	dbw 2, DUNSPARCE
-	dbw 4, DUNSPARCE
-	dbw 4, DUNSPARCE
+	dbw 9, GEODUDE
+	dbw 9, DUNSPARCE
+	dbw 8, ZUBAT
+	dbw 8, GEODUDE
+	dbw 8, DUNSPARCE
+	dbw 10, DUNSPARCE
+	dbw 10, DUNSPARCE
 	; day
-	dbw 3, GEODUDE
-	dbw 3, DUNSPARCE
-	dbw 2, ZUBAT
-	dbw 2, GEODUDE
-	dbw 2, DUNSPARCE
-	dbw 4, DUNSPARCE
-	dbw 4, DUNSPARCE
+	dbw 9, GEODUDE
+	dbw 9, DUNSPARCE
+	dbw 8, ZUBAT
+	dbw 8, GEODUDE
+	dbw 8, DUNSPARCE
+	dbw 10, DUNSPARCE
+	dbw 10, DUNSPARCE
 	; nite
-	dbw 3, GEODUDE
-	dbw 3, DUNSPARCE
-	dbw 2, ZUBAT
-	dbw 2, GEODUDE
-	dbw 2, DUNSPARCE
-	dbw 4, DUNSPARCE
-	dbw 4, DUNSPARCE
+	dbw 9, GEODUDE
+	dbw 9, DUNSPARCE
+	dbw 8, ZUBAT
+	dbw 8, GEODUDE
+	dbw 8, DUNSPARCE
+	dbw 10, DUNSPARCE
+	dbw 10, DUNSPARCE
 
 ; Yanma swarm
 	map_id ROUTE_35
 	db 10 percent ; encounter rate
 	; morn
-	dbw 12, NIDORAN_M
-	dbw 12, NIDORAN_F
-	dbw 12, YANMA
-	dbw 14, YANMA
-	dbw 14, PIDGEY
-	dbw 10, DITTO
-	dbw 10, DITTO
+	dbw 20, NIDORINO
+	dbw 20, NIDORINA
+	dbw 20, YANMA
+	dbw 22, YANMA
+	dbw 22, PIDGEOTTO
+	dbw 18, DITTO
+	dbw 18, DITTO
 	; day
-	dbw 12, NIDORAN_M
-	dbw 12, NIDORAN_F
-	dbw 12, YANMA
-	dbw 14, YANMA
-	dbw 14, PIDGEY
-	dbw 10, DITTO
-	dbw 10, DITTO
+	dbw 20, NIDORINO
+	dbw 20, NIDORINA
+	dbw 20, YANMA
+	dbw 22, YANMA
+	dbw 22, PIDGEOTTO
+	dbw 18, DITTO
+	dbw 18, DITTO
 	; nite
-	dbw 12, NIDORAN_M
-	dbw 12, NIDORAN_F
-	dbw 12, YANMA
-	dbw 14, YANMA
-	dbw 14, HOOTHOOT
-	dbw 10, DITTO
-	dbw 10, DITTO
+	dbw 20, NIDORINO
+	dbw 20, NIDORINA
+	dbw 20, YANMA
+	dbw 22, YANMA
+	dbw 22, NOCTOWL
+	dbw 18, DITTO
+	dbw 18, DITTO
 
 	db -1 ; end

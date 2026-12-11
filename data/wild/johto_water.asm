@@ -25,8 +25,8 @@ JohtoWaterWildMons:
 
 	def_water_wildmons UNION_CAVE_B2F
 	db 25 percent ; encounter rate
-	dbw 30, TENTACRUEL
-	dbw 30, QUAGSIRE
+	dbw 31, TENTACRUEL
+	dbw 31, QUAGSIRE
 	dbw 33, SEAKING
 	end_water_wildmons
 
@@ -60,7 +60,7 @@ JohtoWaterWildMons:
 
 	def_water_wildmons MOUNT_MORTAR_2F_INSIDE
 	db 45 percent ; encounter rate
-	dbw 48, QUAGSIRE
+	dbw 49, QUAGSIRE
 	dbw 50, AZUMARILL
 	dbw 50, LANTURN
 	end_water_wildmons
@@ -74,23 +74,23 @@ JohtoWaterWildMons:
 
 	def_water_wildmons WHIRL_ISLAND_SW
 	db 25 percent ; encounter rate
-	dbw 20, TENTACOOL
-	dbw 15, HORSEA
-	dbw 20, SKRELP
+	dbw 33, TENTACRUEL
+	dbw 31, HORSEA
+	dbw 33, SKRELP
 	end_water_wildmons
 
 	def_water_wildmons WHIRL_ISLAND_B2F
 	db 15 percent ; encounter rate
-	dbw 15, GOLDEEN
-	dbw 20, HORSEA
-	dbw 20, TENTACRUEL
+	dbw 31, GOLDEEN
+	dbw 33, SEADRA
+	dbw 33, TENTACRUEL
 	end_water_wildmons
 
 	def_water_wildmons WHIRL_ISLAND_LUGIA_CHAMBER
 	db 15 percent ; encounter rate
-	dbw 20, HORSEA
-	dbw 20, TENTACRUEL
-	dbw 20, SEADRA
+	dbw 31, HORSEA
+	dbw 31, TENTACRUEL
+	dbw 31, SEADRA
 	end_water_wildmons
 
 	def_water_wildmons SILVER_CAVE_ROOM_2  ; weather: rain
@@ -109,9 +109,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons DARK_CAVE_BLACKTHORN_ENTRANCE
 	db 25 percent ; encounter rate
-	dbw 28, GYARADOS
-	dbw 33, GOLDUCK
-	dbw 31, POLIWHIRL
+	dbw 49, GYARADOS
+	dbw 52, GOLDUCK
+	dbw 52, POLIWHIRL
 	end_water_wildmons
 
 	def_water_wildmons DRAGONS_DEN_B1F
@@ -123,9 +123,9 @@ JohtoWaterWildMons:
 
 	def_water_wildmons OLIVINE_PORT
 	db 15 percent ; encounter rate
-	dbw 20, SHELLDER
-	dbw 25, TENTACOOL
-	dbw 20, STARYU
+	dbw 31, SHELLDER
+	dbw 33, TENTACRUEL
+	dbw 31, STARYU
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_30
@@ -165,16 +165,16 @@ JohtoWaterWildMons:
 
 	def_water_wildmons ROUTE_40
 	db 15 percent ; encounter rate
-	dbw 30, TENTACRUEL
-	dbw 27, LANTURN
-	dbw 25, FRILLISH
+	dbw 33, TENTACRUEL
+	dbw 33, LANTURN
+	dbw 31, FRILLISH
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_41
 	db 15 percent ; encounter rate
-	dbw 30, TENTACRUEL
-	dbw 27, LANTURN
-	dbw 25, MANTINE
+	dbw 33, TENTACRUEL
+	dbw 33, LANTURN
+	dbw 31, MANTINE
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_42
@@ -186,23 +186,23 @@ JohtoWaterWildMons:
 
 	def_water_wildmons ROUTE_43
 	db 10 percent ; encounter rate
-	dbw 24, STARYU
-	dbw 21, REMORAID
+	dbw 28, STARYU
+	dbw 25, OCTILLERY
 	dbw 25, OCTILLERY
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_44
 	db 10 percent ; encounter rate
-	dbw 25, POLIWAG
-	dbw 20, REMORAID
-	dbw 25, POLIWHIRL
+	dbw 45, POLIWHIRL
+	dbw 40, OCTILLERY
+	dbw 45, POLIWHIRL
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_45
 	db 10 percent ; encounter rate
-	dbw 30, GYARADOS
+	dbw 49, GYARADOS
 	dbw 25, DRATINI
-	dbw 35, OCTILLERY
+	dbw 52, OCTILLERY
 	end_water_wildmons
 
 	def_water_wildmons NEW_BARK_TOWN; mirror ROUTE_27
@@ -228,16 +228,16 @@ JohtoWaterWildMons:
 
 	def_water_wildmons CIANWOOD_CITY
 	db 20 percent ; encounter rate
-	dbw 26, WINGULL
-	dbw 24, TENTACOOL
-	dbw 30, PELIPPER
+	dbw 33, WINGULL
+	dbw 31, TENTACRUEL
+	dbw 33, PELIPPER
 	end_water_wildmons
 
 	def_water_wildmons OLIVINE_CITY
 	db 15 percent ; encounter rate
-	dbw 22, REMORAID
-	dbw 24, CHINCHOU
-	dbw 30, TENTACRUEL
+	dbw 31, OCTILLERY
+	dbw 33, LANTURN
+	dbw 33, TENTACRUEL
 	end_water_wildmons
 
 	def_water_wildmons ECRUTEAK_CITY
