@@ -1,15 +1,14 @@
-"""Mock-up stamps: pieces of ../eclipse_unversioned/pokemon_tiles.png (Gen 1/2/SW97
+"""Mock-up stamps: pieces of docs/images/pokemon_tiles.png (Gen 1/2/SW97
 art not in Eclipse's tilesets) coloured with a Johto palette and pasted over a
 block render. PREVIEW ONLY: a stamped piece still has to be imported as tiles
 and blocks. A .stamps file has one `PIECE STEP_X STEP_Y` per line (16px steps).
 """
 import os as _os
 _REPO_ROOT = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
-_ROMHACKS = _os.path.dirname(_REPO_ROOT)
 import os
 from PIL import Image
 
-SHEET = os.path.join(_ROMHACKS, 'eclipse_unversioned/pokemon_tiles.png')
+SHEET = os.path.join(_REPO_ROOT, 'docs/images/pokemon_tiles.png')
 
 PAL = {
 	'tree':  [None, (99, 206, 8), (41, 115, 0), (57, 57, 57)],

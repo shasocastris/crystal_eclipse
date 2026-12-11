@@ -108,7 +108,7 @@ harbour (the Kanto ferry from Vermilion lands there); the overview's dashed line
 | Coralline Atoll (ship) | 22x18 / 672 | far south-west | Ring reef and lagoon, marine station, **Coral Grotto** |
 
 ## Art from the tile sheet (stamps: preview only)
-`stamps.py` pastes pieces of `../eclipse_unversioned/pokemon_tiles.png`, coloured with a Johto palette, over
+`stamps.py` pastes pieces of `docs/images/pokemon_tiles.png`, coloured with a Johto palette, over
 the block render (`new/*.stamps`, 16 px step coords). Under each stamp the blocks are walls (or sand at a
 door) so collision is already right. To build them they need importing like the SW97 pagoda was:
 
