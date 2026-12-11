@@ -1,8 +1,8 @@
 One-Island-Mt-Ember [johto]: 19x36, 42 distinct blocks (0 core, 0 extra), 127 of 2736 quadrants differ in collision class, 453 unseen pairs; leaks 17; blocked 33; pixel error 19.1%
-One-Island-Mt-Ember [core]: 19x36, 43 distinct blocks (18 core, 0 extra), 97 of 2736 quadrants differ in collision class, 319 unseen pairs; leaks 37; blocked 34; pixel error 8.2%
-One-Island-Mt-Ember [core+extras]: 19x36, 60 distinct blocks (15 core, 26 extra), 27 of 2736 quadrants differ in collision class, 286 unseen pairs; leaks 6; blocked 15; pixel error 3.9%
+One-Island-Mt-Ember [core]: 19x36, 43 distinct blocks (19 core, 0 extra), 97 of 2736 quadrants differ in collision class, 319 unseen pairs; leaks 37; blocked 34; pixel error 8.2%
+One-Island-Mt-Ember [core+extras]: 19x36, 59 distinct blocks (16 core, 25 extra), 29 of 2736 quadrants differ in collision class, 285 unseen pairs; leaks 6; blocked 15; pixel error 3.9%
 picks: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/recommended.json
-core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/core_recommended.json (30)
+core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/core_picks.json (32)
 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035
 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035
 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035 035
@@ -28,7 +28,7 @@ core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/core_
 152 117 117 001 14c 12a 12a 12c 155 120 120 120 16b 03f 128 035 035 035 035
 16d 002 15b 118 14c 001 001 001 001 002 002 003 003 15d 15d 035 035 035 035
 167 0db 002 12f 16b 15b 12c 12a 12a 12a 120 120 120 12e 15d 035 035 035 035
-164 15b 03e 167 0da 152 002 18b 001 03f 128 16b 16b 120 12e 035 035 035 035
+164 15b 03e 167 0da 152 002 001 001 03f 128 16b 16b 120 12e 035 035 035 035
 167 003 16d 002 002 139 13a 120 13a 120 12e 002 002 128 120 035 035 035 035
 152 04b 16b 152 002 003 003 003 10d 151 002 002 0eb 128 128 035 035 035 035
 139 167 03e 03d 16b 16b 16b 12a 167 151 002 0eb 1e7 069 128 035 035 035 035
@@ -38,4 +38,4 @@ core: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/kit/core_
 035 035 035 035 035 072 1ff 118 132 06f 072 06d 034 035 035 035 035 035 035
 035 035 035 035 035 08a 071 14d 068 069 035 035 034 035 035 035 035 035 035
 035 035 035 035 035 08a 06d 12c 155 06d 035 035 034 035 035 035 035 035 035
-035 035 035 035 035 035 187 0ef 0ef 035 035 035 031 035 035 035 035 035 035
+035 035 035 035 035 10a 187 0ef 0ef 035 035 035 10a 035 035 035 035 035 035

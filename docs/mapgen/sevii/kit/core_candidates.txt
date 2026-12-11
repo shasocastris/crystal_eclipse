@@ -4,12 +4,12 @@ core mode: blocks used in >= 3 island groups; no core preloaded
 town & other: 1 blocks, 0 recommended, 0 picked
 stairs: 4 blocks, 0 recommended, 0 picked
 ledges: 0 blocks, 0 recommended, 0 picked
-shore: 26 blocks, 8 recommended, 0 picked
-rock fill: 2 blocks, 2 recommended, 0 picked
+shore: 26 blocks, 8 recommended, 8 picked
+rock fill: 2 blocks, 2 recommended, 2 picked
 slopes & shade: 6 blocks, 0 recommended, 0 picked
-rock edges: 55 blocks, 13 recommended, 0 picked
-ground: 16 blocks, 4 recommended, 0 picked
-other: 17 blocks, 3 recommended, 0 picked
+rock edges: 55 blocks, 13 recommended, 13 picked
+ground: 16 blocks, 4 recommended, 6 picked
+other: 17 blocks, 3 recommended, 3 picked
 
 curve: kit size -> total cost % of Johto-only baseline (size 0 = Johto only)
     0: 100.00%
@@ -65,13 +65,13 @@ per-area cost % with recommended core (30) (worst first)
 coverage (candidates/recommended/picked), rows = floor, cols = direction
 [rock edges]
              N       NE        E       SE        S       SW        W       NW      all      mid
-  P      1/0/0    0/0/0    0/0/0    0/0/0    2/1/0    0/0/0    2/1/0    0/0/0    0/0/0    0/0/0
-  D      2/0/0    2/0/0    1/0/0    4/0/0    4/2/0    5/0/0    3/1/0    2/0/0    0/0/0    3/0/0
-  G      6/2/0    2/0/0    5/2/0    1/0/0    4/2/0    1/0/0    2/1/0    1/0/0    0/0/0    2/1/0
+  P      1/0/0    0/0/0    0/0/0    0/0/0    2/1/1    0/0/0    2/1/1    0/0/0    0/0/0    0/0/0
+  D      2/0/0    2/0/0    1/0/0    4/0/0    4/2/2    5/0/0    3/1/1    2/0/0    0/0/0    3/0/0
+  G      6/2/2    2/0/0    5/2/2    1/0/0    4/2/2    1/0/0    2/1/1    1/0/0    0/0/0    2/1/1
   W      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
 [shore]
              N       NE        E       SE        S       SW        W       NW      all      mid
-  P      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/0    0/0/0
+  P      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/1    0/0/0
   D      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
-  G      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/0
-  W      4/0/0    1/1/0    3/1/0    1/0/0    7/0/0    0/0/0    2/0/0    1/0/0    3/3/0    2/1/0
+  G      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/1
+  W      4/0/0    1/1/1    3/1/1    1/0/0    7/0/0    0/0/0    2/0/0    1/0/0    3/3/3    2/1/1
