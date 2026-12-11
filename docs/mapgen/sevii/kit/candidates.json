@@ -1,0 +1,4040 @@
+{
+ "0be": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "BUOY",
+   "WATER",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "all",
+  "floor": "W",
+  "open": 16,
+  "rank": 134,
+  "gain": 419,
+  "gain_pct": 0.07040916293755765,
+  "cum_pct": 1.959021531088418
+ },
+ "0c0": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "UP_WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 10,
+  "rank": 40,
+  "gain": 2264,
+  "gain_pct": 0.3804447372091421,
+  "cum_pct": 20.029978507561005
+ },
+ "0c1": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "G",
+  "open": 12,
+  "rank": 29,
+  "gain": 3014,
+  "gain_pct": 0.5064754584577537,
+  "cum_pct": 25.043144516907443
+ },
+ "0c2": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 13,
+  "rank": 37,
+  "gain": 2614,
+  "gain_pct": 0.4392590737918275,
+  "cum_pct": 21.22710231846115
+ },
+ "0c3": {
+  "role": "ground",
+  "uses": 1,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 21,
+  "gain": 3372,
+  "gain_pct": 0.5666341227337576,
+  "cum_pct": 29.30432722280383
+ },
+ "0c4": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 11,
+  "rank": 137,
+  "gain": 374,
+  "gain_pct": 0.06284731966264097,
+  "cum_pct": 1.757876499975634
+ },
+ "0c5": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "UP_WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 10,
+  "rank": 92,
+  "gain": 976,
+  "gain_pct": 0.16400797858485985,
+  "cum_pct": 6.729032268905868
+ },
+ "0c6": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "UP_WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 14,
+  "rank": 127,
+  "gain": 509,
+  "gain_pct": 0.08553284948739105,
+  "cum_pct": 2.4965845674541627
+ },
+ "0c7": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "UP_WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 14,
+  "rank": 89,
+  "gain": 1018,
+  "gain_pct": 0.1710656989747821,
+  "cum_pct": 7.22878608889703
+ },
+ "0c8": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 154,
+  "gain": 273,
+  "gain_pct": 0.04587518253449461,
+  "cum_pct": 0.7818945946263861
+ },
+ "0c9": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "W",
+  "open": 8,
+  "rank": 46,
+  "gain": 2029,
+  "gain_pct": 0.3409551112179105,
+  "cum_pct": 17.902747973846104
+ },
+ "0ca": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 79,
+  "gain": 1191,
+  "gain_pct": 0.20013678534279516,
+  "cum_pct": 9.091016026066514
+ },
+ "0cb": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 73,
+  "gain": 1356,
+  "gain_pct": 0.2278635440174897,
+  "cum_pct": 10.348970665089322
+ },
+ "0cc": {
+  "role": "stairs",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 36,
+  "gain": 2659,
+  "gain_pct": 0.4468209170667442,
+  "cum_pct": 21.666361392252977
+ },
+ "0cd": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 53,
+  "gain": 1857,
+  "gain_pct": 0.31205206581156225,
+  "cum_pct": 15.652343415230897
+ },
+ "0ce": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "G",
+  "open": 4,
+  "rank": 41,
+  "gain": 2136,
+  "gain_pct": 0.35893549411604575,
+  "cum_pct": 19.671043013444958
+ },
+ "0cf": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "G",
+  "open": 12,
+  "rank": 114,
+  "gain": 657,
+  "gain_pct": 0.11040291181378373,
+  "cum_pct": 3.733366045307204
+ },
+ "0d0": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "all",
+  "floor": "G",
+  "open": 16,
+  "rank": 173,
+  "gain": 82,
+  "gain_pct": 0.013779358856514864,
+  "cum_pct": 0.02671851290470565
+ },
+ "0d1": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "all",
+  "floor": "G",
+  "open": 16,
+  "rank": 174,
+  "gain": 82,
+  "gain_pct": 0.013779358856514864,
+  "cum_pct": 0.012939154048190788
+ },
+ "0d2": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "WATER"
+  ],
+  "direction": "E",
+  "floor": "W",
+  "open": 9,
+  "rank": 131,
+  "gain": 450,
+  "gain_pct": 0.07561843274916694,
+  "cum_pct": 2.1798273547159854
+ },
+ "0d3": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 105,
+  "gain": 778,
+  "gain_pct": 0.1307358681752264,
+  "cum_pct": 4.823783845550191
+ },
+ "0d4": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "DOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 70,
+  "gain": 1421,
+  "gain_pct": 0.2387862065257027,
+  "cum_pct": 11.04197159099502
+ },
+ "0d5": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SW",
+  "floor": "G",
+  "open": 11,
+  "rank": 25,
+  "gain": 3181,
+  "gain_pct": 0.5345382990557779,
+  "cum_pct": 27.107023608074705
+ },
+ "0d6": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 47,
+  "gain": 1999,
+  "gain_pct": 0.335913882367966,
+  "cum_pct": 17.56683409147814
+ },
+ "0d7": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "all",
+  "floor": "G",
+  "open": 16,
+  "rank": 112,
+  "gain": 678,
+  "gain_pct": 0.11393177200874485,
+  "cum_pct": 3.9560203195130845
+ },
+ "0d8": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "all",
+  "floor": "G",
+  "open": 16,
+  "rank": 77,
+  "gain": 1228,
+  "gain_pct": 0.20635430092439333,
+  "cum_pct": 9.49498649790873
+ },
+ "0d9": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 102,
+  "gain": 819,
+  "gain_pct": 0.13762554760348383,
+  "cum_pct": 5.219184228347502
+ },
+ "0da": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 20,
+  "gain": 3417,
+  "gain_pct": 0.5741959660086743,
+  "cum_pct": 29.870961345537587
+ },
+ "0db": {
+  "role": "stairs",
+  "uses": 2,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 22,
+  "gain": 3372,
+  "gain_pct": 0.5666341227337576,
+  "cum_pct": 28.73769310007007
+ },
+ "0dc": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "W",
+  "open": 8,
+  "rank": 42,
+  "gain": 2132,
+  "gain_pct": 0.35826333026938645,
+  "cum_pct": 19.31277968317557
+ },
+ "0de": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "G",
+  "open": 5,
+  "rank": 56,
+  "gain": 1797,
+  "gain_pct": 0.3019696081116733,
+  "cum_pct": 14.73433564165601
+ },
+ "0df": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "DOOR",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 61,
+  "gain": 1636,
+  "gain_pct": 0.27491501328363804,
+  "cum_pct": 13.29976995192348
+ },
+ "0e0": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "G",
+  "open": 13,
+  "rank": 68,
+  "gain": 1440,
+  "gain_pct": 0.2419789847973342,
+  "cum_pct": 11.52038420885475
+ },
+ "0e1": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 148,
+  "gain": 334,
+  "gain_pct": 0.05612568119604835,
+  "cum_pct": 1.0885693496646742
+ },
+ "0e2": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 129,
+  "gain": 482,
+  "gain_pct": 0.08099574352244103,
+  "cum_pct": 2.3312322611759844
+ },
+ "0e3": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 111,
+  "gain": 690,
+  "gain_pct": 0.11594826354872263,
+  "cum_pct": 4.069952091521829
+ },
+ "0e4": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "mid",
+  "floor": "P",
+  "open": 9,
+  "rank": 49,
+  "gain": 1949,
+  "gain_pct": 0.32751183428472525,
+  "cum_pct": 16.90828156271373
+ },
+ "0e5": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 11,
+  "rank": 110,
+  "gain": 748,
+  "gain_pct": 0.12569463932528194,
+  "cum_pct": 4.185900355070552
+ },
+ "0e6": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "P",
+  "open": 12,
+  "rank": 10,
+  "gain": 5302,
+  "gain_pct": 0.8909531787468513,
+  "cum_pct": 37.040933097851934
+ },
+ "0e8": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "UP_WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 11,
+  "rank": 32,
+  "gain": 2936,
+  "gain_pct": 0.4933682634478981,
+  "cum_pct": 23.549932531553893
+ },
+ "0e9": {
+  "role": "shore",
+  "uses": 2,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "BUOY",
+   "BUOY"
+  ],
+  "direction": "all",
+  "floor": "P",
+  "open": 16,
+  "rank": 59,
+  "gain": 1676,
+  "gain_pct": 0.2816366517502306,
+  "cum_pct": 13.853632961570712
+ },
+ "0ea": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 4,
+  "rank": 82,
+  "gain": 1129,
+  "gain_pct": 0.1897182457195766,
+  "cum_pct": 8.507577807166275
+ },
+ "0ec": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 4,
+  "rank": 155,
+  "gain": 273,
+  "gain_pct": 0.04587518253449461,
+  "cum_pct": 0.7360194120918915
+ },
+ "0ed": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "FLOOR",
+   "WATER",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 55,
+  "gain": 1828,
+  "gain_pct": 0.3071788779232826,
+  "cum_pct": 15.036305249767683
+ },
+ "0ee": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Town"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WATER",
+   "FLOOR",
+   "WATER"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 33,
+  "gain": 2855,
+  "gain_pct": 0.479756945553048,
+  "cum_pct": 23.070175586000843
+ },
+ "0f0": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 11,
+  "rank": 138,
+  "gain": 374,
+  "gain_pct": 0.06284731966264097,
+  "cum_pct": 1.695029180312993
+ },
+ "0f1": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "BUOY",
+   "WATER",
+   "UP_WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 11,
+  "rank": 135,
+  "gain": 419,
+  "gain_pct": 0.07040916293755765,
+  "cum_pct": 1.8886123681508604
+ },
+ "0f2": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "D",
+  "open": 11,
+  "rank": 66,
+  "gain": 1474,
+  "gain_pct": 0.2476923774939379,
+  "cum_pct": 12.009383407299364
+ },
+ "0f3": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 12,
+  "rank": 139,
+  "gain": 374,
+  "gain_pct": 0.06284731966264097,
+  "cum_pct": 1.6321818606503522
+ },
+ "0f4": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "UP_WALL",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 7,
+  "rank": 93,
+  "gain": 960,
+  "gain_pct": 0.16131932319822279,
+  "cum_pct": 6.567712945707646
+ },
+ "0f5": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "D",
+  "open": 12,
+  "rank": 124,
+  "gain": 531,
+  "gain_pct": 0.08922975064401699,
+  "cum_pct": 2.758392385727945
+ },
+ "0f6": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 12,
+  "rank": 162,
+  "gain": 258,
+  "gain_pct": 0.04335456810952238,
+  "cum_pct": 0.4189261174303848
+ },
+ "0f7": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 145,
+  "gain": 352,
+  "gain_pct": 0.059150418506015025,
+  "cum_pct": 1.2629958678727526
+ },
+ "0f9": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 108,
+  "gain": 753,
+  "gain_pct": 0.126534844133606,
+  "cum_pct": 4.43812983852944
+ },
+ "0fb": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 8,
+  "rank": 163,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.37674783605251616
+ },
+ "0fc": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WATER",
+   "FLOOR",
+   "WATER"
+  ],
+  "direction": "all",
+  "floor": "P",
+  "open": 16,
+  "rank": 9,
+  "gain": 5336,
+  "gain_pct": 0.8966665714434551,
+  "cum_pct": 37.93188627659878
+ },
+ "0fd": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 86,
+  "gain": 1109,
+  "gain_pct": 0.1863574264862803,
+  "cum_pct": 7.754586257946237
+ },
+ "0fe": {
+  "role": "ground",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 69,
+  "gain": 1426,
+  "gain_pct": 0.2396264113340268,
+  "cum_pct": 11.280757797520724
+ },
+ "0ff": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WATER",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "P",
+  "open": 12,
+  "rank": 43,
+  "gain": 2132,
+  "gain_pct": 0.35826333026938645,
+  "cum_pct": 18.954516352906186
+ },
+ "100": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 57,
+  "gain": 1793,
+  "gain_pct": 0.30129744426501404,
+  "cum_pct": 14.433038197390996
+ },
+ "101": {
+  "role": "ground",
+  "uses": 2,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "FLOOR",
+   "TALL_GRASS",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 27,
+  "gain": 3084,
+  "gain_pct": 0.5182383257742907,
+  "cum_pct": 26.067522219216155
+ },
+ "104": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 125,
+  "gain": 528,
+  "gain_pct": 0.08872562775902254,
+  "cum_pct": 2.6696667579689226
+ },
+ "105": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "D",
+  "open": 8,
+  "rank": 169,
+  "gain": 197,
+  "gain_pct": 0.033104069447968634,
+  "cum_pct": 0.1327523597152042
+ },
+ "107": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 164,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.3345695546746475
+ },
+ "108": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "UP_WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "SW",
+  "floor": "W",
+  "open": 14,
+  "rank": 63,
+  "gain": 1566,
+  "gain_pct": 0.26315214596710096,
+  "cum_pct": 12.764727529982709
+ },
+ "109": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "UP_WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 11,
+  "rank": 90,
+  "gain": 1011,
+  "gain_pct": 0.1698894122431284,
+  "cum_pct": 7.058896676653901
+ },
+ "10b": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "HOP_LEFT",
+   "FLOOR",
+   "HOP_LEFT",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 45,
+  "gain": 2108,
+  "gain_pct": 0.3542303471894309,
+  "cum_pct": 18.243703085064016
+ },
+ "10c": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "HOP_LEFT",
+   "FLOOR",
+   "WALL",
+   "HOP_DOWN"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 75,
+  "gain": 1278,
+  "gain_pct": 0.2147563490076341,
+  "cum_pct": 9.912232205722466
+ },
+ "10d": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Kindle-Road"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "HOP_DOWN",
+   "HOP_DOWN"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 19,
+  "gain": 3461,
+  "gain_pct": 0.5815897683219261,
+  "cum_pct": 30.44515731154626
+ },
+ "10e": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 156,
+  "gain": 273,
+  "gain_pct": 0.04587518253449461,
+  "cum_pct": 0.690144229557397
+ },
+ "10f": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 101,
+  "gain": 828,
+  "gain_pct": 0.13913791625846716,
+  "cum_pct": 5.356809775950985
+ },
+ "110": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 14,
+  "gain": 4689,
+  "gain_pct": 0.7879440692463194,
+  "cum_pct": 33.727333374783434
+ },
+ "111": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 121,
+  "gain": 549,
+  "gain_pct": 0.09225448795398367,
+  "cum_pct": 3.031626989394935
+ },
+ "112": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 159,
+  "gain": 270,
+  "gain_pct": 0.04537105964950016,
+  "cum_pct": 0.5530228048389075
+ },
+ "113": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 118,
+  "gain": 577,
+  "gain_pct": 0.0969596348805985,
+  "cum_pct": 3.3178007471101156
+ },
+ "114": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 126,
+  "gain": 521,
+  "gain_pct": 0.08754934102736883,
+  "cum_pct": 2.5821174169415535
+ },
+ "115": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 106,
+  "gain": 773,
+  "gain_pct": 0.1298956633669023,
+  "cum_pct": 4.693888182183289
+ },
+ "116": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 141,
+  "gain": 372,
+  "gain_pct": 0.06251123773931133,
+  "cum_pct": 1.5068233032483997
+ },
+ "117": {
+  "role": "rock edges",
+  "uses": 5,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 8,
+  "rank": 1,
+  "gain": 14812,
+  "gain_pct": 2.4890227241792457,
+  "cum_pct": 49.11786897174055
+ },
+ "118": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "P",
+  "open": 12,
+  "rank": 26,
+  "gain": 3102,
+  "gain_pct": 0.5212630630842574,
+  "cum_pct": 26.585760544990446
+ },
+ "119": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 8,
+  "rank": 157,
+  "gain": 273,
+  "gain_pct": 0.04587518253449461,
+  "cum_pct": 0.6442690470229023
+ },
+ "11a": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 8,
+  "rank": 64,
+  "gain": 1533,
+  "gain_pct": 0.25760679423216204,
+  "cum_pct": 12.507120735750547
+ },
+ "11c": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 71,
+  "gain": 1394,
+  "gain_pct": 0.23424910056075268,
+  "cum_pct": 10.807722490434267
+ },
+ "11d": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "P",
+  "open": 4,
+  "rank": 119,
+  "gain": 577,
+  "gain_pct": 0.0969596348805985,
+  "cum_pct": 3.220841112229517
+ },
+ "11e": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 8,
+  "rank": 74,
+  "gain": 1321,
+  "gain_pct": 0.22198211035922116,
+  "cum_pct": 10.1269885547301
+ },
+ "11f": {
+  "role": "other",
+  "uses": 5,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 100,
+  "gain": 880,
+  "gain_pct": 0.14787604626503756,
+  "cum_pct": 5.495947692209453
+ },
+ "121": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 30,
+  "gain": 3009,
+  "gain_pct": 0.5056352536494296,
+  "cum_pct": 24.537509263258013
+ },
+ "122": {
+  "role": "slopes & shade",
+  "uses": 5,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 76,
+  "gain": 1255,
+  "gain_pct": 0.21089140688934335,
+  "cum_pct": 9.701340798833124
+ },
+ "123": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "P",
+  "open": 4,
+  "rank": 7,
+  "gain": 6155,
+  "gain_pct": 1.034292119046939,
+  "cum_pct": 39.79495641857659
+ },
+ "124": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 103,
+  "gain": 788,
+  "gain_pct": 0.13241627779187454,
+  "cum_pct": 5.086767950555627
+ },
+ "125": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 4,
+  "rank": 81,
+  "gain": 1158,
+  "gain_pct": 0.19459143360785625,
+  "cum_pct": 8.697296052885852
+ },
+ "126": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 16,
+  "gain": 4271,
+  "gain_pct": 0.7177029472704266,
+  "cum_pct": 32.24588425674642
+ },
+ "127": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 4,
+  "rank": 97,
+  "gain": 911,
+  "gain_pct": 0.15308531607664685,
+  "cum_pct": 5.94075211773622
+ },
+ "129": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "P",
+  "open": 8,
+  "rank": 5,
+  "gain": 8355,
+  "gain_pct": 1.4039822347095328,
+  "cum_pct": 42.16080511785553
+ },
+ "12b": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "P",
+  "open": 4,
+  "rank": 140,
+  "gain": 374,
+  "gain_pct": 0.06284731966264097,
+  "cum_pct": 1.569334540987711
+ },
+ "12c": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 8,
+  "gain": 5751,
+  "gain_pct": 0.9664035705343534,
+  "cum_pct": 38.828552848042236
+ },
+ "12d": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "P",
+  "open": 4,
+  "rank": 91,
+  "gain": 987,
+  "gain_pct": 0.1658564291631728,
+  "cum_pct": 6.893040247490728
+ },
+ "12e": {
+  "role": "slopes & shade",
+  "uses": 10,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 2,
+  "gain": 12402,
+  "gain_pct": 2.0840440065670407,
+  "cum_pct": 47.03382496517351
+ },
+ "12f": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "P",
+  "open": 4,
+  "rank": 24,
+  "gain": 3219,
+  "gain_pct": 0.5409238555990408,
+  "cum_pct": 27.641561907130484
+ },
+ "130": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 83,
+  "gain": 1124,
+  "gain_pct": 0.18887804091125251,
+  "cum_pct": 8.318699766255023
+ },
+ "132": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "P",
+  "open": 4,
+  "rank": 13,
+  "gain": 4737,
+  "gain_pct": 0.7960100354062306,
+  "cum_pct": 34.515277444029756
+ },
+ "135": {
+  "role": "slopes & shade",
+  "uses": 8,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 38,
+  "gain": 2561,
+  "gain_pct": 0.4303529028235923,
+  "cum_pct": 20.796749415637557
+ },
+ "136": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 84,
+  "gain": 1124,
+  "gain_pct": 0.18887804091125251,
+  "cum_pct": 8.12982172534377
+ },
+ "137": {
+  "role": "slopes & shade",
+  "uses": 6,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 34,
+  "gain": 2853,
+  "gain_pct": 0.47942086362971836,
+  "cum_pct": 22.590754722371127
+ },
+ "138": {
+  "role": "other",
+  "uses": 5,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 50,
+  "gain": 1892,
+  "gain_pct": 0.3179334994698308,
+  "cum_pct": 16.590348063243898
+ },
+ "139": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 28,
+  "gain": 3082,
+  "gain_pct": 0.5179022438509611,
+  "cum_pct": 25.549619975365196
+ },
+ "13a": {
+  "role": "stairs",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 3,
+  "gain": 11194,
+  "gain_pct": 1.8810505248759437,
+  "cum_pct": 45.15277444029757
+ },
+ "13b": {
+  "role": "town & other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "CAVE"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 98,
+  "gain": 886,
+  "gain_pct": 0.14888429203502646,
+  "cum_pct": 5.791867825701193
+ },
+ "13c": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 48,
+  "gain": 1970,
+  "gain_pct": 0.33104069447968637,
+  "cum_pct": 17.235793396998453
+ },
+ "13d": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 4,
+  "rank": 96,
+  "gain": 914,
+  "gain_pct": 0.1535894389616413,
+  "cum_pct": 6.093837433812866
+ },
+ "13e": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 62,
+  "gain": 1618,
+  "gain_pct": 0.2718902759736713,
+  "cum_pct": 13.02787967594981
+ },
+ "13f": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 8,
+  "rank": 150,
+  "gain": 317,
+  "gain_pct": 0.05326898484774649,
+  "cum_pct": 0.9791746836208794
+ },
+ "140": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "G",
+  "open": 4,
+  "rank": 99,
+  "gain": 881,
+  "gain_pct": 0.14804408722670237,
+  "cum_pct": 5.643823738474491
+ },
+ "141": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 171,
+  "gain": 176,
+  "gain_pct": 0.029575209253007512,
+  "cum_pct": 0.07007308101422803
+ },
+ "142": {
+  "role": "other",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 146,
+  "gain": 352,
+  "gain_pct": 0.059150418506015025,
+  "cum_pct": 1.2038454493667377
+ },
+ "143": {
+  "role": "slopes & shade",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 113,
+  "gain": 668,
+  "gain_pct": 0.1122513623920967,
+  "cum_pct": 3.8437689571209877
+ },
+ "144": {
+  "role": "slopes & shade",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 88,
+  "gain": 1053,
+  "gain_pct": 0.17694713263305062,
+  "cum_pct": 7.399851787871811
+ },
+ "145": {
+  "role": "other",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 35,
+  "gain": 2842,
+  "gain_pct": 0.4775724130514054,
+  "cum_pct": 22.11318230931972
+ },
+ "146": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 136,
+  "gain": 404,
+  "gain_pct": 0.06788854851258543,
+  "cum_pct": 1.8207238196382751
+ },
+ "147": {
+  "role": "town & other",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "CAVE",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 58,
+  "gain": 1772,
+  "gain_pct": 0.2977685840700529,
+  "cum_pct": 14.135269613320943
+ },
+ "149": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 142,
+  "gain": 372,
+  "gain_pct": 0.06251123773931133,
+  "cum_pct": 1.4443120655090884
+ },
+ "14a": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 4,
+  "rank": 158,
+  "gain": 273,
+  "gain_pct": 0.04587518253449461,
+  "cum_pct": 0.5983938644884077
+ },
+ "14b": {
+  "role": "ground",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 60,
+  "gain": 1660,
+  "gain_pct": 0.2789479963635936,
+  "cum_pct": 13.574684965207119
+ },
+ "14d": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "P",
+  "open": 4,
+  "rank": 4,
+  "gain": 9450,
+  "gain_pct": 1.5879870877325057,
+  "cum_pct": 43.56478735256506
+ },
+ "14f": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 123,
+  "gain": 547,
+  "gain_pct": 0.09191840603065403,
+  "cum_pct": 2.847622136371962
+ },
+ "150": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 80,
+  "gain": 1185,
+  "gain_pct": 0.19912853957280627,
+  "cum_pct": 8.891887486493708
+ },
+ "151": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 4,
+  "rank": 18,
+  "gain": 3616,
+  "gain_pct": 0.6076361173799726,
+  "cum_pct": 31.026747079868187
+ },
+ "152": {
+  "role": "other",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 17,
+  "gain": 3639,
+  "gain_pct": 0.6115010594982633,
+  "cum_pct": 31.634383197248162
+ },
+ "153": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 8,
+  "rank": 87,
+  "gain": 1058,
+  "gain_pct": 0.1777873374413747,
+  "cum_pct": 7.576798920504863
+ },
+ "154": {
+  "role": "ground",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "D",
+  "open": 16,
+  "rank": 51,
+  "gain": 1867,
+  "gain_pct": 0.31373247542821037,
+  "cum_pct": 16.276615587815687
+ },
+ "155": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "P",
+  "open": 4,
+  "rank": 6,
+  "gain": 7924,
+  "gain_pct": 1.3315565802319973,
+  "cum_pct": 40.82924853762353
+ },
+ "156": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 165,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.29239127329677883
+ },
+ "157": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 166,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.25021299191891017
+ },
+ "158": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 12,
+  "rank": 94,
+  "gain": 955,
+  "gain_pct": 0.16047911838989873,
+  "cum_pct": 6.407233827317747
+ },
+ "159": {
+  "role": "slopes & shade",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 95,
+  "gain": 951,
+  "gain_pct": 0.15980695454323945,
+  "cum_pct": 6.247426872774508
+ },
+ "15c": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 170,
+  "gain": 197,
+  "gain_pct": 0.033104069447968634,
+  "cum_pct": 0.09964829026723554
+ },
+ "15d": {
+  "role": "slopes & shade",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 15,
+  "gain": 4545,
+  "gain_pct": 0.763746170766586,
+  "cum_pct": 32.963587204016854
+ },
+ "15f": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 160,
+  "gain": 270,
+  "gain_pct": 0.04537105964950016,
+  "cum_pct": 0.5076517451894074
+ },
+ "160": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "P",
+  "open": 8,
+  "rank": 78,
+  "gain": 1213,
+  "gain_pct": 0.2038336864994211,
+  "cum_pct": 9.29115281140931
+ },
+ "161": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 147,
+  "gain": 352,
+  "gain_pct": 0.059150418506015025,
+  "cum_pct": 1.1446950308607227
+ },
+ "162": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 85,
+  "gain": 1124,
+  "gain_pct": 0.18887804091125251,
+  "cum_pct": 7.940943684432518
+ },
+ "165": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "WALL",
+   "TALL_GRASS",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "G",
+  "open": 8,
+  "rank": 52,
+  "gain": 1858,
+  "gain_pct": 0.31222010677322704,
+  "cum_pct": 15.964395481042459
+ },
+ "166": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 12,
+  "rank": 39,
+  "gain": 2299,
+  "gain_pct": 0.38632617086741067,
+  "cum_pct": 20.410423244770143
+ },
+ "167": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 4,
+  "rank": 11,
+  "gain": 5262,
+  "gain_pct": 0.8842315402802587,
+  "cum_pct": 36.15670155757167
+ },
+ "168": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 4,
+  "rank": 72,
+  "gain": 1374,
+  "gain_pct": 0.23088828132745637,
+  "cum_pct": 10.576834209106812
+ },
+ "16a": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 12,
+  "rank": 144,
+  "gain": 355,
+  "gain_pct": 0.05965454139100947,
+  "cum_pct": 1.3221462863787676
+ },
+ "16c": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 4,
+  "rank": 130,
+  "gain": 451,
+  "gain_pct": 0.07578647371083175,
+  "cum_pct": 2.2554457874651526
+ },
+ "16e": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 167,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.20803471054104147
+ },
+ "16f": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 172,
+  "gain": 176,
+  "gain_pct": 0.029575209253007512,
+  "cum_pct": 0.040497871761220515
+ },
+ "170": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 12,
+  "rank": 152,
+  "gain": 310,
+  "gain_pct": 0.05209269811609278,
+  "cum_pct": 0.8738130006570402
+ },
+ "171": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "G",
+  "open": 4,
+  "rank": 44,
+  "gain": 2122,
+  "gain_pct": 0.35658292065273833,
+  "cum_pct": 18.597933432253445
+ },
+ "174": {
+  "role": "other",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 143,
+  "gain": 372,
+  "gain_pct": 0.06251123773931133,
+  "cum_pct": 1.381800827769777
+ },
+ "175": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SW",
+  "floor": "G",
+  "open": 12,
+  "rank": 109,
+  "gain": 753,
+  "gain_pct": 0.126534844133606,
+  "cum_pct": 4.311594994395834
+ },
+ "177": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "D",
+  "open": 8,
+  "rank": 149,
+  "gain": 334,
+  "gain_pct": 0.05612568119604835,
+  "cum_pct": 1.032443668468626
+ },
+ "179": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 120,
+  "gain": 577,
+  "gain_pct": 0.0969596348805985,
+  "cum_pct": 3.1238814773489185
+ },
+ "17a": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 8,
+  "rank": 116,
+  "gain": 646,
+  "gain_pct": 0.10855446123547076,
+  "cum_pct": 3.515752999951268
+ },
+ "17b": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "P",
+  "open": 8,
+  "rank": 23,
+  "gain": 3304,
+  "gain_pct": 0.5552073373405502,
+  "cum_pct": 28.182485762729524
+ },
+ "17c": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 107,
+  "gain": 769,
+  "gain_pct": 0.12922349952024306,
+  "cum_pct": 4.564664682663046
+ },
+ "17d": {
+  "role": "slopes & shade",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 168,
+  "gain": 251,
+  "gain_pct": 0.04217828137786867,
+  "cum_pct": 0.1658564291631728
+ },
+ "17e": {
+  "role": "rock edges",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 8,
+  "rank": 122,
+  "gain": 548,
+  "gain_pct": 0.09208644699231885,
+  "cum_pct": 2.939540542402616
+ },
+ "17f": {
+  "role": "stairs",
+  "uses": 2,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 128,
+  "gain": 502,
+  "gain_pct": 0.08435656275573734,
+  "cum_pct": 2.4122280046984255
+ },
+ "180": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "P",
+  "open": 4,
+  "rank": 117,
+  "gain": 601,
+  "gain_pct": 0.10099261796055406,
+  "cum_pct": 3.414760381990714
+ },
+ "181": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "D",
+  "open": 8,
+  "rank": 161,
+  "gain": 270,
+  "gain_pct": 0.04537105964950016,
+  "cum_pct": 0.4622806855399072
+ },
+ "182": {
+  "role": "stairs",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 54,
+  "gain": 1838,
+  "gain_pct": 0.30885928753993075,
+  "cum_pct": 15.343484127690965
+ },
+ "184": {
+  "role": "shore",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WATER",
+   "WALL",
+   "WATER",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "W",
+  "open": 8,
+  "rank": 153,
+  "gain": 274,
+  "gain_pct": 0.04604322349615943,
+  "cum_pct": 0.8277697771608807
+ },
+ "185": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 4,
+  "rank": 151,
+  "gain": 317,
+  "gain_pct": 0.05326898484774649,
+  "cum_pct": 0.9259056987731329
+ },
+ "186": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "P",
+  "open": 4,
+  "rank": 133,
+  "gain": 447,
+  "gain_pct": 0.07511430986417249,
+  "cum_pct": 2.029430694025976
+ },
+ "188": {
+  "role": "ledges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "HOP_DOWN",
+   "HOP_DOWN"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 12,
+  "gain": 5031,
+  "gain_pct": 0.8454140781356864,
+  "cum_pct": 35.31128747943599
+ },
+ "189": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "HOP_DOWN"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 65,
+  "gain": 1488,
+  "gain_pct": 0.2500449509572453,
+  "cum_pct": 12.257075784793301
+ },
+ "18a": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "HOP_LEFT"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 67,
+  "gain": 1470,
+  "gain_pct": 0.24702021364727866,
+  "cum_pct": 11.762363193652085
+ },
+ "18b": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "HOP_LEFT",
+   "FLOOR",
+   "HOP_LEFT"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 31,
+  "gain": 2941,
+  "gain_pct": 0.4942084682562221,
+  "cum_pct": 24.04330079500179
+ },
+ "18c": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "HOP_DOWN",
+   "HOP_DOWN"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 175,
+  "gain": 77,
+  "gain_pct": 0.012939154048190788,
+  "cum_pct": 0.0
+ },
+ "18d": {
+  "role": "ledges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "HOP_DOWN",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 104,
+  "gain": 787,
+  "gain_pct": 0.13224823683020973,
+  "cum_pct": 4.954519713725418
+ },
+ "18e": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "P",
+  "open": 4,
+  "rank": 132,
+  "gain": 448,
+  "gain_pct": 0.0752823508258373,
+  "cum_pct": 2.104545003890148
+ },
+ "194": {
+  "role": "rock edges",
+  "uses": 1,
+  "maps": [
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "P",
+  "open": 4,
+  "rank": 115,
+  "gain": 649,
+  "gain_pct": 0.10905858412046521,
+  "cum_pct": 3.624307461186739
+ }
+}
