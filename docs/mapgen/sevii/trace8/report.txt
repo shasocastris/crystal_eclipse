@@ -1,0 +1,11 @@
+One-Island-Treasure-Beach               10x18  phase  0, 0  tiles matched  98.6% (39 missing)  blocks used  25 (johto 15, new 10)  boulders 0  wall quadrants to review 0
+One-Island-Town                         19x9   phase  0, 0  tiles matched  99.1% (20 missing)  blocks used  58 (johto 19, new 39)  boulders 0  wall quadrants to review 0
+One-Island-Kindle-Road                  19x41  phase  0, 0  tiles matched  99.1% (60 missing)  blocks used  55 (johto 17, new 38)  boulders 0  wall quadrants to review 0
+One-Island-Mt-Ember                     19x36  phase  0, 0  tiles matched  99.9% (6 missing)  blocks used 142 (johto 10, new 132)  boulders 16  wall quadrants to review 0
+
+these areas use 229 distinct blocks (30 Johto, 199 new) and 53 distinct VRAM tiles; a tileset holds 256 blocks
+merge proposals (<= 4/16 tiles, same collision): 55 (49 rejected, 6 accepted, 0 open), leaving 223 blocks if all open ones were accepted; grids as written use 223 blocks; no longer proposed: [13, 26, 48, 58, 59]; see merges_NN.png / merges.json
+new-block quadrants set to WALL for review: 0 of 796 (red in NAME_coll.png)
+imports: kanto stairs -> slot 180, kanto stair edge -> slot 181, port pier -> slot 182
+distinct sheet tiles: 61, matched 54, approximated 7
+variant tiles used: {'water1': 1, 'import:kanto stairs': 1, 'import:port pier': 1, 'import:kanto stair edge': 1}

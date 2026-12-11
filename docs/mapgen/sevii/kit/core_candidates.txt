@@ -1,0 +1,77 @@
+127 candidates; baseline Johto-only cost 4956443; recommended = top 30
+core mode: blocks used in >= 3 island groups; no core preloaded
+
+town & other: 1 blocks, 0 recommended, 0 picked
+stairs: 4 blocks, 0 recommended, 0 picked
+ledges: 0 blocks, 0 recommended, 0 picked
+shore: 26 blocks, 8 recommended, 8 picked
+rock fill: 2 blocks, 2 recommended, 2 picked
+slopes & shade: 6 blocks, 0 recommended, 0 picked
+rock edges: 55 blocks, 13 recommended, 13 picked
+ground: 16 blocks, 4 recommended, 6 picked
+other: 17 blocks, 3 recommended, 3 picked
+
+curve: kit size -> total cost % of Johto-only baseline (size 0 = Johto only)
+    0: 100.00%
+   10:  77.87%
+   20:  68.23%
+   30:  62.20%
+   40:  58.21%
+   50:  55.23%
+   60:  52.84%
+   70:  51.22%
+   80:  50.03%
+   90:  49.10%
+  100:  48.34%
+  110:  47.73%
+  120:  47.37%
+  127:  47.21%
+
+per-group cost % with recommended core (30) (worst first)
+   72.04%  Three  (509917/707797)
+   68.45%  Sevii  (88212/128863)
+   65.06%  Seven  (786037/1208183)
+   64.63%  Two  (176975/273838)
+   64.24%  Four  (188166/292927)
+   60.21%  Five  (368061/611278)
+   57.86%  Six  (658279/1137768)
+   51.59%  One  (307338/595789)
+
+per-area cost % with recommended core (30) (worst first)
+   84.31%  Seven-Island-Seavault-Canyon-South  (219157/259937)
+   80.63%  Sevii-Islands-Navel-Rock  (37545/46564)
+   79.69%  Three-Island-Town  (256616/322028)
+   73.96%  Six-Island-Town  (182670/246984)
+   71.34%  Five-Island-Town-Meadow  (143524/201170)
+   70.32%  Seven-Island-Town-Trainer-Tower  (164398/233790)
+   69.59%  Two-Island-Town  (113966/163762)
+   67.57%  One-Island-Town  (57804/85544)
+   65.66%  Three-Island-Bond-Bridge  (253301/385769)
+   64.24%  Four-Island-Town  (188166/292927)
+   61.56%  Sevii-Islands-Birth-Island  (50667/82299)
+   61.49%  Seven-Island-Tanoby-Ruins  (182987/297604)
+   61.30%  Six-Island-Outcast-Island  (65844/107416)
+   60.78%  Six-Island-Green-Path  (179448/295243)
+   57.24%  Two-Island-Cape-Brink  (63009/110076)
+   56.38%  One-Island-Mt-Ember  (203775/361444)
+   55.81%  Five-Island-Memorial-Pillar  (103664/185741)
+   54.29%  Five-Island-Resort-Gorgeous  (97701/179977)
+   52.66%  Seven-Island-Seavault-Canyon-North  (219495/416852)
+   52.20%  Five-Island-Water-Labyrinth  (23172/44390)
+   47.18%  Six-Island-Ruin-Valley  (230317/488125)
+   41.29%  One-Island-Treasure-Beach  (11669/28258)
+   28.28%  One-Island-Kindle-Road  (34090/120543)
+
+coverage (candidates/recommended/picked), rows = floor, cols = direction
+[rock edges]
+             N       NE        E       SE        S       SW        W       NW      all      mid
+  P      1/0/0    0/0/0    0/0/0    0/0/0    2/1/1    0/0/0    2/1/1    0/0/0    0/0/0    0/0/0
+  D      2/0/0    2/0/0    1/0/0    4/0/0    4/2/2    5/0/0    3/1/1    2/0/0    0/0/0    3/0/0
+  G      6/2/2    2/0/0    5/2/2    1/0/0    4/2/2    1/0/0    2/1/1    1/0/0    0/0/0    2/1/1
+  W      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
+[shore]
+             N       NE        E       SE        S       SW        W       NW      all      mid
+  P      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/1    0/0/0
+  D      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
+  G      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    1/1/1
+  W      4/0/0    1/1/1    3/1/1    1/0/0    7/0/0    0/0/0    2/0/0    1/0/0    3/3/3    2/1/1

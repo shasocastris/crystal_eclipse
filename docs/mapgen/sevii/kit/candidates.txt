@@ -1,0 +1,56 @@
+175 candidates; baseline Johto-only cost 595093; recommended = top 30
+core file: /home/bryan/Documents/Romhacks/crystal_eclipse/docs/mapgen/sevii/core_picks.json (32 blocks preloaded in the baseline; core blocks excluded from candidates)
+
+town & other: 8 blocks, 0 recommended, 0 picked
+stairs: 17 blocks, 6 recommended, 0 picked
+ledges: 9 blocks, 2 recommended, 0 picked
+shore: 24 blocks, 2 recommended, 0 picked
+rock fill: 0 blocks, 0 recommended, 0 picked
+slopes & shade: 19 blocks, 2 recommended, 0 picked
+rock edges: 76 blocks, 14 recommended, 0 picked
+ground: 5 blocks, 2 recommended, 0 picked
+other: 17 blocks, 2 recommended, 0 picked
+
+curve: extras size -> total cost % of Johto-only baseline (size 0 = core only)
+    0:  51.61%
+   10:  37.04%
+   20:  29.87%
+   30:  24.54%
+   40:  20.03%
+   50:  16.59%
+   60:  13.57%
+   70:  11.04%
+   80:   8.89%
+   90:   7.06%
+  100:   5.50%
+  110:   4.19%
+  120:   3.12%
+  130:   2.26%
+  140:   1.57%
+  150:   0.98%
+  160:   0.51%
+  170:   0.10%
+  175:   0.00%
+
+per-group cost % with core + top-30 extras (worst first)
+   24.54%  One  (146021/595093)
+
+per-area cost % with core + top-30 extras (worst first)
+   43.23%  One-Island-Town  (36978/85544)
+   22.21%  One-Island-Mt-Ember  (80116/360748)
+   21.39%  One-Island-Treasure-Beach  (6045/28258)
+   18.98%  One-Island-Kindle-Road  (22882/120543)
+
+coverage (candidates/recommended/picked), rows = floor, cols = direction
+[rock edges]
+             N       NE        E       SE        S       SW        W       NW      all      mid
+  P      5/1/0    5/3/0    3/2/0    2/1/0    4/0/0    4/1/0    0/0/0    2/1/0    0/0/0    2/1/0
+  D      2/0/0    1/0/0    2/0/0    3/0/0    2/0/0    3/0/0    3/0/0    4/0/0    0/0/0    3/0/0
+  G      2/0/0    6/1/0    1/0/0    4/0/0    2/0/0    4/1/0    1/0/0    5/1/0    0/0/0    1/1/0
+  W      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
+[shore]
+             N       NE        E       SE        S       SW        W       NW      all      mid
+  P      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    2/1/0    1/0/0
+  D      0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0
+  G      0/0/0    0/0/0    1/0/0    0/0/0    0/0/0    0/0/0    0/0/0    0/0/0    4/0/0    0/0/0
+  W      8/1/0    0/0/0    2/0/0    0/0/0    2/0/0    1/0/0    1/0/0    1/0/0    1/0/0    0/0/0

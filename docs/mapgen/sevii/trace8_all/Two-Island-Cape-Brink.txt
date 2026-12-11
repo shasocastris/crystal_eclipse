@@ -1,0 +1,15 @@
+Two Island: Cape Brink
+width 10 height 12 origin_px 912 2080 phase_px 0 0
+block ids are 16-bit here; >= 0xbe are new (trace8/blocks.json); accepted merges applied
+1d6 035 10a 035 035 035 035 035 0fa 035
+035 1d7 1d8 0a6 1d9 1da 1db 0e8 035 1d6
+1d7 1dc 164 1dd 1de 1df 1e0 1e1 1e2 035
+08a 14c 1e3 1e4 1e5 1e6 002 1e7 1e8 1e9
+08a 14c 1ea 1eb 1ec 059 002 1e7 070 1ed
+08a 14c 1e3 1ee 120 1ef 120 183 071 1f0
+08a 1f1 1f2 1f3 084 1f4 1f5 1f6 071 071
+08a 1f7 1f8 003 088 035 1f9 14c 071 071
+08a 17e 1fa 003 088 035 059 14c 071 071
+1fb 071 1fc 1fd 1fe 035 059 14c 071 071
+071 071 1ff 001 200 002 14b 14c 071 071
+071 071 1ff 001 001 001 001 1f1 0f8 199

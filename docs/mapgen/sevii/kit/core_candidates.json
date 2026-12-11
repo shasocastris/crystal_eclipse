@@ -1,0 +1,3727 @@
+{
+ "0bf": {
+  "role": "ground",
+  "uses": 20,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "TALL_GRASS",
+   "TALL_GRASS"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 19,
+  "gain": 36293,
+  "gain_pct": 0.7322388253027423,
+  "cum_pct": 68.95388487267986
+ },
+ "0c0": {
+  "role": "rock edges",
+  "uses": 10,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "UP_WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 10,
+  "rank": 55,
+  "gain": 12067,
+  "gain_pct": 0.24346088515493874,
+  "cum_pct": 53.950201787854716
+ },
+ "0c1": {
+  "role": "rock edges",
+  "uses": 9,
+  "maps": [
+   "One-Island-Treasure-Beach",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "G",
+  "open": 12,
+  "rank": 46,
+  "gain": 13982,
+  "gain_pct": 0.2820974638465529,
+  "cum_pct": 56.31344897943949
+ },
+ "0c5": {
+  "role": "rock edges",
+  "uses": 7,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "UP_WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 10,
+  "rank": 102,
+  "gain": 3416,
+  "gain_pct": 0.06892039311256076,
+  "cum_pct": 48.198617435931375
+ },
+ "0c6": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Treasure-Beach",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six"
+  ],
+  "coll": [
+   "UP_WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 14,
+  "rank": 92,
+  "gain": 3912,
+  "gain_pct": 0.07892756963007544,
+  "cum_pct": 48.93513352216499
+ },
+ "0c7": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Treasure-Beach",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "UP_WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 14,
+  "rank": 88,
+  "gain": 4313,
+  "gain_pct": 0.08701804903234032,
+  "cum_pct": 49.26720634132179
+ },
+ "0cf": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "One-Island-Town",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "G",
+  "open": 12,
+  "rank": 87,
+  "gain": 4357,
+  "gain_pct": 0.0879057824330876,
+  "cum_pct": 49.35422439035413
+ },
+ "0d2": {
+  "role": "shore",
+  "uses": 9,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Town",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "WATER"
+  ],
+  "direction": "E",
+  "floor": "W",
+  "open": 9,
+  "rank": 43,
+  "gain": 15737,
+  "gain_pct": 0.3175059210809042,
+  "cum_pct": 57.21786773296898
+ },
+ "0dd": {
+  "role": "shore",
+  "uses": 10,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Town",
+   "Six-Island-Outcast-Island",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "all",
+  "floor": "W",
+  "open": 16,
+  "rank": 7,
+  "gain": 74286,
+  "gain_pct": 1.498776441088902,
+  "cum_pct": 81.92064349373129
+ },
+ "0e7": {
+  "role": "shore",
+  "uses": 9,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Kindle-Road",
+   "One-Island-Town",
+   "Seven-Island-Tanoby-Ruins",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "W",
+  "open": 12,
+  "rank": 1,
+  "gain": 243314,
+  "gain_pct": 4.909044651577754,
+  "cum_pct": 95.09095534842224
+ },
+ "0e8": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Town",
+   "Six-Island-Outcast-Island",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Six"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "UP_WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 11,
+  "rank": 33,
+  "gain": 21397,
+  "gain_pct": 0.4317007176315757,
+  "cum_pct": 60.86445460988858
+ },
+ "0eb": {
+  "role": "rock edges",
+  "uses": 20,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "One-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 5,
+  "gain": 92206,
+  "gain_pct": 1.8603260443023353,
+  "cum_pct": 85.26096234739308
+ },
+ "0ec": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Town",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Five"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "G",
+  "open": 4,
+  "rank": 63,
+  "gain": 9030,
+  "gain_pct": 0.18218710474426922,
+  "cum_pct": 52.2609258292691
+ },
+ "0ef": {
+  "role": "shore",
+  "uses": 14,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Six-Island-Green-Path"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "all",
+  "floor": "P",
+  "open": 16,
+  "rank": 6,
+  "gain": 91275,
+  "gain_pct": 1.8415424125728874,
+  "cum_pct": 83.4194199348202
+ },
+ "0f0": {
+  "role": "shore",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "One-Island-Kindle-Road",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Outcast-Island"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 11,
+  "rank": 90,
+  "gain": 4215,
+  "gain_pct": 0.08504082463976687,
+  "cum_pct": 49.09587379497757
+ },
+ "0f2": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "N",
+  "floor": "D",
+  "open": 11,
+  "rank": 123,
+  "gain": 1252,
+  "gain_pct": 0.025260050403081404,
+  "cum_pct": 47.28921526990223
+ },
+ "0f3": {
+  "role": "rock edges",
+  "uses": 11,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path",
+   "Six-Island-Town",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 12,
+  "rank": 50,
+  "gain": 13184,
+  "gain_pct": 0.26599720807845467,
+  "cum_pct": 55.226742242370186
+ },
+ "0f7": {
+  "role": "rock edges",
+  "uses": 10,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 114,
+  "gain": 1868,
+  "gain_pct": 0.03768831801354318,
+  "cum_pct": 47.564735436279605
+ },
+ "0f8": {
+  "role": "rock edges",
+  "uses": 36,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 11,
+  "gain": 62940,
+  "gain_pct": 1.2698622782507536,
+  "cum_pct": 76.60090108975328
+ },
+ "0f9": {
+  "role": "rock edges",
+  "uses": 5,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 122,
+  "gain": 1255,
+  "gain_pct": 0.02532057768040508,
+  "cum_pct": 47.314475320305306
+ },
+ "0fa": {
+  "role": "ground",
+  "uses": 12,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Five-Island-Water-Labyrinth",
+   "Four-Island-Town",
+   "One-Island-Kindle-Road",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Green-Path",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "BUOY",
+   "WATER"
+  ],
+  "direction": "",
+  "floor": "W",
+  "open": 16,
+  "rank": 69,
+  "gain": 6870,
+  "gain_pct": 0.13860746507122143,
+  "cum_pct": 51.360179063897235
+ },
+ "0fb": {
+  "role": "shore",
+  "uses": 4,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 8,
+  "rank": 124,
+  "gain": 1247,
+  "gain_pct": 0.02515917160754194,
+  "cum_pct": 47.26405609829468
+ },
+ "0fe": {
+  "role": "ground",
+  "uses": 14,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Kindle-Road",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 54,
+  "gain": 12308,
+  "gain_pct": 0.24832324309994083,
+  "cum_pct": 54.193662673009655
+ },
+ "101": {
+  "role": "ground",
+  "uses": 14,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "One-Island-Kindle-Road",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "FLOOR",
+   "TALL_GRASS",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 56,
+  "gain": 11728,
+  "gain_pct": 0.23662130281736318,
+  "cum_pct": 53.713580485037355
+ },
+ "104": {
+  "role": "rock edges",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Three-Island-Bond-Bridge",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 113,
+  "gain": 1883,
+  "gain_pct": 0.03799095440016157,
+  "cum_pct": 47.60242375429315
+ },
+ "106": {
+  "role": "ground",
+  "uses": 7,
+  "maps": [
+   "One-Island-Kindle-Road",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 25,
+  "gain": 31486,
+  "gain_pct": 0.6352539512711031,
+  "cum_pct": 64.88520093946404
+ },
+ "10a": {
+  "role": "ground",
+  "uses": 13,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Five-Island-Water-Labyrinth",
+   "Four-Island-Town",
+   "One-Island-Kindle-Road",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Outcast-Island",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "BUOY",
+   "WATER",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "",
+  "floor": "W",
+  "open": 16,
+  "rank": 77,
+  "gain": 5447,
+  "gain_pct": 0.10989735986069042,
+  "cum_pct": 50.34646822328028
+ },
+ "11f": {
+  "role": "other",
+  "uses": 14,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Sevii-Islands-Birth-Island",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Four",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 76,
+  "gain": 5789,
+  "gain_pct": 0.11679746947558965,
+  "cum_pct": 50.45636558314097
+ },
+ "120": {
+  "role": "rock fill",
+  "uses": 57,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Birth-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 3,
+  "gain": 100015,
+  "gain_pct": 2.017878547175868,
+  "cum_pct": 88.99700854019707
+ },
+ "122": {
+  "role": "slopes & shade",
+  "uses": 10,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 106,
+  "gain": 2881,
+  "gain_pct": 0.058126361989838275,
+  "cum_pct": 47.94704589561506
+ },
+ "128": {
+  "role": "rock fill",
+  "uses": 31,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 16,
+  "gain": 49438,
+  "gain_pct": 0.9974491787759892,
+  "cum_pct": 71.22698677257057
+ },
+ "12a": {
+  "role": "rock edges",
+  "uses": 13,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "One-Island-Mt-Ember"
+  ],
+  "groups": [
+   "One",
+   "Four",
+   "Five"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "P",
+  "open": 8,
+  "rank": 14,
+  "gain": 52030,
+  "gain_pct": 1.0497447463836465,
+  "cum_pct": 73.25424704773161
+ },
+ "12e": {
+  "role": "slopes & shade",
+  "uses": 13,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "One-Island-Mt-Ember",
+   "Sevii-Islands-Birth-Island",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Five",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 36,
+  "gain": 19555,
+  "gain_pct": 0.39453696935483773,
+  "cum_pct": 59.65449416042916
+ },
+ "144": {
+  "role": "slopes & shade",
+  "uses": 13,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 70,
+  "gain": 6858,
+  "gain_pct": 0.13836535596192673,
+  "cum_pct": 51.221813707935304
+ },
+ "145": {
+  "role": "other",
+  "uses": 10,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 31,
+  "gain": 22581,
+  "gain_pct": 0.4555888164153204,
+  "cum_pct": 61.745973876830625
+ },
+ "14b": {
+  "role": "ground",
+  "uses": 4,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 37,
+  "gain": 19064,
+  "gain_pct": 0.3846306716328625,
+  "cum_pct": 59.2698634887963
+ },
+ "14c": {
+  "role": "other",
+  "uses": 65,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Seavault-Canyon-South",
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Two-Island-Cape-Brink",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Four",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 2,
+  "gain": 202028,
+  "gain_pct": 4.076068261049305,
+  "cum_pct": 91.01488708737294
+ },
+ "153": {
+  "role": "rock edges",
+  "uses": 5,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "P",
+  "open": 8,
+  "rank": 34,
+  "gain": 20383,
+  "gain_pct": 0.41124249789617273,
+  "cum_pct": 60.453212111992414
+ },
+ "157": {
+  "role": "rock edges",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 105,
+  "gain": 3064,
+  "gain_pct": 0.06181852590658261,
+  "cum_pct": 48.0051722576049
+ },
+ "15b": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "G",
+  "open": 8,
+  "rank": 22,
+  "gain": 33364,
+  "gain_pct": 0.6731440268757252,
+  "cum_pct": 66.83308977829464
+ },
+ "15c": {
+  "role": "other",
+  "uses": 11,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Seavault-Canyon-South",
+   "Sevii-Islands-Birth-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 74,
+  "gain": 6243,
+  "gain_pct": 0.12595726411057284,
+  "cum_pct": 50.69784924390334
+ },
+ "161": {
+  "role": "rock edges",
+  "uses": 7,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 110,
+  "gain": 2561,
+  "gain_pct": 0.05167011907531268,
+  "cum_pct": 47.73027753975986
+ },
+ "164": {
+  "role": "rock edges",
+  "uses": 14,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "TALL_GRASS",
+   "WALL",
+   "TALL_GRASS"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 30,
+  "gain": 23974,
+  "gain_pct": 0.4836936488526147,
+  "cum_pct": 62.20156269324594
+ },
+ "167": {
+  "role": "rock edges",
+  "uses": 9,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Mt-Ember",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 4,
+  "rank": 40,
+  "gain": 17003,
+  "gain_pct": 0.3430484321114961,
+  "cum_pct": 58.207851880875054
+ },
+ "16b": {
+  "role": "rock edges",
+  "uses": 19,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Three",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 4,
+  "gain": 92969,
+  "gain_pct": 1.8757201485016572,
+  "cum_pct": 87.12128839169542
+ },
+ "16d": {
+  "role": "rock edges",
+  "uses": 13,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Four",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 10,
+  "gain": 63252,
+  "gain_pct": 1.276157115092416,
+  "cum_pct": 77.87076336800403
+ },
+ "175": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "One-Island-Mt-Ember",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "SW",
+  "floor": "G",
+  "open": 12,
+  "rank": 97,
+  "gain": 3636,
+  "gain_pct": 0.07335906011629711,
+  "cum_pct": 48.55423536596709
+ },
+ "17e": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "Four-Island-Town",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Seavault-Canyon-North",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "One",
+   "Two",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 8,
+  "rank": 112,
+  "gain": 1968,
+  "gain_pct": 0.03970589392433243,
+  "cum_pct": 47.640414708693314
+ },
+ "184": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "One-Island-Mt-Ember",
+   "Seven-Island-Tanoby-Ruins",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island"
+  ],
+  "groups": [
+   "One",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WALL",
+   "WATER",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "W",
+  "open": 8,
+  "rank": 85,
+  "gain": 4640,
+  "gain_pct": 0.09361552226062117,
+  "cum_pct": 49.53326407667757
+ },
+ "187": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "One-Island-Mt-Ember",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "One",
+   "Three",
+   "Five"
+  ],
+  "coll": [
+   "WATER",
+   "FLOOR",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "all",
+  "floor": "W",
+  "open": 16,
+  "rank": 23,
+  "gain": 32972,
+  "gain_pct": 0.6652351293054314,
+  "cum_pct": 66.1678546489892
+ },
+ "199": {
+  "role": "rock edges",
+  "uses": 8,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "D",
+  "open": 4,
+  "rank": 94,
+  "gain": 3848,
+  "gain_pct": 0.07763632104717032,
+  "cum_pct": 48.77917490426098
+ },
+ "1ad": {
+  "role": "ground",
+  "uses": 20,
+  "maps": [
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Birth-Island",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Three-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "P",
+  "open": 16,
+  "rank": 9,
+  "gain": 63445,
+  "gain_pct": 1.2800510366002393,
+  "cum_pct": 79.14692048309645
+ },
+ "1b2": {
+  "role": "other",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Green-Path",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 86,
+  "gain": 4517,
+  "gain_pct": 0.09113390389035039,
+  "cum_pct": 49.442130172787216
+ },
+ "1b4": {
+  "role": "shore",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "FLOOR",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "mid",
+  "floor": "W",
+  "open": 11,
+  "rank": 44,
+  "gain": 15645,
+  "gain_pct": 0.31564975124297806,
+  "cum_pct": 56.90221798172601
+ },
+ "1bc": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path",
+   "Six-Island-Town",
+   "Three-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 42,
+  "gain": 16561,
+  "gain_pct": 0.3341307465858076,
+  "cum_pct": 57.53537365404989
+ },
+ "1bd": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Green-Path",
+   "Six-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 73,
+  "gain": 6390,
+  "gain_pct": 0.12892310069943305,
+  "cum_pct": 50.82380650801391
+ },
+ "1c1": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Six-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 35,
+  "gain": 20033,
+  "gain_pct": 0.40418098220841037,
+  "cum_pct": 60.049031129784
+ },
+ "1cf": {
+  "role": "shore",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-South",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 13,
+  "rank": 107,
+  "gain": 2877,
+  "gain_pct": 0.05804565895340671,
+  "cum_pct": 47.88900023666165
+ },
+ "1d1": {
+  "role": "rock edges",
+  "uses": 29,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge",
+   "Three-Island-Town",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "UP_WALL",
+   "UP_WALL",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "S",
+  "floor": "D",
+  "open": 8,
+  "rank": 12,
+  "gain": 60079,
+  "gain_pct": 1.2121394314430731,
+  "cum_pct": 75.3887616583102
+ },
+ "1d2": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge",
+   "Two-Island-Town"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "UP_WALL",
+   "UP_WALL",
+   "UP_WALL",
+   "WALL"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 7,
+  "rank": 67,
+  "gain": 7434,
+  "gain_pct": 0.1499865932080728,
+  "cum_pct": 51.63801944257202
+ },
+ "1d6": {
+  "role": "ground",
+  "uses": 19,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Five-Island-Town-Meadow",
+   "Five-Island-Water-Labyrinth",
+   "Four-Island-Town",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Three",
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WATER",
+   "BUOY"
+  ],
+  "direction": "",
+  "floor": "W",
+  "open": 16,
+  "rank": 64,
+  "gain": 8310,
+  "gain_pct": 0.16766055818658662,
+  "cum_pct": 52.09326527108251
+ },
+ "1d7": {
+  "role": "shore",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Green-Path",
+   "Six-Island-Outcast-Island",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Five",
+   "Six",
+   "Sevii"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WATER",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "W",
+  "open": 13,
+  "rank": 41,
+  "gain": 16770,
+  "gain_pct": 0.3383474802393571,
+  "cum_pct": 57.8695044006357
+ },
+ "1d8": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "UP_WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 7,
+  "rank": 78,
+  "gain": 5423,
+  "gain_pct": 0.109413141642101,
+  "cum_pct": 50.23705508163818
+ },
+ "1dc": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 1,
+  "rank": 120,
+  "gain": 1487,
+  "gain_pct": 0.03000135379343614,
+  "cum_pct": 47.368506003196245
+ },
+ "1dd": {
+  "role": "ground",
+  "uses": 6,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "TALL_GRASS",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 82,
+  "gain": 4980,
+  "gain_pct": 0.10047528035730462,
+  "cum_pct": 49.826316977719706
+ },
+ "1e7": {
+  "role": "other",
+  "uses": 16,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 21,
+  "gain": 35847,
+  "gain_pct": 0.7232404367406222,
+  "cum_pct": 67.50623380517037
+ },
+ "1e8": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 2,
+  "rank": 66,
+  "gain": 7489,
+  "gain_pct": 0.15109625995900688,
+  "cum_pct": 51.78800603578009
+ },
+ "1ec": {
+  "role": "shore",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Water-Labyrinth",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WATER",
+   "FLOOR",
+   "WATER"
+  ],
+  "direction": "mid",
+  "floor": "G",
+  "open": 12,
+  "rank": 27,
+  "gain": 29322,
+  "gain_pct": 0.5915936085616237,
+  "cum_pct": 63.69926981910213
+ },
+ "1ed": {
+  "role": "slopes & shade",
+  "uses": 4,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 115,
+  "gain": 1800,
+  "gain_pct": 0.03631636639420649,
+  "cum_pct": 47.5284190698854
+ },
+ "1f1": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Outcast-Island",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "SE",
+  "floor": "D",
+  "open": 4,
+  "rank": 71,
+  "gain": 6742,
+  "gain_pct": 0.1360249679054112,
+  "cum_pct": 51.0857887400299
+ },
+ "1f3": {
+  "role": "ground",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "TALL_GRASS"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 103,
+  "gain": 3320,
+  "gain_pct": 0.06698352023820309,
+  "cum_pct": 48.13163391569317
+ },
+ "1f6": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 60,
+  "gain": 10328,
+  "gain_pct": 0.2083752400663137,
+  "cum_pct": 52.835511272902764
+ },
+ "1f7": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 4,
+  "rank": 116,
+  "gain": 1737,
+  "gain_pct": 0.03504529357040927,
+  "cum_pct": 47.49337377631499
+ },
+ "1ff": {
+  "role": "rock edges",
+  "uses": 16,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Two-Island-Cape-Brink"
+  ],
+  "groups": [
+   "Two",
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 8,
+  "rank": 20,
+  "gain": 35905,
+  "gain_pct": 0.72441063076888,
+  "cum_pct": 68.22947424191098
+ },
+ "204": {
+  "role": "other",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Six-Island-Green-Path",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "DOOR",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 52,
+  "gain": 13045,
+  "gain_pct": 0.26319277756245757,
+  "cum_pct": 54.700195281172405
+ },
+ "205": {
+  "role": "other",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Six-Island-Green-Path",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 58,
+  "gain": 11101,
+  "gain_pct": 0.2239711018567146,
+  "cum_pct": 53.26561810556482
+ },
+ "20c": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 83,
+  "gain": 4954,
+  "gain_pct": 0.09995071062049941,
+  "cum_pct": 49.72636626709921
+ },
+ "21e": {
+  "role": "ground",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 47,
+  "gain": 13661,
+  "gain_pct": 0.27562104517291935,
+  "cum_pct": 56.037827934266566
+ },
+ "222": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 57,
+  "gain": 11102,
+  "gain_pct": 0.22399127761582246,
+  "cum_pct": 53.48958920742153
+ },
+ "223": {
+  "role": "other",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 39,
+  "gain": 17667,
+  "gain_pct": 0.3564451361591367,
+  "cum_pct": 58.55090031298655
+ },
+ "225": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "UP_WALL",
+   "UP_WALL",
+   "WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "D",
+  "open": 7,
+  "rank": 79,
+  "gain": 5366,
+  "gain_pct": 0.10826312337295113,
+  "cum_pct": 50.12879195826523
+ },
+ "23d": {
+  "role": "slopes & shade",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Birth-Island",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 89,
+  "gain": 4277,
+  "gain_pct": 0.0862917217044562,
+  "cum_pct": 49.18091461961733
+ },
+ "240": {
+  "role": "rock edges",
+  "uses": 8,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Tanoby-Ruins",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NE",
+  "floor": "D",
+  "open": 4,
+  "rank": 126,
+  "gain": 909,
+  "gain_pct": 0.01833976502907428,
+  "cum_pct": 47.224935301384484
+ },
+ "241": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Four-Island-Town",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 4,
+  "rank": 45,
+  "gain": 15200,
+  "gain_pct": 0.3066715384399659,
+  "cum_pct": 56.59554644328604
+ },
+ "242": {
+  "role": "rock edges",
+  "uses": 7,
+  "maps": [
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "NW",
+  "floor": "D",
+  "open": 4,
+  "rank": 117,
+  "gain": 1614,
+  "gain_pct": 0.03256367520013849,
+  "cum_pct": 47.46081010111485
+ },
+ "244": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Four-Island-Town",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "P",
+  "open": 8,
+  "rank": 13,
+  "gain": 53766,
+  "gain_pct": 1.084769864194948,
+  "cum_pct": 74.30399179411526
+ },
+ "246": {
+  "role": "other",
+  "uses": 6,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 118,
+  "gain": 1561,
+  "gain_pct": 0.031494359967420185,
+  "cum_pct": 47.429315741147434
+ },
+ "248": {
+  "role": "slopes & shade",
+  "uses": 3,
+  "maps": [
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 51,
+  "gain": 13053,
+  "gain_pct": 0.26335418363532076,
+  "cum_pct": 54.963388058734864
+ },
+ "249": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "WATER"
+  ],
+  "direction": "E",
+  "floor": "W",
+  "open": 8,
+  "rank": 96,
+  "gain": 3720,
+  "gain_pct": 0.07505382388136007,
+  "cum_pct": 48.627594426083384
+ },
+ "24b": {
+  "role": "rock edges",
+  "uses": 12,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "TALL_GRASS",
+   "TALL_GRASS"
+  ],
+  "direction": "S",
+  "floor": "G",
+  "open": 8,
+  "rank": 26,
+  "gain": 29458,
+  "gain_pct": 0.5943375118002971,
+  "cum_pct": 64.29086342766375
+ },
+ "24d": {
+  "role": "town & other",
+  "uses": 3,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "CAVE",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 108,
+  "gain": 2658,
+  "gain_pct": 0.05362716770877825,
+  "cum_pct": 47.835373068952876
+ },
+ "258": {
+  "role": "other",
+  "uses": 11,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Resort-Gorgeous",
+   "Seven-Island-Tanoby-Ruins",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 121,
+  "gain": 1423,
+  "gain_pct": 0.02871010521053102,
+  "cum_pct": 47.33979589798571
+ },
+ "25b": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "Sevii-Islands-Birth-Island",
+   "Six-Island-Outcast-Island",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Sevii"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 8,
+  "rank": 84,
+  "gain": 4931,
+  "gain_pct": 0.0994866681610179,
+  "cum_pct": 49.62687959893819
+ },
+ "25c": {
+  "role": "shore",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-South",
+   "Seven-Island-Tanoby-Ruins",
+   "Seven-Island-Town-Trainer-Tower",
+   "Three-Island-Town"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "W",
+  "floor": "W",
+  "open": 13,
+  "rank": 98,
+  "gain": 3620,
+  "gain_pct": 0.07303624797057083,
+  "cum_pct": 48.48119911799652
+ },
+ "26b": {
+  "role": "other",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 38,
+  "gain": 17968,
+  "gain_pct": 0.36251803965061236,
+  "cum_pct": 58.90734544914569
+ },
+ "27a": {
+  "role": "ground",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "TALL_GRASS",
+   "FLOOR",
+   "TALL_GRASS"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 59,
+  "gain": 10990,
+  "gain_pct": 0.22173159259573852,
+  "cum_pct": 53.04388651296908
+ },
+ "27d": {
+  "role": "rock edges",
+  "uses": 10,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 15,
+  "gain": 51042,
+  "gain_pct": 1.0298110963850486,
+  "cum_pct": 72.22443595134656
+ },
+ "27f": {
+  "role": "other",
+  "uses": 10,
+  "maps": [
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 32,
+  "gain": 22295,
+  "gain_pct": 0.44981854931046317,
+  "cum_pct": 61.29615532752016
+ },
+ "286": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 65,
+  "gain": 7641,
+  "gain_pct": 0.15416297534340656,
+  "cum_pct": 51.939102295739104
+ },
+ "288": {
+  "role": "stairs",
+  "uses": 3,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 68,
+  "gain": 6901,
+  "gain_pct": 0.1392329136035661,
+  "cum_pct": 51.49878652896846
+ },
+ "289": {
+  "role": "stairs",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Four",
+   "Five"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 48,
+  "gain": 13623,
+  "gain_pct": 0.2748543663268195,
+  "cum_pct": 55.76297356793975
+ },
+ "28d": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "G",
+  "open": 8,
+  "rank": 125,
+  "gain": 1030,
+  "gain_pct": 0.02078103188112927,
+  "cum_pct": 47.24327506641355
+ },
+ "2a1": {
+  "role": "rock edges",
+  "uses": 5,
+  "maps": [
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Navel-Rock",
+   "Six-Island-Ruin-Valley",
+   "Three-Island-Bond-Bridge"
+  ],
+  "groups": [
+   "Three",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "D",
+  "open": 8,
+  "rank": 109,
+  "gain": 2648,
+  "gain_pct": 0.05342541011769933,
+  "cum_pct": 47.78194765883518
+ },
+ "2a2": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "D",
+  "open": 8,
+  "rank": 127,
+  "gain": 646,
+  "gain_pct": 0.013033540383698552,
+  "cum_pct": 47.21190176100078
+ },
+ "2a3": {
+  "role": "rock edges",
+  "uses": 11,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "D",
+  "open": 8,
+  "rank": 95,
+  "gain": 3793,
+  "gain_pct": 0.07652665429623623,
+  "cum_pct": 48.702648249964746
+ },
+ "2b0": {
+  "role": "ground",
+  "uses": 7,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "TALL_GRASS",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 81,
+  "gain": 4984,
+  "gain_pct": 0.1005559833937362,
+  "cum_pct": 49.926792258077015
+ },
+ "2b8": {
+  "role": "other",
+  "uses": 9,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Seven-Island-Seavault-Canyon-South",
+   "Seven-Island-Town-Trainer-Tower",
+   "Six-Island-Outcast-Island",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 91,
+  "gain": 4055,
+  "gain_pct": 0.08181270318250407,
+  "cum_pct": 49.014061091795064
+ },
+ "2b9": {
+  "role": "rock edges",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "P",
+  "open": 8,
+  "rank": 93,
+  "gain": 3882,
+  "gain_pct": 0.07832229685683867,
+  "cum_pct": 48.85681122530815
+ },
+ "2cd": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Four-Island-Town",
+   "Six-Island-Green-Path"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "NE",
+  "floor": "G",
+  "open": 12,
+  "rank": 75,
+  "gain": 6180,
+  "gain_pct": 0.12468619128677562,
+  "cum_pct": 50.573163052616565
+ },
+ "2d0": {
+  "role": "shore",
+  "uses": 6,
+  "maps": [
+   "Five-Island-Water-Labyrinth",
+   "Four-Island-Town",
+   "Seven-Island-Tanoby-Ruins"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Seven"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "FLOOR",
+   "FLOOR"
+  ],
+  "direction": "all",
+  "floor": "W",
+  "open": 16,
+  "rank": 17,
+  "gain": 39090,
+  "gain_pct": 0.7886704235275176,
+  "cum_pct": 70.43831634904305
+ },
+ "2d6": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WATER",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 10,
+  "rank": 61,
+  "gain": 9729,
+  "gain_pct": 0.19628996036068608,
+  "cum_pct": 52.63922131254208
+ },
+ "2d7": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 10,
+  "rank": 62,
+  "gain": 9720,
+  "gain_pct": 0.19610837852871504,
+  "cum_pct": 52.443112934013364
+ },
+ "2db": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 101,
+  "gain": 3516,
+  "gain_pct": 0.07093796902335,
+  "cum_pct": 48.26753782904393
+ },
+ "2dc": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WALL",
+   "WALL"
+  ],
+  "direction": "N",
+  "floor": "W",
+  "open": 8,
+  "rank": 104,
+  "gain": 3204,
+  "gain_pct": 0.06464313218168756,
+  "cum_pct": 48.06699078351148
+ },
+ "2e0": {
+  "role": "rock edges",
+  "uses": 14,
+  "maps": [
+   "Four-Island-Town",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Four",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "FLOOR",
+   "FLOOR",
+   "UP_WALL",
+   "UP_WALL"
+  ],
+  "direction": "mid",
+  "floor": "G",
+  "open": 12,
+  "rank": 28,
+  "gain": 25428,
+  "gain_pct": 0.5130292025954903,
+  "cum_pct": 63.18624061650664
+ },
+ "2e3": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 8,
+  "rank": 119,
+  "gain": 1527,
+  "gain_pct": 0.03080838415775184,
+  "cum_pct": 47.39850735698968
+ },
+ "2e4": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Four-Island-Town",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WALL",
+   "WALL",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "S",
+  "floor": "W",
+  "open": 8,
+  "rank": 49,
+  "gain": 13394,
+  "gain_pct": 0.2702341174911121,
+  "cum_pct": 55.49273945044864
+ },
+ "2e9": {
+  "role": "ground",
+  "uses": 12,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Resort-Gorgeous",
+   "Five-Island-Water-Labyrinth",
+   "Four-Island-Town",
+   "Six-Island-Green-Path",
+   "Six-Island-Outcast-Island"
+  ],
+  "groups": [
+   "Four",
+   "Five",
+   "Six"
+  ],
+  "coll": [
+   "WATER",
+   "BUOY",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "",
+  "floor": "W",
+  "open": 16,
+  "rank": 80,
+  "gain": 5028,
+  "gain_pct": 0.10144371679448347,
+  "cum_pct": 50.02734824147075
+ },
+ "2f8": {
+  "role": "shore",
+  "uses": 15,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Resort-Gorgeous",
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Tanoby-Ruins",
+   "Seven-Island-Town-Trainer-Tower",
+   "Sevii-Islands-Birth-Island",
+   "Six-Island-Green-Path",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven",
+   "Sevii"
+  ],
+  "coll": [
+   "WATER",
+   "WATER",
+   "WALL",
+   "WATER"
+  ],
+  "direction": "NE",
+  "floor": "W",
+  "open": 13,
+  "rank": 24,
+  "gain": 32088,
+  "gain_pct": 0.6473997582540544,
+  "cum_pct": 65.52045489073515
+ },
+ "2fa": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "TALL_GRASS",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 100,
+  "gain": 3530,
+  "gain_pct": 0.0712204296508605,
+  "cum_pct": 48.338475798067286
+ },
+ "2fb": {
+  "role": "ground",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "TALL_GRASS",
+   "FLOOR"
+  ],
+  "direction": "",
+  "floor": "G",
+  "open": 16,
+  "rank": 29,
+  "gain": 24831,
+  "gain_pct": 0.5009842744080786,
+  "cum_pct": 62.685256342098555
+ },
+ "2ff": {
+  "role": "shore",
+  "uses": 5,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Five-Island-Resort-Gorgeous",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Outcast-Island"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WALL",
+   "WATER"
+  ],
+  "direction": "E",
+  "floor": "W",
+  "open": 9,
+  "rank": 8,
+  "gain": 74033,
+  "gain_pct": 1.4936719740346052,
+  "cum_pct": 80.42697151969669
+ },
+ "301": {
+  "role": "rock edges",
+  "uses": 4,
+  "maps": [
+   "Five-Island-Memorial-Pillar",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "UP_WALL",
+   "UP_WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "SW",
+  "floor": "D",
+  "open": 9,
+  "rank": 99,
+  "gain": 3544,
+  "gain_pct": 0.071502890278371,
+  "cum_pct": 48.40969622771814
+ },
+ "323": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Green-Path"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "UP_WALL",
+   "WALL",
+   "FLOOR",
+   "WALL"
+  ],
+  "direction": "W",
+  "floor": "G",
+  "open": 7,
+  "rank": 72,
+  "gain": 6595,
+  "gain_pct": 0.133059131316551,
+  "cum_pct": 50.95272960871335
+ },
+ "33a": {
+  "role": "other",
+  "uses": 10,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Seavault-Canyon-North",
+   "Six-Island-Ruin-Valley",
+   "Six-Island-Town"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "TALL_GRASS",
+   "WALL",
+   "TALL_GRASS"
+  ],
+  "direction": "",
+  "floor": "-",
+  "open": 0,
+  "rank": 18,
+  "gain": 37282,
+  "gain_pct": 0.752192651060448,
+  "cum_pct": 69.68612369798261
+ },
+ "341": {
+  "role": "rock edges",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Town-Meadow",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Ruin-Valley"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "FLOOR",
+   "WALL",
+   "FLOOR"
+  ],
+  "direction": "E",
+  "floor": "G",
+  "open": 8,
+  "rank": 111,
+  "gain": 2486,
+  "gain_pct": 0.05015693714222074,
+  "cum_pct": 47.68012060261764
+ },
+ "372": {
+  "role": "shore",
+  "uses": 3,
+  "maps": [
+   "Five-Island-Resort-Gorgeous",
+   "Seven-Island-Tanoby-Ruins",
+   "Six-Island-Outcast-Island"
+  ],
+  "groups": [
+   "Five",
+   "Six",
+   "Seven"
+  ],
+  "coll": [
+   "WALL",
+   "WATER",
+   "WATER",
+   "WATER"
+  ],
+  "direction": "SE",
+  "floor": "W",
+  "open": 13,
+  "rank": 53,
+  "gain": 12798,
+  "gain_pct": 0.25820936506280817,
+  "cum_pct": 54.441985916109594
+ }
+}
