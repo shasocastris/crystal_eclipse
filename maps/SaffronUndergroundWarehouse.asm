@@ -200,14 +200,11 @@ PetrelWarehouseAfterText:
 	para "It was a fallback."
 	line "Insurance."
 
-	para "The real plan is"
-	line "already in motion"
-	cont "north of CERULEAN."
+	para "We're already to"
+	line "eclipse CERULEAN"
+	cont "CITY, and soon…"
 
-	para "Go fix your POWER"
-	line "PLANT."
-
-	para "It won't matter."
+	para "all of KANTO"
 	done
 
 PetrelWarehouseFarewellText:

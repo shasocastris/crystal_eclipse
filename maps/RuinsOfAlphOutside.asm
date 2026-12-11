@@ -699,9 +699,9 @@ RuinsOfAlphOutsideBossFleeFromSuicuneText:
 	line "always be there to"
 	cont "protect you!"
 
-	para "We'll return with"
-	line "the power to crush"
-	cont "any resistance!"
+	para "TEAM ROCKET will"
+	line "soon eclipse any"
+	cont "resistance!"
 	done
 
 RuinsOfAlphOutsideSuicunePostBattleText:
