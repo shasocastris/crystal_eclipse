@@ -52,7 +52,7 @@ TrainerPicnickerErin1:
 .WantsBattle:
 	scall Route46RematchF
 	winlosstext PicnickerErin1BeatenText, 0
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .LoadFight3
 ; fallthrough
 	loadtrainer PICNICKER, ERIN2

@@ -55,7 +55,7 @@ TrainerBugCatcherWade1:
 .WadeRematch:
 	scall .RematchSTD
 	winlosstext BugCatcherWade1BeatenText, 0
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .LoadFight4
 	checkflag ENGINE_FLYPOINT_MAHOGANY
 	iftrue .LoadFight3

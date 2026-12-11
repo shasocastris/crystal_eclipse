@@ -307,7 +307,7 @@ TrainerPicnickerLiz1:
 .Rematch:
 	scall .RematchStd
 	winlosstext PicnickerLiz1BeatenText, 0
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .LoadFight4
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
 	iftrue .LoadFight3

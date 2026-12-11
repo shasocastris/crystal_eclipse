@@ -94,7 +94,7 @@ BlackthornGramps2Script:
 BlackthornBlackBeltScript:
 	faceplayer
 	opentext
-	checkevent EVENT_CLEARED_RADIO_TOWER
+	checkevent EVENT_DEFEATED_RUINS_OF_ALPH_ROCKETS
 	iftrue .ClearedRadioTower
 	writetext BlackBeltText_WeirdRadio
 	waitbutton
