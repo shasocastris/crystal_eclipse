@@ -66,6 +66,7 @@ __pycache__/
 /docs/regression/harness/*.so
 /docs/regression/thermal.log
 /docs/mapgen/**/*.png
+/docs/mapgen/**/*.log
 !/docs/mapgen/*.png
 !/docs/mapgen/gallery/*.png
 
