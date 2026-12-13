@@ -341,7 +341,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons NATIONAL_PARK
 	db 10 percent ; encounter rate
 	; morn
-	dbw 20, NIDORINO
+	dbw 20, NIDORAN_M
 	dbw 20, NIDORINA
 	dbw 22, LEDIAN
 	dbw 21, PIDGEOTTO
@@ -350,7 +350,7 @@ JohtoGrassWildMons:
 	dbw 18, KAKUNA
 	; day
 	dbw 20, NIDORINA
-	dbw 20, NIDORINO
+	dbw 20, NIDORAN_M
 	dbw 22, SUNKERN
 	dbw 21, PIDGEOTTO
 	dbw 18, METAPOD
@@ -736,7 +736,7 @@ JohtoGrassWildMons:
 	dbw 40, PILOSWINE
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
-	dbw 42, GLALIE
+	dbw 42, SNORUNT
 	dbw 43, PILOSWINE
 	dbw 41, JYNX
 	dbw 40, JYNX
@@ -744,7 +744,7 @@ JohtoGrassWildMons:
 	dbw 40, PILOSWINE
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
-	dbw 42, GLALIE
+	dbw 42, SNORUNT
 	dbw 43, PILOSWINE
 	dbw 41, JYNX
 	dbw 40, JYNX
@@ -752,7 +752,7 @@ JohtoGrassWildMons:
 	dbw 40, DELIBIRD
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
-	dbw 42, GLALIE
+	dbw 42, SNORUNT
 	dbw 43, PILOSWINE
 	dbw 41, SNEASEL
 	dbw 40, SNEASEL

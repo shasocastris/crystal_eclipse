@@ -34,7 +34,7 @@ SwarmGrassWildMons:
 	map_id ROUTE_35
 	db 10 percent ; encounter rate
 	; morn
-	dbw 20, NIDORINO
+	dbw 20, NIDORAN_M
 	dbw 20, NIDORINA
 	dbw 20, YANMA
 	dbw 22, YANMA
@@ -42,7 +42,7 @@ SwarmGrassWildMons:
 	dbw 18, DITTO
 	dbw 18, DITTO
 	; day
-	dbw 20, NIDORINO
+	dbw 20, NIDORAN_M
 	dbw 20, NIDORINA
 	dbw 20, YANMA
 	dbw 22, YANMA
@@ -50,7 +50,7 @@ SwarmGrassWildMons:
 	dbw 18, DITTO
 	dbw 18, DITTO
 	; nite
-	dbw 20, NIDORINO
+	dbw 20, NIDORAN_M
 	dbw 20, NIDORINA
 	dbw 20, YANMA
 	dbw 22, YANMA

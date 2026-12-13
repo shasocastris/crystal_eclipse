@@ -6,6 +6,9 @@ Usage: raise_wilds.py [--dry-run]
 import re
 import sys
 
+sys.path.insert(0, "utils")
+import obtainability as ob
+
 W = "data/wild/"
 E = "data/pokemon/"
 # Engine adds +0..+3 at encounter time: table max + 3 is the rolled ceiling.
@@ -115,16 +118,46 @@ def plan(mapname, slots, band):
             out.append((l, s))
             continue
         n = min(l + shift, hi)
-        out.append((n, evolve(s, l, n)[0]))
+        e = evolve(s, l, n)[0]
+        if e != s and s in PROTECT:
+            KEPT.setdefault(s, set()).add(mapname)
+            e = s
+        out.append((n, e))
     return out
 
 
 REPORT = []
 TOT = {"tables": 0, "slots": 0, "swaps": 0}
+PROTECT = set()
+KEPT = {}
+COUNT = {}  # (obtainability source text, species) -> [slots, swapped]
+
+
+def src_key(label, mapname):
+    m = re.match(r"(SEASON-)?(GRASS|WATER|SWARM-GRASS|SWARM-WATER)(?:\[(\w+)\])?", label)
+    kind = m.group(2).lower().replace("swarm-", "")
+    if label.startswith("SWARM"):
+        return f"swarm_{kind}.asm {kind} {mapname}"
+    if m.group(1):
+        return f"{m.group(3).lower()} {kind} {mapname}"
+    return f"johto_{kind}.asm {kind} {mapname}"
+
+
+def reset():
+    REPORT.clear()
+    KEPT.clear()
+    COUNT.clear()
+    for k in TOT:
+        TOT[k] = 0
 
 
 def record(label, mapname, before, after):
     TOT["tables"] += 1
+    key = src_key(label, mapname)
+    for b, a in zip(before, after):
+        c = COUNT.setdefault((key, b[1]), [0, 0])
+        c[0] += 1
+        c[1] += b[1] != a[1]
     ch = [(b, a) for b, a in zip(before, after) if b != a]
     if not ch:
         return
@@ -288,8 +321,20 @@ def edit_swarm(path, kind, label):
     return lines, found
 
 
-def main():
-    dry = "--dry-run" in sys.argv
+def last_sources():
+    """Species whose every direct source is a slot this run would swap."""
+    _, _, S, _ = ob.collect(ob.Repo("."))
+    swapped = {sp for (_, sp), c in COUNT.items() if c[1]}
+    prot = set()
+    for sp in swapped:
+        left = [t for _, _, t in S.src.get(sp, [])
+                if not (COUNT.get((t, sp)) and COUNT[(t, sp)][0] == COUNT[(t, sp)][1])]
+        if not left:
+            prot.add(sp)
+    return prot
+
+
+def build(quiet):
     out = {}
     missing = []
     for fn, kind, tbl, lab in [("johto_grass.asm", "grass", GRASS, "GRASS"),
@@ -300,17 +345,29 @@ def main():
         sfn = f"season_{kind}_data.asm"
         lines, sfound = edit_season(W + sfn, kind, tbl, "SEASON-" + lab)
         out[W + sfn] = lines
-        print(f"(no seasonal entry in {sfn}: " +
-              ", ".join(n for ns in tbl.values() for n in ns if n not in sfound) + ")")
+        if not quiet:
+            print(f"(no seasonal entry in {sfn}: " +
+                  ", ".join(n for ns in tbl.values() for n in ns if n not in sfound) + ")")
     for kind in ("grass", "water"):
         fn = W + f"swarm_{kind}.asm"
         lines, found = edit_swarm(fn, kind, "SWARM-" + kind.upper())
         out[fn] = lines
         if kind == "grass":
             missing += [f"SWARM {n}" for n in SWARM if n not in found]
-        else:
-            print("(swarm_water.asm has no map_id blocks)" if "map_id" not in "\n".join(lines) else "")
+        elif not quiet and "map_id" not in "\n".join(lines):
+            print("(swarm_water.asm has no map_id blocks)")
+    return out, missing
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    build(True)  # pass 1: unprotected, to find last sources
+    PROTECT.update(last_sources())
+    reset()
+    out, missing = build(False)
     print("\n".join(REPORT))
+    for sp in sorted(KEPT):
+        print(f"kept: last source: {sp} in {', '.join(sorted(KEPT[sp]))}")
     print(f"\nTotals: {TOT['tables']} tables, {TOT['slots']} slots changed, {TOT['swaps']} species swaps")
     if MULTI:
         print("Species with >1 ungated EVOLVE_LEVEL (first used): " + ", ".join(sorted(MULTI)))
