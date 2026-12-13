@@ -290,7 +290,7 @@ JohtoGrassWildMons:
 	dbw 24, ZUBAT
 	dbw 23, MAGMAR
 	dbw 24, MISDREAVUS
-	dbw 24, RATICATE
+	dbw 24, VOLTORB
 	dbw 24, RATICATE
 	; day
 	dbw 22, KOFFING
@@ -298,7 +298,7 @@ JohtoGrassWildMons:
 	dbw 24, ZUBAT
 	dbw 23, MAGMAR
 	dbw 24, MISDREAVUS
-	dbw 24, RATICATE
+	dbw 24, VOLTORB
 	dbw 24, RATICATE
 	; nite
 	dbw 22, KOFFING
@@ -306,7 +306,7 @@ JohtoGrassWildMons:
 	dbw 24, ZUBAT
 	dbw 23, DUSKULL
 	dbw 24, MISDREAVUS
-	dbw 24, RATICATE
+	dbw 24, VOLTORB
 	dbw 24, RATICATE
 	end_grass_wildmons
 
@@ -317,7 +317,7 @@ JohtoGrassWildMons:
 	dbw 24, MAGMAR
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
-	dbw 25, MACHOKE
+	dbw 25, VOLTORB
 	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	; day
@@ -325,7 +325,7 @@ JohtoGrassWildMons:
 	dbw 24, MAGMAR
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
-	dbw 25, MACHOKE
+	dbw 25, VOLTORB
 	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	; nite
@@ -333,7 +333,7 @@ JohtoGrassWildMons:
 	dbw 24, MAGMAR
 	dbw 26, GOLBAT
 	dbw 25, MISDREAVUS
-	dbw 25, MACHOKE
+	dbw 25, VOLTORB
 	dbw 25, LARVESTA
 	dbw 26, WEEZING
 	end_grass_wildmons
@@ -346,7 +346,7 @@ JohtoGrassWildMons:
 	dbw 22, LEDIAN
 	dbw 21, PIDGEOTTO
 	dbw 18, METAPOD
-	dbw 18, KAKUNA
+	dbw 20, MR__MIME
 	dbw 18, KAKUNA
 	; day
 	dbw 20, NIDORAN_F
@@ -354,7 +354,7 @@ JohtoGrassWildMons:
 	dbw 22, SUNKERN
 	dbw 21, PIDGEOTTO
 	dbw 18, METAPOD
-	dbw 18, KAKUNA
+	dbw 20, MR__MIME
 	dbw 18, KAKUNA
 	; nite
 	dbw 20, PSYDUCK
@@ -514,7 +514,7 @@ JohtoGrassWildMons:
 	dbw 11, ZUBAT
 	dbw 10, SLOWPOKE
 	dbw 12, ZUBAT
-	dbw 12, SLOWPOKE
+	dbw 12, GRIMER
 	dbw 12, SLOWPOKE
 	; day
 	dbw 9, SLOWPOKE
@@ -522,7 +522,7 @@ JohtoGrassWildMons:
 	dbw 11, ZUBAT
 	dbw 10, SLOWPOKE
 	dbw 12, ZUBAT
-	dbw 12, SLOWPOKE
+	dbw 12, GRIMER
 	dbw 12, SLOWPOKE
 	; nite
 	dbw 9, SLOWPOKE
@@ -530,7 +530,7 @@ JohtoGrassWildMons:
 	dbw 11, ZUBAT
 	dbw 10, SLOWPOKE
 	dbw 12, ZUBAT
-	dbw 12, SLOWPOKE
+	dbw 12, GRIMER
 	dbw 12, SLOWPOKE
 	end_grass_wildmons
 
@@ -541,7 +541,7 @@ JohtoGrassWildMons:
 	dbw 33, GOLBAT
 	dbw 31, GOLBAT
 	dbw 33, SLOWPOKE
-	dbw 33, GOLBAT
+	dbw 33, GRIMER
 	dbw 33, SLOWPOKE
 	dbw 33, SLOWPOKE
 	; day
@@ -549,7 +549,7 @@ JohtoGrassWildMons:
 	dbw 33, GOLBAT
 	dbw 31, GOLBAT
 	dbw 33, SLOWPOKE
-	dbw 33, GOLBAT
+	dbw 33, GRIMER
 	dbw 33, SLOWPOKE
 	dbw 33, SLOWPOKE
 	; nite
@@ -557,7 +557,7 @@ JohtoGrassWildMons:
 	dbw 33, GOLBAT
 	dbw 31, GOLBAT
 	dbw 33, SLOWPOKE
-	dbw 33, GOLBAT
+	dbw 33, GRIMER
 	dbw 33, SLOWPOKE
 	dbw 33, SLOWPOKE
 	end_grass_wildmons
@@ -1426,7 +1426,7 @@ JohtoGrassWildMons:
 	dbw 14, HOOTHOOT
 	dbw 14, ABRA
 	dbw 14, JIGGLYPUFF
-	dbw 14, MAREEP
+	dbw 14, MEOWTH
 	dbw 14, MAREEP
 	end_grass_wildmons
 
@@ -1482,7 +1482,7 @@ JohtoGrassWildMons:
 	dbw 5, BELLSPROUT
 	dbw 5, HOUNDOUR
 	dbw 5, MAREEP
-	dbw 5, GASTLY
+	dbw 5, MEOWTH
 	dbw 5, GASTLY
 	end_grass_wildmons
 
@@ -1494,7 +1494,7 @@ JohtoGrassWildMons:
 	dbw 22, DODUO
 	dbw 23, GRANBULL
 	dbw 22, FLAAFFY
-	dbw 22, FEAROW
+	dbw 22, MR__MIME
 	dbw 22, FEAROW
 	; day
 	dbw 20, LEDIAN
@@ -1502,7 +1502,7 @@ JohtoGrassWildMons:
 	dbw 22, DODUO
 	dbw 23, GRANBULL
 	dbw 22, FLAAFFY
-	dbw 22, FEAROW
+	dbw 22, MR__MIME
 	dbw 22, FEAROW
 	; nite
 	dbw 20, ARIADOS

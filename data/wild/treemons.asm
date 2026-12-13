@@ -10,6 +10,7 @@ TreeMons:
 	dw TreeMonSet_Forest
 	dw TreeMonSet_Rock
 	dw TreeMonSet_Orange
+	dw TreeMonSet_Ruins
 	assert_table_length NUM_TREEMON_SETS
 	dw TreeMonSet_None ; unused
 
@@ -145,4 +146,11 @@ TreeMonSet_Rock:
 	dbbw 35, 25, SHELLDER
 	dbbw 10, 30, GRAVELER
 	dbbw 10, 30, SHUCKLE
+	db -1
+
+TreeMonSet_Ruins:
+	dbbw 75, 25, GEODUDE
+	dbbw 10, 26, OMANYTE
+	dbbw 10, 26, KABUTO
+	dbbw  5, 28, AERODACTYL
 	db -1

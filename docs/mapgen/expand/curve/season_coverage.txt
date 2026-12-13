@@ -1,18 +1,11 @@
 == 1. Summary (first forms; fishing/headbutt/rock smash are not seasonal)
   first forms total: 154 (of 337 species)
-  wild in Johto all 4 seasons: 122
-  wild in Johto 1-3 seasons: 3
-  never wild in Johto: 29
+  wild in Johto all 4 seasons: 132
+  wild in Johto 1-3 seasons: 0
+  never wild in Johto: 22
 
 == 2. Never wild in Johto
-  MEOWTH           [NORMAL] wild/kanto kanto_grass.asm grass ROUTE_11 | wild/kanto kanto_grass.asm grass ROUTE_5 | wild/kanto kanto_grass.asm grass ROUTE_6 | +2 more
-  GRIMER           [POISON] wild/kanto kanto_grass.asm grass ROUTE_16 | wild/kanto kanto_grass.asm grass ROUTE_17 | wild/kanto kanto_grass.asm grass ROUTE_18 | +1 more
-  VOLTORB          [ELECTRIC] trade/johto trade NPC_TRADE_TIM in OlivineTimsHouse (give KRABBY) | wild/kanto kanto_grass.asm grass ROUTE_10_NORTH
-  MR__MIME         [PSYCHIC_TYPE/FAIRY] trade/johto trade NPC_TRADE_BARRY in GoldenrodPokecomCenter (give CLEFAIRY) | wild/kanto kanto_grass.asm grass ROUTE_21
   PORYGON          [NORMAL] gift/kanto givepoke in CeladonGameCornerPrizeRoom
-  OMANYTE          [ROCK/WATER] wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | wild/kanto kanto_grass.asm grass MOUNT_MOON_B2 | +1 more
-  KABUTO           [ROCK/WATER] wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | wild/kanto kanto_grass.asm grass MOUNT_MOON_B2 | +1 more
-  AERODACTYL       [ROCK/FLYING] trade/kanto trade NPC_TRADE_KIM in Route14 (give CHANSEY) | wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | +2 more
   SNORLAX          [NORMAL] static/kanto loadwildmon in Route5 [BATTLETYPE_FORCEITEM] | static/kanto loadwildmon in Route8 [BATTLETYPE_FORCEITEM] | static/kanto loadwildmon in VermilionCity [BATTLETYPE_FORCEITEM]
   ARTICUNO         [ICE/FLYING] static/kanto loadwildmon in SeafoamCaves [BATTLETYPE_FORCEITEM]
   ZAPDOS           [ELECTRIC/FLYING] static/kanto loadwildmon in RockTunnelB1F [BATTLETYPE_FORCEITEM]
@@ -36,12 +29,6 @@
   PONYTA_KANTO     [PSYCHIC_TYPE] wild/kanto kanto_grass.asm grass ROUTE_22
 
 == 3. Season gaps
-  YANMA            missing WIN; has SPR/SUM/AUT
-      SPR: grass ROUTE_35 L18
-  SKARMORY         missing WIN; has SPR/SUM/AUT
-      SPR: grass ROUTE_45 L49
-  PAWNIARD         missing SPR/AUT/WIN; has SUM
-      SUM: grass ROUTE_45 L49
 
 == 4. Single-source in Johto (one method+map, all 4 seasons)
   BULBASAUR        grass ROUTE_26 L3 (morn only kanto-table)
@@ -59,6 +46,9 @@
   LAPRAS           surf SILVER_CAVE_OUTSIDE L70
   DITTO            grass SILVER_CAVE_OUTSIDE L73
   EEVEE            grass ROUTE_44 L2
+  OMANYTE          rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+  KABUTO           rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+  AERODACTYL       rock smash RUINS_OF_ALPH_OUTSIDE L28 (rare)
   CHIKORITA        grass ROUTE_27 L3 (morn only kanto-table)
   CYNDAQUIL        grass ROUTE_27 L3 (day only kanto-table)
   TOTODILE         grass ROUTE_27 L3 (nite only kanto-table)
@@ -68,10 +58,12 @@
   TOGEPI           grass ROUTE_44 L2 (morn only)
   SUDOWOODO        grass ROUTE_42 L28 (morn/day only)
   SUNKERN          grass NATIONAL_PARK L22 (day only)
+  YANMA            grass ROUTE_35 L18
   UNOWN            grass RUINS_OF_ALPH_INNER_CHAMBER L5
   GIRAFARIG        grass ROUTE_43 L27 (nite only)
   TEDDIURSA        grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
   SLUGMA           grass ROUTE_46 L3 (morn/day only)
+  SKARMORY         grass ROUTE_45 L52 (nite only)
   PHANPY           grass ROUTE_46 L2 (morn/day only)
   SMEARGLE         grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
   TYROGUE          grass ROUTE_44 L2 (day/nite only)
@@ -89,36 +81,36 @@
   SANDILE          grass RUINS_OF_ALPH_OUTSIDE L18
   FRILLISH         surf ROUTE_40 L31
   JOLTIK           grass DARK_CAVE_VIOLET_ENTRANCE L15
+  PAWNIARD         grass ROUTE_45 L49
   LARVESTA         grass BURNED_TOWER_B1F L25
   PANCHAM          grass ROUTE_42 L26
   SKRELP           surf WHIRL_ISLAND_SW L33
 
 == 5. Type coverage (Johto-wild first forms)
   type               SPR     SUM     AUT     WIN   lowest level (season, species)
-  BUG                 14      14      14      13   L2 SPR LEDYBA
-  DARK                 5       6       5       5   L5 SPR HOUNDOUR
+  BUG                 14      14      14      14   L2 SPR LEDYBA
+  DARK                 6       6       6       6   L5 SPR HOUNDOUR
   DRAGON               2       2       2       2   L10 SPR DRATINI
-  ELECTRIC             6       6       6       6   L2 SPR ELEKID
-  FAIRY                6       6       6       6   L2 SPR LEDYBA
+  ELECTRIC             7       7       7       7   L2 SPR ELEKID
+  FAIRY                7       7       7       7   L2 SPR LEDYBA
   FIGHTING             6       6       6       6   L2 SPR TYROGUE
   FIRE                 9       9       9       9   L2 SPR MAGBY
-  FLYING              16      16      16      14   L2 SPR PIDGEY
+  FLYING              17      17      17      17   L2 SPR PIDGEY
   GHOST                4       4       4       4   L3 SPR GASTLY
   GRASS               10      10      10      10   L3 SPR BULBASAUR
   GROUND              14      14      14      14   L2 SPR GEODUDE
   ICE                  6       6       6       6   L2 SPR SMOOCHUM
-  NORMAL              20      20      20      20   L2 SPR PIDGEY
-  POISON              14      14      14      14   L3 SPR BULBASAUR
-  PSYCHIC_TYPE        11      11      11      11   L2 SPR SMOOCHUM
-  ROCK                 8       8       8       8   L2 SPR GEODUDE
-  STEEL                3       4       3       2   L18 SUM MAGNEMITE
-  WATER               25      25      25      25   L3 SPR SQUIRTLE
+  NORMAL              21      21      21      21   L2 SPR PIDGEY
+  POISON              15      15      15      15   L3 SPR BULBASAUR
+  PSYCHIC_TYPE        12      12      12      12   L2 SPR SMOOCHUM
+  ROCK                11      11      11      11   L2 SPR GEODUDE
+  STEEL                4       4       4       4   L18 SUM MAGNEMITE
+  WATER               27      27      27      27   L3 SPR SQUIRTLE
   thin (<=2 options):
     DRAGON in SPR: 2 (DRATINI, GIBLE)
     DRAGON in SUM: 2 (DRATINI, GIBLE)
     DRAGON in AUT: 2 (DRATINI, GIBLE)
     DRAGON in WIN: 2 (DRATINI, GIBLE)
-    STEEL in WIN: 2 (MAGNEMITE, ARON)
 
 == 6. Wild in Johto ONLY via Kanto-table maps (Route 26/27/28, Victory Road...): 7
   BULBASAUR (ROUTE_26), CHARMANDER (ROUTE_26), SQUIRTLE (ROUTE_26), CHIKORITA (ROUTE_27), CYNDAQUIL (ROUTE_27), TOTODILE (ROUTE_27), SLOWPOKE_KANTO (TOHJO_FALLS)
@@ -244,10 +236,10 @@ DIGLETT [GROUND]
    AUT: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
    WIN: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
 MEOWTH [NORMAL]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L5; grass ROUTE_34 L14 (nite only); grass ROUTE_36 L5 (nite only)
+   SUM: min L5; grass ROUTE_34 L14 (nite only); grass ROUTE_36 L5 (nite only)
+   AUT: min L5; grass ROUTE_34 L14 (nite only); grass ROUTE_36 L5 (nite only)
+   WIN: min L5; grass ROUTE_34 L14 (nite only); grass ROUTE_36 L5 (nite only)
 PSYDUCK [WATER]
    SPR: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
    SUM: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
@@ -289,10 +281,10 @@ TENTACOOL [WATER/POISON]
    AUT: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
    WIN: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
 GEODUDE [ROCK/GROUND]
-   SPR: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
-   SUM: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
-   AUT: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
-   WIN: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
+   SPR: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +2
+   SUM: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +2
+   AUT: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +2
+   WIN: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +2
 PONYTA [FIRE]
    SPR: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
    SUM: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
@@ -324,10 +316,10 @@ SEEL [WATER]
    AUT: min L31; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +5
    WIN: min L30; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +7
 GRIMER [POISON]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L12; grass SLOWPOKE_WELL_B1F L12; grass SLOWPOKE_WELL_B2F L33
+   SUM: min L12; grass SLOWPOKE_WELL_B1F L12; grass SLOWPOKE_WELL_B2F L33
+   AUT: min L12; grass SLOWPOKE_WELL_B1F L12; grass SLOWPOKE_WELL_B2F L33
+   WIN: min L12; grass SLOWPOKE_WELL_B1F L12; grass SLOWPOKE_WELL_B2F L33
 SHELLDER [WATER]
    SPR: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
    SUM: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
@@ -354,10 +346,10 @@ KRABBY [WATER]
    AUT: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
    WIN: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
 VOLTORB [ELECTRIC]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25
+   SUM: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25
+   AUT: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25
+   WIN: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25
 EXEGGCUTE [GRASS/PSYCHIC_TYPE]
    SPR: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
    SUM: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
@@ -414,10 +406,10 @@ STARYU [WATER]
    AUT: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
    WIN: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
 MR__MIME [PSYCHIC_TYPE/FAIRY]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L20; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_37 L22 (morn/day only)
+   SUM: min L20; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_37 L22 (morn/day only)
+   AUT: min L20; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_37 L22 (morn/day only)
+   WIN: min L20; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_37 L22 (morn/day only)
 SCYTHER [BUG/FLYING]
    SPR: min L20; headbutt ILEX_FOREST L20 (rare)
    SUM: min L20; headbutt ILEX_FOREST L20 (rare)
@@ -459,20 +451,20 @@ PORYGON [NORMAL]
    AUT: -
    WIN: -
 OMANYTE [ROCK/WATER]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   SUM: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   AUT: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   WIN: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
 KABUTO [ROCK/WATER]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   SUM: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   AUT: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
+   WIN: min L26; rock smash RUINS_OF_ALPH_OUTSIDE L26 (rare)
 AERODACTYL [ROCK/FLYING]
-   SPR: -
-   SUM: -
-   AUT: -
-   WIN: -
+   SPR: min L28; rock smash RUINS_OF_ALPH_OUTSIDE L28 (rare)
+   SUM: min L28; rock smash RUINS_OF_ALPH_OUTSIDE L28 (rare)
+   AUT: min L28; rock smash RUINS_OF_ALPH_OUTSIDE L28 (rare)
+   WIN: min L28; rock smash RUINS_OF_ALPH_OUTSIDE L28 (rare)
 SNORLAX [NORMAL]
    SPR: -
    SUM: -
@@ -607,7 +599,7 @@ YANMA [BUG/FLYING]
    SPR: min L18; grass ROUTE_35 L18
    SUM: min L18; grass ROUTE_35 L18
    AUT: min L18; grass ROUTE_35 L18
-   WIN: -
+   WIN: min L18; grass ROUTE_35 L18
 WOOPER [WATER/GROUND]
    SPR: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
    SUM: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
@@ -717,7 +709,7 @@ SKARMORY [STEEL/FLYING]
    SPR: min L49; grass ROUTE_45 L49
    SUM: min L52; grass ROUTE_45 L52 (nite only)
    AUT: min L49; grass ROUTE_45 L49 (morn/nite only)
-   WIN: -
+   WIN: min L52; grass ROUTE_45 L52
 HOUNDOUR [DARK/FIRE]
    SPR: min L5; grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
    SUM: min L5; grass ROUTE_35 L21 (nite only); grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
@@ -854,10 +846,10 @@ JOLTIK [BUG/ELECTRIC]
    AUT: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
    WIN: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
 PAWNIARD [DARK/STEEL]
-   SPR: -
+   SPR: min L49; grass ROUTE_45 L49
    SUM: min L49; grass ROUTE_45 L49
-   AUT: -
-   WIN: -
+   AUT: min L49; grass ROUTE_45 L49
+   WIN: min L49; grass ROUTE_45 L49
 LARVESTA [BUG/FIRE]
    SPR: min L25; grass BURNED_TOWER_B1F L25
    SUM: min L25; grass BURNED_TOWER_B1F L25
