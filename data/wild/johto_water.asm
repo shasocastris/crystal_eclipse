@@ -187,14 +187,14 @@ JohtoWaterWildMons:
 	def_water_wildmons ROUTE_43
 	db 10 percent ; encounter rate
 	dbw 28, STARYU
-	dbw 25, OCTILLERY
+	dbw 25, REMORAID
 	dbw 25, OCTILLERY
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_44
 	db 10 percent ; encounter rate
 	dbw 45, POLIWHIRL
-	dbw 40, OCTILLERY
+	dbw 40, REMORAID
 	dbw 45, POLIWHIRL
 	end_water_wildmons
 
@@ -235,7 +235,7 @@ JohtoWaterWildMons:
 
 	def_water_wildmons OLIVINE_CITY
 	db 15 percent ; encounter rate
-	dbw 31, OCTILLERY
+	dbw 31, REMORAID
 	dbw 33, LANTURN
 	dbw 33, TENTACRUEL
 	end_water_wildmons

@@ -8,6 +8,10 @@ import sys
 
 sys.path.insert(0, "utils")
 import obtainability as ob
+import season_coverage as sc
+import os
+import shutil
+import tempfile
 
 W = "data/wild/"
 E = "data/pokemon/"
@@ -128,7 +132,7 @@ def plan(mapname, slots, band):
 
 REPORT = []
 TOT = {"tables": 0, "slots": 0, "swaps": 0}
-PROTECT = set()
+PROTECT = {}  # species -> reason
 KEPT = {}
 COUNT = {}  # (obtainability source text, species) -> [slots, swapped]
 
@@ -334,6 +338,38 @@ def last_sources():
     return prot
 
 
+def johto_protect(out):
+    """Species whose Johto (map, method) count would drop below min(2, before)."""
+    before = sc.johto_pairs(ob.Repo("."))
+    tmp = tempfile.mkdtemp()
+    try:
+        for n in os.listdir("."):
+            if n not in ("data", ".git"):
+                os.symlink(os.path.abspath(n), os.path.join(tmp, n))
+        os.mkdir(os.path.join(tmp, "data"))
+        for n in os.listdir("data"):
+            if n != "wild":
+                os.symlink(os.path.abspath("data/" + n), os.path.join(tmp, "data", n))
+        os.mkdir(os.path.join(tmp, "data/wild"))
+        for n in os.listdir("data/wild"):
+            q = "data/wild/" + n
+            dst = os.path.join(tmp, q)
+            if q in out:
+                open(dst, "w").write("\n".join(out[q]))
+            else:
+                os.symlink(os.path.abspath(q), dst)
+        after = sc.johto_pairs(ob.Repo(tmp))
+    finally:
+        shutil.rmtree(tmp)
+    swapped = {sp for (_, sp), c in COUNT.items() if c[1]}
+    res = {}
+    for sp in swapped:
+        b, a = len(before.get(sp, ())), len(after.get(sp, ()))
+        if a < min(2, b):
+            res[sp] = f"johto sources ({b}->{a})"
+    return res
+
+
 def build(quiet):
     out = {}
     missing = []
@@ -361,13 +397,18 @@ def build(quiet):
 
 def main():
     dry = "--dry-run" in sys.argv
-    build(True)  # pass 1: unprotected, to find last sources
-    PROTECT.update(last_sources())
+    out1, _ = build(True)  # pass 1: unprotected, to find what would be lost
+    last = last_sources()
+    PROTECT.update(johto_protect(out1))
+    for sp in last:
+        PROTECT[sp] = "last source"
     reset()
     out, missing = build(False)
     print("\n".join(REPORT))
     for sp in sorted(KEPT):
-        print(f"kept: last source: {sp} in {', '.join(sorted(KEPT[sp]))}")
+        r = PROTECT[sp]
+        tag = "last source" if r == "last source" else f"johto sources ({r.split('(')[1][:-1].replace('->', chr(8594))})"
+        print(f"kept: {tag}: {sp} in {', '.join(sorted(KEPT[sp]))}")
     print(f"\nTotals: {TOT['tables']} tables, {TOT['slots']} slots changed, {TOT['swaps']} species swaps")
     if MULTI:
         print("Species with >1 ungated EVOLVE_LEVEL (first used): " + ", ".join(sorted(MULTI)))

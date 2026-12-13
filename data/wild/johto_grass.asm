@@ -342,14 +342,14 @@ JohtoGrassWildMons:
 	db 10 percent ; encounter rate
 	; morn
 	dbw 20, NIDORAN_M
-	dbw 20, NIDORINA
+	dbw 20, NIDORAN_F
 	dbw 22, LEDIAN
 	dbw 21, PIDGEOTTO
 	dbw 18, METAPOD
 	dbw 18, KAKUNA
 	dbw 18, KAKUNA
 	; day
-	dbw 20, NIDORINA
+	dbw 20, NIDORAN_F
 	dbw 20, NIDORAN_M
 	dbw 22, SUNKERN
 	dbw 21, PIDGEOTTO
@@ -598,7 +598,7 @@ JohtoGrassWildMons:
 	dbw 27, MACHOKE
 	dbw 25, RHYHORN
 	dbw 27, GRAVELER
-	dbw 28, MAROWAK
+	dbw 28, CUBONE
 	dbw 28, MAROWAK
 	; day
 	dbw 27, RATICATE
@@ -606,7 +606,7 @@ JohtoGrassWildMons:
 	dbw 27, MACHOKE
 	dbw 25, RHYHORN
 	dbw 27, GRAVELER
-	dbw 28, MAROWAK
+	dbw 28, CUBONE
 	dbw 28, MAROWAK
 	; nite
 	dbw 27, RATICATE
@@ -614,7 +614,7 @@ JohtoGrassWildMons:
 	dbw 27, AZUMARILL
 	dbw 25, RHYHORN
 	dbw 27, GRAVELER
-	dbw 28, MAROWAK
+	dbw 28, CUBONE
 	dbw 28, MAROWAK
 	end_grass_wildmons
 
@@ -705,7 +705,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_1F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 40, PILOSWINE
+	dbw 40, SWINUB
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
 	dbw 42, DELIBIRD
@@ -713,7 +713,7 @@ JohtoGrassWildMons:
 	dbw 41, JYNX
 	dbw 41, JYNX
 	; day
-	dbw 40, PILOSWINE
+	dbw 40, SWINUB
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
 	dbw 42, DELIBIRD
@@ -733,7 +733,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_B1F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 40, PILOSWINE
+	dbw 40, SWINUB
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
 	dbw 42, SNORUNT
@@ -741,7 +741,7 @@ JohtoGrassWildMons:
 	dbw 41, JYNX
 	dbw 40, JYNX
 	; day
-	dbw 40, PILOSWINE
+	dbw 40, SWINUB
 	dbw 41, DEWGONG
 	dbw 41, SHELLDER
 	dbw 42, SNORUNT
@@ -761,7 +761,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_B2F_MAHOGANY_SIDE
 	db 10 percent ; encounter rate
 	; morn
-	dbw 41, PILOSWINE
+	dbw 41, SWINUB
 	dbw 42, DEWGONG
 	dbw 42, SHELLDER
 	dbw 43, PILOSWINE
@@ -769,7 +769,7 @@ JohtoGrassWildMons:
 	dbw 40, JYNX
 	dbw 42, JYNX
 	; day
-	dbw 41, PILOSWINE
+	dbw 41, SWINUB
 	dbw 42, DEWGONG
 	dbw 42, SHELLDER
 	dbw 43, PILOSWINE
@@ -789,7 +789,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_B2F_BLACKTHORN_SIDE
 	db 10 percent ; encounter rate
 	; morn
-	dbw 41, PILOSWINE
+	dbw 41, SWINUB
 	dbw 42, DEWGONG
 	dbw 42, SHELLDER
 	dbw 43, PILOSWINE
@@ -797,7 +797,7 @@ JohtoGrassWildMons:
 	dbw 40, JYNX
 	dbw 42, JYNX
 	; day
-	dbw 41, PILOSWINE
+	dbw 41, SWINUB
 	dbw 42, DEWGONG
 	dbw 42, SHELLDER
 	dbw 43, PILOSWINE
@@ -817,7 +817,7 @@ JohtoGrassWildMons:
 	def_grass_wildmons ICE_PATH_B3F
 	db 10 percent ; encounter rate
 	; morn
-	dbw 42, PILOSWINE
+	dbw 42, SWINUB
 	dbw 43, DEWGONG
 	dbw 43, SHELLDER
 	dbw 44, PILOSWINE
@@ -825,7 +825,7 @@ JohtoGrassWildMons:
 	dbw 42, JYNX
 	dbw 44, JYNX
 	; day
-	dbw 42, PILOSWINE
+	dbw 42, SWINUB
 	dbw 43, DEWGONG
 	dbw 43, SHELLDER
 	dbw 44, PILOSWINE
@@ -1241,7 +1241,7 @@ JohtoGrassWildMons:
 	dbw 52, GOLBAT
 	dbw 52, ARIADOS
 	dbw 52, URSARING
-	dbw 49, DUDUNSPARC
+	dbw 49, DUNSPARCE
 	dbw 23, GIBLE
 	dbw 52, WOBBUFFET
 	; day
@@ -1249,7 +1249,7 @@ JohtoGrassWildMons:
 	dbw 52, GOLBAT
 	dbw 52, ARIADOS
 	dbw 52, RHYDON
-	dbw 49, DUDUNSPARC
+	dbw 49, DUNSPARCE
 	dbw 23, GIBLE
 	dbw 52, WOBBUFFET
 	; nite
@@ -1257,7 +1257,7 @@ JohtoGrassWildMons:
 	dbw 52, GOLBAT
 	dbw 52, ARIADOS
 	dbw 49, PUPITAR
-	dbw 52, DUDUNSPARC
+	dbw 52, DUNSPARCE
 	dbw 23, GIBLE
 	dbw 52, WOBBUFFET
 	end_grass_wildmons

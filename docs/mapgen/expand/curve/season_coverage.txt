@@ -1,0 +1,925 @@
+== 1. Summary (first forms; fishing/headbutt/rock smash are not seasonal)
+  first forms total: 154 (of 337 species)
+  wild in Johto all 4 seasons: 122
+  wild in Johto 1-3 seasons: 3
+  never wild in Johto: 29
+
+== 2. Never wild in Johto
+  MEOWTH           [NORMAL] wild/kanto kanto_grass.asm grass ROUTE_11 | wild/kanto kanto_grass.asm grass ROUTE_5 | wild/kanto kanto_grass.asm grass ROUTE_6 | +2 more
+  GRIMER           [POISON] wild/kanto kanto_grass.asm grass ROUTE_16 | wild/kanto kanto_grass.asm grass ROUTE_17 | wild/kanto kanto_grass.asm grass ROUTE_18 | +1 more
+  VOLTORB          [ELECTRIC] trade/johto trade NPC_TRADE_TIM in OlivineTimsHouse (give KRABBY) | wild/kanto kanto_grass.asm grass ROUTE_10_NORTH
+  MR__MIME         [PSYCHIC_TYPE/FAIRY] trade/johto trade NPC_TRADE_BARRY in GoldenrodPokecomCenter (give CLEFAIRY) | wild/kanto kanto_grass.asm grass ROUTE_21
+  PORYGON          [NORMAL] gift/kanto givepoke in CeladonGameCornerPrizeRoom
+  OMANYTE          [ROCK/WATER] wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | wild/kanto kanto_grass.asm grass MOUNT_MOON_B2 | +1 more
+  KABUTO           [ROCK/WATER] wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | wild/kanto kanto_grass.asm grass MOUNT_MOON_B2 | +1 more
+  AERODACTYL       [ROCK/FLYING] trade/kanto trade NPC_TRADE_KIM in Route14 (give CHANSEY) | wild/kanto kanto_grass.asm grass MOUNT_MOON | wild/kanto kanto_grass.asm grass MOUNT_MOON_B1 | +2 more
+  SNORLAX          [NORMAL] static/kanto loadwildmon in Route5 [BATTLETYPE_FORCEITEM] | static/kanto loadwildmon in Route8 [BATTLETYPE_FORCEITEM] | static/kanto loadwildmon in VermilionCity [BATTLETYPE_FORCEITEM]
+  ARTICUNO         [ICE/FLYING] static/kanto loadwildmon in SeafoamCaves [BATTLETYPE_FORCEITEM]
+  ZAPDOS           [ELECTRIC/FLYING] static/kanto loadwildmon in RockTunnelB1F [BATTLETYPE_FORCEITEM]
+  MOLTRES          [FIRE/FLYING] static/kanto loadwildmon in VictoryRoad [BATTLETYPE_FORCEITEM]
+  MEWTWO           [PSYCHIC_TYPE] static/kanto loadwildmon in PokemonMansion [BATTLETYPE_FORCEITEM]
+  MEW              [PSYCHIC_TYPE] static/orange loadwildmon in ShamoutiCave [BATTLETYPE_FORCEITEM]
+  RAIKOU           [ELECTRIC] roam/johto InitRoamMons (Johto roaming) | static/johto loadwildmon in BurnedTowerB1F [BATTLETYPE_FORCEITEM]
+  ENTEI            [FIRE] roam/johto InitRoamMons (Johto roaming) | static/johto loadwildmon in DarkCaveBlackthornEntrance [BATTLETYPE_FORCEITEM]
+  SUICUNE          [WATER] roam/johto InitRoamMons (Johto roaming) | static/johto loadwildmon in TinTower1F
+  LUGIA            [PSYCHIC_TYPE/DRAGON] static/johto loadwildmon in WhirlIslandLugiaChamber [BATTLETYPE_FORCEITEM]
+  HO_OH            [FIRE/FAIRY] static/johto loadwildmon in TinTowerRoof [BATTLETYPE_FORCEITEM]
+  CELEBI           [PSYCHIC_TYPE/GRASS] static/johto loadwildmon in IlexForest
+  TURTONATOR       [FIRE/DRAGON] wild/orange orange_grass.asm grass SHAMOUTI_ISLAND
+  CORSOLA_KANTO    [GHOST] wild/kanto kanto_water.asm water ROUTE_19
+  SANDSHREW_ORANGE [ICE/STEEL] wild/orange orange_grass.asm grass SHAMOUTI_ISLAND
+  VULPIX_ORANGE    [ICE] wild/orange orange_grass.asm grass SHAMOUTI_ISLAND
+  GROWLITHE_ORANGE [FIRE/ROCK] wild/orange orange_grass.asm grass SHAMOUTI_ISLAND
+  GEODUDE_ORANGE   [ROCK/ELECTRIC] wild/orange orange_grass.asm grass SHAMOUTI_CAVE
+  GRIMER_ORANGE    [POISON/DARK] wild/orange orange_grass.asm grass SHAMOUTI_CAVE
+  VOLTORB_ORANGE   [ELECTRIC/GRASS] wild/orange orange_grass.asm grass SHAMOUTI_ISLAND
+  PONYTA_KANTO     [PSYCHIC_TYPE] wild/kanto kanto_grass.asm grass ROUTE_22
+
+== 3. Season gaps
+  YANMA            missing WIN; has SPR/SUM/AUT
+      SPR: grass ROUTE_35 L18
+  SKARMORY         missing WIN; has SPR/SUM/AUT
+      SPR: grass ROUTE_45 L49
+  PAWNIARD         missing SPR/AUT/WIN; has SUM
+      SUM: grass ROUTE_45 L49
+
+== 4. Single-source in Johto (one method+map, all 4 seasons)
+  BULBASAUR        grass ROUTE_26 L3 (morn only kanto-table)
+  CHARMANDER       grass ROUTE_26 L3 (day only kanto-table)
+  SQUIRTLE         grass ROUTE_26 L3 (nite only kanto-table)
+  NIDORAN_M        grass NATIONAL_PARK L20 (morn/day only)
+  MACHOP           grass ROUTE_33 L10 (morn/day only)
+  MAGNEMITE        grass ROUTE_35 L18 (morn/day only)
+  FARFETCH_D       grass ROUTE_43 L26 (morn/day only)
+  DODUO            grass ROUTE_37 L22 (morn/day only)
+  CUBONE           grass MOUNT_MORTAR_1F_OUTSIDE L28
+  CHANSEY          grass ROUTE_44 L32
+  SCYTHER          headbutt ILEX_FOREST L20 (rare)
+  PINSIR           headbutt ILEX_FOREST L20 (rare)
+  LAPRAS           surf SILVER_CAVE_OUTSIDE L70
+  DITTO            grass SILVER_CAVE_OUTSIDE L73
+  EEVEE            grass ROUTE_44 L2
+  CHIKORITA        grass ROUTE_27 L3 (morn only kanto-table)
+  CYNDAQUIL        grass ROUTE_27 L3 (day only kanto-table)
+  TOTODILE         grass ROUTE_27 L3 (nite only kanto-table)
+  PICHU            grass ROUTE_32 L8 (nite only)
+  CLEFFA           grass ROUTE_44 L2 (morn/nite only)
+  IGGLYBUFF        grass ROUTE_44 L2 (morn/day only)
+  TOGEPI           grass ROUTE_44 L2 (morn only)
+  SUDOWOODO        grass ROUTE_42 L28 (morn/day only)
+  SUNKERN          grass NATIONAL_PARK L22 (day only)
+  UNOWN            grass RUINS_OF_ALPH_INNER_CHAMBER L5
+  GIRAFARIG        grass ROUTE_43 L27 (nite only)
+  TEDDIURSA        grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
+  SLUGMA           grass ROUTE_46 L3 (morn/day only)
+  PHANPY           grass ROUTE_46 L2 (morn/day only)
+  SMEARGLE         grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
+  TYROGUE          grass ROUTE_44 L2 (day/nite only)
+  SMOOCHUM         grass ROUTE_44 L2 (nite only)
+  ELEKID           grass ROUTE_44 L2 (morn/day only)
+  MAGBY            grass ROUTE_44 L2 (day/nite only)
+  WINGULL          surf CIANWOOD_CITY L33
+  SHROOMISH        grass ILEX_FOREST L15
+  ARON             grass MOUNT_MORTAR_1F_INSIDE L25 (morn/day only)
+  CORPHISH         good rod POND(12 maps: BLACKTHORN_CITY,ECRUTEAK_CITY,ILEX_FOREST) L20
+  DUSKULL          grass BURNED_TOWER_1F L23 (nite only)
+  SNORUNT          grass ICE_PATH_B1F L42
+  GIBLE            grass DARK_CAVE_BLACKTHORN_ENTRANCE L23
+  CROAGUNK         grass ROUTE_32 L9
+  SANDILE          grass RUINS_OF_ALPH_OUTSIDE L18
+  FRILLISH         surf ROUTE_40 L31
+  JOLTIK           grass DARK_CAVE_VIOLET_ENTRANCE L15
+  LARVESTA         grass BURNED_TOWER_B1F L25
+  PANCHAM          grass ROUTE_42 L26
+  SKRELP           surf WHIRL_ISLAND_SW L33
+
+== 5. Type coverage (Johto-wild first forms)
+  type               SPR     SUM     AUT     WIN   lowest level (season, species)
+  BUG                 14      14      14      13   L2 SPR LEDYBA
+  DARK                 5       6       5       5   L5 SPR HOUNDOUR
+  DRAGON               2       2       2       2   L10 SPR DRATINI
+  ELECTRIC             6       6       6       6   L2 SPR ELEKID
+  FAIRY                6       6       6       6   L2 SPR LEDYBA
+  FIGHTING             6       6       6       6   L2 SPR TYROGUE
+  FIRE                 9       9       9       9   L2 SPR MAGBY
+  FLYING              16      16      16      14   L2 SPR PIDGEY
+  GHOST                4       4       4       4   L3 SPR GASTLY
+  GRASS               10      10      10      10   L3 SPR BULBASAUR
+  GROUND              14      14      14      14   L2 SPR GEODUDE
+  ICE                  6       6       6       6   L2 SPR SMOOCHUM
+  NORMAL              20      20      20      20   L2 SPR PIDGEY
+  POISON              14      14      14      14   L3 SPR BULBASAUR
+  PSYCHIC_TYPE        11      11      11      11   L2 SPR SMOOCHUM
+  ROCK                 8       8       8       8   L2 SPR GEODUDE
+  STEEL                3       4       3       2   L18 SUM MAGNEMITE
+  WATER               25      25      25      25   L3 SPR SQUIRTLE
+  thin (<=2 options):
+    DRAGON in SPR: 2 (DRATINI, GIBLE)
+    DRAGON in SUM: 2 (DRATINI, GIBLE)
+    DRAGON in AUT: 2 (DRATINI, GIBLE)
+    DRAGON in WIN: 2 (DRATINI, GIBLE)
+    STEEL in WIN: 2 (MAGNEMITE, ARON)
+
+== 6. Wild in Johto ONLY via Kanto-table maps (Route 26/27/28, Victory Road...): 7
+  BULBASAUR (ROUTE_26), CHARMANDER (ROUTE_26), SQUIRTLE (ROUTE_26), CHIKORITA (ROUTE_27), CYNDAQUIL (ROUTE_27), TOTODILE (ROUTE_27), SLOWPOKE_KANTO (TOHJO_FALLS)
+
+== 7. Conditional sources (not counted): swarms, wild hunt, bug contest
+  ARIADOS          bug contest Lv20+
+  BEEDRILL         bug contest Lv20+
+  BUTTERFREE       bug contest Lv18+
+  DITTO            swarm grass ROUTE_35 Lv18
+  DUNSPARCE        swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv10; swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv8; swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv9
+  FORRETRESS       bug contest Lv31+
+  GEODUDE          swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv8; swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv9
+  HERACROSS        bug contest Lv23+
+  LEDIAN           bug contest Lv18+
+  NIDORAN_F        swarm grass ROUTE_35 Lv20
+  NIDORAN_M        swarm grass ROUTE_35 Lv20
+  NOCTOWL          swarm grass ROUTE_35 Lv22
+  PARASECT         bug contest Lv24+
+  PIDGEOTTO        swarm grass ROUTE_35 Lv22
+  PINSIR           bug contest Lv22+
+  SCYTHER          bug contest Lv21+
+  SHUCKLE          bug contest Lv23+
+  TAUROS           wild hunt ROUTE_38 Lv30; wild hunt ROUTE_38 Lv31; wild hunt ROUTE_38 Lv32
+  VENOMOTH         bug contest Lv30+; bug contest Lv31+
+  YANMA            bug contest Lv19+; swarm grass ROUTE_35 Lv20; swarm grass ROUTE_35 Lv22
+  ZUBAT            swarm grass DARK_CAVE_VIOLET_ENTRANCE Lv8
+
+== Notes
+  fish groups used by outdoor Johto maps: FISHGROUP_SHORE x71, FISHGROUP_OCEAN x6, FISHGROUP_LAKE x12, FISHGROUP_POND x12, FISHGROUP_DRATINI x9, FISHGROUP_GYARADOS x1, FISHGROUP_DRATINI_2 x1, FISHGROUP_WHIRL_ISLANDS x8, FISHGROUP_QWILFISH x1
+  Johto maps by RegionCheck: 252
+  unmatched map consts: 
+  unmapped evo labels: DudunsparceEvosAttacks
+
+== Per-species detail (first forms)
+BULBASAUR [GRASS/POISON]
+   SPR: min L3; grass ROUTE_26 L3 (morn only kanto-table)
+   SUM: min L3; grass ROUTE_26 L3 (morn only kanto-table)
+   AUT: min L3; grass ROUTE_26 L3 (morn only kanto-table)
+   WIN: min L3; grass ROUTE_26 L3 (morn only kanto-table)
+CHARMANDER [FIRE]
+   SPR: min L3; grass ROUTE_26 L3 (day only kanto-table)
+   SUM: min L3; grass ROUTE_26 L3 (day only kanto-table)
+   AUT: min L3; grass ROUTE_26 L3 (day only kanto-table)
+   WIN: min L3; grass ROUTE_26 L3 (day only kanto-table)
+SQUIRTLE [WATER]
+   SPR: min L3; grass ROUTE_26 L3 (nite only kanto-table)
+   SUM: min L3; grass ROUTE_26 L3 (nite only kanto-table)
+   AUT: min L3; grass ROUTE_26 L3 (nite only kanto-table)
+   WIN: min L3; grass ROUTE_26 L3 (nite only kanto-table)
+CATERPIE [BUG]
+   SPR: min L4; grass ILEX_FOREST L14 (morn only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_31 L5 (morn/day only)
+   SUM: min L4; grass ILEX_FOREST L14 (morn only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_31 L5 (morn/day only)
+   AUT: min L5; grass ILEX_FOREST L14 (morn only); grass ROUTE_30 L5 (morn only); grass ROUTE_31 L5 (morn/day only)
+   WIN: min L5; grass ILEX_FOREST L14 (morn only); grass ROUTE_31 L5 (morn/day only)
+WEEDLE [BUG/POISON]
+   SPR: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_30 L3 (morn/day only); grass ROUTE_31 L5 (morn/day only)
+   SUM: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_30 L3 (morn/day only); grass ROUTE_31 L5 (morn/day only)
+   AUT: min L5; grass ILEX_FOREST L14 (day only); grass ROUTE_30 L5 (morn/day only); grass ROUTE_31 L5 (morn/day only)
+   WIN: min L5; grass ILEX_FOREST L14 (day only); grass ROUTE_31 L5 (morn/day only)
+PIDGEY [NORMAL/FLYING]
+   SPR: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_32 L8 (morn/day only) +2
+   SUM: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_32 L8 (morn/day only) +2
+   AUT: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L5 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_32 L8 (morn/day only) +2
+   WIN: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L5 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_32 L8 (morn/day only) +2
+RATTATA [NORMAL]
+   SPR: min L2; grass ROUTE_29 L2; grass ROUTE_30 L4 (nite only); grass ROUTE_34 L15; grass ROUTE_46 L2 +4
+   SUM: min L2; grass ROUTE_29 L2; grass ROUTE_30 L4 (nite only); grass ROUTE_34 L15; grass ROUTE_46 L2 +4
+   AUT: min L2; grass ROUTE_29 L2; grass ROUTE_30 L5 (nite only); grass ROUTE_34 L15; grass ROUTE_46 L2 +4
+   WIN: min L2; grass ROUTE_29 L2; grass ROUTE_30 L4; grass ROUTE_34 L15; grass ROUTE_46 L2 +4
+SPEAROW [NORMAL/FLYING]
+   SPR: min L2; grass ROUTE_33 L9 (morn/day only); grass ROUTE_36 L6 (morn/day only); grass ROUTE_46 L2 (morn/day only); headbutt ROUTE_33 L20 +11
+   SUM: min L2; grass ROUTE_33 L9 (morn/day only); grass ROUTE_36 L6 (morn/day only); grass ROUTE_46 L2 (morn/day only); headbutt ROUTE_33 L20 +11
+   AUT: min L2; grass ROUTE_33 L9 (morn/day only); grass ROUTE_36 L6 (morn/day only); grass ROUTE_46 L2 (morn/day only); headbutt ROUTE_33 L20 +11
+   WIN: min L2; grass ROUTE_33 L9 (morn/day only); grass ROUTE_36 L6 (morn/day only); grass ROUTE_46 L2 (morn/day only); headbutt ROUTE_33 L20 +11
+EKANS [POISON]
+   SPR: min L9; grass NATIONAL_PARK L18 (nite only); grass ROUTE_32 L9 (morn/day only); grass ROUTE_33 L10 (morn/day only); headbutt ROUTE_26 L20 +5
+   SUM: min L9; grass NATIONAL_PARK L18 (nite only); grass ROUTE_32 L9 (morn/day only); grass ROUTE_33 L10 (morn/day only); headbutt ROUTE_26 L20 +5
+   AUT: min L9; grass NATIONAL_PARK L18 (nite only); grass ROUTE_32 L9 (morn/day only); grass ROUTE_33 L10 (morn/day only); headbutt ROUTE_26 L20 +5
+   WIN: min L9; grass NATIONAL_PARK L18 (nite only); grass ROUTE_32 L9 (morn/day only); grass ROUTE_33 L10 (morn/day only); headbutt ROUTE_26 L20 +5
+SANDSHREW [GROUND]
+   SPR: min L8; grass UNION_CAVE_1F L8 (morn/day only); grass UNION_CAVE_B1F L19 (morn/day only)
+   SUM: min L8; grass UNION_CAVE_1F L8 (morn/day only); grass UNION_CAVE_B1F L19 (morn/day only)
+   AUT: min L8; grass UNION_CAVE_1F L8 (morn/day only); grass UNION_CAVE_B1F L19 (morn/day only)
+   WIN: min L8; grass UNION_CAVE_1F L8 (morn/day only); grass UNION_CAVE_B1F L19 (morn/day only)
+NIDORAN_F [POISON]
+   SPR: min L8; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_32 L8 (morn/day only)
+   SUM: min L8; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_32 L8 (morn/day only)
+   AUT: min L8; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_32 L8 (morn/day only)
+   WIN: min L8; grass NATIONAL_PARK L20 (morn/day only); grass ROUTE_32 L8 (morn/day only)
+NIDORAN_M [POISON]
+   SPR: min L20; grass NATIONAL_PARK L20 (morn/day only)
+   SUM: min L20; grass NATIONAL_PARK L20 (morn/day only)
+   AUT: min L20; grass NATIONAL_PARK L20 (morn/day only)
+   WIN: min L20; grass NATIONAL_PARK L20 (morn/day only)
+VULPIX [FIRE]
+   SPR: min L5; grass ROUTE_36 L5 (morn only); grass ROUTE_37 L21 (morn only)
+   SUM: min L5; grass ROUTE_35 L21 (morn only); grass ROUTE_36 L5 (morn only); grass ROUTE_37 L21 (morn only)
+   AUT: min L5; grass ROUTE_36 L5 (morn only); grass ROUTE_37 L21 (morn only)
+   WIN: min L5; grass ROUTE_35 L20 (morn only); grass ROUTE_36 L5 (morn only); grass ROUTE_37 L21 (morn only)
+ZUBAT [POISON/FLYING]
+   SPR: min L3; grass BURNED_TOWER_1F L24; grass DARK_CAVE_VIOLET_ENTRANCE L15; grass ROUTE_30 L3 (nite only); grass ROUTE_31 L5 (nite only) +6
+   SUM: min L3; grass BURNED_TOWER_1F L24; grass DARK_CAVE_VIOLET_ENTRANCE L15; grass ROUTE_30 L3 (nite only); grass ROUTE_31 L5 (nite only) +6
+   AUT: min L5; grass BURNED_TOWER_1F L24; grass DARK_CAVE_VIOLET_ENTRANCE L15; grass ROUTE_30 L5 (nite only); grass ROUTE_31 L5 (nite only) +6
+   WIN: min L5; grass BURNED_TOWER_1F L24; grass DARK_CAVE_VIOLET_ENTRANCE L15; grass ROUTE_30 L5 (nite only); grass ROUTE_31 L5 (nite only) +6
+ODDISH [GRASS/POISON]
+   SPR: min L4; grass ILEX_FOREST L14 (nite only); grass ROUTE_30 L4 (nite only); grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only)
+   SUM: min L4; grass ILEX_FOREST L14 (nite only); grass ROUTE_30 L4 (nite only); grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only)
+   AUT: min L6; grass ILEX_FOREST L14 (nite only); grass ROUTE_30 L6 (nite only); grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only)
+   WIN: min L6; grass ILEX_FOREST L14 (nite only); grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only)
+PARAS [BUG/GRASS]
+   SPR: min L8; grass ILEX_FOREST L15; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L19
+   SUM: min L8; grass ILEX_FOREST L15; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L19
+   AUT: min L8; grass ILEX_FOREST L15; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L19
+   WIN: min L8; grass ILEX_FOREST L15; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L19
+VENONAT [BUG/POISON]
+   SPR: min L9; grass ILEX_FOREST L14 (nite only); grass NATIONAL_PARK L20 (nite only); grass ROUTE_33 L9 (nite only); headbutt ROUTE_43 L20 +1
+   SUM: min L9; grass ILEX_FOREST L14 (nite only); grass NATIONAL_PARK L20 (nite only); grass ROUTE_33 L9 (nite only); headbutt ROUTE_43 L20 +1
+   AUT: min L9; grass ILEX_FOREST L14 (nite only); grass NATIONAL_PARK L20 (nite only); grass ROUTE_33 L9 (nite only); headbutt ROUTE_43 L20 +1
+   WIN: min L9; grass ILEX_FOREST L14 (nite only); grass NATIONAL_PARK L20 (nite only); grass ROUTE_33 L9 (nite only); headbutt ROUTE_43 L20 +1
+DIGLETT [GROUND]
+   SPR: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
+   SUM: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
+   AUT: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
+   WIN: min L8; grass UNION_CAVE_1F L8 (nite only); grass UNION_CAVE_B1F L19 (nite only)
+MEOWTH [NORMAL]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+PSYDUCK [WATER]
+   SPR: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
+   SUM: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
+   AUT: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
+   WIN: min L16; grass ILEX_FOREST L16 (nite only); grass NATIONAL_PARK L20 (nite only); grass WHIRL_ISLAND_B1F L32; grass WHIRL_ISLAND_B2F L32 +8
+MANKEY [FIGHTING]
+   SPR: min L3; grass ROUTE_33 L9; grass ROUTE_46 L3 (nite only); headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare) +26
+   SUM: min L3; grass ROUTE_33 L9; grass ROUTE_46 L3 (nite only); headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare) +26
+   AUT: min L3; grass ROUTE_33 L9; grass ROUTE_46 L3 (nite only); headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare) +26
+   WIN: min L3; grass ROUTE_33 L9; grass ROUTE_46 L3 (nite only); headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare) +26
+GROWLITHE [FIRE]
+   SPR: min L5; grass ROUTE_36 L5 (day only); grass ROUTE_37 L21 (day only)
+   SUM: min L5; grass ROUTE_35 L21 (day only); grass ROUTE_36 L5 (day only); grass ROUTE_37 L21 (day only)
+   AUT: min L5; grass ROUTE_35 L18 (day only); grass ROUTE_36 L5 (day only); grass ROUTE_37 L21 (day only)
+   WIN: min L5; grass ROUTE_35 L20 (day only); grass ROUTE_36 L5 (day only); grass ROUTE_37 L21 (day only)
+POLIWAG [WATER]
+   SPR: min L4; grass DARK_CAVE_VIOLET_ENTRANCE L17; grass ROUTE_30 L4 (nite only); grass ROUTE_31 L5 (nite only); surf ECRUTEAK_CITY L21 +7
+   SUM: min L4; grass DARK_CAVE_VIOLET_ENTRANCE L17; grass ROUTE_30 L4 (nite only); grass ROUTE_31 L5 (nite only); surf ECRUTEAK_CITY L21 +7
+   AUT: min L5; grass DARK_CAVE_VIOLET_ENTRANCE L17; grass ROUTE_31 L5 (nite only); surf ECRUTEAK_CITY L21; surf ROUTE_30 L21 +6
+   WIN: min L5; grass DARK_CAVE_VIOLET_ENTRANCE L17; grass ROUTE_31 L5 (nite only); surf ECRUTEAK_CITY L21; surf ROUTE_30 L21 +6
+ABRA [PSYCHIC_TYPE]
+   SPR: min L14; grass ROUTE_34 L14
+   SUM: min L14; grass ROUTE_34 L14
+   AUT: min L14; grass ROUTE_34 L14; grass ROUTE_35 L18
+   WIN: min L14; grass ROUTE_34 L14
+MACHOP [FIGHTING]
+   SPR: min L10; grass ROUTE_33 L10 (morn/day only)
+   SUM: min L10; grass ROUTE_33 L10 (morn/day only)
+   AUT: min L10; grass ROUTE_33 L10 (morn/day only)
+   WIN: min L10; grass ROUTE_33 L10 (morn/day only)
+BELLSPROUT [GRASS/POISON]
+   SPR: min L5; grass ROUTE_31 L6 (morn/day only); grass ROUTE_32 L8 (morn/day only); grass ROUTE_33 L10 (nite only); grass ROUTE_36 L5 +2
+   SUM: min L5; grass ROUTE_31 L6 (morn/day only); grass ROUTE_32 L8 (morn/day only); grass ROUTE_33 L10 (nite only); grass ROUTE_36 L5 +2
+   AUT: min L5; grass ROUTE_31 L6 (morn/day only); grass ROUTE_32 L8 (morn/day only); grass ROUTE_33 L10 (nite only); grass ROUTE_36 L5 +2
+   WIN: min L5; grass ROUTE_31 L6 (morn/day only); grass ROUTE_32 L8 (morn/day only); grass ROUTE_33 L10 (nite only); grass ROUTE_36 L5 +2
+TENTACOOL [WATER/POISON]
+   SPR: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
+   SUM: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
+   AUT: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
+   WIN: min L10; surf ROUTE_34 L26; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10; good rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L20; old rod QWILFISH(1 maps: ROUTE_32) L10 +3
+GEODUDE [ROCK/GROUND]
+   SPR: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
+   SUM: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
+   AUT: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
+   WIN: min L2; grass DARK_CAVE_VIOLET_ENTRANCE L16; grass ROUTE_33 L9; grass ROUTE_46 L2; grass UNION_CAVE_1F L8 +1
+PONYTA [FIRE]
+   SPR: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
+   SUM: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
+   AUT: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
+   WIN: min L32; grass ROUTE_38 L33 (morn/day only); grass ROUTE_39 L32 (morn/day only)
+SLOWPOKE [WATER/PSYCHIC_TYPE]
+   SPR: min L9; grass SLOWPOKE_WELL_B1F L9; grass SLOWPOKE_WELL_B2F L33; surf SLOWPOKE_WELL_B1F L10; surf SLOWPOKE_WELL_B2F L33
+   SUM: min L9; grass SLOWPOKE_WELL_B1F L9; grass SLOWPOKE_WELL_B2F L33; surf SLOWPOKE_WELL_B1F L10; surf SLOWPOKE_WELL_B2F L33
+   AUT: min L9; grass SLOWPOKE_WELL_B1F L9; grass SLOWPOKE_WELL_B2F L33; surf SLOWPOKE_WELL_B1F L10; surf SLOWPOKE_WELL_B2F L33
+   WIN: min L9; grass SLOWPOKE_WELL_B1F L9; grass SLOWPOKE_WELL_B2F L33; surf SLOWPOKE_WELL_B1F L10; surf SLOWPOKE_WELL_B2F L33
+MAGNEMITE [ELECTRIC/STEEL]
+   SPR: min L22; grass ROUTE_35 L22 (day only)
+   SUM: min L18; grass ROUTE_35 L18 (morn/day only)
+   AUT: min L19; grass ROUTE_35 L19 (morn/day only)
+   WIN: min L18; grass ROUTE_35 L18 (morn/day only)
+FARFETCH_D [NORMAL/FLYING]
+   SPR: min L26; grass ROUTE_43 L26 (morn/day only)
+   SUM: min L26; grass ROUTE_43 L26 (morn/day only)
+   AUT: min L26; grass ROUTE_43 L26 (morn/day only)
+   WIN: min L26; grass ROUTE_43 L26 (morn/day only)
+DODUO [NORMAL/FLYING]
+   SPR: min L22; grass ROUTE_37 L22 (morn/day only)
+   SUM: min L22; grass ROUTE_37 L22 (morn/day only)
+   AUT: min L22; grass ROUTE_37 L22 (morn/day only)
+   WIN: min L22; grass ROUTE_37 L22 (morn/day only)
+SEEL [WATER]
+   SPR: min L31; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +5
+   SUM: min L31; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +5
+   AUT: min L31; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +5
+   WIN: min L30; grass WHIRL_ISLAND_B1F L31 (morn/day only); grass WHIRL_ISLAND_B2F L31 (morn/day only); grass WHIRL_ISLAND_CAVE L31 (morn/day only); grass WHIRL_ISLAND_LUGIA_CHAMBER L31 (morn/day only) +7
+GRIMER [POISON]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SHELLDER [WATER]
+   SPR: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
+   SUM: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
+   AUT: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
+   WIN: min L10; grass ICE_PATH_1F L41; grass ICE_PATH_B1F L41; grass ICE_PATH_B2F_BLACKTHORN_SIDE L42; grass ICE_PATH_B2F_MAHOGANY_SIDE L42 +11
+GASTLY [GHOST]
+   SPR: min L3; grass BURNED_TOWER_1F L23; grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only); grass ROUTE_36 L5 (nite only) +2
+   SUM: min L3; grass BURNED_TOWER_1F L23; grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only); grass ROUTE_36 L5 (nite only) +2
+   AUT: min L3; grass BURNED_TOWER_1F L23; grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only); grass ROUTE_36 L5 (nite only) +2
+   WIN: min L3; grass BURNED_TOWER_1F L23; grass ROUTE_31 L6 (nite only); grass ROUTE_32 L8 (nite only); grass ROUTE_36 L5 (nite only) +2
+ONIX [ROCK/GROUND]
+   SPR: min L8; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L21 (morn/day only); grass UNION_CAVE_B2F L31
+   SUM: min L8; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L21 (morn/day only); grass UNION_CAVE_B2F L31
+   AUT: min L8; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L21 (morn/day only); grass UNION_CAVE_B2F L31
+   WIN: min L8; grass UNION_CAVE_1F L8; grass UNION_CAVE_B1F L21 (morn/day only); grass UNION_CAVE_B2F L31
+DROWZEE [PSYCHIC_TYPE]
+   SPR: min L14; grass ROUTE_34 L14 (nite only); grass ROUTE_35 L21 (nite only); grass ROUTE_37 L22 (nite only)
+   SUM: min L14; grass ROUTE_34 L14 (nite only); grass ROUTE_35 L20 (nite only); grass ROUTE_37 L22 (nite only)
+   AUT: min L14; grass ROUTE_34 L14 (nite only); grass ROUTE_35 L19 (nite only); grass ROUTE_37 L22 (nite only)
+   WIN: min L14; grass ROUTE_34 L14 (nite only); grass ROUTE_35 L19 (nite only); grass ROUTE_37 L22 (nite only)
+KRABBY [WATER]
+   SPR: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
+   SUM: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
+   AUT: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
+   WIN: min L10; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10; good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L20; super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L40; rock smash CIANWOOD_CITY L25 (rare) +4
+VOLTORB [ELECTRIC]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+EXEGGCUTE [GRASS/PSYCHIC_TYPE]
+   SPR: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
+   SUM: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
+   AUT: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
+   WIN: min L20; headbutt ROUTE_26 L20; headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20; headbutt ROUTE_27 L20 (rare) +24
+CUBONE [GROUND]
+   SPR: min L28; grass MOUNT_MORTAR_1F_OUTSIDE L28
+   SUM: min L28; grass MOUNT_MORTAR_1F_OUTSIDE L28
+   AUT: min L28; grass MOUNT_MORTAR_1F_OUTSIDE L28
+   WIN: min L28; grass MOUNT_MORTAR_1F_OUTSIDE L28
+LICKITUNG [NORMAL]
+   SPR: min L32; grass ROUTE_38 L32 (nite only); grass ROUTE_39 L35 (nite only)
+   SUM: min L32; grass ROUTE_38 L32 (nite only); grass ROUTE_39 L35 (nite only)
+   AUT: min L32; grass ROUTE_38 L32 (nite only); grass ROUTE_39 L35 (nite only)
+   WIN: min L32; grass ROUTE_38 L32 (nite only); grass ROUTE_39 L35 (nite only)
+KOFFING [POISON]
+   SPR: min L22; grass BURNED_TOWER_1F L22; grass BURNED_TOWER_B1F L24
+   SUM: min L22; grass BURNED_TOWER_1F L22; grass BURNED_TOWER_B1F L24
+   AUT: min L22; grass BURNED_TOWER_1F L22; grass BURNED_TOWER_B1F L24
+   WIN: min L22; grass BURNED_TOWER_1F L22; grass BURNED_TOWER_B1F L24
+RHYHORN [GROUND/ROCK]
+   SPR: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (day only); grass MOUNT_MORTAR_1F_INSIDE L28 (nite only); grass MOUNT_MORTAR_1F_OUTSIDE L25
+   SUM: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (day only); grass MOUNT_MORTAR_1F_INSIDE L28 (nite only); grass MOUNT_MORTAR_1F_OUTSIDE L25
+   AUT: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (day only); grass MOUNT_MORTAR_1F_INSIDE L28 (nite only); grass MOUNT_MORTAR_1F_OUTSIDE L25
+   WIN: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (day only); grass MOUNT_MORTAR_1F_INSIDE L28 (nite only); grass MOUNT_MORTAR_1F_OUTSIDE L25
+CHANSEY [NORMAL]
+   SPR: min L32; grass ROUTE_44 L32
+   SUM: min L32; grass ROUTE_44 L32
+   AUT: min L32; grass ROUTE_44 L32
+   WIN: min L32; grass ROUTE_44 L32
+TANGELA [GRASS]
+   SPR: min L69; grass ROUTE_28 L69; grass SILVER_CAVE_OUTSIDE L71
+   SUM: min L69; grass ROUTE_28 L69 (kanto-table); grass SILVER_CAVE_OUTSIDE L71
+   AUT: min L70; grass ROUTE_28 L70; grass SILVER_CAVE_OUTSIDE L71
+   WIN: min L71; grass SILVER_CAVE_OUTSIDE L71
+KANGASKHAN [NORMAL]
+   SPR: min L28; grass MOUNT_MORTAR_1F_INSIDE L28; grass ROUTE_28 L70 (morn/day only); grass SILVER_CAVE_OUTSIDE L71 (morn/day only)
+   SUM: min L28; grass MOUNT_MORTAR_1F_INSIDE L28; grass ROUTE_28 L70 (morn/day only kanto-table); grass SILVER_CAVE_OUTSIDE L71 (morn/day only)
+   AUT: min L28; grass MOUNT_MORTAR_1F_INSIDE L28; grass ROUTE_28 L71 (morn/day only); grass SILVER_CAVE_OUTSIDE L71 (morn/day only)
+   WIN: min L28; grass MOUNT_MORTAR_1F_INSIDE L28; grass ROUTE_28 L70 (morn/day only); grass SILVER_CAVE_OUTSIDE L71 (morn/day only)
+HORSEA [WATER]
+   SPR: min L28; surf DARK_CAVE_VIOLET_ENTRANCE L28; surf WHIRL_ISLAND_LUGIA_CHAMBER L31; surf WHIRL_ISLAND_SW L31; good rod WHIRL_ISLANDS(8 maps: WHIRL_ISLAND_B1F,WHIRL_ISLAND_B2F,WHIRL_ISLAND_CAVE) +1
+   SUM: min L28; surf DARK_CAVE_VIOLET_ENTRANCE L28; surf WHIRL_ISLAND_LUGIA_CHAMBER L31; surf WHIRL_ISLAND_SW L31; good rod WHIRL_ISLANDS(8 maps: WHIRL_ISLAND_B1F,WHIRL_ISLAND_B2F,WHIRL_ISLAND_CAVE) +1
+   AUT: min L28; surf DARK_CAVE_VIOLET_ENTRANCE L28; surf WHIRL_ISLAND_LUGIA_CHAMBER L31; surf WHIRL_ISLAND_SW L31; good rod WHIRL_ISLANDS(8 maps: WHIRL_ISLAND_B1F,WHIRL_ISLAND_B2F,WHIRL_ISLAND_CAVE) +1
+   WIN: min L28; surf DARK_CAVE_VIOLET_ENTRANCE L28; surf WHIRL_ISLAND_LUGIA_CHAMBER L31; surf WHIRL_ISLAND_SW L31; good rod WHIRL_ISLANDS(8 maps: WHIRL_ISLAND_B1F,WHIRL_ISLAND_B2F,WHIRL_ISLAND_CAVE) +1
+GOLDEEN [WATER]
+   SPR: min L10; surf CHERRYGROVE_CITY L15; surf ILEX_FOREST L29; surf RUINS_OF_ALPH_OUTSIDE L15; surf TOHJO_FALLS L20 (kanto-table) +7
+   SUM: min L10; surf CHERRYGROVE_CITY L15; surf ILEX_FOREST L29; surf RUINS_OF_ALPH_OUTSIDE L15; surf TOHJO_FALLS L20 (kanto-table) +7
+   AUT: min L10; surf CHERRYGROVE_CITY L15; surf ILEX_FOREST L29; surf RUINS_OF_ALPH_OUTSIDE L15; surf TOHJO_FALLS L20 (kanto-table) +7
+   WIN: min L10; surf CHERRYGROVE_CITY L15; surf ILEX_FOREST L29; surf RUINS_OF_ALPH_OUTSIDE L15; surf TOHJO_FALLS L20 (kanto-table) +7
+STARYU [WATER]
+   SPR: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
+   SUM: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
+   AUT: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
+   WIN: min L28; surf OLIVINE_PORT L31; surf ROUTE_34 L30; surf ROUTE_35 L30; surf ROUTE_43 L28 +2
+MR__MIME [PSYCHIC_TYPE/FAIRY]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SCYTHER [BUG/FLYING]
+   SPR: min L20; headbutt ILEX_FOREST L20 (rare)
+   SUM: min L20; headbutt ILEX_FOREST L20 (rare)
+   AUT: min L20; headbutt ILEX_FOREST L20 (rare)
+   WIN: min L20; headbutt ILEX_FOREST L20 (rare)
+PINSIR [BUG]
+   SPR: min L20; headbutt ILEX_FOREST L20 (rare)
+   SUM: min L20; headbutt ILEX_FOREST L20 (rare)
+   AUT: min L20; headbutt ILEX_FOREST L20 (rare)
+   WIN: min L20; headbutt ILEX_FOREST L20 (rare)
+TAUROS [NORMAL]
+   SPR: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   SUM: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   AUT: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   WIN: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+MAGIKARP [WATER]
+   SPR: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L15; surf LAKE_OF_RAGE L20; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10 +16
+   SUM: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L15; surf LAKE_OF_RAGE L25; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10 +16
+   AUT: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L15; surf LAKE_OF_RAGE L28; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10 +16
+   WIN: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L15; surf LAKE_OF_RAGE L26; old rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) L10 +16
+LAPRAS [WATER/ICE]
+   SPR: min L70; surf SILVER_CAVE_OUTSIDE L70
+   SUM: min L70; surf SILVER_CAVE_OUTSIDE L70
+   AUT: min L70; surf SILVER_CAVE_OUTSIDE L70
+   WIN: min L70; surf SILVER_CAVE_OUTSIDE L70
+DITTO [NORMAL]
+   SPR: min L73; grass SILVER_CAVE_OUTSIDE L73
+   SUM: min L73; grass SILVER_CAVE_OUTSIDE L73
+   AUT: min L73; grass SILVER_CAVE_OUTSIDE L73
+   WIN: min L73; grass SILVER_CAVE_OUTSIDE L73
+EEVEE [NORMAL]
+   SPR: min L2; grass ROUTE_44 L2
+   SUM: min L2; grass ROUTE_44 L2
+   AUT: min L2; grass ROUTE_44 L2
+   WIN: min L2; grass ROUTE_44 L2
+PORYGON [NORMAL]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+OMANYTE [ROCK/WATER]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+KABUTO [ROCK/WATER]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+AERODACTYL [ROCK/FLYING]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SNORLAX [NORMAL]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+ARTICUNO [ICE/FLYING]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+ZAPDOS [ELECTRIC/FLYING]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+MOLTRES [FIRE/FLYING]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+DRATINI [DRAGON]
+   SPR: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L10; surf ROUTE_45 L25; old rod DRATINI(9 maps: DRAGONS_DEN_1F,DRAGONS_DEN_B1F,ICE_PATH_1F) L10 +9
+   SUM: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L10; surf ROUTE_45 L25; old rod DRATINI(9 maps: DRAGONS_DEN_1F,DRAGONS_DEN_B1F,ICE_PATH_1F) L10 +9
+   AUT: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L10; surf ROUTE_45 L25; old rod DRATINI(9 maps: DRAGONS_DEN_1F,DRAGONS_DEN_B1F,ICE_PATH_1F) L10 +9
+   WIN: min L10; surf BLACKTHORN_CITY L10; surf DRAGONS_DEN_B1F L10; surf ROUTE_45 L25; old rod DRATINI(9 maps: DRAGONS_DEN_1F,DRAGONS_DEN_B1F,ICE_PATH_1F) L10 +9
+MEWTWO [PSYCHIC_TYPE]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+MEW [PSYCHIC_TYPE]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+CHIKORITA [GRASS]
+   SPR: min L3; grass ROUTE_27 L3 (morn only kanto-table)
+   SUM: min L3; grass ROUTE_27 L3 (morn only kanto-table)
+   AUT: min L3; grass ROUTE_27 L3 (morn only kanto-table)
+   WIN: min L3; grass ROUTE_27 L3 (morn only kanto-table)
+CYNDAQUIL [FIRE]
+   SPR: min L3; grass ROUTE_27 L3 (day only kanto-table)
+   SUM: min L3; grass ROUTE_27 L3 (day only kanto-table)
+   AUT: min L3; grass ROUTE_27 L3 (day only kanto-table)
+   WIN: min L3; grass ROUTE_27 L3 (day only kanto-table)
+TOTODILE [WATER]
+   SPR: min L3; grass ROUTE_27 L3 (nite only kanto-table)
+   SUM: min L3; grass ROUTE_27 L3 (nite only kanto-table)
+   AUT: min L3; grass ROUTE_27 L3 (nite only kanto-table)
+   WIN: min L3; grass ROUTE_27 L3 (nite only kanto-table)
+SENTRET [NORMAL]
+   SPR: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_33 L9
+   SUM: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_33 L9
+   AUT: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L5; grass ROUTE_33 L9
+   WIN: min L2; grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_33 L9
+HOOTHOOT [NORMAL/FLYING]
+   SPR: min L2; grass ILEX_FOREST L16 (nite only); grass ROUTE_29 L2 (nite only); grass ROUTE_30 L3 (nite only); grass ROUTE_31 L6 (nite only) +18
+   SUM: min L2; grass ILEX_FOREST L16 (nite only); grass ROUTE_29 L2 (nite only); grass ROUTE_30 L3 (nite only); grass ROUTE_31 L6 (nite only) +19
+   AUT: min L2; grass ILEX_FOREST L16 (nite only); grass ROUTE_29 L2 (nite only); grass ROUTE_30 L5 (nite only); grass ROUTE_31 L6 (nite only) +18
+   WIN: min L2; grass ILEX_FOREST L16 (nite only); grass ROUTE_29 L2 (nite only); grass ROUTE_30 L5 (nite only); grass ROUTE_31 L6 (nite only) +19
+LEDYBA [BUG/FAIRY]
+   SPR: min L2; grass ILEX_FOREST L14 (morn only); grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L4 (morn only); grass ROUTE_31 L5 (morn/day only) +10
+   SUM: min L2; grass ILEX_FOREST L14 (morn only); grass ROUTE_29 L2 (morn/day only); grass ROUTE_30 L3 (morn/day only); grass ROUTE_31 L5 (morn/day only) +10
+   AUT: min L2; grass ILEX_FOREST L14 (morn only); grass ROUTE_29 L2 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_36 L4 (morn/day only) +9
+   WIN: min L2; grass ILEX_FOREST L14 (morn only); grass ROUTE_29 L2 (morn/day only); grass ROUTE_31 L5 (morn/day only); grass ROUTE_36 L4 (morn/day only) +9
+SPINARAK [BUG/GROUND]
+   SPR: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_29 L3 (nite only); grass ROUTE_30 L3 (nite only); grass ROUTE_31 L5 (nite only) +11
+   SUM: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_29 L3 (nite only); grass ROUTE_30 L3 (nite only); grass ROUTE_31 L5 (nite only) +10
+   AUT: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_29 L3 (nite only); grass ROUTE_31 L5 (nite only); grass ROUTE_36 L4 (nite only) +9
+   WIN: min L3; grass ILEX_FOREST L14 (day only); grass ROUTE_29 L3 (nite only); grass ROUTE_31 L5 (nite only); grass ROUTE_36 L4 (nite only) +9
+CHINCHOU [WATER/ELECTRIC]
+   SPR: min L10; surf ECRUTEAK_CITY L23; surf ROUTE_34 L26; surf VIOLET_CITY L23; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10 +1
+   SUM: min L10; surf ECRUTEAK_CITY L23; surf ROUTE_34 L26; surf VIOLET_CITY L23; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10 +1
+   AUT: min L10; surf ECRUTEAK_CITY L23; surf ROUTE_34 L26; surf VIOLET_CITY L23; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10 +1
+   WIN: min L10; surf ECRUTEAK_CITY L23; surf ROUTE_34 L26; surf VIOLET_CITY L23; old rod OCEAN(6 maps: BLACKTHORN_PASS,NEW_BARK_TOWN,OLIVINE_PORT) L10 +1
+PICHU [ELECTRIC]
+   SPR: min L8; grass ROUTE_32 L8 (nite only)
+   SUM: min L8; grass ROUTE_32 L8 (nite only)
+   AUT: min L8; grass ROUTE_32 L8 (nite only)
+   WIN: min L8; grass ROUTE_32 L8 (nite only)
+CLEFFA [FAIRY]
+   SPR: min L2; grass ROUTE_44 L2 (morn/nite only)
+   SUM: min L2; grass ROUTE_44 L2 (morn/nite only)
+   AUT: min L2; grass ROUTE_44 L2 (morn/nite only)
+   WIN: min L2; grass ROUTE_44 L2 (morn/nite only)
+IGGLYBUFF [NORMAL/FAIRY]
+   SPR: min L2; grass ROUTE_44 L2 (morn/day only)
+   SUM: min L2; grass ROUTE_44 L2 (morn/day only)
+   AUT: min L2; grass ROUTE_44 L2 (morn/day only)
+   WIN: min L2; grass ROUTE_44 L2 (morn/day only)
+TOGEPI [FAIRY]
+   SPR: min L2; grass ROUTE_44 L2 (morn only)
+   SUM: min L2; grass ROUTE_44 L2 (morn only)
+   AUT: min L2; grass ROUTE_44 L2 (morn only)
+   WIN: min L2; grass ROUTE_44 L2 (morn only)
+NATU [PSYCHIC_TYPE/FLYING]
+   SPR: min L3; grass RUINS_OF_ALPH_OUTSIDE L20; grass SPROUT_TOWER_2F L3; grass SPROUT_TOWER_3F L3
+   SUM: min L3; grass RUINS_OF_ALPH_OUTSIDE L20; grass SPROUT_TOWER_2F L3; grass SPROUT_TOWER_3F L3
+   AUT: min L3; grass RUINS_OF_ALPH_OUTSIDE L20; grass SPROUT_TOWER_2F L3; grass SPROUT_TOWER_3F L3
+   WIN: min L3; grass RUINS_OF_ALPH_OUTSIDE L20; grass SPROUT_TOWER_2F L3; grass SPROUT_TOWER_3F L3
+MAREEP [ELECTRIC]
+   SPR: min L5; grass ROUTE_32 L8 (morn/day only); grass ROUTE_34 L14; grass ROUTE_36 L5
+   SUM: min L5; grass ROUTE_32 L8 (morn/day only); grass ROUTE_34 L14; grass ROUTE_36 L5
+   AUT: min L5; grass ROUTE_32 L8 (morn/day only); grass ROUTE_34 L14; grass ROUTE_36 L5
+   WIN: min L5; grass ROUTE_32 L8 (morn/day only); grass ROUTE_34 L14; grass ROUTE_36 L5
+MARILL [WATER/FAIRY]
+   SPR: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_30 L4 (morn/day only); surf ROUTE_30 L15; surf ROUTE_31 L15
+   SUM: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_30 L3 (morn/day only); surf ROUTE_30 L15; surf ROUTE_31 L15
+   AUT: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_30 L6 (morn/day only); surf ROUTE_30 L15; surf ROUTE_31 L15
+   WIN: min L3; grass ROUTE_29 L3 (morn/day only); surf ROUTE_30 L15; surf ROUTE_31 L15
+SUDOWOODO [ROCK]
+   SPR: min L28; grass ROUTE_42 L28 (morn/day only)
+   SUM: min L28; grass ROUTE_42 L28 (morn/day only)
+   AUT: min L28; grass ROUTE_42 L28 (morn/day only)
+   WIN: min L28; grass ROUTE_42 L28 (morn/day only)
+HOPPIP [GRASS/FLYING]
+   SPR: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_30 L3; grass ROUTE_31 L6 (morn/day only)
+   SUM: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_30 L4 (morn/day only); grass ROUTE_31 L6 (morn/day only)
+   AUT: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_31 L6 (morn/day only)
+   WIN: min L3; grass ROUTE_29 L3 (morn/day only); grass ROUTE_31 L6 (morn/day only)
+AIPOM [NORMAL]
+   SPR: min L16; grass ILEX_FOREST L16; grass NATIONAL_PARK L22 (nite only); headbutt ROUTE_33 L20; headbutt ROUTE_33 L20 (rare) +10
+   SUM: min L16; grass ILEX_FOREST L16; grass NATIONAL_PARK L22 (nite only); headbutt ROUTE_33 L20; headbutt ROUTE_33 L20 (rare) +10
+   AUT: min L16; grass ILEX_FOREST L16; grass NATIONAL_PARK L22 (nite only); headbutt ROUTE_33 L20; headbutt ROUTE_33 L20 (rare) +10
+   WIN: min L16; grass ILEX_FOREST L16; grass NATIONAL_PARK L22 (nite only); headbutt ROUTE_33 L20; headbutt ROUTE_33 L20 (rare) +10
+SUNKERN [GRASS]
+   SPR: min L22; grass NATIONAL_PARK L22 (day only)
+   SUM: min L22; grass NATIONAL_PARK L22 (day only)
+   AUT: min L22; grass NATIONAL_PARK L22 (day only)
+   WIN: min L22; grass NATIONAL_PARK L22 (day only)
+YANMA [BUG/FLYING]
+   SPR: min L18; grass ROUTE_35 L18
+   SUM: min L18; grass ROUTE_35 L18
+   AUT: min L18; grass ROUTE_35 L18
+   WIN: -
+WOOPER [WATER/GROUND]
+   SPR: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
+   SUM: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
+   AUT: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
+   WIN: min L9; grass ROUTE_32 L9 (nite only); grass RUINS_OF_ALPH_OUTSIDE L22 (nite only); grass UNION_CAVE_1F L9 (day/nite only); surf ROUTE_32 L16 +2
+MURKROW [DARK/FLYING]
+   SPR: min L33; grass ICE_PATH_HOLLOW_1F L50 (nite only); grass ICE_PATH_HOLLOW_2F L50 (nite only); grass ROUTE_38 L33 (nite only); grass ROUTE_39 L35 (nite only)
+   SUM: min L33; grass ICE_PATH_HOLLOW_1F L50 (nite only); grass ICE_PATH_HOLLOW_2F L50 (nite only); grass ROUTE_38 L33 (nite only); grass ROUTE_39 L35 (nite only)
+   AUT: min L33; grass ICE_PATH_HOLLOW_1F L50 (nite only); grass ICE_PATH_HOLLOW_2F L50 (nite only); grass ROUTE_38 L33 (nite only); grass ROUTE_39 L35 (nite only)
+   WIN: min L33; grass ROUTE_38 L33 (nite only); grass ROUTE_39 L35 (nite only)
+MISDREAVUS [GHOST]
+   SPR: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25; grass ROUTE_43 L27 (nite only); grass SILVER_CAVE_ITEM_ROOMS L85
+   SUM: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25; grass ROUTE_43 L27 (nite only); grass SILVER_CAVE_ITEM_ROOMS L85
+   AUT: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25; grass ROUTE_43 L27 (nite only); grass SILVER_CAVE_ITEM_ROOMS L85
+   WIN: min L24; grass BURNED_TOWER_1F L24; grass BURNED_TOWER_B1F L25; grass ROUTE_43 L27 (nite only); grass SILVER_CAVE_ITEM_ROOMS L85
+UNOWN [PSYCHIC_TYPE]
+   SPR: min L5; grass RUINS_OF_ALPH_INNER_CHAMBER L5
+   SUM: min L5; grass RUINS_OF_ALPH_INNER_CHAMBER L5
+   AUT: min L5; grass RUINS_OF_ALPH_INNER_CHAMBER L5
+   WIN: min L5; grass RUINS_OF_ALPH_INNER_CHAMBER L5
+WOBBUFFET [PSYCHIC_TYPE]
+   SPR: min L52; grass DARK_CAVE_BLACKTHORN_ENTRANCE L52; grass SILVER_CAVE_ROOM_1 L74 (nite only)
+   SUM: min L52; grass DARK_CAVE_BLACKTHORN_ENTRANCE L52; grass SILVER_CAVE_ROOM_1 L74 (nite only)
+   AUT: min L52; grass DARK_CAVE_BLACKTHORN_ENTRANCE L52; grass SILVER_CAVE_ROOM_1 L74 (nite only)
+   WIN: min L52; grass DARK_CAVE_BLACKTHORN_ENTRANCE L52; grass SILVER_CAVE_ROOM_1 L74 (nite only)
+GIRAFARIG [PSYCHIC_TYPE/DARK]
+   SPR: min L27; grass ROUTE_43 L27 (nite only)
+   SUM: min L27; grass ROUTE_43 L27 (nite only)
+   AUT: min L27; grass ROUTE_43 L27 (nite only)
+   WIN: min L27; grass ROUTE_43 L27 (nite only)
+PINECO [BUG]
+   SPR: min L16; grass ILEX_FOREST L16 (morn/day only); headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20 (rare); headbutt ROUTE_29 L20 (rare) +12
+   SUM: min L16; grass ILEX_FOREST L16 (morn/day only); headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20 (rare); headbutt ROUTE_29 L20 (rare) +12
+   AUT: min L16; grass ILEX_FOREST L16 (morn/day only); headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20 (rare); headbutt ROUTE_29 L20 (rare) +12
+   WIN: min L16; grass ILEX_FOREST L16 (morn/day only); headbutt ROUTE_26 L20 (rare); headbutt ROUTE_27 L20 (rare); headbutt ROUTE_29 L20 (rare) +12
+DUNSPARCE [NORMAL]
+   SPR: min L17; grass DARK_CAVE_BLACKTHORN_ENTRANCE L49; grass DARK_CAVE_VIOLET_ENTRANCE L17
+   SUM: min L17; grass DARK_CAVE_BLACKTHORN_ENTRANCE L49; grass DARK_CAVE_VIOLET_ENTRANCE L17
+   AUT: min L17; grass DARK_CAVE_BLACKTHORN_ENTRANCE L49; grass DARK_CAVE_VIOLET_ENTRANCE L17
+   WIN: min L17; grass DARK_CAVE_BLACKTHORN_ENTRANCE L49; grass DARK_CAVE_VIOLET_ENTRANCE L17
+GLIGAR [GROUND/FLYING]
+   SPR: min L51; grass ICE_PATH_HOLLOW_1F L51; grass ICE_PATH_HOLLOW_2F L51; grass ROUTE_45 L51
+   SUM: min L51; grass ICE_PATH_HOLLOW_1F L51; grass ICE_PATH_HOLLOW_2F L51; grass ROUTE_45 L51
+   AUT: min L51; grass ICE_PATH_HOLLOW_1F L52; grass ICE_PATH_HOLLOW_2F L52; grass ROUTE_45 L51 (morn/day only)
+   WIN: min L52; grass ICE_PATH_HOLLOW_1F L52; grass ICE_PATH_HOLLOW_2F L52
+SNUBBULL [FAIRY]
+   SPR: min L14; grass ROUTE_34 L14 (morn/day only); grass ROUTE_35 L21 (morn only)
+   SUM: min L14; grass ROUTE_34 L14 (morn/day only); grass ROUTE_35 L20 (morn/day only)
+   AUT: min L14; grass ROUTE_34 L14 (morn/day only); grass ROUTE_35 L19 (morn/day only)
+   WIN: min L14; grass ROUTE_34 L14 (morn/day only); grass ROUTE_35 L19 (morn/day only)
+QWILFISH [WATER/POISON]
+   SPR: min L20; surf ROUTE_32 L20; super rod QWILFISH(1 maps: ROUTE_32) L40
+   SUM: min L20; surf ROUTE_32 L20; super rod QWILFISH(1 maps: ROUTE_32) L40
+   AUT: min L20; surf ROUTE_32 L20; surf ROUTE_41 L31; super rod QWILFISH(1 maps: ROUTE_32) L40
+   WIN: min L20; surf ROUTE_32 L20; super rod QWILFISH(1 maps: ROUTE_32) L40
+SHUCKLE [BUG/ROCK]
+   SPR: min L30; rock smash CIANWOOD_CITY L30 (rare); rock smash BURNED_TOWER_1F L30 (rare); rock smash ROUTE_40 L30 (rare); rock smash DARK_CAVE_VIOLET_ENTRANCE L30 (rare) +1
+   SUM: min L30; rock smash CIANWOOD_CITY L30 (rare); rock smash BURNED_TOWER_1F L30 (rare); rock smash ROUTE_40 L30 (rare); rock smash DARK_CAVE_VIOLET_ENTRANCE L30 (rare) +1
+   AUT: min L30; rock smash CIANWOOD_CITY L30 (rare); rock smash BURNED_TOWER_1F L30 (rare); rock smash ROUTE_40 L30 (rare); rock smash DARK_CAVE_VIOLET_ENTRANCE L30 (rare) +1
+   WIN: min L30; rock smash CIANWOOD_CITY L30 (rare); rock smash BURNED_TOWER_1F L30 (rare); rock smash ROUTE_40 L30 (rare); rock smash DARK_CAVE_VIOLET_ENTRANCE L30 (rare) +1
+HERACROSS [BUG/FIGHTING]
+   SPR: min L20; grass ROUTE_26 L40 (morn/day only kanto-table); grass ROUTE_27 L40 (morn/day only kanto-table); headbutt ROUTE_33 L20 (rare); headbutt ROUTE_42 L20 (rare) +4
+   SUM: min L20; grass ROUTE_26 L40 (morn/day only kanto-table); grass ROUTE_27 L40 (morn/day only kanto-table); headbutt ROUTE_33 L20 (rare); headbutt ROUTE_42 L20 (rare) +4
+   AUT: min L20; grass ROUTE_26 L40 (morn/day only kanto-table); grass ROUTE_27 L40 (morn/day only kanto-table); headbutt ROUTE_33 L20 (rare); headbutt ROUTE_42 L20 (rare) +4
+   WIN: min L20; grass ROUTE_26 L40 (morn/day only kanto-table); grass ROUTE_27 L40 (morn/day only kanto-table); headbutt ROUTE_33 L20 (rare); headbutt ROUTE_42 L20 (rare) +4
+SNEASEL [DARK/ICE]
+   SPR: min L40; grass ICE_PATH_1F L41 (nite only); grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L40 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L40 (nite only) +3
+   SUM: min L40; grass ICE_PATH_1F L41 (nite only); grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L40 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L40 (nite only) +3
+   AUT: min L40; grass ICE_PATH_1F L41 (nite only); grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L40 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L40 (nite only) +3
+   WIN: min L40; grass ICE_PATH_1F L41 (nite only); grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L40 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L40 (nite only) +4
+TEDDIURSA [NORMAL]
+   SPR: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
+   SUM: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
+   AUT: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
+   WIN: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (morn only)
+SLUGMA [FIRE]
+   SPR: min L3; grass ROUTE_46 L3 (morn/day only)
+   SUM: min L3; grass ROUTE_46 L3 (morn/day only)
+   AUT: min L3; grass ROUTE_46 L3 (morn/day only)
+   WIN: min L3; grass ROUTE_46 L3 (morn/day only)
+SWINUB [ICE/GROUND]
+   SPR: min L40; grass ICE_PATH_1F L40 (morn/day only); grass ICE_PATH_B1F L40 (morn/day only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (morn/day only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (morn/day only) +1
+   SUM: min L40; grass ICE_PATH_1F L40 (morn/day only); grass ICE_PATH_B1F L40 (morn/day only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (morn/day only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (morn/day only) +1
+   AUT: min L40; grass ICE_PATH_1F L40 (morn/day only); grass ICE_PATH_B1F L40 (morn/day only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (morn/day only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (morn/day only) +1
+   WIN: min L40; grass ICE_PATH_1F L40 (morn/day only); grass ICE_PATH_B1F L40 (morn/day only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (morn/day only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (morn/day only) +2
+CORSOLA [WATER/ROCK]
+   SPR: good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day); super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day)
+   SUM: good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day); super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day)
+   AUT: good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day); super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day)
+   WIN: good rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day); super rod SHORE(71 maps: AZALEA_TOWN,BATTLE_TOWER_OUTSIDE,BURNED_TOWER_1F) (day)
+REMORAID [WATER]
+   SPR: min L20; surf CHERRYGROVE_CITY L20; surf OLIVINE_CITY L31; surf ROUTE_43 L25; surf ROUTE_44 L40
+   SUM: min L20; surf CHERRYGROVE_CITY L20; surf OLIVINE_CITY L31; surf ROUTE_43 L25; surf ROUTE_44 L40
+   AUT: min L20; surf CHERRYGROVE_CITY L20; surf OLIVINE_CITY L31; surf ROUTE_43 L25; surf ROUTE_44 L40
+   WIN: min L20; surf CHERRYGROVE_CITY L20; surf OLIVINE_CITY L31; surf ROUTE_43 L25; surf ROUTE_44 L40
+DELIBIRD [ICE/FLYING]
+   SPR: min L40; grass ICE_PATH_1F L40; grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (nite only) +4
+   SUM: min L40; grass ICE_PATH_1F L40; grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (nite only) +4
+   AUT: min L40; grass ICE_PATH_1F L40; grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (nite only) +4
+   WIN: min L40; grass ICE_PATH_1F L40; grass ICE_PATH_B1F L40 (nite only); grass ICE_PATH_B2F_BLACKTHORN_SIDE L41 (nite only); grass ICE_PATH_B2F_MAHOGANY_SIDE L41 (nite only) +6
+MANTINE [WATER/FLYING]
+   SPR: min L31; surf ROUTE_28 L65 (kanto-table); surf ROUTE_41 L31
+   SUM: min L31; surf ROUTE_28 L65 (kanto-table); surf ROUTE_41 L31
+   AUT: min L65; surf ROUTE_28 L65 (kanto-table)
+   WIN: min L65; surf ROUTE_28 L65 (kanto-table)
+SKARMORY [STEEL/FLYING]
+   SPR: min L49; grass ROUTE_45 L49
+   SUM: min L52; grass ROUTE_45 L52 (nite only)
+   AUT: min L49; grass ROUTE_45 L49 (morn/nite only)
+   WIN: -
+HOUNDOUR [DARK/FIRE]
+   SPR: min L5; grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
+   SUM: min L5; grass ROUTE_35 L21 (nite only); grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
+   AUT: min L5; grass ROUTE_35 L18 (nite only); grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
+   WIN: min L5; grass ROUTE_35 L20 (nite only); grass ROUTE_36 L5 (nite only); grass ROUTE_37 L23 (nite only)
+PHANPY [GROUND]
+   SPR: min L2; grass ROUTE_46 L2 (morn/day only)
+   SUM: min L2; grass ROUTE_46 L2 (morn/day only)
+   AUT: min L2; grass ROUTE_46 L2 (morn/day only)
+   WIN: min L2; grass ROUTE_46 L2 (morn/day only)
+STANTLER [NORMAL/PSYCHIC_TYPE]
+   SPR: min L21; grass ROUTE_37 L21 (nite only); grass ROUTE_42 L26
+   SUM: min L21; grass ROUTE_37 L21 (nite only); grass ROUTE_42 L26
+   AUT: min L21; grass ROUTE_37 L21 (nite only); grass ROUTE_42 L26
+   WIN: min L21; grass ROUTE_37 L21 (nite only); grass ROUTE_42 L26
+SMEARGLE [NORMAL]
+   SPR: min L20; grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
+   SUM: min L20; grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
+   AUT: min L20; grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
+   WIN: min L20; grass RUINS_OF_ALPH_OUTSIDE L20 (morn/day only)
+TYROGUE [FIGHTING]
+   SPR: min L2; grass ROUTE_44 L2 (day/nite only)
+   SUM: min L2; grass ROUTE_44 L2 (day/nite only)
+   AUT: min L2; grass ROUTE_44 L2 (day/nite only)
+   WIN: min L2; grass ROUTE_44 L2 (day/nite only)
+SMOOCHUM [ICE/PSYCHIC_TYPE]
+   SPR: min L2; grass ROUTE_44 L2 (nite only)
+   SUM: min L2; grass ROUTE_44 L2 (nite only)
+   AUT: min L2; grass ROUTE_44 L2 (nite only)
+   WIN: min L2; grass ROUTE_44 L2 (nite only)
+ELEKID [ELECTRIC]
+   SPR: min L2; grass ROUTE_44 L2 (morn/day only)
+   SUM: min L2; grass ROUTE_44 L2 (morn/day only)
+   AUT: min L2; grass ROUTE_44 L2 (morn/day only)
+   WIN: min L2; grass ROUTE_44 L2 (morn/day only)
+MAGBY [FIRE]
+   SPR: min L2; grass ROUTE_44 L2 (day/nite only)
+   SUM: min L2; grass ROUTE_44 L2 (day/nite only)
+   AUT: min L2; grass ROUTE_44 L2 (day/nite only)
+   WIN: min L2; grass ROUTE_44 L2 (day/nite only)
+MILTANK [NORMAL]
+   SPR: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   SUM: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   AUT: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+   WIN: min L31; grass ROUTE_38 L31 (morn/day only); grass ROUTE_39 L31 (morn/day only)
+RAIKOU [ELECTRIC]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+ENTEI [FIRE]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SUICUNE [WATER]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+LARVITAR [ROCK/GROUND]
+   SPR: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (nite only); grass SILVER_CAVE_ROOM_1 L25 (morn/day only)
+   SUM: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (nite only); grass SILVER_CAVE_ROOM_1 L25 (morn/day only)
+   AUT: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (nite only); grass SILVER_CAVE_ROOM_1 L25 (morn/day only)
+   WIN: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15 (nite only); grass SILVER_CAVE_ROOM_1 L25 (morn/day only)
+LUGIA [PSYCHIC_TYPE/DRAGON]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+HO_OH [FIRE/FAIRY]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+CELEBI [PSYCHIC_TYPE/GRASS]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+WINGULL [WATER/FLYING]
+   SPR: min L33; surf CIANWOOD_CITY L33
+   SUM: min L33; surf CIANWOOD_CITY L33
+   AUT: min L33; surf CIANWOOD_CITY L33
+   WIN: min L33; surf CIANWOOD_CITY L33
+SHROOMISH [GRASS]
+   SPR: min L15; grass ILEX_FOREST L15
+   SUM: min L15; grass ILEX_FOREST L15
+   AUT: min L15; grass ILEX_FOREST L15
+   WIN: min L15; grass ILEX_FOREST L15
+ARON [STEEL/ROCK]
+   SPR: min L25; grass MOUNT_MORTAR_1F_INSIDE L25 (morn/day only)
+   SUM: min L25; grass MOUNT_MORTAR_1F_INSIDE L25 (morn/day only)
+   AUT: min L25; grass MOUNT_MORTAR_1F_INSIDE L25 (morn/day only)
+   WIN: min L25; grass MOUNT_MORTAR_1F_INSIDE L25 (morn/day only)
+CORPHISH [WATER]
+   SPR: min L20; good rod POND(12 maps: BLACKTHORN_CITY,ECRUTEAK_CITY,ILEX_FOREST) L20
+   SUM: min L20; good rod POND(12 maps: BLACKTHORN_CITY,ECRUTEAK_CITY,ILEX_FOREST) L20
+   AUT: min L20; good rod POND(12 maps: BLACKTHORN_CITY,ECRUTEAK_CITY,ILEX_FOREST) L20
+   WIN: min L20; good rod POND(12 maps: BLACKTHORN_CITY,ECRUTEAK_CITY,ILEX_FOREST) L20
+DUSKULL [GHOST]
+   SPR: min L23; grass BURNED_TOWER_1F L23 (nite only)
+   SUM: min L23; grass BURNED_TOWER_1F L23 (nite only)
+   AUT: min L23; grass BURNED_TOWER_1F L23 (nite only)
+   WIN: min L23; grass BURNED_TOWER_1F L23 (nite only)
+SNORUNT [ICE]
+   SPR: min L42; grass ICE_PATH_B1F L42
+   SUM: min L42; grass ICE_PATH_B1F L42
+   AUT: min L42; grass ICE_PATH_B1F L42
+   WIN: min L42; grass ICE_PATH_B1F L42
+GIBLE [DRAGON/GROUND]
+   SPR: min L23; grass DARK_CAVE_BLACKTHORN_ENTRANCE L23
+   SUM: min L23; grass DARK_CAVE_BLACKTHORN_ENTRANCE L23
+   AUT: min L23; grass DARK_CAVE_BLACKTHORN_ENTRANCE L23
+   WIN: min L23; grass DARK_CAVE_BLACKTHORN_ENTRANCE L23
+CROAGUNK [POISON/FIGHTING]
+   SPR: min L9; grass ROUTE_32 L9
+   SUM: min L9; grass ROUTE_32 L9
+   AUT: min L9; grass ROUTE_32 L9
+   WIN: min L9; grass ROUTE_32 L9
+SANDILE [GROUND/DARK]
+   SPR: min L18; grass RUINS_OF_ALPH_OUTSIDE L18
+   SUM: min L18; grass RUINS_OF_ALPH_OUTSIDE L18
+   AUT: min L18; grass RUINS_OF_ALPH_OUTSIDE L18
+   WIN: min L18; grass RUINS_OF_ALPH_OUTSIDE L18
+FRILLISH [WATER/GHOST]
+   SPR: min L31; surf ROUTE_40 L31
+   SUM: min L31; surf ROUTE_40 L31
+   AUT: min L31; surf ROUTE_40 L31
+   WIN: min L31; surf ROUTE_40 L31
+JOLTIK [BUG/ELECTRIC]
+   SPR: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
+   SUM: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
+   AUT: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
+   WIN: min L15; grass DARK_CAVE_VIOLET_ENTRANCE L15
+PAWNIARD [DARK/STEEL]
+   SPR: -
+   SUM: min L49; grass ROUTE_45 L49
+   AUT: -
+   WIN: -
+LARVESTA [BUG/FIRE]
+   SPR: min L25; grass BURNED_TOWER_B1F L25
+   SUM: min L25; grass BURNED_TOWER_B1F L25
+   AUT: min L25; grass BURNED_TOWER_B1F L25
+   WIN: min L25; grass BURNED_TOWER_B1F L25
+PANCHAM [FIGHTING]
+   SPR: min L26; grass ROUTE_42 L26
+   SUM: min L26; grass ROUTE_42 L26
+   AUT: min L26; grass ROUTE_42 L26
+   WIN: min L26; grass ROUTE_42 L26
+SKRELP [POISON/WATER]
+   SPR: min L33; surf WHIRL_ISLAND_SW L33
+   SUM: min L33; surf WHIRL_ISLAND_SW L33
+   AUT: min L33; surf WHIRL_ISLAND_SW L33
+   WIN: min L33; surf WHIRL_ISLAND_SW L33
+TURTONATOR [FIRE/DRAGON]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+CORSOLA_KANTO [GHOST]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SANDSHREW_ORANGE [ICE/STEEL]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+VULPIX_ORANGE [ICE]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+GROWLITHE_ORANGE [FIRE/ROCK]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+GEODUDE_ORANGE [ROCK/ELECTRIC]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+GRIMER_ORANGE [POISON/DARK]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+VOLTORB_ORANGE [ELECTRIC/GRASS]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+PONYTA_KANTO [PSYCHIC_TYPE]
+   SPR: -
+   SUM: -
+   AUT: -
+   WIN: -
+SLOWPOKE_KANTO [PSYCHIC_TYPE]
+   SPR: min L20; grass TOHJO_FALLS L21 (kanto-table); surf TOHJO_FALLS L20 (kanto-table)
+   SUM: min L20; grass TOHJO_FALLS L21 (kanto-table); surf TOHJO_FALLS L20 (kanto-table)
+   AUT: min L20; grass TOHJO_FALLS L21 (kanto-table); surf TOHJO_FALLS L20 (kanto-table)
+   WIN: min L20; grass TOHJO_FALLS L21 (kanto-table); surf TOHJO_FALLS L20 (kanto-table)

@@ -75,23 +75,23 @@
 	;          SPRING         SUMMER  AUTUMN          WINTER          ; SUMMER = base
 	seasonrate 15,            -,      15,             9               ; 15
 	; morn
-	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
-	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, MAMOSWINE   ; 51, GLIGAR
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, SWINUB      ; 51, GRAVELER
+	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, SWINUB      ; 51, GLIGAR
 	seasonmon  51, GRAVELER,  -, -,   51, GLIGAR,     50, GRAVELER    ; 52, MAGCARGO
 	seasonmon  51, GLIGAR,    -, -,   52, MAGCARGO,   51, MAMOSWINE   ; 52, DONPHAN
 	seasonmon  49, SKARMORY,  -, -,   49, SKARMORY,   49, SNEASEL     ; 49, PAWNIARD
 	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	; day
-	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
-	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, MAMOSWINE   ; 51, GLIGAR
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, SWINUB      ; 51, GRAVELER
+	seasonmon  50, GRAVELER,  -, -,   52, GRAVELER,   50, SWINUB      ; 51, GLIGAR
 	seasonmon  51, GRAVELER,  -, -,   51, GLIGAR,     50, GRAVELER    ; 52, MAGCARGO
 	seasonmon  51, GLIGAR,    -, -,   52, MAGCARGO,   51, MAMOSWINE   ; 52, DONPHAN
 	seasonmon  49, SKARMORY,  -, -,   52, DONPHAN,    49, SNEASEL     ; 49, PAWNIARD
 	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	seasonmon  52, RHYDON,    -, -,   52, RHYDON,     52, GOLEM       ; 52, RHYDON
 	; nite
-	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, PILOSWINE   ; 51, GRAVELER
+	seasonmon  49, GRAVELER,  -, -,   51, GRAVELER,   49, SWINUB      ; 51, GRAVELER
 	seasonmon  51, GRAVELER,  -, -,   52, GRAVELER,   50, SNEASEL     ; 51, GLIGAR
 	seasonmon  51, GLIGAR,    -, -,   52, MAMOSWINE,  51, SNEASEL     ; 52, MAMOSWINE
 	seasonmon  52, SKARMORY,  -, -,   52, SKARMORY,   51, MAMOSWINE   ; 52, SKARMORY

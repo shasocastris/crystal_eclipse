@@ -35,7 +35,7 @@ SwarmGrassWildMons:
 	db 10 percent ; encounter rate
 	; morn
 	dbw 20, NIDORAN_M
-	dbw 20, NIDORINA
+	dbw 20, NIDORAN_F
 	dbw 20, YANMA
 	dbw 22, YANMA
 	dbw 22, PIDGEOTTO
@@ -43,7 +43,7 @@ SwarmGrassWildMons:
 	dbw 18, DITTO
 	; day
 	dbw 20, NIDORAN_M
-	dbw 20, NIDORINA
+	dbw 20, NIDORAN_F
 	dbw 20, YANMA
 	dbw 22, YANMA
 	dbw 22, PIDGEOTTO
@@ -51,7 +51,7 @@ SwarmGrassWildMons:
 	dbw 18, DITTO
 	; nite
 	dbw 20, NIDORAN_M
-	dbw 20, NIDORINA
+	dbw 20, NIDORAN_F
 	dbw 20, YANMA
 	dbw 22, YANMA
 	dbw 22, NOCTOWL
