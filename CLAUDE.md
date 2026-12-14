@@ -4,8 +4,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Crystal Eclipse** is a Pokemon Crystal ROM hack built on top of **CrystalShireEngine (CSE)** — an enhanced engine for pokecrystal romhacking. The codebase is a fork of [pret/pokecrystal](https://github.com/pret/pokecrystal) written entirely in **RGBDS assembly** (Game Boy/GBC assembly), with custom tooling in C and Python.
-
 Default branch: `core`
 
 ## Build
@@ -17,15 +15,18 @@ The build requires **rgbds 1.0.0** (`rgbasm`, `rgblink`, `rgbfix`, `rgbgfx`). To
 Per `AGENTS.md`, before making changes and before submitting a PR:
 
 ```bash
-# Snapshot current warnings (never commit this file)
-python3 utils/optimize.py > .opt.old || true
+# Snapshot current warnings (never commit this file).
+# Section order varies between runs and line numbers shift with edits,
+# so keep only the ::error lines, drop line numbers, and sort.
+python3 utils/optimize.py | grep '^::error' | sed 's/,line=[0-9]*//' | sort > .opt.old
+test -s .opt.old || echo "baseline empty: optimizer did not run"
 
 # Make changes, then build
 make -j"$(nproc)"
 
-# Check for new warnings introduced by your changes
-python3 utils/optimize.py > .opt.new
-diff -u .opt.old .opt.new && echo "OK"
+# Show warnings your changes introduced (no output = OK)
+python3 utils/optimize.py | grep '^::error' | sed 's/,line=[0-9]*//' | sort > .opt.new
+comm -13 .opt.old .opt.new
 
 # Delete temp files before committing
 rm -f .opt.old .opt.new
@@ -50,7 +51,7 @@ CSE uses extended 16-bit indexes for Pokemon, Moves, and Items (beyond the 8-bit
 
 ### Debug Build
 
-The debug ROM (`make crystal_debug` → `crystal_eclipse_debug.gbc`) is assembled with `-D _DEBUG`. Use `IF DEF(_DEBUG)` / `ENDC` guards for debug-only code.
+Use `IF DEF(_DEBUG)` / `ENDC` guards for debug-only code.
 
 ## Style
 
