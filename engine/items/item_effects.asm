@@ -2820,15 +2820,15 @@ OpenGameSystem:
 
 RedCarpetEffect:
 	ld c, DECOFLAG_RED_CARPET
-	jr OpenGameSystem
+	jr OpenCarpet
 
 BlueCarpetEffect:
 	ld c, DECOFLAG_BLUE_CARPET
-	jr OpenGameSystem
+	jr OpenCarpet
 
 YellowCarpetEffect:
 	ld c, DECOFLAG_YELLOW_CARPET
-	jr OpenGameSystem
+	jr OpenCarpet
 
 GreenCarpetEffect:
 	ld c, DECOFLAG_GREEN_CARPET
@@ -2846,11 +2846,11 @@ OpenCarpet:
 
 PikachuPosterEffect:
 	ld c, DECOFLAG_PIKACHU_POSTER
-	jr OpenGameSystem
+	jr OpenPoster
 
 ClefairyPosterEffect:
 	ld c, DECOFLAG_CLEFAIRY_POSTER
-	jr OpenGameSystem
+	jr OpenPoster
 
 JigglypuffPosterEffect:
 	ld c, DECOFLAG_JIGGLYPUFF_POSTER
