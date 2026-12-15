@@ -954,10 +954,6 @@ GetDecorationName_c_de:
 	ld l, e
 	jmp GetDecorationName
 
-DecorationFlagAction_c:
-	ld a, c
-	jmp DecorationFlagAction
-
 
 SetSpecificDecorationFlag:
 	ld a, c

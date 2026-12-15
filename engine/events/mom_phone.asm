@@ -2,14 +2,8 @@
 rsreset
 DEF MOMITEM_TRIGGER rb 3 ; 0
 DEF MOMITEM_COST    rb 3 ; 3
-DEF MOMITEM_KIND    rb   ; 6
-DEF MOMITEM_ITEM    rw   ; 7
+DEF MOMITEM_ITEM    rw   ; 6
 DEF MOMITEM_SIZE EQU _RS ; 8
-
-; momitem kind values
-	const_def 1
-	const MOM_ITEM
-	const MOM_DOLL
 
 MomTriesToBuySomething::
 	ld a, [wMapReentryScriptQueueFlag]
@@ -22,7 +16,7 @@ MomTriesToBuySomething::
 	ld [wWhichMomItemSet], a
 	call CheckBalance_MomItem2
 	ret nc
-	call Mom_GiveItemOrDoll
+	call Mom_GiveItem
 	ret nc
 	ld b, BANK(.Script)
 	ld de, .Script
@@ -36,13 +30,16 @@ MomTriesToBuySomething::
 
 .ASMFunction:
 	call MomBuysItem_DeductFunds
-	call Mom_GetScriptPointer
 	ld a, [wWhichMomItemSet]
 	and a
 	jr nz, .ok
 	ld hl, wWhichMomItem
 	inc [hl]
+	ld a, [hl]
+	cp (MomItems_2.End - MomItems_2) / MOMITEM_SIZE
+	call z, CheckBalance_MomItem2.StartFillers
 .ok
+	call Mom_GetScriptPointer
 	ld a, PHONE_MOM
 	ld [wCurCaller], a
 	ld bc, wCallerContact
@@ -64,7 +61,7 @@ MomTriesToBuySomething::
 CheckBalance_MomItem2:
 	ld a, [wWhichMomItem]
 	cp (MomItems_2.End - MomItems_2) / MOMITEM_SIZE
-	jr nc, .check_have_2300
+	jr nc, .check_filler
 	call GetItemFromMom
 	assert MOMITEM_TRIGGER == 0
 	ld a, [hli]
@@ -76,32 +73,16 @@ CheckBalance_MomItem2:
 	ld de, wMomsMoney
 	ld bc, hMoneyTemp
 	farcall CompareMoney
-	jr c, .check_have_2300
+	jr c, .below
 	scf
 	ret
 
-.check_have_2300
-	ld hl, hMoneyTemp
-	xor a
-	assert MOM_MONEY < $10000
-	ld [hli], a
-	ld a, HIGH(MOM_MONEY) ; mid
-	ld [hli], a
-	ld [hl], LOW(MOM_MONEY)
-.loop
-	ld de, wMomItemTriggerBalance
-	ld bc, wMomsMoney
+.check_filler
+; one filler gift per MOM_MONEY step passed
+	ld de, wMomsMoney
+	ld bc, wMomItemTriggerBalance
 	farcall CompareMoney
-	jr z, .exact
-	jr nc, .less_than
-	call .AddMoney
-	jr .loop
-
-.less_than
-	xor a
-	ret
-
-.exact
+	jr c, .below
 	call .AddMoney
 	ld a, (MomItems_1.End - MomItems_1) / MOMITEM_SIZE
 	call RandomRange
@@ -110,7 +91,26 @@ CheckBalance_MomItem2:
 	scf
 	ret
 
+.below
+	xor a
+	ret
+
+.StartFillers:
+; first filler is one step above her balance after the last list gift
+	ld hl, wMomsMoney
+	ld de, wMomItemTriggerBalance
+	ld bc, 3
+	rst CopyBytes
+	; fallthrough
+
 .AddMoney:
+	ld hl, hMoneyTemp
+	xor a
+	assert MOM_MONEY < $10000
+	ld [hli], a
+	ld a, HIGH(MOM_MONEY) ; mid
+	ld [hli], a
+	ld [hl], LOW(MOM_MONEY)
 	ld de, wMomItemTriggerBalance
 	ld bc, hMoneyTemp
 	farjp AddMoney
@@ -129,28 +129,14 @@ MomBuysItem_DeductFunds:
 	ld bc, hMoneyTemp
 	farjp TakeMoney
 
-Mom_GiveItemOrDoll:
+Mom_GiveItem:
 	call GetItemFromMom
-	ld de, MOMITEM_KIND
+	ld de, MOMITEM_ITEM
 	add hl, de
-	ld a, [hli]
-	cp MOM_ITEM
-	jr z, .not_doll
-	assert MOMITEM_KIND + 1 == MOMITEM_ITEM
-	ld a, [hl]
-	ld c, a
-	ld b, 1
-	farcall DecorationFlagAction_c
-	scf
-	ret
-
-.not_doll
-	push hl
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	call GetItemIDFromIndex
-	pop hl
 	ld [wCurItem], a
 	ld a, 1
 	ld [wItemQuantityChange], a
@@ -158,14 +144,7 @@ Mom_GiveItemOrDoll:
 	jmp ReceiveItem
 
 Mom_GetScriptPointer:
-	call GetItemFromMom
-	ld de, MOMITEM_KIND
-	add hl, de
-	ld a, [hli]
 	ld de, .ItemScript
-	cp MOM_ITEM
-	ret z
-	ld de, .DollScript
 	ret
 
 .ItemScript:
@@ -173,13 +152,6 @@ Mom_GetScriptPointer:
 	writetext MomFoundAnItemText
 	writetext MomBoughtWithYourMoneyText
 	writetext MomItsInPCText
-	end
-
-.DollScript:
-	writetext MomHiHowAreYouText
-	writetext MomFoundADollText
-	writetext MomBoughtWithYourMoneyText
-	writetext MomItsInYourRoomText
 	end
 
 GetItemFromMom:
@@ -202,16 +174,10 @@ GetItemFromMom:
 .GetFromList:
 	ld l, a
 	ld h, 0
-	push de
-	ld d, h
-	ld e, l
-	assert MOMITEM_SIZE == 9
-; multiply hl by 9
+	assert MOMITEM_SIZE == 8
 	add hl, hl
 	add hl, hl
 	add hl, hl
-	add hl, de
-	pop de
 	add hl, de
 	ret
 
@@ -231,12 +197,4 @@ MomBoughtWithYourMoneyText:
 
 MomItsInPCText:
 	text_far _MomItsInPCText
-	text_end
-
-MomFoundADollText:
-	text_far _MomFoundADollText
-	text_end
-
-MomItsInYourRoomText:
-	text_far _MomItsInYourRoomText
 	text_end
