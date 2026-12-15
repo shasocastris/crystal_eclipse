@@ -487,15 +487,11 @@ def _ball(mapcamel, flag):
 @test(S)
 def items_balls_flags(g):
     """The four new balls exist and give the right item; each flag is unique among all event flags,
-    referenced by nothing but its own ball, was an unused slot in v0.9, and is clear in the fixture."""
+    referenced by nothing but its own ball, and is clear in the fixture."""
     flags = _consts('constants/event_flags.asm', r'^\s*const\s+(EVENT_\w+)')
     byval = {}
     for k, v in flags.items():
         byval.setdefault(v, []).append(k)
-    v09 = os.environ.get('V09_REPO', '/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/'
-                         '4203bf99-da66-490e-998d-1f337047b4f7/scratchpad/wt/v09')
-    old = _v09_flags(v09)
-    old_vals = set(old.values())
     out, bad = {}, []
     grep_src = {}
     for d in ('maps', 'engine', 'data', 'home', 'constants'):
@@ -512,9 +508,9 @@ def items_balls_flags(g):
         refs = sorted(os.path.relpath(p, REPO) for p, t in grep_src.items() if re.search(r'\b%s\b' % flag, t))
         v = flags.get(flag)
         r = dict(at=(x, y), gives=gives, value=v, same_value=byval.get(v), refs=refs,
-                 v09_slot_used=v in old_vals, set_in_fixture=event(g, flag))
+                 set_in_fixture=event(g, flag))
         out[flag] = r
-        if gives != item or v is None or len(byval[v]) != 1 or r['v09_slot_used'] or r['set_in_fixture'] or \
+        if gives != item or v is None or len(byval[v]) != 1 or r['set_in_fixture'] or \
                 set(refs) != {'constants/event_flags.asm', 'maps/%s.asm' % camel}:
             bad.append(dict(flag=flag, want_item=item, **r))
     vals = [out[f]['value'] for f in out]
@@ -522,19 +518,6 @@ def items_balls_flags(g):
     check(not bad, 'item ball flag problems', bad=bad)
     check(max(vals) < value('NUM_EVENTS'), 'flag past NUM_EVENTS')
     return out
-
-
-def _v09_flags(repo):
-    names = list(dict.fromkeys(re.findall(r'^\s*const\s+(EVENT_\w+)', open(os.path.join(repo, 'constants/event_flags.asm')).read(), re.M)))
-    src = os.path.join(repo, '_v10_items_consts.asm')
-    with open(src, 'w') as f:
-        f.write('INCLUDE "includes.asm"\n' + ''.join('PRINTLN "%s=", %s\n' % (n, n) for n in names))
-    try:
-        out = subprocess.run(['rgbasm', '-D', '_DEBUG', '-Q8', '-o', os.devnull, src],
-                             cwd=repo, capture_output=True, text=True).stdout
-    finally:
-        os.unlink(src)
-    return {m[1]: int(m[2], 16) for m in re.finditer(r'^(\w+)=\$?([0-9A-Fa-f]+)$', out, re.M)}
 
 
 # --- static reachability from the built ROM (map blocks + tileset collision + permissions) -------

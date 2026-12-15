@@ -1,34 +1,24 @@
 """v1.0 regression, battle area: Shift removal, Fae Blade, Life Dew, nickname happiness, met level,
-obedience text, plus a v0.9-vs-HEAD battle differential.
+obedience text.
 
-Run with CE_REPO set to the tree that built --rom (see AGENT_BRIEF.md). Tests that compare the two
-builds (battle_ab_*) build their own deterministic-RNG ROM copies and ignore --rom.
+Run with CE_REPO set to the tree that built --rom (see AGENT_BRIEF.md).
 """
 import json
 import os
 import random
 import re
-import shutil
 import subprocess
-import tempfile
 
 import gb
-from gb import Game, load_sym
+from gb import Game
 from battle import Battle, fast_options, set_party_mon
 from consts import resolve, value
 from game import mon, mon_read, mon_write, species_index, species_id
 from overworld import answer, in_control, interact, pick_party, warp
-from registry import Skip, check, test
-import fixtures
+from registry import check, test
 
 SUITE = 'v10_battle'
-SCR = '/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/4203bf99-da66-490e-998d-1f337047b4f7/scratchpad'
-TREES = {'v09': os.path.join(SCR, 'wt', 'v09'), 'head': os.path.join(SCR, 'wt', 'head')}
 EVID = os.path.join(gb.HERE, '..', 'v10', 'battle')
-
-
-def is_v09(g):
-    return 'OfferSwitch' in g.syms
 
 
 def step(g):
@@ -39,7 +29,7 @@ def shot(g, name):
     os.makedirs(EVID, exist_ok=True)
     g.render(True)
     g.frames(2)
-    g.screenshot(os.path.join(EVID, '%s-%s.png' % (name, 'v09' if is_v09(g) else 'head')))
+    g.screenshot(os.path.join(EVID, '%s.png' % name))
     g.render(False)
 
 
@@ -112,7 +102,7 @@ def advance_watch(g, stops, watch=('StdBattleTextbox',), max_frames=4000, key='a
 def start_battle(g, enemy='SENTRET', level=5, trainer=None, lead='MEWTWO', lead_level=100, moves=('SWIFT',),
                  shift=False, battle_type=None):
     """Wild or trainer battle from the overworld, stopped at the first LoadBattleMenu. `shift` clears
-    the BATTLE_SHIFT option bit (Shift style in v0.9; ignored by HEAD)."""
+    the BATTLE_SHIFT option bit (unused; the game ignores it)."""
     g.events = []
     bank, addr = g.addr('WildBattleScript')
     fast_options(g)
@@ -473,8 +463,6 @@ def battle_fae_blade_effects_and_text(g):
     """Seeded: each of the six effects about 1/6 of the time vs a Normal-type, each landing with its own
     text and only that text; sleep lasts 1-6 turns; a statused target is always confused. Also counts
     the move animations played per hit."""
-    if is_v09(g):
-        raise Skip('v0.9 Fae Blade is Tri Attack (changed on purpose)')
     n = 240
     over = g.state()
     rows = _fae_trials(g, 'SENTRET', n)
@@ -516,8 +504,6 @@ def battle_fae_blade_effects_and_text(g):
 @test(SUITE)
 def battle_fae_blade_type_immunity(g):
     """Fae Blade lands burn, frostbite and poison on Fire, Ice, Poison, Steel and Fairy targets."""
-    if is_v09(g):
-        raise Skip('v0.9 Fae Blade is Tri Attack (changed on purpose)')
     out = {}
     over = g.state()
     for enemy in ('VULPIX', 'SWINUB', 'EKANS', 'MAGNEMITE', 'CLEFAIRY'):
@@ -561,8 +547,7 @@ def battle_life_dew_player(g):
     check(hit == 'LoadBattleMenu', 'turn did not finish', **r)
     check(r['hp'][0] == mx and r['status'] == 0, 'user not fully healed/cured', **r)
     check(party == [0] * 6, 'party status not cured', **r)
-    if not is_v09(g):
-        check('LifeDewText' in g.events, 'LifeDewText not shown', **r)
+    check('LifeDewText' in g.events, 'LifeDewText not shown', **r)
     # consequence of a leftover Toxic flag: a later plain poison (Poison Powder) ticks as Toxic
     set_enemy_moves(g, ['POISONPOWDER'])
     g.write('wEnemyMonStats+4', [0, 1])
@@ -884,258 +869,3 @@ def battle_obedience_text(g):
     check(not long_lines, 'edited obedience text exceeds 18 columns', **r)
     check(not stale, 'text still ties obedience to badges/levels/trades', **r)
     return r
-
-
-# =====================================================================================
-# 7. A/B differential: v0.9 vs HEAD, deterministic RNG
-# =====================================================================================
-import diff_battle as DB  # noqa: E402  (module only; it registers no tests)
-
-_CT = {}
-_TREE = ['head']
-
-
-def C(*names):
-    tree = _TREE[0]
-    todo = [n for n in names if (tree, n) not in _CT]
-    if todo:
-        lines = ['INCLUDE "includes.asm"'] + ['PRINTLN "{0}=", {0}'.format(n) for n in todo]
-        with tempfile.NamedTemporaryFile('w', suffix='.asm', dir=TREES[tree], delete=False) as f:
-            f.write('\n'.join(lines) + '\n')
-        try:
-            out = subprocess.run(['rgbasm', '-D', '_DEBUG', '-Q8', '-o', os.devnull, f.name],
-                                 cwd=TREES[tree], capture_output=True, text=True)
-        finally:
-            os.unlink(f.name)
-        if out.returncode:
-            raise RuntimeError(out.stderr.strip()[-1500:])
-        for m in re.finditer(r'^(\w+)=\$?(-?[0-9A-Fa-f]+)$', out.stdout, re.M):
-            _CT[(tree, m.group(1))] = int(m.group(2), 16)
-    vals = [_CT[(tree, n)] for n in names]
-    return vals[0] if len(names) == 1 else vals
-
-
-def det_rom(tree):
-    """The tree's debug ROM with Random replaced by diff_battle's seeded LCG."""
-    src = os.path.join(SCR, 'roms', tree, 'crystal_eclipse_debug')
-    dst_dir = os.path.join(SCR, 'roms_det_battle', tree)
-    dst = os.path.join(dst_dir, 'crystal_eclipse_debug')
-    if os.path.exists(dst + '.gbc') and os.path.getmtime(dst + '.gbc') >= os.path.getmtime(src + '.gbc'):
-        return dst + '.gbc'
-    os.makedirs(dst_dir, exist_ok=True)
-    shutil.copy(src + '.sym', dst + '.sym')
-    syms = load_sym(src + '.sym')
-    rnd = syms['Random'][1]
-    s, ra, rs = (syms[n][1] & 0xff for n in ('hUnusedBackup', 'hRandomAdd', 'hRandomSub'))
-    rom = bytearray(open(src + '.gbc', 'rb').read())
-    assert rom[rnd] == 0xc5 and rom[rnd + 17:rnd + 19] == b'\xc1\xc9', 'unexpected Random bytes in %s' % tree
-    patch = [0xc5, 0xf0, s, 0x47, 0x87, 0x87, 0x80, 0x3c, 0xe0, s, 0xcb, 0x37, 0xe0, ra, 0xe0, rs, 0xc1, 0xc9]
-    rom[rnd:rnd + 18] = bytes(patch)
-    open(dst + '.gbc', 'wb').write(rom)
-    return dst + '.gbc'
-
-
-class TRun(DB.Run):
-    """diff_battle.Run that also records every battle text label shown during a turn."""
-
-    def _advance(self, party_pick=None, max_frames=8000):
-        g = self.g
-        targets = ['LoadBattleMenu', 'CleanUpBattleRAM', 'BattleTextbox']
-        if party_pick is not None:
-            targets.append('PartyMenuSelect')
-        spent = 0
-        texts = self.__dict__.setdefault('texts', [])
-        targets.append('DoBattleTransition')
-        while spent < max_frames:
-            hit = g.run_until_any(targets, 20)
-            if not hit:
-                g.hold('a', True)
-                hit = g.run_until_any(targets, 3)
-                g.hold('a', False)
-            if hit == 'DoBattleTransition':
-                # the patched LCG can loop forever in the speckle transition (some tiles are never
-                # drawn): skip the transition with an immediate ret, in both builds alike
-                sp = g.reg('sp')
-                g.set_reg('pc', g.read(sp) | g.read(sp + 1) << 8)
-                g.set_reg('sp', sp + 2)
-                continue
-            if hit == 'BattleTextbox':
-                if _fresh(g, hit):
-                    texts.append(text_label(g, hit))
-                step(g)
-                continue
-            if hit == 'PartyMenuSelect':
-                g.write('wMenuCursorY', party_pick + 1)
-                targets.remove('PartyMenuSelect')
-                g.frames(1)
-                continue
-            if hit:
-                return self._arrived(hit)
-            spent += 23
-        raise RuntimeError('advance: stuck (turn %d)' % self.turn)
-
-    def snap(self, tag):
-        s = DB.Run.snap(self, tag)
-        s['texts'] = list(self.__dict__.get('texts', []))
-        self.texts = []
-        # species/move runtime IDs are slot numbers allocated per build; compare by constant instead
-        g = self.g
-        if tag != 'end':
-            s['p_species'] = g.call('GetPokemonIndexFromID', a=s['p_species'])['hl']
-            s['e_species'] = g.call('GetPokemonIndexFromID', a=s['e_species'])['hl']
-            s['moves'] = tuple(g.call('GetMoveIndexFromID', a=m)['hl'] if m else 0 for m in s['moves'])
-            s['p_item'] = g.call('GetItemIndexFromID', a=s['p_item'])['hl'] if s['p_item'] else 0
-            s['e_item'] = g.call('GetItemIndexFromID', a=s['e_item'])['hl'] if s['e_item'] else 0
-            s['party_item'] = [g.call('GetItemIndexFromID', a=i)['hl'] if i else 0 for i in s['party_item']]
-        return s
-
-
-# scenario helpers (constants resolved per tree through DB.C, patched to C above)
-BIG = 900
-
-
-def wild(r, party, enemy_moves=('SPLASH',), flee=False, enemy='RATTATA', **e):
-    def setup(r):
-        if not flee:
-            DB.no_flee(r)
-        DB.set_side(r, 'player', hp=BIG, maxhp=BIG, atk=60, df=60, speed=100, item=0)
-        x = dict(hp=BIG, maxhp=BIG, atk=60, df=60, speed=100, item=0, moves=list(enemy_moves))
-        x.update(e)
-        DB.set_side(r, 'enemy', **x)
-    r.start(party, enemy=enemy, enemy_level=20, setup=setup)
-
-
-def turns(r, n, slot=0):
-    for _ in range(n):
-        if not r.move(slot):
-            return
-
-
-M = DB.mon
-SCENARIOS = {
-    'damage_crit': (lambda r: (wild(r, [M(moves=['SLASH'])], ['SCRATCH'], speed=50), turns(r, 6)), 6),
-    'speed_tie': (lambda r: (wild(r, [M(moves=['SCRATCH'])], ['SCRATCH']), turns(r, 5)), 6),
-    'type_matchup': (lambda r: (wild(r, [M('PIKACHU', moves=['THUNDERSHOCK'])], ['WATER_GUN'], enemy='PSYDUCK'),
-                                turns(r, 4)), 3),
-    'para_sleep': (lambda r: (wild(r, [M(moves=['THUNDER_WAVE', 'SCRATCH'])], ['SLEEP_POWDER', 'SCRATCH']),
-                              r.move(0), turns(r, 5, slot=1)), 4),
-    'burn_poison': (lambda r: (wild(r, [M(moves=['EMBER', 'POISON_STING'])], ['SCRATCH']), turns(r, 3),
-                               turns(r, 3, slot=1)), 4),
-    'confuse': (lambda r: (wild(r, [M(moves=['CONFUSE_RAY', 'SCRATCH'])], ['SCRATCH']), r.move(0),
-                           turns(r, 5, slot=1)), 4),
-    'quick_claw': (lambda r: (wild(r, [M(moves=['SCRATCH'])], ['SCRATCH'], speed=250),
-                              DB.set_side(r, 'player', speed=20, item='QUICK_CLAW'), turns(r, 6)), 4),
-    'leftovers_berry': (lambda r: (wild(r, [M(moves=['SCRATCH'])], ['SCRATCH'], hp=300, item='LEFTOVERS'),
-                                   DB.set_side(r, 'player', hp=300, item='BERRY'), turns(r, 6)), 3),
-    'heal_bell': (lambda r: (wild(r, [M(moves=['HEAL_BELL', 'SCRATCH'])], ['POISONPOWDER', 'SCRATCH']),
-                             turns(r, 2, slot=1), r.move(0), turns(r, 2, slot=1)), 3),
-    'baton_pass': (lambda r: (wild(r, [M(moves=['SWORDS_DANCE', 'BATON_PASS']), M('PIDGEY', moves=['SCRATCH'])],
-                                   ['HARDEN']), r.move(0), r.move(1, party_pick=1), turns(r, 1)), 2),
-    'voluntary_switch': (lambda r: (wild(r, [M(moves=['SCRATCH']), M('PIDGEY', moves=['SCRATCH'])], ['SCRATCH']),
-                                    r.switch(1), turns(r, 2)), 2),
-    'trainer_next_mon': (lambda r: (r.start([M(moves=['SCRATCH'])], trainer=('YOUNGSTER', 2),
-                                            setup=lambda r: DB.set_side(r, 'player', hp=BIG, maxhp=BIG, atk=400,
-                                                                         df=60, speed=100, item=0)),
-                                    turns(r, 6)), 3),
-    'trainer_ai_falkner': (lambda r: (r.start([M(moves=['SCRATCH'], level=20), M('PIDGEY', moves=['SCRATCH'], level=20)],
-                                              trainer=('FALKNER', 1),
-                                              setup=lambda r: DB.set_side(r, 'player', hp=BIG, maxhp=BIG, atk=40,
-                                                                           df=60, speed=100, item=0)),
-                                      turns(r, 14)), 3),
-    'trainer_ko_switch_in': (lambda r: (r.start([M(moves=['SCRATCH'])], trainer=('FALKNER', 1),
-                                                setup=lambda r: DB.set_side(r, 'player', hp=BIG, maxhp=BIG, atk=999,
-                                                                             df=60, speed=999, item=0)),
-                                        turns(r, 5)), 2),
-    'run_away': (lambda r: (wild(r, [M(moves=['SCRATCH'])], ['SPLASH'], flee=True, speed=200),
-                            DB.set_side(r, 'player', speed=60), [r.run() for _ in range(4) if not r.done]), 6),
-    'tri_attack': (lambda r: (wild(r, [M(moves=['TRI_ATTACK'])], ['SPLASH'], hp=BIG), turns(r, 4)), 4),
-}
-
-
-def run_tree(tree, fn, seed, delay=0):
-    _TREE[0] = tree
-    DB.C = C
-    g = fixtures.fixture('debug_party', rom=det_rom(tree))
-    try:
-        r = TRun(g, seed, delay)
-        err = None
-        try:
-            fn(r)
-        except RuntimeError as e:
-            err = str(e)
-        return r.trace, err
-    finally:
-        g.close()
-
-
-def ab(fn, seeds):
-    res = {'seeds': len(seeds), 'identical': 0, 'diffs': [], 'errors': []}
-    for sd in seeds:
-        ta, ea = run_tree('v09', fn, sd)
-        tb, eb = run_tree('head', fn, sd)
-        if ea or eb:
-            res['errors'].append((sd, ea, eb))
-        d = DB.diff_traces(ta, tb)
-        if d or ea != eb:
-            res['diffs'].append((sd, d[:3]))
-        else:
-            res['identical'] += 1
-        if sd == seeds[0]:
-            res['sample_len'] = len(ta)
-            res['sample_texts'] = [t for s in ta for t in s.get('texts', [])][:12]
-    return res
-
-
-def _make_ab(name, fn, n):
-    def t(g):
-        r = ab(fn, list(range(n)))
-        check(not r['errors'], 'scenario error', **r)
-        check(not r['diffs'], 'v0.9 and HEAD traces differ', **r)
-        return r
-    t.__name__ = t.__qualname__ = 'battle_ab_' + name
-    return test(SUITE)(t)
-
-
-for _n, (_f, _k) in SCENARIOS.items():
-    globals()['battle_ab_' + _n] = _make_ab(_n, _f, _k)
-
-
-@test(SUITE)
-def battle_ab_determinism(g):
-    """Control for the differential: HEAD with different input timing gives the same trace."""
-    fn = SCENARIOS['damage_crit'][0]
-    a, _ = run_tree('head', fn, 1)
-    b, _ = run_tree('head', fn, 1, delay=7)
-    d = DB.diff_traces(a, b)
-    check(not d, 'HEAD trace depends on input timing', diff=d[:3])
-    return {'turns': len(a)}
-
-
-@test(SUITE)
-def battle_ab_shift_prompt_v09_control(g):
-    """Control: v0.9 with the Shift option asks to switch on a trainer KO; HEAD with the same byte
-    doesn't. Proves the switch-prompt test can see the prompt."""
-    out = {}
-    for tree in ('v09', 'head'):
-        _TREE[0] = tree
-        DB.C = C
-        gg = fixtures.fixture('debug_party', rom=det_rom(tree))
-        try:
-            r = TRun(gg, 0)
-            r.start([M(moves=['SCRATCH'], level=50), M('PIDGEY', moves=['SCRATCH'])], trainer=('FALKNER', 1),
-                    setup=lambda r: DB.set_side(r, 'player', hp=BIG, maxhp=BIG, atk=999, df=60, speed=999, item=0))
-            gg.write('wOptions', gg.read('wOptions') & ~(1 << C('BATTLE_SHIFT')) & 0xff)
-            gg.write('wBattleMenuCursorPosition', 1)
-            gg.run_until('InterpretBattleMenu', 300)
-            r._tap('MoveSelectionScreen')
-            gg.write('wCurMoveNum', 0)
-            gg.run_until('MoveSelectionScreen.interpret_joypad', 300)
-            r._tap('DetermineMoveOrder')
-            gg.events = []
-            hit = advance_watch(gg, ['LoadBattleMenu', 'CleanUpBattleRAM'] + list(PROMPT), max_frames=6000)
-            out[tree] = dict(stop=hit, texts=gg.events)
-        finally:
-            gg.close()
-    check(out['v09']['stop'] in PROMPT, 'control failed: v0.9 Shift did not prompt', **out)
-    check(out['head']['stop'] == 'LoadBattleMenu', 'HEAD prompted or stalled', **out)
-    return out

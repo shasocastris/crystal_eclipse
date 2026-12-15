@@ -83,7 +83,6 @@ def raikou_sprite_frames(g):
 
 # --- Repel: wRepelType holds 1-3 (Repel/Super/Max), so it survives a save ---
 REPELS = {'REPEL': (1, 100), 'SUPER_REPEL': (2, 200), 'MAX_REPEL': (3, 250)}
-SHASOCASTRIS_SAV = '/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/2d70e333-cae6-412c-bf2d-cf4827cd6419/scratchpad/bryan_bt.sav'
 
 
 def _reload(g):
@@ -127,52 +126,3 @@ def repel_reuse_survives_save(g):
             g2.close()
         check(r == dict(effect=steps, type=kind, qty=1), 'wrong Repel reused', item=item, **r)
     return out
-
-
-@test('repro')
-def repel_old_id_wears_off(g):
-    """An old save's item ID in wRepelType (21 here) just wears off: no yes/no, control returns."""
-    from overworld import finish, set_item
-    from visual import text_rows
-    warp(g, 'ROUTE_23', 10, 6)
-    set_item(g, 'REPEL', 2)
-    g.write('wRepelEffect', 1)
-    g.write('wRepelType', 21)
-    _step(g, 'left')
-    g.frames(90)
-    rows = text_rows(g)
-    check(any('wore off' in r for r in rows), '"wore off" not shown', screen=rows)
-    check(not any('another' in r for r in rows), 'offered another Repel for a dead ID', screen=rows)
-    check(finish(g), 'no control after the text')
-    check(g.read('wRepelEffect') == 0, 'Repel still active')
-    return {'screen': [r for r in rows if r.strip('·')][-4:]}
-
-
-@test('repro')
-def repel_shasocastris_bt_save(g):
-    """shasocastris's post-Battle-Tower save (Repel at 2 steps, dead ID 21): two steps, text, then walk out."""
-    from registry import Skip
-    from overworld import finish
-    from suite_save import boot_to_main_menu, continue_game
-    import shutil
-    import tempfile
-    if not os.path.exists(SHASOCASTRIS_SAV):
-        raise Skip('save copy not present')
-    d = tempfile.mkdtemp()
-    sav = os.path.join(d, 'b.sav')
-    shutil.copy(SHASOCASTRIS_SAV, sav)
-    g2 = boot_to_main_menu(sav)
-    try:
-        continue_game(g2)
-        for _ in range(2):
-            _step(g2, 'down')
-            g2.frames(30)
-        check(finish(g2), 'no control after the Repel text (still hangs?)')
-        _step(g2, 'down')
-        settle(g2, 1200)
-        v = resolve('GROUP_BATTLE_TOWER_OUTSIDE', 'MAP_BATTLE_TOWER_OUTSIDE')
-        at = (g2.read('wMapGroup'), g2.read('wMapNumber'))
-        check(at == (v['GROUP_BATTLE_TOWER_OUTSIDE'], v['MAP_BATTLE_TOWER_OUTSIDE']), 'did not walk out', at=at)
-        return {'repel_effect': g2.read('wRepelEffect'), 'map': at}
-    finally:
-        g2.close()

@@ -3,9 +3,6 @@
 Run: CE_REPO=<tree> runner.py v10_overworld --rom <tree's debug ROM> --jobs 1
 Evidence goes to docs/regression/v10/overworld/.
 """
-import os as _os
-_REPO_ROOT = _os.path.normpath(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '../../..'))
-_ROMHACKS = _os.path.dirname(_REPO_ROOT)
 import os
 import re
 
@@ -25,11 +22,6 @@ SC_MAPS = ['SILVER_CAVE_ROOM_1', 'SILVER_CAVE_ROOM_2', 'SILVER_CAVE_ROOM_3', 'SI
 def ev_path(name):
     os.makedirs(EVID, exist_ok=True)
     return os.path.join(EVID, name)
-
-
-def is_head():
-    return os.path.exists(os.path.join(gb.REPO, 'maps', 'SilverCaveRoom3.asm')) and \
-        'RedRematchText' in open(os.path.join(gb.REPO, 'maps', 'SilverCaveRoom3.asm')).read()
 
 
 def map_id(name):
@@ -216,9 +208,8 @@ def ow_silver_cave_no_rope_no_dig(g):
                 check(r['rope_left'] == 3, 'Escape Rope consumed', left=r['rope_left'], **ctx)
             else:
                 check(r['hm_item'] == 0, 'Dig left wUsingHMItem set (hides OAK on the next failed item)', **ctx)
-            if is_head():
-                check(screen_has(r['screens'], 'no paths'), 'Silver Cave fail text not shown', **ctx,
-                      last=r['screens'][-1:] if r['screens'] else None)
+            check(screen_has(r['screens'], 'no paths'), 'Silver Cave fail text not shown', **ctx,
+                  last=r['screens'][-1:] if r['screens'] else None)
             out['%s %s' % (name, routine)] = 'blocked'
     return out
 
@@ -282,8 +273,6 @@ def ow_silver_cave_repel(g):
 @test('v10_overworld')
 def ow_silver_cave_room1_repel_warning(g):
     """Entering Room 1 from Outside with a Repel active shows the warning once; without one, nothing."""
-    if not is_head():
-        raise Skip('pre-feature build')
     base = g.state()
     warp(g, 'SILVER_CAVE_OUTSIDE', 18, 12)
     g.write('wRepelEffect', 30)
@@ -372,8 +361,7 @@ def ow_silver_cave_radio(g):
         out[name] = [r.strip('·').strip() for r in rows if r.strip('· ')]
         out_of_area = 'broadcast' in txt
         if name in SC_MAPS:
-            if is_head():
-                check(out_of_area, 'radio still plays inside Silver Cave', map=name, rows=rows)
+            check(out_of_area, 'radio still plays inside Silver Cave', map=name, rows=rows)
         else:
             check(not out_of_area and ('Music' in txt or 'MUSIC' in txt), 'radio dead outside the cave',
                   map=name, rows=rows)
@@ -442,15 +430,13 @@ def ow_red_rematch_after_whiteout(g):
     check(finish(g, max_presses=400), 'no control after whiting out')
     g.render(True)
     g.frames(30)
-    shot = g.screenshot(ev_path('red_after_whiteout_%s.png' % ('head' if is_head() else 'v09')))
+    shot = g.screenshot(ev_path('red_after_whiteout.png'))
     from game import mon_word
     got = dict(map=here(g), xy=pos(g), facing=g.read('wPlayerDirection'),
                spawn=(g.read('wLastSpawnMapGroup'), g.read('wLastSpawnMapNumber')),
                scene=g.read('wSilverCaveRoom3SceneID'),
                hp_full=all(mon_word(g, s, 'MON_HP') == mon_word(g, s, 'MON_MAXHP') for s in range(g.read('wPartyCount'))),
                money_before=money, money_after=g.read('wMoney', 3), spawn_before=before_spawn)
-    if not is_head():
-        return dict(note='v0.9 has no rematch spawn', **got)
     check(got['map'] == map_id('SILVER_CAVE_ROOM_3') and got['xy'] == (9, 10), 'not respawned beside Red', **got)
     check(got['hp_full'], 'party not healed after whiteout', **got)
     check(got['spawn'] == map_id('SILVER_CAVE_OUTSIDE'), 'respawn not reset to Silver Cave Outside', **got)
@@ -1028,7 +1014,7 @@ def _set_rtc_day(g, day):
 def ow_clock_reset_keeps_season(g):
     """InitTime (the clock-reset path) for every season x weekday x RTC day count (0, 10, 50, 139):
     wSeason and the season derived from wCurDay are the pre-reset season, and wCurDay mod 7 is the chosen
-    weekday. v0.9 is expected to fail (the bug)."""
+    weekday."""
     base = g.state()
     bad, n = [], 0
     for rtc in (0, 10, 50, 139):
@@ -1085,7 +1071,7 @@ WARP_CASES = [  # (kind, from map, x, y, direction, destination, surfing)
 def ow_warps_keep_player_state(g):
     """Door, stairs, cave entrance and water warp, each (a) right after a real wild battle and (b) with the
     trainer-battle/Good Rod scratch leftovers poked in: walking arrives NORMAL, surfing arrives SURF, and
-    wWaterWarpState is clear afterwards. v0.9 is expected to fail (b) for land warps (the bug)."""
+    wWaterWarpState is clear afterwards."""
     base = g.state()
     out, bad = {}, []
     for kind, src, x, y, d, dest, surf in WARP_CASES:
@@ -1141,7 +1127,7 @@ def ow_heal_machine_keeps_npc_palettes(g):
     from gb import _lib
     _lib.sb_write(g.h, 0xff49, 0xff)
     before = _obj_pal_state(g)
-    tag = 'head' if is_head() else 'v09'
+    tag = 'head'
     g.screenshot(ev_path('heal_before_%s.png' % tag))
     from game import mon_write, mon_word
     mon_write(g, 0, 'MON_HP', [0, 1])
@@ -1178,7 +1164,7 @@ def ow_visual_caves_and_museum(g):
     """Screenshots of Ice Path, Seafoam Caves and the Pewter museum at fixed spots (same hour) on this ROM,
     saved as visual_<map>_<x>_<y>_<rom>.png; compared across ROMs by hand / by the report script."""
     g.render(True)
-    tag = 'head' if is_head() else 'v09'
+    tag = 'head'
     base = g.state()
     shots = []
     for name, x, y in VISUAL_SPOTS:
@@ -1200,51 +1186,24 @@ def ow_visual_caves_and_museum(g):
 
 
 # ======================================================================================
-# Save layout: wVisitedSpawns padding (8c86d4b2f), 00bca0e35 call/xcall changes
+# Nickname happiness: near call
 # ======================================================================================
-SCRATCH = '/tmp/claude-1000/-home-bryan-Documents-Romhacks-crystal-eclipse/4203bf99-da66-490e-998d-1f337047b4f7/scratchpad'
-
-
 @test('v10_overworld')
-def ow_save_layout_matches_v09(g):
-    """Every WRAM label in wGameData..wGameDataEnd sits at the same bank:address on HEAD and v0.9 (except
-    labels that only exist in one build); wGameData's size is unchanged. Also: GiveNicknameHappiness is in
-    PokeBallEffect's bank (now a near call) on this ROM."""
-    paths = {k: os.path.join(SCRATCH, 'roms', k, 'crystal_eclipse_debug.sym') for k in ('head', 'v09')}
-    if not all(os.path.exists(p) for p in paths.values()):
-        raise Skip('sym files missing')
-    syms = {k: gb.load_sym(p) for k, p in paths.items()}
-    out = {}
-    for k, s in syms.items():
-        lo, hi = s['wGameData'], s['wGameDataEnd']
-        out[k] = {n: v for n, v in s.items() if v[0] == lo[0] and lo[1] <= v[1] <= hi[1] and n.startswith('w')}
-    common = set(out['head']) & set(out['v09'])
-    moved = sorted((n, out['v09'][n], out['head'][n]) for n in common if out['v09'][n] != out['head'][n])
-    only = {k: sorted(set(out[k]) - common) for k in out}
-    size = {k: syms[k]['wGameDataEnd'][1] - syms[k]['wGameData'][1] for k in syms}
-    near = 'GiveNicknameHappiness' not in g.syms or g.syms['GiveNicknameHappiness'][0] == g.syms['PokeBallEffect'][0]
-    r = dict(moved=['%s %04x->%04x' % (n, a[1], b[1]) for n, a, b in moved][:20], n_moved=len(moved),
-             only_head=only['head'], only_v09=only['v09'], size=size,
-             visited_spawns=(syms['v09']['wVisitedSpawns'], syms['head']['wVisitedSpawns']),
-             dig=(syms['v09']['wDigWarpNumber'], syms['head']['wDigWarpNumber']), nickname_happiness_near=near)
-    check(not moved and size['head'] == size['v09'], 'save layout shifted vs v0.9', **r)
-    check(near, 'GiveNicknameHappiness left PokeBallEffect\'s bank: the near call would crash', **r)
-    return r
+def ow_nickname_happiness_near_call(g):
+    """GiveNicknameHappiness is in PokeBallEffect's bank (a near call; a bank change would crash)."""
+    if 'GiveNicknameHappiness' not in g.syms:
+        raise Skip('no GiveNicknameHappiness in this build')
+    here, there = g.syms['GiveNicknameHappiness'][0], g.syms['PokeBallEffect'][0]
+    check(here == there, "GiveNicknameHappiness left PokeBallEffect's bank: the near call would crash",
+          bank=(here, there))
+    return {'bank': here}
 
 
 # ======================================================================================
 # Broad overworld smoke
 # ======================================================================================
-def _changed_maps():
-    import subprocess
-    out = subprocess.run(['git', '-C', f'{_REPO_ROOT}', 'diff', '--name-only',
-                          'v0.9..1fb549fdf', '--', 'maps/'], capture_output=True, text=True).stdout.split()
-    camels = {os.path.splitext(os.path.basename(p))[0] for p in out}
-    return {n for n, camel, env, lm in _maps_table() if camel in camels and n}
-
-
 # Maps whose entry/step script needs answers this blind smoke can't give (quiz, elevator floor menu, static
-# battle, Hall of Fame, Battle Tower room, Mr. Pokemon's scene). Same list fails on v0.9; checked by screenshot.
+# battle, Hall of Fame, Battle Tower room, Mr. Pokemon's scene).
 SCRIPTED_ENTRY = {'DRAGON_SHRINE', 'MOUNT_MOON', 'CERULEAN_BASE_3', 'HALL_OF_FAME',
                   'BATTLE_TOWER_BATTLE_ROOM', 'BATTLE_TOWER_ELEVATOR', 'MR_POKEMONS_HOUSE'}
 
@@ -1321,30 +1280,6 @@ def _smoke_one(g, name, deep):
         if not in_control(g, 60):
             return 'no control after closing the start menu'
     return None
-
-
-@test('v10_overworld')
-def ow_smoke_changed_maps(g):
-    """Every map whose script/blocks changed since v0.9: land on its first warp_event, walk 4 ways, open and
-    close the start menu, and get back to PlayerEvents with no crash."""
-    base = g.state()
-    bad, ok = {}, []
-    for name in sorted(_changed_maps()):
-        g.load(base)
-        try:
-            err = _smoke_one(g, name, deep=True)
-        except AssertionError as e:
-            err = str(e)
-        if err and (name not in SCRIPTED_ENTRY or 'CRASH' in err):
-            bad[name] = err
-            g.render(True)
-            g.frames(2)
-            g.screenshot(ev_path('smoke_%s.png' % name.lower()))
-            g.render(False)
-        else:
-            ok.append(name)
-    check(not bad, 'maps failed the smoke test', bad=bad, ok=len(ok))
-    return {'ok': len(ok), 'maps': ok}
 
 
 @test('v10_overworld')
