@@ -7,6 +7,7 @@
 	const MARTTYPE_ROOFTOP
 	const MARTTYPE_FLOWER
 	const MARTTYPE_ODDITIES
+	const MARTTYPE_DECO
 DEF NUM_MART_TYPES EQU const_value
 
 ; Marts indexes (see data/items/marts.asm)

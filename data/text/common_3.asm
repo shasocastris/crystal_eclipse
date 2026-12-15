@@ -345,28 +345,9 @@ _FlowerShopIntroText::
 	cont "like one?"
 	done
 
-_FlowerShopHowManyText::
-	text "How many?"
-	done
-
-_FlowerShopFinalPriceText::
-	text_decimal wItemQuantityChange, 1, 2
-	text " @"
-	text_ram wStringBuffer2
-	text "(S)"
-	line "will cost ¥@"
-	text_decimal hMoneyTemp, 3, 6
-	text "."
-	done
-
 _FlowerShopThanksText::
-	text "Thanks for your"
-	line "support!"
-	done
-
-_FlowerShopPackFullText::
-	text "You'll need to"
-	line "make some space."
+	text "Thanks! We'll send"
+	line "it to your room."
 	done
 
 _FlowerShopNoMoneyText::
@@ -378,6 +359,39 @@ _FlowerShopNoMoneyText::
 _FlowerShopComeAgainText::
 	text "Thanks for coming"
 	line "in!"
+	done
+
+_DecoShopIntroText::
+	text "Welcome! Have a"
+	line "look around."
+	done
+
+_DecoShopFinalPriceText::
+	text_ram wStringBuffer2
+	text_start
+	line "costs ¥@"
+	text_decimal hMoneyTemp, 3, 6
+	text ". OK?"
+	done
+
+_DecoShopNoMoneyText::
+	text "You can't afford"
+	line "that."
+	done
+
+_DecoShopAlreadyOwnedText::
+	text "You already have"
+	line "one of those!"
+	done
+
+_DecoShopThanksText::
+	text "Thank you! We'll"
+	line "send it to your"
+	cont "room."
+	done
+
+_DecoShopComeAgainText::
+	text "Please come again!"
 	done
 
 _OdditiesShopIntroText::
@@ -942,66 +956,6 @@ _SentTrophyHomeText::
 	text_ram wPlayerName
 	text " sent the"
 	line "trophy home."
-	prompt
-
-_SentPlantHomeText::
-	text "There was a plant"
-	line "inside!@"
-	sound_dex_fanfare_50_79
-	text_start
-
-	para "@"
-	text_ram wPlayerName
-	text " sent the"
-	line "decoration home."
-	prompt
-
-_SentBedHomeText::
-	text "There was a bed"
-	line "inside!@"
-	sound_dex_fanfare_50_79
-	text_start
-
-	para "@"
-	text_ram wPlayerName
-	text " sent the"
-	line "decoration home."
-	prompt
-
-_SentGameHomeText::
-	text "There was a game"
-	line "inside!@"
-	sound_dex_fanfare_50_79
-	text_start
-
-	para "@"
-	text_ram wPlayerName
-	text " sent the"
-	line "decoration home."
-	prompt
-
-_SentCarpetHomeText::
-	text "There was a carpet"
-	line "inside!@"
-	sound_dex_fanfare_50_79
-	text_start
-
-	para "@"
-	text_ram wPlayerName
-	text " sent the"
-	line "decoration home."
-	prompt
-
-_SentPosterHomeText::
-	text "There was a poster"
-	line "inside!@"
-	sound_dex_fanfare_50_79
-	text_start
-
-	para "@"
-	text_ram wPlayerName
-	text " sent the"
-	line "decoration home."
 	prompt
 
 _ItemLooksBitterText::

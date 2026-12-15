@@ -174,29 +174,7 @@ ItemDescriptions1:
 	dw RadianceOrbDesc  ; 0087
 	dw UnownAuraDesc    ; 0088
 
-	dw MagnaPlantDesc   ; 0089
-	dw TropicPlantDesc  ; 008A
-	dw JumboPlantDesc   ; 008B
-
-	dw PinkBedDesc      ; 008C
-	dw PolkadotBedDesc  ; 008D
-	dw PikachuBedDesc   ; 008E
-
-	dw NESDesc          ; 008F
-	dw N64Desc          ; 0090
-	dw VirtualBoyDesc   ; 0091
-	dw FamicomDesc      ; 0092
-
-	dw RedCarpetDesc    ; 0093
-	dw BlueCarpetDesc   ; 0094
-	dw GreenCarpetDesc  ; 0095
-	dw YellowCarpetDesc ; 0096
-
-	dw PikachuPosterDesc    ; 0097
-	dw ClefairyPosterDesc   ; 0098
-	dw JigglypuffPosterDesc ; 0099
-
-	dw EvioliteDesc ; 009A ; CHANGED
+	dw EvioliteDesc ; 0089 ; CHANGED
 .IndirectEnd:
 
 ItemDescriptionsKeyItems:
@@ -796,38 +774,6 @@ RadianceOrbDesc:
 UnownAuraDesc:
 	dtxt "A gift of the"
 	next "UNOWN.@"
-
-MagnaPlantDesc:
-TropicPlantDesc:
-JumboPlantDesc:
-	dtxt "A new plant for"
-	next "your room!@"
-
-PinkBedDesc:
-PolkadotBedDesc:
-PikachuBedDesc:
-	dtxt "A new bed for"
-	next "your room!@"
-
-NESDesc:
-N64Desc:
-VirtualBoyDesc:
-FamicomDesc:
-	dtxt "A new game for"
-	next "your room!@"
-
-RedCarpetDesc:
-BlueCarpetDesc:
-GreenCarpetDesc:
-YellowCarpetDesc:
-	dtxt "A new carpet for"
-	next "your room!@"
-
-PikachuPosterDesc:
-ClefairyPosterDesc:
-JigglypuffPosterDesc:
-	dtxt "A new poster for"
-	next "your room!@"
 
 EvioliteDesc: ; CHANGED
 	dtxt "Stops evolution &"

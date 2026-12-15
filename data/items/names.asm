@@ -162,29 +162,7 @@ ItemNames::
 	li "RADIANCE ORB" ; 0087
 	li "UNOWN AURA"   ; 0088
 
-	li "MAGNA PLANT"  ; 0089
-	li "TROPIC PLANT" ; 008A
-	li "JUMBO PLANT"  ; 008B
-
-	li "PINK BED"     ; 008C
-	li "POLKADOT BED" ; 008D
-	li "PIKACHU BED"  ; 008E
-
-	li "SUPER NES"    ; 008F
-	li "NINTENDO 64"  ; 0090
-	li "VIRTUAL BOY"  ; 0091
-	li "FAMICOM"      ; 0092
-
-	li "RED CARPET"   ; 0093
-	li "BLUE CARPET"  ; 0094
-	li "YELLOWCARPET" ; 0095
-	li "GREEN CARPET" ; 0096
-
-	li "PIKA POSTER"  ; 0097
-	li "CLEF POSTER"  ; 0098
-	li "JIGG POSTER"  ; 0099
-
-	li "EVIOLITE"     ; 009A ; CHANGED
+	li "EVIOLITE"     ; 0089 ; CHANGED
 	assert_list_length NUM_ITEM_POCKET
 
 KeyItemNames::

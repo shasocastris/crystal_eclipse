@@ -169,29 +169,7 @@
 	const RADIANCE_ORB ; 0087
 	const UNOWN_AURA   ; 0088
 
-	const MAGNA_PLANT  ; 0089
-	const TROPIC_PLANT ; 008A
-	const JUMBO_PLANT  ; 008B
-
-	const PINKBED      ; 008C
-	const POLKADOTBED  ; 008D
-	const PIKACHUBED   ; 008E
-
-	const NES          ; 008F
-	const N64          ; 0090
-	const VIRTUALBOY   ; 0091
-	const FCOM         ; 0092
-
-	const REDCARPET    ; 0093
-	const BLUECARPET   ; 0094
-	const YELLOWCARPET ; 0095
-	const GREENCARPET  ; 0096
-
-	const PIKACHU_POSTER    ; 0097
-	const CLEFAIRY_POSTER   ; 0098
-	const JIGGLYPUFF_POSTER ; 0099
-
-	const EVIOLITE     ; 009A ; CHANGED
+	const EVIOLITE     ; 0089 ; CHANGED
 
 DEF NUM_ITEM_POCKET EQU const_value - 1
 

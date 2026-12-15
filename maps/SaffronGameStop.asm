@@ -9,7 +9,7 @@ SaffronGameStop_MapScripts:
 SaffronGameStopClerkScript:
 	faceplayer
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_SAFFRON_GAME_STOP
+	pokemart MARTTYPE_DECO, MART_SAFFRON_GAME_STOP
 	closetext
 	end
 

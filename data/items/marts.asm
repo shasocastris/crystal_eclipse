@@ -46,6 +46,12 @@ Marts:
 	dw MartLavenderOddities2
 	assert_table_length NUM_MARTS
 
+MACRO deco_mart_item ; \1 = DECO_*, \2 = price
+	assert _NARG == 2
+	db \1
+	dw \2
+ENDM
+
 MartCherrygrove:
 	db 4 ; # items
 	dw POTION
@@ -408,16 +414,16 @@ MartCherrygroveCafe:
 	dw RARE_CANDY
 
 MartFlowerShop:
-	db 3 ; # items
-	dw MAGNA_PLANT
-	dw TROPIC_PLANT
-	dw JUMBO_PLANT
+	db 3 ; # decorations
+	deco_mart_item DECO_MAGNAPLANT, 7000
+	deco_mart_item DECO_TROPICPLANT, 8000
+	deco_mart_item DECO_JUMBOPLANT, 10000
 
 MartLumberYard:
-	db 3 ; # items
-	dw PINKBED
-	dw POLKADOTBED
-	dw PIKACHUBED
+	db 3 ; # decorations
+	deco_mart_item DECO_PINK_BED, 45500
+	deco_mart_item DECO_POLKADOT_BED, 52000
+	deco_mart_item DECO_PIKACHU_BED, 65000
 
 MartOlivineCafe:
 	db 4 ; # items
@@ -427,11 +433,11 @@ MartOlivineCafe:
 	dw ENERGYPOWDER
 
 MartSaffronGameStop:
-	db 4 ; # items
-	dw NES
-	dw N64
-	dw VIRTUALBOY
-	dw FCOM
+	db 4 ; # decorations
+	deco_mart_item DECO_SNES, 7500
+	deco_mart_item DECO_N64, 10000
+	deco_mart_item DECO_VIRTUAL_BOY, 5000
+	deco_mart_item DECO_FAMICOM, 5000
 
 MartSafari:
 	db 7 ; # items

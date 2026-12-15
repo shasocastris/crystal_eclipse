@@ -415,6 +415,67 @@ GetDecorationName:
 	pop hl
 	jmp CopyName2
 
+PlaceDecorationDescription:
+; a = DECO_* id, hl = screen coord
+	push hl
+	call GetDecorationData
+	ld de, DECOATTR_ACTION
+	add hl, de
+	ld a, [hl]
+	add a
+	ld e, a
+	ld d, 0
+	ld hl, .Descriptions
+	add hl, de
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
+	pop hl
+	jmp PlaceString
+
+.Descriptions:
+	table_width 2
+	dw .None
+	dw .Bed
+	dw .None
+	dw .Carpet
+	dw .None
+	dw .Plant
+	dw .None
+	dw .Poster
+	dw .None
+	dw .Console
+	dw .None
+	dw .BigDoll
+	dw .None
+	dw .Doll
+	dw .None
+	assert_table_length NUM_DECO_ACTIONS + 1
+
+.None:
+	db "@"
+.Bed:
+	dtxt "A new bed for"
+	next "your room!@"
+.Carpet:
+	dtxt "A new carpet for"
+	next "your room!@"
+.Plant:
+	dtxt "A new plant for"
+	next "your room!@"
+.Poster:
+	dtxt "A new poster for"
+	next "your room!@"
+.Console:
+	dtxt "A new game for"
+	next "your room!@"
+.BigDoll:
+	dtxt "A big doll for"
+	next "your room!@"
+.Doll:
+	dtxt "A new doll for"
+	next "your room!@"
+
 DecorationMenuFunction:
 	ld a, [wMenuSelection]
 	push de
