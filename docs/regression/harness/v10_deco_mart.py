@@ -8,7 +8,7 @@ Each is bought through the real menus; the room PC sets up and puts away through
 import os
 
 from consts import value
-from game import event, set_event
+from game import event, mon_read, set_event, species_id
 from gb import HERE
 from overworld import answer, finish, interact, warp, wait_for
 from registry import check, test
@@ -410,3 +410,138 @@ def deco_room_pc(g):
     out['bed_put_away'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'))
     check(event(g, 'EVENT_DECO_BED_2'), 'put-away cleared the ownership flag')
     return out
+
+
+# --- doll collector: Goldenrod roof fisher ---------------------------------------------------------
+ALL_DOLLS = [n for day in DOLL_DAYS for n, _ in day]
+SURF_SET = ['SURF', 'THUNDERBOLT', 'QUICK_ATTACK', 'THUNDER_WAVE']
+
+
+def _own_dolls(g, missing=None):
+    for n in ALL_DOLLS:
+        set_event(g, 'EVENT_DECO_%s_DOLL' % ('SURFING_PIKACHU' if n == 'SURF_PIKACHU' else n), n != missing)
+    set_event(g, 'EVENT_GOT_SURF_PIKACHU', False)
+
+
+def _talk_fisher(g, shot=None):
+    """Talk to the roof fisher; decline nicknames. Returns (all text seen, nickname asked)."""
+    interact(g, 'left')
+    pages, asked = [], False
+    for _ in range(200):
+        if g.run_until_any(['YesNoBox'], 30):
+            asked = True
+            answer(g, yes=False)
+            continue
+        if g.read('wScriptRunning') == 0 and g.read('wMapStatus') == 2:
+            break
+        box = _box(g)
+        if box and (not pages or pages[-1] != box):
+            pages.append(box)
+            if shot and len(pages) in (1, 2):
+                _shot(g, '%s_p%d' % (shot, len(pages)))
+        g.press('b', hold=3, after=3)
+    check(finish(g, 'b', 100), 'no control after the fisher')
+    return ' // '.join(pages), asked
+
+
+def _expected_pp(g):
+    return [g.call('GetMoveAttribute', a=value('MOVE_PP'), hl=mid)['a'] for mid in _move_ids(g)]
+
+
+def _move_ids(g):
+    return [g.call('GetMoveIDFromIndex', hl=value(m))['a'] for m in SURF_SET]
+
+
+def _check_party_pika(g, slot):
+    pika = species_id(g, 'PIKACHU')
+    check(g.read('wPartySpecies+%d' % slot) == pika, 'party slot is not PIKACHU', slot=slot)
+    check(mon_read(g, slot, 'MON_LEVEL')[0] == 25, 'level is not 25', lv=mon_read(g, slot, 'MON_LEVEL'))
+    check(list(mon_read(g, slot, 'MON_MOVES', 4)) == _move_ids(g), 'wrong moves',
+          got=list(mon_read(g, slot, 'MON_MOVES', 4)))
+    check(list(mon_read(g, slot, 'MON_PP', 4)) == _expected_pp(g), 'wrong PP',
+          got=list(mon_read(g, slot, 'MON_PP', 4)), want=_expected_pp(g))
+
+
+def _box_mon(g, box, slot):
+    r = g.call('GetStorageBoxMon', bc=box << 8 | slot)
+    return dict(found=not r['zero'], species=g.read('wBufferMonSpecies'), level=g.read('wBufferMonLevel'),
+                moves=list(g.read('wBufferMonMoves', 4)), pp=list(g.read('wBufferMonPP', 4)))
+
+
+def _check_box_pika(g, box, slot):
+    m = _box_mon(g, box, slot)
+    check(m['found'] and m['species'] == species_id(g, 'PIKACHU'), 'no PIKACHU in the box slot', box=box, slot=slot, **m)
+    check(m['level'] == 25, 'box level is not 25', **m)
+    check(m['moves'] == _move_ids(g), 'wrong box moves', want=_move_ids(g), **m)
+    check(m['pp'] == _expected_pp(g), 'wrong box PP', want=_expected_pp(g), **m)
+    return m
+
+
+def _set_party(g, n):
+    g.write('wPartyCount', n)
+    g.write('wPartySpecies+%d' % n, 0xff)
+
+
+def _fill_box(g, box):
+    g.call('GetStorageBoxMon', bc=0 << 8 | 1)  # party mon 1 into wBufferMon
+    for slot in range(1, 21):
+        g.write('wBufferMonBox', box)
+        g.write('wBufferMonSlot', slot)
+        g.call('UpdateStorageBoxMonFromTemp')
+        check(g.call('GetStorageBoxMon', bc=box << 8 | slot)['zero'] is False, 'fill failed', slot=slot)
+
+
+def _roof(g, missing=None):
+    warp(g, 'GOLDENROD_DEPT_STORE_ROOF', 3, 1)
+    _own_dolls(g, missing)
+
+
+@test(S)
+def doll_collector_incomplete(g):
+    _roof(g, missing='BIG_LAPRAS')
+    n = g.read('wPartyCount')
+    text, asked = _talk_fisher(g, 'fisher_incomplete')
+    check('collect all the' in text and 'dolls' in text and 'Whoa' not in text, 'not the old text', text=text)
+    check(not asked and g.read('wPartyCount') == n and not event(g, 'EVENT_GOT_SURF_PIKACHU'),
+          'incomplete collection got a reward')
+    return dict(text=text)
+
+
+@test(S)
+def doll_collector_party(g):
+    _roof(g)
+    _set_party(g, 5)
+    text, asked = _talk_fisher(g, 'fisher_party')
+    check('Whoa' in text and 'received' in text, 'reward text wrong', text=text)
+    check(g.read('wPartyCount') == 6 and event(g, 'EVENT_GOT_SURF_PIKACHU'), 'no Pikachu or flag')
+    _check_party_pika(g, 5)
+    _shot(g, 'fisher_party_after')
+    text2, asked2 = _talk_fisher(g, 'fisher_party_again')
+    check('loves the water' in text2 and not asked2 and g.read('wPartyCount') == 6, 'second talk wrong', text=text2)
+    return dict(text=text, again=text2)
+
+
+@test(S)
+def doll_collector_party_full(g):
+    _roof(g)
+    check(g.read('wPartyCount') == 6, 'party is not full')
+    box = g.read('wCurBox') + 1
+    text, asked = _talk_fisher(g, 'fisher_pc')
+    check('BILL' in text and event(g, 'EVENT_GOT_SURF_PIKACHU') and g.read('wPartyCount') == 6,
+          'not sent to the PC', text=text)
+    check(g.read('wBufferMonBox') == box, 'not the active box', box=g.read('wBufferMonBox'), want=box)
+    m = _check_box_pika(g, box, g.read('wBufferMonSlot'))
+    return dict(text=text, mon=m)
+
+
+@test(S)
+def doll_collector_next_box(g):
+    _roof(g)
+    box = g.read('wCurBox') + 1
+    _fill_box(g, box)
+    text, asked = _talk_fisher(g, 'fisher_next_box')
+    check('BILL' in text and event(g, 'EVENT_GOT_SURF_PIKACHU'), 'not sent to the PC', text=text)
+    check(g.read('wBufferMonBox') != box and g.read('wBufferMonBox') != 0, 'stayed in the full box',
+          box=g.read('wBufferMonBox'))
+    m = _check_box_pika(g, g.read('wBufferMonBox'), g.read('wBufferMonSlot'))
+    return dict(text=text, box=g.read('wBufferMonBox'), mon=m)

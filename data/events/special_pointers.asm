@@ -128,6 +128,8 @@ SpecialsPointers::
 	add_special BuenasPassword
 	add_special BuenaPrize
 	add_special GiveDratini
+	add_special CheckAllDollsOwned
+	add_special GiveSurfPikachuMoves
 	add_special SampleKenjiBreakCountdown
 	add_special BeastsCheck
 	add_special MonCheck
