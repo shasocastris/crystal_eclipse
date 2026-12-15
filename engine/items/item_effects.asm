@@ -817,7 +817,6 @@ BallMultiplierFunctionTable:
 ; which ball is used in a certain situation.
 	dw ULTRA_BALL,  UltraBallMultiplier
 	dw GREAT_BALL,  GreatBallMultiplier
-	dw SAFARI_BALL, SafariBallMultiplier ; Safari Ball, leftover from RBY
 	dw HEAVY_BALL,  HeavyBallMultiplier
 	dw LEVEL_BALL,  LevelBallMultiplier
 	dw LURE_BALL,   LureBallMultiplier
@@ -834,7 +833,6 @@ UltraBallMultiplier:
 	ld b, $ff
 	ret
 
-SafariBallMultiplier:
 GreatBallMultiplier:
 ParkBallMultiplier:
 ; multiply catch rate by 1.5
