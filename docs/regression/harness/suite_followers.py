@@ -326,6 +326,8 @@ def follower_select_choice(g):
     out = {}
     warp(g, 'NEW_BARK_TOWN', 13, 6)
     walk(g, 'down', 1)
+    g.write('wCurWeather', 0)  # a random thunderstorm drops the quick menu taps
+    g.frames(30)
     _party_menu(g)
     check(_marks(g) == [0], 'lead not marked by default', marks=_marks(g))
     _cursor_to(g, 1)
