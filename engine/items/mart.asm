@@ -29,6 +29,7 @@ MartTypeDialogs:
 	dw LumberYardShop
 	dw GameStopShop
 	dw FanClubShop
+	dw CeladonCarpetShop
 	assert_table_length NUM_MART_TYPES
 
 MartDialog:
@@ -94,6 +95,11 @@ LumberYardShop:
 FanClubShop:
 	ld hl, FanClubIntroText
 	ld de, FanClubComeAgainText
+	jr DecoMart
+
+CeladonCarpetShop:
+	ld hl, CeladonCarpetIntroText
+	ld de, CeladonCarpetComeAgainText
 	jr DecoMart
 
 GameStopShop:
@@ -575,6 +581,7 @@ GetMartDialogGroup:
 	dwb .StandardMartPointers, 2
 	dwb .DecoShopPointers, 3
 	dwb .OdditiesShopPointers, 0
+	dwb .DecoShopPointers, 3
 	dwb .DecoShopPointers, 3
 	dwb .DecoShopPointers, 3
 	dwb .DecoShopPointers, 3
@@ -1066,6 +1073,14 @@ FanClubIntroText:
 
 FanClubComeAgainText:
 	text_far _FanClubComeAgainText
+	text_end
+
+CeladonCarpetIntroText:
+	text_far _CeladonCarpetIntroText
+	text_end
+
+CeladonCarpetComeAgainText:
+	text_far _CeladonCarpetComeAgainText
 	text_end
 
 OdditiesShopIntroText:

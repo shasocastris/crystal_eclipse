@@ -27,14 +27,18 @@ SHOPS = {
     'fanclub': dict(map='POKEMON_FAN_CLUB', at=(4, 2), face='up', flags=[
         ('DECO_PIKACHU_POSTER', 'EVENT_DECO_POSTER_2', 7500), ('DECO_CLEFAIRY_POSTER', 'EVENT_DECO_POSTER_3', 4000),
         ('DECO_JIGGLYPUFF_POSTER', 'EVENT_DECO_POSTER_4', 5000)]),
+    'carpets': dict(map='CELADON_DEPT_STORE_4F', at=(14, 3), face='down', flags=[
+        ('DECO_RED_CARPET', 'EVENT_DECO_CARPET_1', 12500), ('DECO_BLUE_CARPET', 'EVENT_DECO_CARPET_2', 12500),
+        ('DECO_YELLOW_CARPET', 'EVENT_DECO_CARPET_3', 12500), ('DECO_GREEN_CARPET', 'EVENT_DECO_CARPET_4', 12500)]),
     'flower': dict(map='GOLDENROD_FLOWER_SHOP', at=(3, 4), face='left', flags=[
         ('DECO_MAGNAPLANT', 'EVENT_DECO_PLANT_1', 7000), ('DECO_TROPICPLANT', 'EVENT_DECO_PLANT_2', 8000),
         ('DECO_JUMBOPLANT', 'EVENT_DECO_PLANT_3', 10000)]),
 }
 
 GREET = {'lumber': ('lumber_greeting', 'ILEX'), 'gamestop': ('gamestop_greeting', 'console'),
-         'fanclub': ('fanclub_greeting', 'fan')}
-GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming', 'fanclub': 'welcome'}
+         'fanclub': ('fanclub_greeting', 'fan'),
+         'carpets': ('celadon_carpet_greeting', 'home goods')}
+GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming', 'fanclub': 'welcome', 'carpets': 'shopping'}
 
 
 def _shot(g, name):
@@ -203,6 +207,31 @@ def deco_fan_club(g):
 
 
 @test(S)
+def deco_celadon_carpets(g):
+    return _shop_cases(g, 'carpets', 0)
+
+
+@test(S)
+def celadon_4f_clerks(g):
+    """Both clerks stand behind the counter; the mail clerk still runs the normal mart."""
+    warp(g, 'CELADON_DEPT_STORE_4F', 14, 3)
+    g.frames(30)
+    _shot(g, 'celadon_4f_both_clerks')
+    warp(g, 'CELADON_DEPT_STORE_4F', 13, 3)
+    interact(g, 'down')
+    g.frames(200)
+    box = _box(g)
+    check('Hello' in box or 'MART' in box or 'help' in box, 'mail clerk greeting missing', box=box)
+    rows = ' '.join(text_rows(g))
+    check('BUY' in rows and 'SELL' in rows, 'no standard BUY/SELL menu', rows=rows)
+    g.press('a', hold=4, after=10)
+    g.frames(60)
+    rows = ' '.join(text_rows(g))
+    check('SURF MAIL' in rows, 'mail clerk does not sell mail', rows=rows)
+    return dict(box=box)
+
+
+@test(S)
 def deco_flower_shop(g):
     return _shop_cases(g, 'flower', 0)
 
@@ -257,16 +286,16 @@ def deco_room_pc(g):
     then put the bed away."""
     out = {}
     base_bag = _bag(g)
-    for key, row in (('lumber', 0), ('flower', 0), ('gamestop', 0), ('fanclub', 0)):
+    for key, row in (('lumber', 0), ('flower', 0), ('gamestop', 0), ('fanclub', 0), ('carpets', 0)):
         _enter(g, key, 200000)
         r = _buy(g, key, row, None)
         check(r['flag1'], 'purchase failed', shop=key, **r)
         _leave(g)
-    check(_bag(g) == base_bag, 'bag changed over the four purchases')
+    check(_bag(g) == base_bag, 'bag changed over the five purchases')
     check(event(g, 'EVENT_DECO_BED_2') and event(g, 'EVENT_DECO_PLANT_1') and event(g, 'EVENT_DECO_SNES')
-          and event(g, 'EVENT_DECO_POSTER_2'),
+          and event(g, 'EVENT_DECO_POSTER_2') and event(g, 'EVENT_DECO_CARPET_1'),
           'flags missing after buying')
-    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES, PIKACHU POSTER'
+    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES, PIKACHU POSTER, RED CARPET'
     warp(g, 'PLAYERS_HOUSE_2F', 2, 2)
     _shot(g, 'room_00_before')
     _pc_decoration(g)
@@ -276,11 +305,13 @@ def deco_room_pc(g):
     _shot(g, 'room_02_pc_after_plant')
     _pc_item(g, 'GAME CONSOLE', 'SUPER NES', 'wDecoConsole', value('DECO_SNES'))
     _pc_item(g, 'POSTER', 'PIKACHU POSTER', 'wDecoPoster', value('DECO_PIKACHU_POSTER'))
+    _pc_item(g, 'CARPET', 'RED CARPET', 'wDecoCarpet', value('DECO_RED_CARPET'))
     out['slots'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'),
-                        poster=g.read('wDecoPoster'))
+                        poster=g.read('wDecoPoster'), carpet=g.read('wDecoCarpet'))
     _pc_leave(g)
     _shot(g, 'room_03_bed_plant_console_set_up')
     _shot(g, 'room_05_poster_set_up')
+    _shot(g, 'room_06_carpet_set_up')
     check(g.read('wMapNumber') == value('MAP_PLAYERS_HOUSE_2F'), 'not in the room')
     out['after_reload'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'))
     # put the bed away

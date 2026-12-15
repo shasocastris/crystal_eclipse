@@ -420,6 +420,20 @@ _FanClubComeAgainText::
 	line "welcome here!"
 	done
 
+_CeladonCarpetIntroText::
+	text "Welcome to our"
+	line "home goods corner!"
+
+	para "Brighten up your"
+	line "room with a new"
+	cont "carpet!"
+	done
+
+_CeladonCarpetComeAgainText::
+	text "Thank you for"
+	line "shopping with us!"
+	done
+
 _OdditiesShopIntroText::
 	text "Ah, a discerning"
 	line "customer."

@@ -45,6 +45,7 @@ Marts:
 	dw MartLavenderOddities1
 	dw MartLavenderOddities2
 	dw MartFanClub
+	dw MartCeladonCarpets
 	assert_table_length NUM_MARTS
 
 MACRO deco_mart_item ; \1 = DECO_*, \2 = price
@@ -445,6 +446,13 @@ MartFanClub:
 	deco_mart_item DECO_PIKACHU_POSTER, 7500
 	deco_mart_item DECO_CLEFAIRY_POSTER, 4000
 	deco_mart_item DECO_JIGGLYPUFF_POSTER, 5000
+
+MartCeladonCarpets:
+	db 4 ; # decorations
+	deco_mart_item DECO_RED_CARPET, 12500
+	deco_mart_item DECO_BLUE_CARPET, 12500
+	deco_mart_item DECO_YELLOW_CARPET, 12500
+	deco_mart_item DECO_GREEN_CARPET, 12500
 
 MartSafari:
 	db 7 ; # items

@@ -11,6 +11,7 @@
 	const MARTTYPE_LUMBER_YARD
 	const MARTTYPE_GAME_STOP
 	const MARTTYPE_FAN_CLUB
+	const MARTTYPE_CELADON_CARPETS
 DEF NUM_MART_TYPES EQU const_value
 
 ; Marts indexes (see data/items/marts.asm)
@@ -59,4 +60,5 @@ DEF NUM_MART_TYPES EQU const_value
 	const MART_LAVENDER_ODDITIES_1
 	const MART_LAVENDER_ODDITIES_2
 	const MART_FAN_CLUB
+	const MART_CELADON_CARPETS
 DEF NUM_MARTS EQU const_value
