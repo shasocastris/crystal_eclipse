@@ -30,6 +30,7 @@ MartTypeDialogs:
 	dw GameStopShop
 	dw FanClubShop
 	dw CeladonCarpetShop
+	dw DollMachineShop
 	assert_table_length NUM_MART_TYPES
 
 MartDialog:
@@ -100,6 +101,21 @@ FanClubShop:
 CeladonCarpetShop:
 	ld hl, CeladonCarpetIntroText
 	ld de, CeladonCarpetComeAgainText
+	jr DecoMart
+
+DollMachineShop:
+	call GetWeekday
+	ld e, a
+	ld d, 0
+	ld hl, DollMachineMarts ; same bank as Marts
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld [wMartPointer], a
+	ld a, [hl]
+	ld [wMartPointer + 1], a
+	ld hl, DollMachineIntroText
+	ld de, DollMachineComeAgainText
 	jr DecoMart
 
 GameStopShop:
@@ -586,6 +602,7 @@ GetMartDialogGroup:
 	dwb .DecoShopPointers, 3
 	dwb .DecoShopPointers, 3
 	dwb .DecoShopPointers, 3
+	dwb .DollMachinePointers, 3
 
 .StandardMartPointers:
 	dw MartHowManyText
@@ -626,6 +643,14 @@ GetMartDialogGroup:
 	dw BuyMenuLoop
 	dw DecoShopThanksText
 	dw DecoShopAlreadyOwnedText
+
+.DollMachinePointers:
+	dw BuyMenuLoop
+	dw DecoShopFinalPriceText
+	dw DollMachineNoMoneyText
+	dw BuyMenuLoop
+	dw DollMachineThanksText
+	dw DollMachineAlreadyOwnedText
 
 .OdditiesShopPointers:
 	dw OdditiesShopHowManyText
@@ -1081,6 +1106,26 @@ CeladonCarpetIntroText:
 
 CeladonCarpetComeAgainText:
 	text_far _CeladonCarpetComeAgainText
+	text_end
+
+DollMachineIntroText:
+	text_far _DollMachineIntroText
+	text_end
+
+DollMachineComeAgainText:
+	text_far _DollMachineComeAgainText
+	text_end
+
+DollMachineThanksText:
+	text_far _DollMachineThanksText
+	text_end
+
+DollMachineAlreadyOwnedText:
+	text_far _DollMachineAlreadyOwnedText
+	text_end
+
+DollMachineNoMoneyText:
+	text_far _DollMachineNoMoneyText
 	text_end
 
 OdditiesShopIntroText:

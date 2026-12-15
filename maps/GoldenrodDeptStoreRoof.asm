@@ -90,7 +90,10 @@ Binoculars3:
 	jumptext Binoculars3Text
 
 PokeDollVendingMachine:
-	jumptext PokeDollVendingMachineText
+	opentext
+	pokemart MARTTYPE_DOLL_MACHINE, MART_DOLL_MACHINE
+	closetext
+	end
 
 GoldenrodDeptStoreRoofPokefanFText:
 	text "Whew, I'm tired."
@@ -196,17 +199,6 @@ Binoculars3Text:
 
 	para "Look at the water"
 	line "going everywhere!"
-	done
-
-PokeDollVendingMachineText:
-	text "A vending machine"
-	line "for #MON dolls?"
-
-	para "Insert money, then"
-	line "turn the crank…"
-
-	para "But it's almost"
-	line "empty…"
 	done
 
 GoldenrodDeptStoreRoof_MapEvents:

@@ -434,6 +434,34 @@ _CeladonCarpetComeAgainText::
 	line "shopping with us!"
 	done
 
+_DollMachineIntroText::
+	text "A vending machine"
+	line "for #MON dolls!"
+
+	para "Insert money, then"
+	line "turn the crank…"
+	done
+
+_DollMachineComeAgainText::
+	text "New dolls arrive"
+	line "every day!"
+	done
+
+_DollMachineThanksText::
+	text "Clunk! The doll"
+	line "was sent to your"
+	cont "room."
+	done
+
+_DollMachineAlreadyOwnedText::
+	text "You already have"
+	line "that doll!"
+	done
+
+_DollMachineNoMoneyText::
+	text "Not enough money…"
+	done
+
 _OdditiesShopIntroText::
 	text "Ah, a discerning"
 	line "customer."

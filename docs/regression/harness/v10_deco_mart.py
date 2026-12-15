@@ -35,10 +35,29 @@ SHOPS = {
         ('DECO_JUMBOPLANT', 'EVENT_DECO_PLANT_3', 10000)]),
 }
 
+DOLL_DAYS = [
+    [('PIKACHU', 6000), ('SURF_PIKACHU', 6000), ('CLEFAIRY', 6000), ('JIGGLYPUFF', 6000)],
+    [('BULBASAUR', 6000), ('CHARMANDER', 6000), ('SQUIRTLE', 6000)],
+    [('POLIWAG', 4500), ('STARYU', 4500), ('SHELLDER', 3000)],
+    [('MAGIKARP', 4500), ('TENTACOOL', 3000), ('ODDISH', 4500), ('WEEDLE', 3000)],
+    [('DIGLETT', 3000), ('GEODUDE', 3000), ('MACHOP', 4500)],
+    [('BIG_SNORLAX', 10000), ('BIG_ONIX', 10000), ('BIG_LAPRAS', 10000)],
+    [('GENGAR', 4500), ('GRIMER', 3000), ('VOLTORB', 3000)],
+]
+DAY_NAMES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat']
+
+
+def _doll_flags(day):
+    return [('DECO_%s_DOLL' % n, 'EVENT_DECO_%s_DOLL' % ('SURFING_PIKACHU' if n == 'SURF_PIKACHU' else n), p)
+            for n, p in DOLL_DAYS[day]]
+
+
+SHOPS['dolls'] = dict(map='GOLDENROD_DEPT_STORE_ROOF', at=(3, 1), face='up', day=0, flags=_doll_flags(0))
+
 GREET = {'lumber': ('lumber_greeting', 'ILEX'), 'gamestop': ('gamestop_greeting', 'console'),
          'fanclub': ('fanclub_greeting', 'fan'),
-         'carpets': ('celadon_carpet_greeting', 'home goods')}
-GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming', 'fanclub': 'welcome', 'carpets': 'shopping'}
+         'carpets': ('celadon_carpet_greeting', 'home goods'), 'dolls': ('dollmachine_greeting', 'vending')}
+GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming', 'fanclub': 'welcome', 'carpets': 'shopping', 'dolls': 'every day'}
 
 
 def _shot(g, name):
@@ -66,8 +85,17 @@ def _box(g):
     return ' | '.join(t.strip('|+-· ').strip() for t in text_rows(g)[12:] if t.strip('|+-· '))
 
 
+def _set_weekday(g, wd):
+    cur = g.read('wCurDay') % 7
+    g.write('wStartDay', (g.read('wStartDay') + (wd - cur) % 7) & 0xff)
+    g.frames(4)
+    check(g.read('wCurDay') % 7 == wd, 'weekday did not stick', want=wd, got=g.read('wCurDay') % 7)
+
+
 def _enter(g, key, money):
     s = SHOPS[key]
+    if 'day' in s:
+        _set_weekday(g, s['day'])
     warp(g, s['map'], *s['at'])
     for _, flag, _ in s['flags']:
         set_event(g, flag, False)
@@ -78,6 +106,12 @@ def _enter(g, key, money):
         box = _box(g)
         _shot(g, GREET[key][0])
         check(GREET[key][1] in box, 'greeting text wrong', shop=key, box=box)
+        if key == 'dolls':
+            g.press('a', hold=4, after=4)
+            g.frames(200)
+            box = _box(g)
+            _shot(g, 'dollmachine_greeting_p2')
+            check('crank' in box, 'greeting page 2 wrong', box=box)
     check(wait_for(g, 'ScrollingMenu', key='b', max_presses=80), 'buy menu never opened', shop=key)
     g.frames(30)
 
@@ -153,7 +187,8 @@ def _shop_cases(g, key, first_row):
     check(not r['flag0'] and r['flag1'], 'flag not set by the purchase', **r)
     check(r['money0'] - r['money1'] == price, 'wrong money taken', **r)
     check(r['bag0'] == r['bag1'], 'bag changed', **r)
-    check('Thank you' in r['text'] and 'send it to your' in r['text'] and 'room' in r['text'], 'no thanks text', **r)
+    thanks = 'Clunk' if key == 'dolls' else 'Thank you'
+    check(thanks in r['text'] and 'room' in r['text'], 'no thanks text', **r)
     out['buy'] = dict(price=price, money=(r['money0'], r['money1']), confirm=r['confirm'], text=r['text'])
     # 2: buy it again: already-owned path (OWNED box is on the menu now)
     r = _buy(g, key, first_row, '02_owned')
@@ -168,7 +203,8 @@ def _shop_cases(g, key, first_row):
     check(r['asked'], 'poor: no confirm', **r)
     check(not r['flag1'] and r['money1'] == r['money0'] == price - 1 and r['bag0'] == r['bag1'],
           'poor purchase changed state', **r)
-    check('You can' in r['text'] and 'afford | that.' in r['text'], 'no poor text', **r)
+    poor = 'Not enough' if key == 'dolls' else 'You can'
+    check(poor in r['text'] and (key == 'dolls' or 'afford | that.' in r['text']), 'no poor text', **r)
     out['poor'] = dict(money=(r['money0'], r['money1']), text=r['text'])
     # 3b: exact money works, answering NO changes nothing
     r = _buy(g, key, first_row, None, answer_yes=False)
@@ -231,6 +267,31 @@ def celadon_4f_clerks(g):
     return dict(box=box)
 
 
+def _select_day(day):
+    SHOPS['dolls'].update(day=day, flags=_doll_flags(day))
+
+
+@test(S)
+def deco_doll_machine(g):
+    """Goldenrod roof machine: stock by weekday, then the full buy cases on Sunday and Friday."""
+    out = {}
+    for day in range(7):
+        _select_day(day)
+        _enter(g, 'dolls', 200000)
+        want = [value('DECO_%s_DOLL' % n) for n, _ in DOLL_DAYS[day]]
+        count = g.read('wCurMartCount')
+        items = list(g.read('wCurMartItems', len(want) + 1))
+        check(count == len(want) and items == want + [0xff], 'wrong stock', day=day, count=count, items=items)
+        _shot(g, 'dollmachine_%s' % DAY_NAMES[day])
+        _leave(g, 'dolls')
+        out[DAY_NAMES[day]] = count
+    for day in (0, 5):
+        _select_day(day)
+        out['cases_' + DAY_NAMES[day]] = _shop_cases(g, 'dolls', 0)
+    _select_day(0)
+    return out
+
+
 @test(S)
 def deco_flower_shop(g):
     return _shop_cases(g, 'flower', 0)
@@ -241,7 +302,15 @@ def _pick(g, label, col):
     """Move the cursor to the menu row reading `label` (text from column col) and press A."""
     g.frames(20)
     rows = text_rows(g)
-    hit = [i for i, t in enumerate(rows[:12]) if t[col:].split('|')[0].strip(' >') == label]
+    hit = [i for i, t in enumerate(rows[:15]) if t[col:].split('|')[0].strip(' >') == label]
+    for _ in range(4):  # scroll a long menu down until the label shows
+        if hit:
+            break
+        g.press('down', hold=4, after=10)
+        g.press('down', hold=4, after=10)
+        g.frames(20)
+        rows = text_rows(g)
+        hit = [i for i, t in enumerate(rows[:15]) if t[col:].split('|')[0].strip(' >') == label]
     check(hit, 'menu entry not on screen', label=label, rows=rows)
     pos = (hit[0] - 2) // 2 + 1
     for _ in range(12):
@@ -260,9 +329,12 @@ def _pc_decoration(g):
     g.frames(20)
 
 
-def _pc_item(g, category, entry, slot, want):
+def _pc_item(g, category, entry, slot, want, side=False):
     _pick(g, category, 6)
     _pick(g, entry, 1)
+    if side:  # ornaments ask which side; the first option is the right side
+        g.frames(200)
+        g.press('a', hold=4, after=10)
     for _ in range(80):
         if g.read(slot) == want:
             break
@@ -295,7 +367,18 @@ def deco_room_pc(g):
     check(event(g, 'EVENT_DECO_BED_2') and event(g, 'EVENT_DECO_PLANT_1') and event(g, 'EVENT_DECO_SNES')
           and event(g, 'EVENT_DECO_POSTER_2') and event(g, 'EVENT_DECO_CARPET_1'),
           'flags missing after buying')
-    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES, PIKACHU POSTER, RED CARPET'
+    _select_day(0)
+    _enter(g, 'dolls', 200000)
+    r = _buy(g, 'dolls', 0, None)
+    check(r['flag1'], 'doll purchase failed', **r)
+    _leave(g)
+    _select_day(5)
+    _enter(g, 'dolls', 200000)
+    r = _buy(g, 'dolls', 0, None)
+    check(r['flag1'], 'big doll purchase failed', **r)
+    _leave(g)
+    _select_day(0)
+    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES, PIKACHU POSTER, RED CARPET, PIKACHU DOLL, BIG SNORLAX DOLL'
     warp(g, 'PLAYERS_HOUSE_2F', 2, 2)
     _shot(g, 'room_00_before')
     _pc_decoration(g)
@@ -306,12 +389,15 @@ def deco_room_pc(g):
     _pc_item(g, 'GAME CONSOLE', 'SUPER NES', 'wDecoConsole', value('DECO_SNES'))
     _pc_item(g, 'POSTER', 'PIKACHU POSTER', 'wDecoPoster', value('DECO_PIKACHU_POSTER'))
     _pc_item(g, 'CARPET', 'RED CARPET', 'wDecoCarpet', value('DECO_RED_CARPET'))
-    out['slots'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'),
+    _pc_item(g, 'ORNAMENT', 'PIKACHU DOLL', 'wDecoRightOrnament', value('DECO_PIKACHU_DOLL'), side=True)
+    _pc_item(g, 'BIG DOLL', 'BIG SNORLAX', 'wDecoBigDoll', value('DECO_BIG_SNORLAX_DOLL'))
+    out['slots'] = dict(ornament=g.read('wDecoRightOrnament'), big_doll=g.read('wDecoBigDoll'), bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'),
                         poster=g.read('wDecoPoster'), carpet=g.read('wDecoCarpet'))
     _pc_leave(g)
     _shot(g, 'room_03_bed_plant_console_set_up')
     _shot(g, 'room_05_poster_set_up')
     _shot(g, 'room_06_carpet_set_up')
+    _shot(g, 'room_07_dolls_set_up')
     check(g.read('wMapNumber') == value('MAP_PLAYERS_HOUSE_2F'), 'not in the room')
     out['after_reload'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'))
     # put the bed away
