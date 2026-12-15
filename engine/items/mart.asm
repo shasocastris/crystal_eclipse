@@ -26,6 +26,8 @@ MartTypeDialogs:
 	dw FlowerShop
 	dw OdditiesShop
 	dw DecoShop
+	dw LumberYardShop
+	dw GameStopShop
 	assert_table_length NUM_MART_TYPES
 
 MartDialog:
@@ -74,21 +76,33 @@ Pharmacist:
 	jmp MartTextbox
 
 FlowerShop:
-	call ReadDecoMart
-	call LoadStandardMenuHeader
 	ld hl, FlowerShopIntroText
-	call MartTextbox
-	call BuyMenu
-	ld hl, FlowerShopComeAgainText
-	jmp MartTextbox
+	ld de, FlowerShopComeAgainText
+	jr DecoMart
 
 DecoShop:
+	ld hl, DecoShopIntroText
+	ld de, DecoShopComeAgainText
+	jr DecoMart
+
+LumberYardShop:
+	ld hl, LumberYardIntroText
+	ld de, LumberYardComeAgainText
+	jr DecoMart
+
+GameStopShop:
+	ld hl, GameStopIntroText
+	ld de, GameStopComeAgainText
+DecoMart:
+; hl = intro text, de = goodbye text
+	push de
+	push hl
 	call ReadDecoMart
 	call LoadStandardMenuHeader
-	ld hl, DecoShopIntroText
+	pop hl
 	call MartTextbox
 	call BuyMenu
-	ld hl, DecoShopComeAgainText
+	pop hl
 	jmp MartTextbox
 
 RooftopSale:
@@ -556,6 +570,8 @@ GetMartDialogGroup:
 	dwb .DecoShopPointers, 3
 	dwb .OdditiesShopPointers, 0
 	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
 
 .StandardMartPointers:
 	dw MartHowManyText
@@ -1019,6 +1035,22 @@ DecoShopThanksText:
 
 DecoShopComeAgainText:
 	text_far _DecoShopComeAgainText
+	text_end
+
+LumberYardIntroText:
+	text_far _LumberYardIntroText
+	text_end
+
+LumberYardComeAgainText:
+	text_far _LumberYardComeAgainText
+	text_end
+
+GameStopIntroText:
+	text_far _GameStopIntroText
+	text_end
+
+GameStopComeAgainText:
+	text_far _GameStopComeAgainText
 	text_end
 
 OdditiesShopIntroText:

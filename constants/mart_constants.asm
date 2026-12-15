@@ -8,6 +8,8 @@
 	const MARTTYPE_FLOWER
 	const MARTTYPE_ODDITIES
 	const MARTTYPE_DECO
+	const MARTTYPE_LUMBER_YARD
+	const MARTTYPE_GAME_STOP
 DEF NUM_MART_TYPES EQU const_value
 
 ; Marts indexes (see data/items/marts.asm)

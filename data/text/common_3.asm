@@ -383,6 +383,29 @@ _DecoShopComeAgainText::
 	text "Please come again!"
 	done
 
+_LumberYardIntroText::
+	text "Wood from ILEX"
+	line "FOREST, shaped by"
+	cont "careful hands."
+
+	para "Care for a bed?"
+	done
+
+_LumberYardComeAgainText::
+	text "May you sleep"
+	line "soundly."
+	done
+
+_GameStopIntroText::
+	text "Hey! Looking for"
+	line "a console? Take"
+	cont "your pick!"
+	done
+
+_GameStopComeAgainText::
+	text "Happy gaming!"
+	done
+
 _OdditiesShopIntroText::
 	text "Ah, a discerning"
 	line "customer."

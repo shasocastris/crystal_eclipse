@@ -29,6 +29,9 @@ SHOPS = {
         ('DECO_JUMBOPLANT', 'EVENT_DECO_PLANT_3', 10000)]),
 }
 
+GREET = {'lumber': ('lumber_greeting', 'ILEX'), 'gamestop': ('gamestop_greeting', 'console')}
+GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming'}
+
 
 def _shot(g, name):
     os.makedirs(OUT, exist_ok=True)
@@ -62,6 +65,11 @@ def _enter(g, key, money):
         set_event(g, flag, False)
     _set_money(g, money)
     interact(g, s['face'])
+    if key in GREET:
+        g.frames(200)
+        box = _box(g)
+        _shot(g, GREET[key][0])
+        check(GREET[key][1] in box, 'greeting text wrong', shop=key, box=box)
     check(wait_for(g, 'ScrollingMenu', key='b', max_presses=80), 'buy menu never opened', shop=key)
     g.frames(30)
 
@@ -76,8 +84,12 @@ def _cursor_to(g, row, want_deco):
           'cursor not on the wanted row', row=row, sel=g.read('wMenuSelection'), want=value(want_deco))
 
 
-def _leave(g):
+def _leave(g, key=None):
     g.press('b', hold=4, after=10)
+    if key in GOODBYE:
+        g.frames(200)
+        box = _box(g)
+        check(GOODBYE[key] in box, 'goodbye text wrong', shop=key, box=box)
     check(finish(g, 'b', 200), 'did not regain control after leaving the shop')
 
 
@@ -141,7 +153,7 @@ def _shop_cases(g, key, first_row):
     check('already have' in r['text'], 'no already-have text', **r)
     check(r['money1'] == r['money0'] and r['flag1'] and r['bag0'] == r['bag1'], 'owned purchase changed state', **r)
     out['owned'] = dict(money=(r['money0'], r['money1']), text=r['text'])
-    _leave(g)
+    _leave(g, key)
     # 3: not enough money
     _enter(g, key, price - 1)
     r = _buy(g, key, first_row, '03_poor')
