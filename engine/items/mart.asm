@@ -553,7 +553,7 @@ GetMartDialogGroup:
 	dwb .BargainShopPointers, 1
 	dwb .PharmacyPointers, 0
 	dwb .StandardMartPointers, 2
-	dwb .FlowerShopPointers, 3
+	dwb .DecoShopPointers, 3
 	dwb .OdditiesShopPointers, 0
 	dwb .DecoShopPointers, 3
 
@@ -588,14 +588,6 @@ GetMartDialogGroup:
 	dw PharmacyPackFullText
 	dw PharmacyThanksText
 	dw BuyMenuLoop
-
-.FlowerShopPointers:
-	dw BuyMenuLoop
-	dw DecoShopFinalPriceText
-	dw FlowerShopNoMoneyText
-	dw BuyMenuLoop
-	dw FlowerShopThanksText
-	dw DecoShopAlreadyOwnedText
 
 .DecoShopPointers:
 	dw BuyMenuLoop
@@ -999,14 +991,6 @@ PharmacyComeAgainText:
 
 FlowerShopIntroText:
 	text_far _FlowerShopIntroText
-	text_end
-
-FlowerShopThanksText:
-	text_far _FlowerShopThanksText
-	text_end
-
-FlowerShopNoMoneyText:
-	text_far _FlowerShopNoMoneyText
 	text_end
 
 FlowerShopComeAgainText:

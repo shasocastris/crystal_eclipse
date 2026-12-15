@@ -345,17 +345,6 @@ _FlowerShopIntroText::
 	cont "like one?"
 	done
 
-_FlowerShopThanksText::
-	text "Thanks! We'll send"
-	line "it to your room."
-	done
-
-_FlowerShopNoMoneyText::
-	text "Perhaps you can"
-	line "get some money"
-	cont "from your MOM."
-	done
-
 _FlowerShopComeAgainText::
 	text "Thanks for coming"
 	line "in!"

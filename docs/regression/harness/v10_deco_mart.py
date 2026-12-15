@@ -133,7 +133,7 @@ def _shop_cases(g, key, first_row):
     check(not r['flag0'] and r['flag1'], 'flag not set by the purchase', **r)
     check(r['money0'] - r['money1'] == price, 'wrong money taken', **r)
     check(r['bag0'] == r['bag1'], 'bag changed', **r)
-    check('send' in r['text'] and 'room' in r['text'], 'no thanks text', **r)
+    check('Thank you' in r['text'] and 'send it to your' in r['text'] and 'room' in r['text'], 'no thanks text', **r)
     out['buy'] = dict(price=price, money=(r['money0'], r['money1']), confirm=r['confirm'], text=r['text'])
     # 2: buy it again: already-owned path (OWNED box is on the menu now)
     r = _buy(g, key, first_row, '02_owned')
@@ -148,6 +148,7 @@ def _shop_cases(g, key, first_row):
     check(r['asked'], 'poor: no confirm', **r)
     check(not r['flag1'] and r['money1'] == r['money0'] == price - 1 and r['bag0'] == r['bag1'],
           'poor purchase changed state', **r)
+    check('You can' in r['text'] and 'afford | that.' in r['text'], 'no poor text', **r)
     out['poor'] = dict(money=(r['money0'], r['money1']), text=r['text'])
     # 3b: exact money works, answering NO changes nothing
     r = _buy(g, key, first_row, None, answer_yes=False)
