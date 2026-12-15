@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tileset Planner</title>
+<style>
+:root {
+	--bg: #1e1f24; --panel: #26282f; --line: #3a3d47; --text: #e4e4e8; --dim: #9a9cab;
+	--accent: #7fb2ff; --ok: #6fcf8f; --warn: #f2c14e; --bad: #f2706a; --base: #5b5f6e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.35 system-ui, sans-serif; height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+header { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+header h1 { font-size: 15px; margin: 0 8px 0 0; }
+header label { display: inline-flex; gap: 4px; align-items: center; color: var(--dim); }
+header .grp { display: inline-flex; gap: 8px; align-items: center; padding-right: 12px; border-right: 1px solid var(--line); }
+select, input[type=text], input[type=number], button { background: #31343d; color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; font: inherit; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+#left { display: grid; grid-template-rows: 1fr auto; min-height: 0; border-right: 1px solid var(--line); }
+#catalog { overflow: auto; padding: 8px 12px 40px; }
+.group { margin-bottom: 10px; }
+.group h3 { margin: 4px 0; font-size: 12px; font-weight: 600; color: var(--dim); cursor: pointer; }
+.group h3:hover { color: var(--accent); }
+.pieces { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.card { position: relative; padding: 3px; border-radius: 4px; border: 2px solid transparent; background: #2b2d35; cursor: pointer; }
+.card:hover { border-color: #55596a; }
+.card.sel { border-color: var(--accent); }
+.card.inbin { background: #24402e; }
+.card .img, .thumb .img, #detail .img { image-rendering: pixelated; background-repeat: no-repeat; }
+.badge { position: absolute; top: -6px; right: -6px; min-width: 18px; padding: 0 4px; border-radius: 9px; font-size: 10px; font-weight: 700; text-align: center; color: #111; }
+.c0 { background: var(--ok); } .c1 { background: var(--warn); } .c2 { background: var(--bad); }
+.orig { position: absolute; bottom: -5px; left: -4px; font-size: 9px; padding: 0 3px; border-radius: 3px; color: #111; font-weight: 700; }
+.o-Gen2 { background: #8ec5ff; } .o-SW97 { background: #f5a3d6; } .o-Gen1 { background: #f7c873; } .o-Common { background: #b9bcc8; } .o-Other { background: #e88; }
+#detail { border-top: 1px solid var(--line); background: var(--panel); padding: 8px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; max-height: 300px; overflow: auto; }
+#detail:empty { display: none; }
+#detail .stage { position: relative; }
+#detail canvas { position: absolute; inset: 0; pointer-events: none; }
+#detail table { border-collapse: collapse; font-size: 12px; }
+#detail td { padding: 1px 8px 1px 0; }
+#detail .homes td:first-child { cursor: pointer; color: var(--accent); }
+.legend span { display: inline-block; width: 10px; height: 10px; margin: 0 3px 0 8px; vertical-align: middle; }
+#right { overflow: auto; padding: 8px; background: #22242a; }
+#right .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.bin { background: var(--panel); border: 2px solid var(--line); border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; }
+.bin.active { border-color: var(--accent); }
+.bin.drop { border-color: var(--ok); }
+.bin .head { display: flex; justify-content: space-between; gap: 6px; cursor: pointer; }
+.bin .name { font-weight: 600; }
+.bin .meta { color: var(--dim); font-size: 11px; }
+.bar { position: relative; height: 12px; background: #1a1b20; border-radius: 3px; margin: 4px 0 1px; overflow: hidden; }
+.bar > div { position: absolute; top: 0; bottom: 0; }
+.bar .b { background: var(--base); left: 0; }
+.bar .a { background: var(--accent); }
+.bar .a.over { background: var(--bad); }
+.barlabel { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+.barlabel .over { color: var(--bad); font-weight: 700; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.thumb { position: relative; background: #1a1b20; padding: 2px; border-radius: 3px; cursor: pointer; }
+.thumb:hover::after { content: '×'; position: absolute; top: -6px; right: -4px; background: var(--bad); color: #111; font-weight: 700; border-radius: 8px; width: 14px; height: 14px; font-size: 11px; line-height: 14px; text-align: center; }
+.muted { color: var(--dim); }
+.tag { font-size: 10px; background: #46506a; padding: 0 4px; border-radius: 3px; margin-left: 4px; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+dialog label { display: block; margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+	<h1>Tileset Planner</h1>
+	<div class="grp">
+		<label>Active <select id="active"></select></label>
+	</div>
+	<div class="grp" id="origins"></div>
+	<div class="grp">
+		<label>Side <select id="side"><option value="">both</option><option>Interior</option><option>Exterior</option></select></label>
+		<label>Max cost <input id="maxcost" type="number" min="0" style="width:56px" placeholder="any"></label>
+		<label><input type="checkbox" id="hidefree"> hide free here</label>
+		<label><input type="checkbox" id="hideecl"> hide all-in-Eclipse</label>
+		<label><input type="checkbox" id="hidetint"> hide tinted</label>
+	</div>
+	<div class="grp">
+		<label>Find group <input id="find" type="text" style="width:110px"></label>
+		<label>Sort <select id="sort"><option value="sheet">sheet order</option><option value="cost">cost here</option></select></label>
+		<label>Zoom <select id="zoom"><option>1</option><option selected>2</option><option>3</option></select></label>
+	</div>
+	<span class="muted" id="count"></span>
+</header>
+<main>
+	<section id="left">
+		<div id="catalog"></div>
+		<div id="detail"></div>
+	</section>
+	<aside id="right">
+		<div class="tools">
+			<button id="newbin">+ New tileset</button>
+			<button id="export">Export plan</button>
+			<button id="import">Import plan</button>
+			<button id="reset">Reset</button>
+			<label class="muted"><input type="checkbox" id="onlyused"> only planned</label>
+		</div>
+		<div id="bins"></div>
+	</aside>
+</main>
+<dialog id="newdlg">
+	<form method="dialog">
+		<label>Name <input id="newname" type="text" required></label>
+		<label>Start from <select id="newbase"></select></label>
+		<p class="muted" style="max-width:300px">"Copy of" counts that tileset's current tiles and blocks as already present.</p>
+		<button value="ok">Create</button> <button value="cancel" formnovalidate>Cancel</button>
+	</form>
+</dialog>
+<input type="file" id="importfile" accept="application/json" hidden>
+<script>
+const DATA = /*DATA*/null;
+const SHEET = 'SHEET_DATA_URL';
+const KEY = 'tilesetPlanner.v1';
+const ORIGINS = ['Gen2', 'SW97', 'Gen1', 'Common', 'Other'];
+const $ = s => document.querySelector(s);
+const P = DATA.pieces;
+const TS = Object.fromEntries(DATA.tilesets.map(t => [t.name, {...t, haveSet: new Set(t.have)}]));
+const sheetImg = new Image(); sheetImg.src = SHEET;
+
+const inEclipse = new Set();
+for (const t of DATA.tilesets) for (const i of t.have) inEclipse.add(i);
+for (const p of P) {
+	p.set = new Set(p.t);
+	p.ecl = p.t.every(i => inEclipse.has(i));
+	p.blocks = Math.ceil(p.w / 32) * Math.ceil(p.h / 32);
+	p.side = p.g.split(' ')[0];
+}
+
+let state = load();
+let selected = null;
+let dragging = null;
+
+function freshState() {
+	return {
+		bins: DATA.tilesets.map(t => ({ id: t.name, name: t.name, base: t.name, isNew: false, pieces: [] })),
+		groupNames: {}, active: 'johto', origins: ORIGINS.slice(),
+	};
+}
+function load() {
+	try {
+		const s = JSON.parse(localStorage.getItem(KEY));
+		if (s && s.bins) return s;
+	} catch (e) {}
+	return freshState();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function bin(id) { return state.bins.find(b => b.id === id); }
+function baseOf(b) { return b.base ? TS[b.base] : null; }
+
+// Tiles a bin holds: its base tileset's plus every planned piece's.
+function binInfo(b, exclude = -1) {
+	const base = baseOf(b);
+	const have = base ? base.haveSet : new Set();
+	const added = new Set();
+	let blocks = base ? base.blocks : 0;
+	for (const id of b.pieces) {
+		if (id === exclude) continue;
+		for (const i of P[id].t) if (!have.has(i)) added.add(i);
+		blocks += P[id].blocks;
+	}
+	return { have, added, slots: base ? base.slots : 0, blocks, baseBlocks: base ? base.blocks : 0 };
+}
+function costIn(p, info) {
+	let n = 0;
+	for (const i of p.set) if (!info.have.has(i) && !info.added.has(i)) n++;
+	return n;
+}
+
+// ---------- rendering ----------
+function pieceImg(p, z) {
+	const d = document.createElement('div');
+	d.className = 'img';
+	d.style.width = p.w * z + 'px';
+	d.style.height = p.h * z + 'px';
+	d.style.backgroundImage = `url(${SHEET})`;
+	d.style.backgroundSize = `${sheetImg.naturalWidth * z}px ${sheetImg.naturalHeight * z}px`;
+	d.style.backgroundPosition = `-${p.x * z}px -${p.y * z}px`;
+	return d;
+}
+function costClass(c) { return c === 0 ? 'c0' : c <= 4 ? 'c1' : 'c2'; }
+
+function renderCatalog() {
+	const z = +$('#zoom').value;
+	const ab = bin(state.active);
+	const inBin = new Set(ab.pieces);
+	const infoAll = binInfo(ab);
+	const maxc = $('#maxcost').value === '' ? Infinity : +$('#maxcost').value;
+	const find = $('#find').value.toLowerCase();
+	const side = $('#side').value;
+	const origins = new Set(state.origins);
+	const list = [];
+	for (const p of P) {
+		if (!origins.has(p.o)) continue;
+		if (side && p.side !== side) continue;
+		if ($('#hideecl').checked && p.ecl) continue;
+		if ($('#hidetint').checked && p.tint) continue;
+		const gname = (state.groupNames[p.g] || p.g).toLowerCase();
+		if (find && !gname.includes(find)) continue;
+		const cost = inBin.has(p.id) ? costIn(p, binInfo(ab, p.id)) : costIn(p, infoAll);
+		if (cost > maxc) continue;
+		if ($('#hidefree').checked && cost === 0 && !inBin.has(p.id)) continue;
+		list.push([p, cost]);
+	}
+	const cat = $('#catalog');
+	cat.textContent = '';
+	const mk = ([p, cost]) => {
+		const c = document.createElement('div');
+		c.className = 'card' + (inBin.has(p.id) ? ' inbin' : '') + (selected === p.id ? ' sel' : '');
+		c.title = `${state.groupNames[p.g] || p.g} · ${p.w}×${p.h} · ${p.o}${p.tint ? ' · tinted' : ''}\nclick: details · double-click: add/remove in ${ab.name} · drag onto a tileset`;
+		c.draggable = true;
+		c.append(pieceImg(p, z));
+		const b = document.createElement('span');
+		b.className = 'badge ' + costClass(cost);
+		b.textContent = cost;
+		const o = document.createElement('span');
+		o.className = 'orig o-' + p.o;
+		o.textContent = p.o === 'Other' ? '?' : p.o === 'Common' ? 'C' : p.o;
+		c.append(b, o);
+		c.onclick = () => { selected = p.id; renderCatalogSel(); renderDetail(); };
+		c.ondblclick = () => toggle(state.active, p.id);
+		c.ondragstart = e => { dragging = p.id; e.dataTransfer.setData('text/plain', p.id); };
+		c.dataset.id = p.id;
+		return c;
+	};
+	if ($('#sort').value === 'cost') {
+		list.sort((a, b) => a[1] - b[1] || a[0].id - b[0].id);
+		const wrap = document.createElement('div');
+		wrap.className = 'pieces';
+		for (const e of list) wrap.append(mk(e));
+		cat.append(wrap);
+	} else {
+		list.sort((a, b) => (a[0].side === 'Exterior') - (b[0].side === 'Exterior') || a[0].g.localeCompare(b[0].g) || a[0].id - b[0].id);
+		let g = null, wrap;
+		for (const e of list) {
+			if (e[0].g !== g) {
+				g = e[0].g;
+				const sec = document.createElement('div');
+				sec.className = 'group';
+				const h = document.createElement('h3');
+				h.textContent = state.groupNames[g] ? `${state.groupNames[g]}  (${g})` : g;
+				h.title = 'click to rename this group';
+				const gg = g;
+				h.onclick = () => {
+					const n = prompt('Group name', state.groupNames[gg] || '');
+					if (n === null) return;
+					if (n.trim()) state.groupNames[gg] = n.trim(); else delete state.groupNames[gg];
+					save(); renderCatalog();
+				};
+				wrap = document.createElement('div');
+				wrap.className = 'pieces';
+				sec.append(h, wrap);
+				cat.append(sec);
+			}
+			wrap.append(mk(e));
+		}
+	}
+	$('#count').textContent = `${list.length} / ${P.length} pieces`;
+}
+function renderCatalogSel() {
+	for (const c of document.querySelectorAll('.card.sel')) c.classList.remove('sel');
+	const c = document.querySelector(`.card[data-id="${selected}"]`);
+	if (c) c.classList.add('sel');
+}
+
+function renderBins() {
+	const box = $('#bins');
+	box.textContent = '';
+	const only = $('#onlyused').checked;
+	for (const b of state.bins) {
+		if (only && !b.pieces.length && b.id !== state.active) continue;
+		const info = binInfo(b);
+		const el = document.createElement('div');
+		el.className = 'bin' + (b.id === state.active ? ' active' : '');
+		const head = document.createElement('div');
+		head.className = 'head';
+		const base = baseOf(b);
+		head.innerHTML = `<span><span class="name"></span>${b.isNew ? '<span class="tag">new</span>' : ''}</span>
+			<span class="meta">${base ? base.maps + ' maps' : ''}${b.isNew && base ? ' · copy of ' + base.name : ''}</span>`;
+		head.querySelector('.name').textContent = b.name;
+		head.onclick = () => setActive(b.id);
+		el.append(head);
+		el.append(bar('tiles', info.slots, info.added.size, DATA.tileCapacity));
+		el.append(bar('blocks ≈', info.baseBlocks, info.blocks - info.baseBlocks, DATA.blockCapacity));
+		if (b.pieces.length) {
+			const th = document.createElement('div');
+			th.className = 'thumbs';
+			for (const id of b.pieces) {
+				const t = document.createElement('div');
+				t.className = 'thumb';
+				t.title = 'click to remove';
+				t.append(pieceImg(P[id], 1));
+				t.onclick = () => toggle(b.id, id);
+				th.append(t);
+			}
+			el.append(th);
+		}
+		if (b.isNew) {
+			const del = document.createElement('button');
+			del.textContent = 'delete';
+			del.style.marginTop = '6px';
+			del.onclick = () => {
+				if (!confirm(`Delete ${b.name}?`)) return;
+				state.bins = state.bins.filter(x => x !== b);
+				if (state.active === b.id) state.active = state.bins[0].id;
+				save(); renderAll();
+			};
+			el.append(del);
+		}
+		el.ondragover = e => { e.preventDefault(); el.classList.add('drop'); };
+		el.ondragleave = () => el.classList.remove('drop');
+		el.ondrop = e => {
+			e.preventDefault(); el.classList.remove('drop');
+			if (dragging !== null && !b.pieces.includes(dragging)) toggle(b.id, dragging);
+			dragging = null;
+		};
+		box.append(el);
+	}
+}
+function bar(label, base, added, cap) {
+	const w = document.createElement('div');
+	const used = base + added;
+	const over = used > cap;
+	w.innerHTML = `<div class="bar"><div class="b"></div><div class="a${over ? ' over' : ''}"></div></div>
+		<div class="barlabel"><span>${label}</span><span class="${over ? 'over' : ''}">${base} + ${added} = ${used} / ${cap}</span></div>`;
+	const pct = v => Math.min(100, 100 * v / cap) + '%';
+	w.querySelector('.b').style.width = pct(base);
+	w.querySelector('.a').style.left = pct(base);
+	w.querySelector('.a').style.width = pct(Math.min(added, Math.max(0, cap - base)) || (over ? cap : 0));
+	if (over) { w.querySelector('.a').style.left = pct(Math.min(base, cap - 1)); w.querySelector('.a').style.width = '100%'; }
+	return w;
+}
+
+function renderDetail() {
+	const d = $('#detail');
+	d.textContent = '';
+	if (selected === null) return;
+	const p = P[selected];
+	const ab = bin(state.active);
+	const z = Math.max(2, Math.min(6, Math.floor(260 / Math.max(p.w, p.h))));
+	const stage = document.createElement('div');
+	stage.className = 'stage';
+	stage.append(pieceImg(p, z));
+	const cv = document.createElement('canvas');
+	cv.width = p.w * z; cv.height = p.h * z;
+	stage.append(cv);
+	const info = binInfo(ab, p.id);
+	const ctx = cv.getContext('2d');
+	const cols = p.w / 8;
+	p.t.forEach((ti, k) => {
+		const x = (k % cols) * 8 * z, y = Math.floor(k / cols) * 8 * z;
+		ctx.fillStyle = info.have.has(ti) ? 'rgba(111,207,143,.35)' : info.added.has(ti) ? 'rgba(127,178,255,.35)' : 'rgba(242,112,106,.40)';
+		ctx.fillRect(x, y, 8 * z, 8 * z);
+		ctx.strokeStyle = 'rgba(0,0,0,.25)';
+		ctx.strokeRect(x + .5, y + .5, 8 * z - 1, 8 * z - 1);
+	});
+	cv.style.opacity = $('#detail') && d.dataset.overlay === 'off' ? 0 : 1;
+	stage.onclick = () => { cv.style.opacity = cv.style.opacity === '0' ? 1 : 0; };
+	stage.title = 'click to toggle the overlay';
+
+	const mid = document.createElement('div');
+	const inBins = state.bins.filter(b => b.pieces.includes(p.id)).map(b => b.name);
+	const m = Object.entries(p.m).map(([k, v]) => `${k} ${v}%`).join(', ') || 'none';
+	mid.innerHTML = `<div><b></b> · ${p.w}×${p.h} px · ${p.t.length} tiles, ${p.set.size} unique · ≈${p.blocks} block${p.blocks > 1 ? 's' : ''}</div>
+		<div class="muted">origin <b>${p.o}</b> (tiles found in: ${m})${p.tint ? ' · has tinted cells' : ''}</div>
+		<div class="legend muted" style="margin:6px 0">in ${ab.name}:<span style="background:rgba(111,207,143,.8)"></span>already there
+			<span style="background:rgba(127,178,255,.8)"></span>from other planned pieces<span style="background:rgba(242,112,106,.8)"></span>new</div>
+		<div>Cost in <b></b>: <b>${costIn(p, info)}</b> new tile(s)</div>
+		<div class="muted">Planned in: ${inBins.length ? inBins.join(', ') : '—'}</div>`;
+	mid.querySelectorAll('b')[0].textContent = state.groupNames[p.g] || p.g;
+	mid.querySelectorAll('b')[2].textContent = ab.name;
+	const btn = document.createElement('button');
+	btn.style.marginTop = '6px';
+	btn.textContent = ab.pieces.includes(p.id) ? `Remove from ${ab.name}` : `Add to ${ab.name}`;
+	btn.onclick = () => toggle(state.active, p.id);
+	mid.append(btn);
+
+	const homes = state.bins.map(b => {
+		const inf = binInfo(b, p.id);
+		return [b, costIn(p, inf), inf.slots + inf.added.size];
+	}).sort((a, b) => a[1] - b[1] || a[2] - b[2]).slice(0, 10);
+	const tbl = document.createElement('table');
+	tbl.className = 'homes';
+	tbl.innerHTML = '<tr class="muted"><td>cheapest homes</td><td>cost</td><td>used</td></tr>';
+	for (const [b, c, used] of homes) {
+		const tr = document.createElement('tr');
+		tr.innerHTML = `<td></td><td><span class="badge ${costClass(c)}" style="position:static">${c}</span></td><td class="muted">${used}</td>`;
+		tr.firstChild.textContent = b.name;
+		tr.firstChild.onclick = () => setActive(b.id);
+		tbl.append(tr);
+	}
+	d.append(stage, mid, tbl);
+}
+
+// ---------- actions ----------
+function toggle(binId, id) {
+	const b = bin(binId);
+	const i = b.pieces.indexOf(id);
+	if (i >= 0) b.pieces.splice(i, 1); else b.pieces.push(id);
+	save(); renderAll();
+}
+function setActive(id) { state.active = id; save(); renderAll(); }
+function renderActiveSelect() {
+	const s = $('#active');
+	s.textContent = '';
+	for (const b of state.bins) {
+		const o = document.createElement('option');
+		o.value = b.id; o.textContent = b.name + (b.isNew ? ' (new)' : '');
+		s.append(o);
+	}
+	s.value = state.active;
+}
+function renderAll() {
+	renderActiveSelect();
+	const sc = $('#catalog').scrollTop;
+	renderCatalog();
+	$('#catalog').scrollTop = sc;
+	renderBins();
+	renderDetail();
+}
+
+function buildOrigins() {
+	const box = $('#origins');
+	for (const o of ORIGINS) {
+		const n = P.filter(p => p.o === o).length;
+		const l = document.createElement('label');
+		l.innerHTML = `<input type="checkbox"> <span class="orig o-${o}" style="position:static">${o}</span> <span>${n}</span>`;
+		const cb = l.querySelector('input');
+		cb.checked = state.origins.includes(o);
+		cb.onchange = () => {
+			state.origins = ORIGINS.filter(x => x === o ? cb.checked : state.origins.includes(x));
+			save(); renderCatalog();
+		};
+		box.append(l);
+	}
+}
+
+$('#active').onchange = e => setActive(e.target.value);
+for (const id of ['side', 'maxcost', 'hidefree', 'hideecl', 'hidetint', 'sort', 'zoom']) $('#' + id).onchange = renderCatalog;
+$('#find').oninput = renderCatalog;
+$('#onlyused').onchange = renderBins;
+
+$('#newbin').onclick = () => {
+	const s = $('#newbase');
+	s.innerHTML = '<option value="">(empty)</option>';
+	for (const t of DATA.tilesets) { const o = document.createElement('option'); o.value = t.name; o.textContent = 'copy of ' + t.name; s.append(o); }
+	$('#newname').value = '';
+	$('#newdlg').showModal();
+};
+$('#newdlg').onclose = () => {
+	if ($('#newdlg').returnValue !== 'ok') return;
+	const name = $('#newname').value.trim();
+	if (!name) return;
+	let id = 'new:' + name, k = 2;
+	while (bin(id)) id = 'new:' + name + k++;
+	state.bins.push({ id, name, base: $('#newbase').value || null, isNew: true, pieces: [] });
+	state.active = id;
+	save(); renderAll();
+};
+
+$('#export').onclick = () => {
+	const plan = {
+		version: 1,
+		groupNames: state.groupNames,
+		bins: state.bins.filter(b => b.isNew || b.pieces.length).map(b => ({
+			name: b.name, base: b.base, isNew: b.isNew,
+			pieces: b.pieces.map(id => ({ x: P[id].x, y: P[id].y, w: P[id].w, h: P[id].h, group: P[id].g })),
+		})),
+	};
+	const a = document.createElement('a');
+	a.href = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 1)], { type: 'application/json' }));
+	a.download = 'tileset_plan.json';
+	a.click();
+};
+$('#import').onclick = () => $('#importfile').click();
+$('#importfile').onchange = async e => {
+	const f = e.target.files[0];
+	if (!f) return;
+	const plan = JSON.parse(await f.text());
+	const at = new Map(P.map(p => [p.x + ',' + p.y, p.id]));
+	const s = freshState();
+	s.groupNames = plan.groupNames || {};
+	let missing = 0;
+	for (const pb of plan.bins) {
+		let b = pb.isNew ? null : s.bins.find(x => x.name === pb.name);
+		if (!b) { b = { id: 'new:' + pb.name, name: pb.name, base: pb.base, isNew: true, pieces: [] }; s.bins.push(b); }
+		for (const q of pb.pieces) {
+			const id = at.get(q.x + ',' + q.y);
+			if (id === undefined) missing++; else b.pieces.push(id);
+		}
+	}
+	state = s;
+	save(); renderAll();
+	if (missing) alert(`${missing} piece(s) in the plan were not found on this sheet.`);
+	e.target.value = '';
+};
+$('#reset').onclick = () => {
+	if (!confirm('Clear the whole plan?')) return;
+	state = freshState(); save(); renderAll();
+};
+
+sheetImg.onload = () => { buildOrigins(); renderAll(); };
+</script>
+</body>
+</html>
