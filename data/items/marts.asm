@@ -44,6 +44,7 @@ Marts:
 	dw MartSafari
 	dw MartLavenderOddities1
 	dw MartLavenderOddities2
+	dw MartFanClub
 	assert_table_length NUM_MARTS
 
 MACRO deco_mart_item ; \1 = DECO_*, \2 = price
@@ -438,6 +439,12 @@ MartSaffronGameStop:
 	deco_mart_item DECO_N64, 10000
 	deco_mart_item DECO_VIRTUAL_BOY, 5000
 	deco_mart_item DECO_FAMICOM, 5000
+
+MartFanClub:
+	db 3 ; # decorations
+	deco_mart_item DECO_PIKACHU_POSTER, 7500
+	deco_mart_item DECO_CLEFAIRY_POSTER, 4000
+	deco_mart_item DECO_JIGGLYPUFF_POSTER, 5000
 
 MartSafari:
 	db 7 ; # items

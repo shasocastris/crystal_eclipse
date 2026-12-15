@@ -10,6 +10,7 @@
 	const MARTTYPE_DECO
 	const MARTTYPE_LUMBER_YARD
 	const MARTTYPE_GAME_STOP
+	const MARTTYPE_FAN_CLUB
 DEF NUM_MART_TYPES EQU const_value
 
 ; Marts indexes (see data/items/marts.asm)
@@ -57,4 +58,5 @@ DEF NUM_MART_TYPES EQU const_value
 	const MART_SAFARI
 	const MART_LAVENDER_ODDITIES_1
 	const MART_LAVENDER_ODDITIES_2
+	const MART_FAN_CLUB
 DEF NUM_MARTS EQU const_value

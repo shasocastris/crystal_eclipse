@@ -24,13 +24,17 @@ SHOPS = {
     'gamestop': dict(map='SAFFRON_GAME_STOP', at=(5, 5), face='up', flags=[
         ('DECO_SNES', 'EVENT_DECO_SNES', 7500), ('DECO_N64', 'EVENT_DECO_N64', 10000),
         ('DECO_VIRTUAL_BOY', 'EVENT_DECO_VIRTUAL_BOY', 5000), ('DECO_FAMICOM', 'EVENT_DECO_FAMICOM', 5000)]),
+    'fanclub': dict(map='POKEMON_FAN_CLUB', at=(4, 2), face='up', flags=[
+        ('DECO_PIKACHU_POSTER', 'EVENT_DECO_POSTER_2', 7500), ('DECO_CLEFAIRY_POSTER', 'EVENT_DECO_POSTER_3', 4000),
+        ('DECO_JIGGLYPUFF_POSTER', 'EVENT_DECO_POSTER_4', 5000)]),
     'flower': dict(map='GOLDENROD_FLOWER_SHOP', at=(3, 4), face='left', flags=[
         ('DECO_MAGNAPLANT', 'EVENT_DECO_PLANT_1', 7000), ('DECO_TROPICPLANT', 'EVENT_DECO_PLANT_2', 8000),
         ('DECO_JUMBOPLANT', 'EVENT_DECO_PLANT_3', 10000)]),
 }
 
-GREET = {'lumber': ('lumber_greeting', 'ILEX'), 'gamestop': ('gamestop_greeting', 'console')}
-GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming'}
+GREET = {'lumber': ('lumber_greeting', 'ILEX'), 'gamestop': ('gamestop_greeting', 'console'),
+         'fanclub': ('fanclub_greeting', 'fan')}
+GOODBYE = {'lumber': 'sleep', 'gamestop': 'gaming', 'fanclub': 'welcome'}
 
 
 def _shot(g, name):
@@ -194,6 +198,11 @@ def deco_game_stop(g):
 
 
 @test(S)
+def deco_fan_club(g):
+    return _shop_cases(g, 'fanclub', 0)
+
+
+@test(S)
 def deco_flower_shop(g):
     return _shop_cases(g, 'flower', 0)
 
@@ -248,15 +257,16 @@ def deco_room_pc(g):
     then put the bed away."""
     out = {}
     base_bag = _bag(g)
-    for key, row in (('lumber', 0), ('flower', 0), ('gamestop', 0)):
+    for key, row in (('lumber', 0), ('flower', 0), ('gamestop', 0), ('fanclub', 0)):
         _enter(g, key, 200000)
         r = _buy(g, key, row, None)
         check(r['flag1'], 'purchase failed', shop=key, **r)
         _leave(g)
-    check(_bag(g) == base_bag, 'bag changed over the three purchases')
-    check(event(g, 'EVENT_DECO_BED_2') and event(g, 'EVENT_DECO_PLANT_1') and event(g, 'EVENT_DECO_SNES'),
+    check(_bag(g) == base_bag, 'bag changed over the four purchases')
+    check(event(g, 'EVENT_DECO_BED_2') and event(g, 'EVENT_DECO_PLANT_1') and event(g, 'EVENT_DECO_SNES')
+          and event(g, 'EVENT_DECO_POSTER_2'),
           'flags missing after buying')
-    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES'
+    out['bought'] = 'PINK BED, MAGNAPLANT, SUPER NES, PIKACHU POSTER'
     warp(g, 'PLAYERS_HOUSE_2F', 2, 2)
     _shot(g, 'room_00_before')
     _pc_decoration(g)
@@ -265,9 +275,12 @@ def deco_room_pc(g):
     _pc_item(g, 'PLANT', 'MAGNAPLANT', 'wDecoPlant', value('DECO_MAGNAPLANT'))
     _shot(g, 'room_02_pc_after_plant')
     _pc_item(g, 'GAME CONSOLE', 'SUPER NES', 'wDecoConsole', value('DECO_SNES'))
-    out['slots'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'))
+    _pc_item(g, 'POSTER', 'PIKACHU POSTER', 'wDecoPoster', value('DECO_PIKACHU_POSTER'))
+    out['slots'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'),
+                        poster=g.read('wDecoPoster'))
     _pc_leave(g)
     _shot(g, 'room_03_bed_plant_console_set_up')
+    _shot(g, 'room_05_poster_set_up')
     check(g.read('wMapNumber') == value('MAP_PLAYERS_HOUSE_2F'), 'not in the room')
     out['after_reload'] = dict(bed=g.read('wDecoBed'), plant=g.read('wDecoPlant'), console=g.read('wDecoConsole'))
     # put the bed away

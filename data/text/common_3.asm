@@ -406,6 +406,20 @@ _GameStopComeAgainText::
 	text "Happy gaming!"
 	done
 
+_FanClubIntroText::
+	text "Welcome, fellow"
+	line "#MON fan!"
+
+	para "Show your love"
+	line "with a poster of"
+	cont "our favorites!"
+	done
+
+_FanClubComeAgainText::
+	text "Fans are always"
+	line "welcome here!"
+	done
+
 _OdditiesShopIntroText::
 	text "Ah, a discerning"
 	line "customer."
