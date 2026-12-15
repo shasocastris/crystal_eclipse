@@ -25,6 +25,12 @@ MartTypeDialogs:
 	dw RooftopSale
 	dw FlowerShop
 	dw OdditiesShop
+	dw DecoShop
+	dw LumberYardShop
+	dw GameStopShop
+	dw FanClubShop
+	dw CeladonCarpetShop
+	dw DollMachineShop
 	assert_table_length NUM_MART_TYPES
 
 MartDialog:
@@ -73,12 +79,58 @@ Pharmacist:
 	jmp MartTextbox
 
 FlowerShop:
-	call FarReadMart
-	call LoadStandardMenuHeader
 	ld hl, FlowerShopIntroText
+	ld de, FlowerShopComeAgainText
+	jr DecoMart
+
+DecoShop:
+	ld hl, DecoShopIntroText
+	ld de, DecoShopComeAgainText
+	jr DecoMart
+
+LumberYardShop:
+	ld hl, LumberYardIntroText
+	ld de, LumberYardComeAgainText
+	jr DecoMart
+
+FanClubShop:
+	ld hl, FanClubIntroText
+	ld de, FanClubComeAgainText
+	jr DecoMart
+
+CeladonCarpetShop:
+	ld hl, CeladonCarpetIntroText
+	ld de, CeladonCarpetComeAgainText
+	jr DecoMart
+
+DollMachineShop:
+	call GetWeekday
+	ld e, a
+	ld d, 0
+	ld hl, DollMachineMarts ; same bank as Marts
+	add hl, de
+	add hl, de
+	ld a, [hli]
+	ld [wMartPointer], a
+	ld a, [hl]
+	ld [wMartPointer + 1], a
+	ld hl, DollMachineIntroText
+	ld de, DollMachineComeAgainText
+	jr DecoMart
+
+GameStopShop:
+	ld hl, GameStopIntroText
+	ld de, GameStopComeAgainText
+DecoMart:
+; hl = intro text, de = goodbye text
+	push de
+	push hl
+	call ReadDecoMart
+	call LoadStandardMenuHeader
+	pop hl
 	call MartTextbox
 	call BuyMenu
-	ld hl, FlowerShopComeAgainText
+	pop hl
 	jmp MartTextbox
 
 RooftopSale:
@@ -283,6 +335,59 @@ FarReadMart: ; read mart items (index -> ID conversion)
 	pop de
 	jr .ReadMartItem
 
+ReadDecoMart:
+; Read a deco mart (max 10 entries: only 10 wMartItemNBCD slots).
+	ld hl, wMartPointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	inc hl
+	ld [wCurMartCount], a
+	ld c, a
+	push hl
+	ld de, wCurMartItems
+.copy_ids
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ld [de], a
+	inc de
+	inc hl
+	inc hl
+	inc hl
+	dec c
+	jr nz, .copy_ids
+	ld a, -1
+	ld [de], a
+	pop hl
+	ld bc, wMartItem1BCD
+	ld de, wCurMartItems
+.read_prices
+	ld a, [de]
+	cp -1
+	ret z
+	inc de
+	push de
+	inc hl
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ld e, a
+	inc hl
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ld d, a
+	inc hl
+	push hl
+	ld h, b
+	ld l, c
+	call GetMartPrice
+	ld b, h
+	ld c, l
+	pop hl
+	pop de
+	jr .read_prices
+
 GetMartItemPrice:
 ; Return the price of item a in BCD at hl and in tiles at wStringBuffer1.
 	push hl
@@ -452,7 +557,27 @@ MartAskPurchaseQuantity:
 	jmp z, StandardMartAskPurchaseQuantity
 	cp 1
 	jmp z, BargainShopAskPurchaseQuantity
-	jmp RooftopSaleAskPurchaseQuantity
+	cp 2
+	jmp z, RooftopSaleAskPurchaseQuantity
+	jmp DecoMartAskPurchaseQuantity
+
+CheckDecoMart:
+; z if the current mart sells decorations
+	call GetMartDialogGroup
+	inc hl
+	inc hl
+	ld a, [hl]
+	cp 3
+	ret
+
+GetSelectedDecoID:
+	ld a, [wMartItemID]
+	ld e, a
+	ld d, 0
+	ld hl, wCurMartItems
+	add hl, de
+	ld a, [hl]
+	ret
 
 GetMartDialogGroup:
 	ld a, [wMartType]
@@ -470,8 +595,14 @@ GetMartDialogGroup:
 	dwb .BargainShopPointers, 1
 	dwb .PharmacyPointers, 0
 	dwb .StandardMartPointers, 2
-	dwb .FlowerShopPointers, 0
+	dwb .DecoShopPointers, 3
 	dwb .OdditiesShopPointers, 0
+	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
+	dwb .DecoShopPointers, 3
+	dwb .DollMachinePointers, 3
 
 .StandardMartPointers:
 	dw MartHowManyText
@@ -505,13 +636,21 @@ GetMartDialogGroup:
 	dw PharmacyThanksText
 	dw BuyMenuLoop
 
-.FlowerShopPointers:
-	dw FlowerShopHowManyText
-	dw FlowerShopFinalPriceText
-	dw FlowerShopNoMoneyText
-	dw FlowerShopPackFullText
-	dw FlowerShopThanksText
+.DecoShopPointers:
 	dw BuyMenuLoop
+	dw DecoShopFinalPriceText
+	dw DecoShopNoMoneyText
+	dw BuyMenuLoop
+	dw DecoShopThanksText
+	dw DecoShopAlreadyOwnedText
+
+.DollMachinePointers:
+	dw BuyMenuLoop
+	dw DecoShopFinalPriceText
+	dw DollMachineNoMoneyText
+	dw BuyMenuLoop
+	dw DollMachineThanksText
+	dw DollMachineAlreadyOwnedText
 
 .OdditiesShopPointers:
 	dw OdditiesShopHowManyText
@@ -524,7 +663,11 @@ GetMartDialogGroup:
 BuyMenuLoop:
 	farcall PlaceMoneyTopRight
 	call UpdateSprites
+	call CheckDecoMart
 	ld hl, MenuHeader_Buy
+	jr nz, .got_header
+	ld hl, MenuHeader_DecoBuy
+.got_header
 	call CopyMenuHeader
 	ld a, [wMenuCursorPositionBackup]
 	ld [wMenuCursorPosition], a
@@ -552,6 +695,8 @@ BuyMenuLoop:
 	ld a, 3 ; useless load
 	call CompareMoney
 	jr c, .insufficient_funds
+	call CheckDecoMart
+	jr z, .give_deco
 	ld hl, wNumItems
 	call ReceiveItem
 	jr nc, .insufficient_bag_space
@@ -561,6 +706,13 @@ BuyMenuLoop:
 	ld b, SET_FLAG
 	ld hl, wBargainShopFlags
 	call FlagAction
+	jr .bought
+
+.give_deco
+	call GetSelectedDecoID
+	ld b, SET_FLAG
+	farcall DecorationFlagAction
+.bought
 	call PlayTransactionSound
 	ld de, wMoney
 	ld bc, hMoneyTemp
@@ -601,7 +753,15 @@ StandardMartAskPurchaseQuantity:
 	jmp ExitMenu
 
 MartConfirmPurchase:
+	call CheckDecoMart
+	jr z, .deco
 	predef PartyMonItemName
+	jr .ask
+.deco
+	call GetSelectedDecoID
+	ld hl, wStringBuffer2
+	farcall GetDecorationName
+.ask
 	ld a, MARTTEXT_COSTS_THIS_MUCH
 	call LoadBuyMenuText
 	jmp YesNoBox
@@ -642,6 +802,46 @@ BargainShopAskPurchaseQuantity:
 	ret
 
 .SoldOut:
+	ld a, MARTTEXT_SOLD_OUT
+	call LoadBuyMenuText
+	call JoyWaitAorB
+	scf
+	ret
+
+DecoMartAskPurchaseQuantity:
+	ld a, 1
+	ld [wItemQuantityChange], a
+	call GetSelectedDecoID
+	ld b, CHECK_FLAG
+	farcall DecorationFlagAction
+	ld a, c
+	and a
+	jr nz, .owned
+	ld a, [wMartItemID]
+	ld e, a
+	add a
+	add e
+	ld e, a
+	ld d, 0
+	ld hl, wMartPointer
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	inc hl
+	inc hl
+	add hl, de
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ldh [hMoneyTemp + 2], a
+	inc hl
+	ld a, [wMartPointerBank]
+	call GetFarByte
+	ldh [hMoneyTemp + 1], a
+	xor a
+	ldh [hMoneyTemp], a
+	ret
+
+.owned
 	ld a, MARTTEXT_SOLD_OUT
 	call LoadBuyMenuText
 	call JoyWaitAorB
@@ -716,6 +916,49 @@ MenuHeader_Buy:
 	add hl, bc
 	ld c, PRINTNUM_LEADINGZEROS | PRINTNUM_MONEY | 3
 	jmp PrintBCDNumber
+
+MenuHeader_DecoBuy:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 1, 3, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
+	dw .MenuData
+	db 1 ; default option
+
+.MenuData
+	db SCROLLINGMENU_DISPLAY_ARROWS | SCROLLINGMENU_ENABLE_FUNCTION3 ; flags
+	db 4, 8 ; rows, columns
+	db SCROLLINGMENU_ITEMS_NORMAL ; item format
+	dbw 0, wCurMartCount
+	dba DecorationMenuFunction
+	dba MenuHeader_Buy.PrintBCDPrices
+	dba DecoMartDescription
+
+DecoMartDescription:
+	hlcoord 0, 0
+	lb bc, 3, 10
+	call ClearBox
+	hlcoord 0, 12
+	lb bc, 4, SCREEN_WIDTH - 2
+	call Textbox
+	ld a, [wMenuSelection]
+	cp -1
+	ret z
+	hlcoord 1, 14
+	farcall PlaceDecorationDescription
+	ld a, [wMenuSelection]
+	ld b, CHECK_FLAG
+	farcall DecorationFlagAction
+	ld a, c
+	and a
+	ret z
+	hlcoord 0, 0
+	lb bc, 1, 5
+	call Textbox
+	hlcoord 1, 1
+	ld de, .OwnedString
+	jmp PlaceString
+
+.OwnedString:
+	db "OWNED@"
 
 HerbShopLadyIntroText:
 	text_far _HerbShopLadyIntroText
@@ -805,28 +1048,84 @@ FlowerShopIntroText:
 	text_far _FlowerShopIntroText
 	text_end
 
-FlowerShopHowManyText:
-	text_far _FlowerShopHowManyText
-	text_end
-
-FlowerShopFinalPriceText:
-	text_far _FlowerShopFinalPriceText
-	text_end
-
-FlowerShopThanksText:
-	text_far _FlowerShopThanksText
-	text_end
-
-FlowerShopPackFullText:
-	text_far _FlowerShopPackFullText
-	text_end
-
-FlowerShopNoMoneyText:
-	text_far _FlowerShopNoMoneyText
-	text_end
-
 FlowerShopComeAgainText:
 	text_far _FlowerShopComeAgainText
+	text_end
+
+DecoShopIntroText:
+	text_far _DecoShopIntroText
+	text_end
+
+DecoShopFinalPriceText:
+	text_far _DecoShopFinalPriceText
+	text_end
+
+DecoShopNoMoneyText:
+	text_far _DecoShopNoMoneyText
+	text_end
+
+DecoShopAlreadyOwnedText:
+	text_far _DecoShopAlreadyOwnedText
+	text_end
+
+DecoShopThanksText:
+	text_far _DecoShopThanksText
+	text_end
+
+DecoShopComeAgainText:
+	text_far _DecoShopComeAgainText
+	text_end
+
+LumberYardIntroText:
+	text_far _LumberYardIntroText
+	text_end
+
+LumberYardComeAgainText:
+	text_far _LumberYardComeAgainText
+	text_end
+
+GameStopIntroText:
+	text_far _GameStopIntroText
+	text_end
+
+GameStopComeAgainText:
+	text_far _GameStopComeAgainText
+	text_end
+
+FanClubIntroText:
+	text_far _FanClubIntroText
+	text_end
+
+FanClubComeAgainText:
+	text_far _FanClubComeAgainText
+	text_end
+
+CeladonCarpetIntroText:
+	text_far _CeladonCarpetIntroText
+	text_end
+
+CeladonCarpetComeAgainText:
+	text_far _CeladonCarpetComeAgainText
+	text_end
+
+DollMachineIntroText:
+	text_far _DollMachineIntroText
+	text_end
+
+DollMachineComeAgainText:
+	text_far _DollMachineComeAgainText
+	text_end
+
+DollMachineThanksText:
+	text_far _DollMachineThanksText
+	text_end
+
+DollMachineAlreadyOwnedText:
+	text_far _DollMachineAlreadyOwnedText
+	text_end
+
+DollMachineNoMoneyText:
+	text_far _DollMachineNoMoneyText
 	text_end
 
 OdditiesShopIntroText:

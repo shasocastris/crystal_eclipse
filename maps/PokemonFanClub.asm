@@ -48,7 +48,11 @@ PokemonFanClubChairmanScript:
 	end
 
 PokemonFanClubReceptionistScript:
-	jumptextfaceplayer PokemonFanClubReceptionistText
+	faceplayer
+	opentext
+	pokemart MARTTYPE_FAN_CLUB, MART_FAN_CLUB
+	closetext
+	end
 
 PokemonFanClubClefairyGuyScript:
 	faceplayer
@@ -203,12 +207,6 @@ PokemonFanClubChairmanHowDisappointingText:
 
 	para "Come back if you"
 	line "want to listen."
-	done
-
-PokemonFanClubReceptionistText:
-	text "Our CHAIRMAN is"
-	line "very vocal when it"
-	cont "comes to #MON…"
 	done
 
 PokemonFanClubClefairyGuyClefairyIsSoAdorableText:

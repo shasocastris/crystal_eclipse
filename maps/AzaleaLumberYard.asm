@@ -23,7 +23,7 @@ AzaleaLumberYardPokefanScript:
 AzaleaLumberYardSageScript:
 	faceplayer
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_LUMBER_YARD
+	pokemart MARTTYPE_LUMBER_YARD, MART_LUMBER_YARD
 	closetext
 	end
 

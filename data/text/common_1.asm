@@ -296,17 +296,6 @@ _MomItsInPCText::
 	line "You'll like it!"
 	done
 
-_MomFoundADollText::
-	text "While shopping"
-	line "today, I saw this"
-	cont "adorable doll, so"
-	prompt
-
-_MomItsInYourRoomText::
-	text "It's in your room."
-	line "You'll love it!"
-	done
-
 _MonWasSentToText::
 	text_ram wPlayerTrademonSpeciesName
 	text " was"

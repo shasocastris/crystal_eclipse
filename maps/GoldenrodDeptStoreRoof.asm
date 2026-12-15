@@ -49,7 +49,37 @@ GoldenrodDeptStoreRoofPokefanFScript:
 GoldenrodDeptStoreRoofFisherScript:
 	faceplayer
 	opentext
+	checkevent EVENT_GOT_SURF_PIKACHU
+	iftrue .GotPikachu
+	special CheckAllDollsOwned
+	iffalse .Collecting
+	writetext GoldenrodDeptStoreRoofFisherCompleteText
+	waitbutton
+	readvar VAR_PARTYCOUNT
+	ifequal PARTY_LENGTH, .GiveToPC
+	writetext GoldenrodDeptStoreRoofPlayerReceivedPikachuText
+	playsound SFX_CAUGHT_MON
+	waitsfx
+.GiveToPC:
+	givepoke PIKACHU, 25
+	ifequal 2, .NoRoom
+	special GiveSurfPikachuMoves
+	setevent EVENT_GOT_SURF_PIKACHU
+	closetext
+	turnobject GOLDENRODDEPTSTOREROOF_FISHER, UP
+	end
+
+.GotPikachu:
+	writetext GoldenrodDeptStoreRoofFisherAfterText
+	sjump .Done
+
+.NoRoom:
+	writetext GoldenrodDeptStoreRoofFisherNoRoomText
+	sjump .Done
+
+.Collecting:
 	writetext GoldenrodDeptStoreRoofFisherText
+.Done:
 	waitbutton
 	closetext
 	turnobject GOLDENRODDEPTSTOREROOF_FISHER, UP
@@ -90,7 +120,10 @@ Binoculars3:
 	jumptext Binoculars3Text
 
 PokeDollVendingMachine:
-	jumptext PokeDollVendingMachineText
+	opentext
+	pokemart MARTTYPE_DOLL_MACHINE, MART_DOLL_MACHINE
+	closetext
+	end
 
 GoldenrodDeptStoreRoofPokefanFText:
 	text "Whew, I'm tired."
@@ -112,6 +145,35 @@ GoldenrodDeptStoreRoofFisherText:
 
 	para "collect all the"
 	line "dolls!"
+	done
+
+GoldenrodDeptStoreRoofFisherCompleteText:
+	text "Whoa! You have"
+	line "every single doll?"
+	cont "Even the big ones?"
+
+	para "You're a true"
+	line "collector! Take"
+	cont "the real thing!"
+	done
+
+GoldenrodDeptStoreRoofPlayerReceivedPikachuText:
+	text "<PLAYER> received"
+	line "PIKACHU!"
+	done
+
+GoldenrodDeptStoreRoofFisherAfterText:
+	text "That PIKACHU"
+	line "loves the water!"
+
+	para "Take good care"
+	line "of it."
+	done
+
+GoldenrodDeptStoreRoofFisherNoRoomText:
+	text "You don't have"
+	line "room for it! Come"
+	cont "back when you do."
 	done
 
 GoldenrodDeptStoreRoofTwinText:
@@ -196,17 +258,6 @@ Binoculars3Text:
 
 	para "Look at the water"
 	line "going everywhere!"
-	done
-
-PokeDollVendingMachineText:
-	text "A vending machine"
-	line "for #MON dolls?"
-
-	para "Insert money, then"
-	line "turn the crank…"
-
-	para "But it's almost"
-	line "empty…"
 	done
 
 GoldenrodDeptStoreRoof_MapEvents:

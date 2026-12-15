@@ -44,7 +44,16 @@ Marts:
 	dw MartSafari
 	dw MartLavenderOddities1
 	dw MartLavenderOddities2
+	dw MartFanClub
+	dw MartCeladonCarpets
+	dw MartDollMachineSun ; overridden by DollMachineShop
 	assert_table_length NUM_MARTS
+
+MACRO deco_mart_item ; \1 = DECO_*, \2 = price
+	assert _NARG == 2
+	db \1
+	dw \2
+ENDM
 
 MartCherrygrove:
 	db 4 ; # items
@@ -408,16 +417,16 @@ MartCherrygroveCafe:
 	dw RARE_CANDY
 
 MartFlowerShop:
-	db 3 ; # items
-	dw MAGNA_PLANT
-	dw TROPIC_PLANT
-	dw JUMBO_PLANT
+	db 3 ; # decorations
+	deco_mart_item DECO_MAGNAPLANT, 7000
+	deco_mart_item DECO_TROPICPLANT, 8000
+	deco_mart_item DECO_JUMBOPLANT, 10000
 
 MartLumberYard:
-	db 3 ; # items
-	dw PINKBED
-	dw POLKADOTBED
-	dw PIKACHUBED
+	db 3 ; # decorations
+	deco_mart_item DECO_PINK_BED, 45500
+	deco_mart_item DECO_POLKADOT_BED, 52000
+	deco_mart_item DECO_PIKACHU_BED, 65000
 
 MartOlivineCafe:
 	db 4 ; # items
@@ -427,11 +436,79 @@ MartOlivineCafe:
 	dw ENERGYPOWDER
 
 MartSaffronGameStop:
-	db 4 ; # items
-	dw NES
-	dw N64
-	dw VIRTUALBOY
-	dw FCOM
+	db 4 ; # decorations
+	deco_mart_item DECO_SNES, 7500
+	deco_mart_item DECO_N64, 10000
+	deco_mart_item DECO_VIRTUAL_BOY, 5000
+	deco_mart_item DECO_FAMICOM, 5000
+
+MartFanClub:
+	db 3 ; # decorations
+	deco_mart_item DECO_PIKACHU_POSTER, 7500
+	deco_mart_item DECO_CLEFAIRY_POSTER, 4000
+	deco_mart_item DECO_JIGGLYPUFF_POSTER, 5000
+
+MartCeladonCarpets:
+	db 4 ; # decorations
+	deco_mart_item DECO_RED_CARPET, 12500
+	deco_mart_item DECO_BLUE_CARPET, 12500
+	deco_mart_item DECO_YELLOW_CARPET, 12500
+	deco_mart_item DECO_GREEN_CARPET, 12500
+
+MartDollMachineSun:
+	db 4 ; # decorations
+	deco_mart_item DECO_PIKACHU_DOLL, 6000
+	deco_mart_item DECO_CLEFAIRY_DOLL, 6000
+	deco_mart_item DECO_GENGAR_DOLL, 4500
+	deco_mart_item DECO_VOLTORB_DOLL, 3000
+
+MartDollMachineMon:
+	db 3 ; # decorations
+	deco_mart_item DECO_BULBASAUR_DOLL, 6000
+	deco_mart_item DECO_ODDISH_DOLL, 4500
+	deco_mart_item DECO_WEEDLE_DOLL, 3000
+
+MartDollMachineTue:
+	db 4 ; # decorations
+	deco_mart_item DECO_CHARMANDER_DOLL, 6000
+	deco_mart_item DECO_MACHOP_DOLL, 4500
+	deco_mart_item DECO_GEODUDE_DOLL, 3000
+	deco_mart_item DECO_DIGLETT_DOLL, 3000
+
+MartDollMachineWed:
+	db 3 ; # decorations
+	deco_mart_item DECO_SQUIRTLE_DOLL, 6000
+	deco_mart_item DECO_STARYU_DOLL, 4500
+	deco_mart_item DECO_SHELLDER_DOLL, 3000
+
+MartDollMachineThu:
+	db 3 ; # decorations
+	deco_mart_item DECO_SURF_PIKACHU_DOLL, 6000
+	deco_mart_item DECO_MAGIKARP_DOLL, 4500
+	deco_mart_item DECO_TENTACOOL_DOLL, 3000
+
+MartDollMachineFri:
+	db 3 ; # decorations
+	deco_mart_item DECO_BIG_SNORLAX_DOLL, 10000
+	deco_mart_item DECO_BIG_ONIX_DOLL, 10000
+	deco_mart_item DECO_BIG_LAPRAS_DOLL, 10000
+
+MartDollMachineSat:
+	db 3 ; # decorations
+	deco_mart_item DECO_JIGGLYPUFF_DOLL, 6000
+	deco_mart_item DECO_POLIWAG_DOLL, 4500
+	deco_mart_item DECO_GRIMER_DOLL, 3000
+
+DollMachineMarts:
+	table_width 2
+	dw MartDollMachineSun
+	dw MartDollMachineMon
+	dw MartDollMachineTue
+	dw MartDollMachineWed
+	dw MartDollMachineThu
+	dw MartDollMachineFri
+	dw MartDollMachineSat
+	assert_table_length 7
 
 MartSafari:
 	db 7 ; # items
