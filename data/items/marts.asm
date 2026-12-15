@@ -458,34 +458,34 @@ MartCeladonCarpets:
 MartDollMachineSun:
 	db 4 ; # decorations
 	deco_mart_item DECO_PIKACHU_DOLL, 6000
-	deco_mart_item DECO_SURF_PIKACHU_DOLL, 6000
 	deco_mart_item DECO_CLEFAIRY_DOLL, 6000
-	deco_mart_item DECO_JIGGLYPUFF_DOLL, 6000
+	deco_mart_item DECO_GENGAR_DOLL, 4500
+	deco_mart_item DECO_VOLTORB_DOLL, 3000
 
 MartDollMachineMon:
 	db 3 ; # decorations
 	deco_mart_item DECO_BULBASAUR_DOLL, 6000
-	deco_mart_item DECO_CHARMANDER_DOLL, 6000
-	deco_mart_item DECO_SQUIRTLE_DOLL, 6000
-
-MartDollMachineTue:
-	db 3 ; # decorations
-	deco_mart_item DECO_POLIWAG_DOLL, 4500
-	deco_mart_item DECO_STARYU_DOLL, 4500
-	deco_mart_item DECO_SHELLDER_DOLL, 3000
-
-MartDollMachineWed:
-	db 4 ; # decorations
-	deco_mart_item DECO_MAGIKARP_DOLL, 4500
-	deco_mart_item DECO_TENTACOOL_DOLL, 3000
 	deco_mart_item DECO_ODDISH_DOLL, 4500
 	deco_mart_item DECO_WEEDLE_DOLL, 3000
 
+MartDollMachineTue:
+	db 4 ; # decorations
+	deco_mart_item DECO_CHARMANDER_DOLL, 6000
+	deco_mart_item DECO_MACHOP_DOLL, 4500
+	deco_mart_item DECO_GEODUDE_DOLL, 3000
+	deco_mart_item DECO_DIGLETT_DOLL, 3000
+
+MartDollMachineWed:
+	db 3 ; # decorations
+	deco_mart_item DECO_SQUIRTLE_DOLL, 6000
+	deco_mart_item DECO_STARYU_DOLL, 4500
+	deco_mart_item DECO_SHELLDER_DOLL, 3000
+
 MartDollMachineThu:
 	db 3 ; # decorations
-	deco_mart_item DECO_DIGLETT_DOLL, 3000
-	deco_mart_item DECO_GEODUDE_DOLL, 3000
-	deco_mart_item DECO_MACHOP_DOLL, 4500
+	deco_mart_item DECO_SURF_PIKACHU_DOLL, 6000
+	deco_mart_item DECO_MAGIKARP_DOLL, 4500
+	deco_mart_item DECO_TENTACOOL_DOLL, 3000
 
 MartDollMachineFri:
 	db 3 ; # decorations
@@ -495,9 +495,9 @@ MartDollMachineFri:
 
 MartDollMachineSat:
 	db 3 ; # decorations
-	deco_mart_item DECO_GENGAR_DOLL, 4500
+	deco_mart_item DECO_JIGGLYPUFF_DOLL, 6000
+	deco_mart_item DECO_POLIWAG_DOLL, 4500
 	deco_mart_item DECO_GRIMER_DOLL, 3000
-	deco_mart_item DECO_VOLTORB_DOLL, 3000
 
 DollMachineMarts:
 	table_width 2
