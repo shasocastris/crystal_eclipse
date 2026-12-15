@@ -65,13 +65,9 @@ __pycache__/
 /docs/regression/reports/
 /docs/regression/harness/*.so
 /docs/regression/thermal.log
-/docs/regression/**/*.png
+/docs/**/*.png
 /docs/regression/**/*.bmp
-/docs/mapgen/**/*.png
 /docs/mapgen/**/*.log
-!/docs/mapgen/*.png
-!/docs/mapgen/gallery/*.png
-!/docs/mapgen/gallery/img/*.png
 
 # utils/render_overworld.py output
 /overworld/

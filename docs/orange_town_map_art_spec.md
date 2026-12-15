@@ -8,7 +8,7 @@ Reference images live in `docs/townmap/` (untracked, like the rest of `docs/`).
 | `docs/townmap/tileset_reference.png` | all 48 tiles, true colours, labelled with id, free slots marked |
 | `docs/townmap/johto_reference.png` | the existing Johto map, rendered from `johto.bin` |
 | `docs/townmap/kanto_reference.png` | the existing Kanto map |
-| `docs/townmap/orange_template.png` | **draw on this** — 160x144, frame already correct, sea fill |
+| `gfx/references/orange_template.png` | **draw on this** — 160x144, frame already correct, sea fill |
 | `docs/townmap/orange_template_4x.png` | same, 4x nearest-neighbour, for looking at |
 | `docs/townmap/orange_template.bin` | the template as a valid `.bin`, if you want to see it in-game |
 
@@ -88,7 +88,7 @@ grow properly once real art fills those slots, which is why the move happened fi
 
 ### How to hand art over
 
-Draw on `docs/townmap/orange_template.png` (160x144), using the real palette colours from
+Draw on `gfx/references/orange_template.png` (160x144), using the real palette colours from
 §4. Then:
 
 ```
