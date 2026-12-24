@@ -53,7 +53,7 @@ DEITIES = {
     'HO_OH': ('TIN_TOWER_ROOF', 9, 6, 'up', 'EVENT_TIN_TOWER_ROOF_HO_OH', 'SACRED_FIRE',
               lambda g: set_key_item(g, 'RAINBOW_WING')),
     'MEW': ('SHAMOUTI_CAVE', 8, 2, 'down', 'EVENT_SHAMOUTI_CAVE_MEW', 'AURA_SPHERE',
-            lambda g: set_event(g, 'EVENT_BEAT_ELITE_FOUR_REMATCH')),
+            lambda g: set_event(g, 'EVENT_BEAT_ELITE_FOUR')),
     'ENTEI': ('DARK_CAVE_BLACKTHORN_ENTRANCE', 15, 9, 'down', 'EVENT_DARK_CAVE_ENTEI', 'ERUPTION', None),
     'RAIKOU': ('BURNED_TOWER_B1F', 7, 2, 'down', 'EVENT_BURNED_TOWER_B1F_RAIKOU', 'STORM_CALL',
                lambda g: [set_event(g, e) for e in ('EVENT_RELEASED_THE_BEASTS', 'EVENT_BURNED_TOWER_B1F_BEASTS_1',
@@ -266,11 +266,11 @@ def _gate(g, name, flag, on):
 
 @test('scenes')
 def deity_story_gates(g):
-    """Raikou/Entei need the Elite Four; Mew needs the rematch."""
+    """Raikou/Entei/Mew need the Elite Four."""
     base = g.state()
     out = {}
     for name, flag in [('RAIKOU', 'EVENT_BEAT_ELITE_FOUR'), ('ENTEI', 'EVENT_BEAT_ELITE_FOUR'),
-                       ('MEW', 'EVENT_BEAT_ELITE_FOUR_REMATCH')]:
+                       ('MEW', 'EVENT_BEAT_ELITE_FOUR')]:
         for on in (False, True):
             g.load(base)
             hidden, silent = _gate(g, name, flag, on)

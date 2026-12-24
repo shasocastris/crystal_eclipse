@@ -31,7 +31,7 @@ Oak:
 	closetext
 	end
 .SkipGSBall:
-	checkevent EVENT_BEAT_ELITE_FOUR_REMATCH
+	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .OpenMtSilver
 	readvar VAR_BADGES
 	ifequal NUM_JOHTO_BADGES, .Complain

@@ -213,7 +213,7 @@ Every `EVENT_*_REMATCH` flag is checked/set only in its own gym map, as listed b
 | EVENT_JASMINE_REMATCH | OlivineGym.asm:78 | OlivineGym.asm:67 | none |
 | EVENT_WHITNEY_REMATCH | **never set** | GoldenrodGym.asm:95 | none |
 
-Note: `ENGINE_*_READY_FOR_REMATCH` flags in `engine/phone/scripts/*.asm` and `maps/Route*.asm` are trainer-rematch flags, unrelated to the gym leaders. `EVENT_BEAT_ELITE_FOUR_REMATCH` (also unrelated) is read in `maps/OaksLab.asm:34`, `maps/ShamoutiCave.asm:16`, and `docs/regression/harness/suite_scenes.py:56,273`.
+Note: `ENGINE_*_READY_FOR_REMATCH` flags in `engine/phone/scripts/*.asm` and `maps/Route*.asm` are trainer-rematch flags, unrelated to the gym leaders. `EVENT_BEAT_ELITE_FOUR_REMATCH` (also unrelated) has since been removed; Oak's Mt. Silver opening and Shamouti Mew now check `EVENT_BEAT_ELITE_FOUR`.
 
 ### Quest flags read by other files
 

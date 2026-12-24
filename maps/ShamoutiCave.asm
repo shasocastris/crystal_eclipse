@@ -13,7 +13,7 @@ ShamoutiCave_MapScripts:
 ShamoutiCaveMewCallback:
 	checkevent EVENT_FOUGHT_MEW
 	iftrue .NoAppear
-	checkevent EVENT_BEAT_ELITE_FOUR_REMATCH
+	checkevent EVENT_BEAT_ELITE_FOUR
 	iftrue .Appear
 	sjump .NoAppear
 
