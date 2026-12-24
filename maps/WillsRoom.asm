@@ -176,28 +176,31 @@ WillLossText:
 ;	done
 
 WillScript_WillBeforeRematchText:
-	text "Welcome back to"
-	line "my chamber."
+	text "Welcome to #MON"
+	line "LEAGUE, <PLAYER>."
 
-	para "I see you've"
-	line "returned for"
-	cont "another match."
+	para "While we were in"
+	line "KANTO, you broke"
+	cont "TEAM ROCKET apart."
 
-	para "My powers have"
-	line "grown since our"
-	cont "last encounter."
+	para "LANCE told us how"
+	line "you stood against"
+	cont "them every time."
 
-	para "I've mastered new"
-	line "techniques you"
-	cont "have yet to see."
+	para "But here, only"
+	line "strength matters."
 
-	para "Shall we begin?"
+	para "I am WILL of the"
+	line "ELITE FOUR."
+
+	para "My psychic #MON"
+	line "will test you!"
 	done
 
 WillScript_WillDefeatRematchText:
 	text "Incredible! Your"
-	line "mind has grown"
-	cont "even sharper!"
+	line "mind is as sharp"
+	cont "as they said."
 
 	para "You saw through"
 	line "every one of my"

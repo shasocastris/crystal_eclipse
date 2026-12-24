@@ -266,16 +266,17 @@ LanceBattleIntroText:
 	para "would eventually"
 	line "reach me here."
 
-	para "The LEAGUE may be"
-	line "closed, but after"
-	cont "MAHOGANY and the"
-	cont "RADIO TOWER,"
+	para "At CERULEAN, you"
+	line "brought down"
+	cont "ARCHER himself."
 
-	para "I wasn't about to"
-	line "turn you away."
+	para "TEAM ROCKET is"
+	line "finished, and the"
+	cont "LEAGUE is open"
+	cont "once more."
 
-	para "There's no need"
-	line "for words now."
+	para "Now there's no"
+	line "need for words."
 
 	para "We will battle to"
 	line "determine who is"
@@ -334,11 +335,6 @@ LanceBattleAfterText:
 
 	para "grow strong with"
 	line "your #MON."
-
-	para "That's especially"
-	line "true now that you"
-	cont "can rematch gym"
-	cont "leaders."
 	done
 
 LanceBeforeRematchText:
@@ -446,36 +442,29 @@ LancesRoomOakCongratulationsText:
 	text "PROF.OAK: Ah,"
 	line "<PLAY_G>!"
 
-	para "It's been a long"
-	line "while."
-
 	para "Congratulations"
 	line "on your victory!"
 
-	para "I'm sorry to burst"
-	line "in like this, but"
-	cont "there's news."
-
-	para "There are rumors"
-	line "of TEAM ROCKET in"
+	para "And thank you for"
+	line "all you did in"
 	cont "KANTO."
 
-	para "#MON have gone"
-	line "missing near the"
-	cont "ports."
+	para "With TEAM ROCKET"
+	line "gone, the ports"
+	cont "are safe again."
 
-	para "LANCE, <PLAY_G>…"
-	line "I wanted to hear"
-	cont "what you both make"
-	cont "of it."
+	para "I had to see the"
+	line "new CHAMPION for"
+	cont "myself!"
 	done
 
 LancesRoomMaryInterviewText:
 	text "MARY: <PLAY_G>,"
-	line "you fought ROCKET"
-	cont "in GOLDENROD!"
+	line "you drove ROCKET"
+	cont "out of KANTO!"
 
-	para "What do you think?"
+	para "How does it feel"
+	line "to be CHAMPION?"
 	done
 
 LancesRoomNoisyText:

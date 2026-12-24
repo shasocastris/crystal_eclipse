@@ -171,21 +171,21 @@ BrunoLossText:
 ;	done
 
 BrunoScript_BrunoBeforeRematchText:
-	text "Hah! You've come"
-	line "back for more!"
+	text "Hah! So you're the"
+	line "one who smashed"
+	cont "TEAM ROCKET!"
 
-	para "Good! I've been"
-	line "training harder"
-	cont "than ever!"
+	para "We heard it all"
+	line "while we were in"
+	cont "KANTO."
+
+	para "I am BRUNO of the"
+	line "ELITE FOUR!"
 
 	para "My #MON and I"
 	line "have pushed our"
 	cont "bodies to the"
 	cont "absolute limit!"
-
-	para "We've broken"
-	line "through every"
-	cont "barrier!"
 
 	para "Our fists burn"
 	line "with the fire of"
@@ -200,9 +200,9 @@ BrunoScript_BrunoDefeatRematchText:
 	text "Hah! Outstanding!"
 
 	para "Your fighting"
-	line "spirit burns even"
+	line "spirit burns"
 	cont "brighter than"
-	cont "before!"
+	cont "mine!"
 
 	para "You've proven"
 	line "that true strength"

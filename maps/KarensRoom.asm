@@ -180,15 +180,20 @@ KarenLossText:
 ;	done
 
 KarenScript_KarenBeforeRematchText:
-	text "Oh my, you're back"
-	line "for another dance"
-	cont "with darkness?"
+	text "So you're the"
+	line "trainer who sent"
+	cont "TEAM ROCKET"
+	cont "running."
 
 	para "How delightful!"
 
-	para "I've been exploring"
-	line "the deeper shadows"
-	cont "since we last met."
+	para "I am KAREN of the"
+	line "ELITE FOUR."
+
+	para "We spent so long"
+	line "chasing shadows"
+	cont "in JOHTO and"
+	cont "KANTO…"
 
 	para "My dark #MON"
 	line "have learned to"

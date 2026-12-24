@@ -180,26 +180,27 @@ KogaLossText:
 KogaScript_KogaBeforeRematchText:
 	text "Fwahahahaha!"
 
-	para "You dare return to"
-	line "my poisonous"
-	cont "domain?"
+	para "We meet again,"
+	line "<PLAY_G>!"
 
-	para "Excellent! I have"
-	line "been perfecting"
-	cont "my ninja arts!"
+	para "Since VERMILION,"
+	line "you've hunted down"
+	cont "TEAM ROCKET across"
+	cont "all of KANTO."
 
-	para "My #MON and I"
-	line "have trained in"
-	cont "even deadlier"
-	cont "techniques!"
+	para "Even PETREL could"
+	line "not hide from you!"
+
+	para "Now that ROCKET is"
+	line "finished, I can"
+	cont "return to my duty."
+
+	para "I am KOGA of the"
+	line "ELITE FOUR!"
 
 	para "Confusion, sleep,"
-	line "poison… and now"
-	cont "much worse!"
-
-	para "You will find my"
-	line "sinister methods"
-	cont "have evolved!"
+	line "poison… my ninja"
+	cont "arts are deadly!"
 
 	para "Fwahahahaha!"
 	line "Prepare yourself!"
@@ -207,7 +208,7 @@ KogaScript_KogaBeforeRematchText:
 
 KogaScript_KogaDefeatRematchText:
 	text "Impossible! Even"
-	line "my enhanced ninja"
+	line "my finest ninja"
 	cont "techniques failed!"
 
 	para "Your skill has"
