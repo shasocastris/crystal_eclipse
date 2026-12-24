@@ -41,6 +41,7 @@ ENDM
 	const SAFFRONUNDERGROUNDSWITCHROOM_ROCKET_GIRL
 	const SAFFRONUNDERGROUNDSWITCHROOM_POKE_BALL1
 	const SAFFRONUNDERGROUNDSWITCHROOM_POKE_BALL2
+	const SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
 
 SaffronUndergroundSwitchRoom_MapScripts:
 	def_scene_scripts
@@ -55,6 +56,184 @@ SaffronUndergroundSwitchRoomNoop1Scene:
 
 SaffronUndergroundSwitchRoomNoop2Scene:
 	end
+
+SaffronUndergroundRivalBelow:
+	moveobject SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, 19, 4
+	turnobject PLAYER, LEFT
+	showemote EMOTE_SHOCK, PLAYER, 15
+	stowfollower
+	special FadeOutMusic
+	pause 15
+	appear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalApproachMovementBelow
+	scall SaffronUndergroundRivalBattle
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalExitMovementBelow
+	disappear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	setscene SCENE_SAFFRONUNDERGROUNDSWITCHROOM_NOOP
+	playmapmusic
+	appearfolloweronestep
+	end
+
+SaffronUndergroundRivalLeft:
+	moveobject SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, 22, 5
+	turnobject PLAYER, DOWN
+	showemote EMOTE_SHOCK, PLAYER, 15
+	stowfollower
+	special FadeOutMusic
+	pause 15
+	appear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalApproachMovementLeft
+	scall SaffronUndergroundRivalBattle
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalExitMovementLeft
+	disappear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	setscene SCENE_SAFFRONUNDERGROUNDSWITCHROOM_NOOP
+	playmapmusic
+	appearfolloweronestep
+	end
+
+SaffronUndergroundRivalRight:
+	moveobject SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, 24, 5
+	turnobject PLAYER, DOWN
+	showemote EMOTE_SHOCK, PLAYER, 15
+	stowfollower
+	special FadeOutMusic
+	pause 15
+	appear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalApproachMovementRight
+	scall SaffronUndergroundRivalBattle
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalExitMovementRight
+	disappear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	setscene SCENE_SAFFRONUNDERGROUNDSWITCHROOM_NOOP
+	playmapmusic
+	appearfolloweronestep
+	end
+
+SaffronUndergroundRivalAbove:
+	moveobject SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, 20, 2
+	turnobject PLAYER, LEFT
+	showemote EMOTE_SHOCK, PLAYER, 15
+	stowfollower
+	special FadeOutMusic
+	pause 15
+	appear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalApproachMovementAbove
+	scall SaffronUndergroundRivalBattle
+	applymovement SAFFRONUNDERGROUNDSWITCHROOM_RIVAL, SaffronUndergroundRivalExitMovementAbove
+	disappear SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	setscene SCENE_SAFFRONUNDERGROUNDSWITCHROOM_NOOP
+	playmapmusic
+	appearfolloweronestep
+	end
+
+SaffronUndergroundRivalBattle:
+	playmusic MUSIC_RIVAL_ENCOUNTER
+	opentext
+	writetext SaffronUndergroundRivalBeforeText
+	waitbutton
+	closetext
+	checkevent EVENT_GOT_TOTODILE_FROM_ELM
+	iftrue .Totodile
+	checkevent EVENT_GOT_CHIKORITA_FROM_ELM
+	iftrue .Chikorita
+	winlosstext SaffronUndergroundRivalWinText, SaffronUndergroundRivalLossText
+	setlasttalked SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	loadtrainer RIVAL2, RIVAL2_1_TOTODILE
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	sjump .FinishBattle
+
+.Totodile:
+	winlosstext SaffronUndergroundRivalWinText, SaffronUndergroundRivalLossText
+	setlasttalked SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	loadtrainer RIVAL2, RIVAL2_1_CHIKORITA
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+	sjump .FinishBattle
+
+.Chikorita:
+	winlosstext SaffronUndergroundRivalWinText, SaffronUndergroundRivalLossText
+	setlasttalked SAFFRONUNDERGROUNDSWITCHROOM_RIVAL
+	loadtrainer RIVAL2, RIVAL2_1_CYNDAQUIL
+	startbattle
+	dontrestartmapmusic
+	reloadmapafterbattle
+; fallthrough
+.FinishBattle:
+	playmusic MUSIC_RIVAL_AFTER
+	opentext
+	writetext SaffronUndergroundRivalAfterText
+	waitbutton
+	closetext
+	end
+
+SaffronUndergroundRivalApproachMovementBelow:
+	step RIGHT
+	step RIGHT
+	step RIGHT
+	step_end
+
+SaffronUndergroundRivalExitMovementBelow:
+	step LEFT
+	step LEFT
+	step LEFT
+	step_end
+
+SaffronUndergroundRivalApproachMovementLeft:
+	step UP
+	step_end
+
+SaffronUndergroundRivalExitMovementLeft:
+	step DOWN
+	step_end
+
+SaffronUndergroundRivalApproachMovementRight:
+	step UP
+	step_end
+
+SaffronUndergroundRivalExitMovementRight:
+	step DOWN
+	step_end
+
+SaffronUndergroundRivalApproachMovementAbove:
+	step RIGHT
+	step RIGHT
+	step_end
+
+SaffronUndergroundRivalExitMovementAbove:
+	step LEFT
+	step LEFT
+	step_end
+
+SaffronUndergroundRivalBeforeText:
+	text "…Tch. You again."
+
+	para "TEAM ROCKET is"
+	line "hiding down here."
+
+	para "I'll crush them"
+	line "myself. You'll"
+	cont "just get in the"
+	cont "way!"
+	done
+
+SaffronUndergroundRivalWinText:
+	text "…Hmph. Lucky."
+	done
+
+SaffronUndergroundRivalLossText:
+	text "Told you. Stay"
+	line "out of my way."
+	done
+
+SaffronUndergroundRivalAfterText:
+	text "…Fine. Go chase"
+	line "your ROCKETS."
+
+	para "I'm not done"
+	line "getting stronger."
+	done
 
 SaffronUndergroundSwitchRoomUpdateDoorPositionsCallback:
 	checkevent EVENT_BEAT_ROCKET_EXECUTIVEM_3
@@ -704,6 +883,10 @@ SaffronUndergroundSwitchRoom_MapEvents:
 	warp_event 23, 10, SAFFRON_UNDERGROUND_WAREHOUSE, 2
 
 	def_coord_events
+	coord_event 23,  4, SCENE_SAFFRONUNDERGROUNDSWITCHROOM_RIVAL_BATTLE, SaffronUndergroundRivalBelow
+	coord_event 22,  3, SCENE_SAFFRONUNDERGROUNDSWITCHROOM_RIVAL_BATTLE, SaffronUndergroundRivalLeft
+	coord_event 24,  3, SCENE_SAFFRONUNDERGROUNDSWITCHROOM_RIVAL_BATTLE, SaffronUndergroundRivalRight
+	coord_event 23,  2, SCENE_SAFFRONUNDERGROUNDSWITCHROOM_RIVAL_BATTLE, SaffronUndergroundRivalAbove
 
 	def_bg_events
 	bg_event 16,  1, BGEVENT_READ, Switch1Script
@@ -722,6 +905,4 @@ SaffronUndergroundSwitchRoom_MapEvents:
 	object_event 19, 12, SPRITE_ROCKET_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_TRAINER, 1, TrainerGruntF3, EVENT_RETURNED_MACHINE_PART
 	object_event  1, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SaffronUndergroundSwitchRoomSmokeBall, EVENT_SAFFRON_UNDERGROUND_SWITCH_ROOM_SMOKE_BALL
 	object_event 14,  9, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SaffronUndergroundSwitchRoomFullHeal, EVENT_SAFFRON_UNDERGROUND_SWITCH_ROOM_FULL_HEAL
-
-
-
+	object_event 20,  5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_SAFFRON_UNDERGROUND
