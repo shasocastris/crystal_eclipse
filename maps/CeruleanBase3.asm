@@ -225,7 +225,7 @@ ArcherBase3BeforeText:
 	para "That was small fry"
 	line "which was used to"
 	cont "finish funding"
-	cont "this operation."
+	cont "PROJECT ECLIPSE."
 
 	para "And now it's"
 	line "complete!"
@@ -249,7 +249,7 @@ ArcherBase3BeforeText:
 	cont "its immense power."
 
 	para "Thanks for solving"
-	line "all those puzzles!"
+	line "the final puzzle!"
 
 	para "And now you get to"
 	line "face the ultimate"
