@@ -15,8 +15,8 @@ PokemonMansion_MapScripts:
 PokemonMansionMewtwoCallback:
 	checkevent EVENT_FOUGHT_MEWTWO
 	iftrue .NoAppear
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .Appear
+	checkevent EVENT_CLEARED_CERULEAN_CAVE ; Mewtwo fled here at the end of the Rocket arc
+	iftrue .Appear
 	sjump .NoAppear
 
 .Appear:
@@ -39,6 +39,7 @@ PokemonMansionMewtwo:
 	waitbutton
 	closepokepic
 	setevent EVENT_FOUGHT_MEWTWO
+	clearevent EVENT_BLUE_IN_CINNABAR ; Blue now waits on Cinnabar
 	loadvar VAR_BATTLETYPE, BATTLETYPE_FORCEITEM
 	loadwildmon MEWTWO, 70
 	startbattle

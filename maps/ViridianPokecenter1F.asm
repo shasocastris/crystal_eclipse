@@ -15,8 +15,8 @@ ViridianPokecenter1FNurseScript:
 ViridianPokecenter1FCooltrainerMScript:
 	faceplayer
 	opentext
-	checkevent EVENT_BLUE_IN_CINNABAR
-	iftrue .BlueReturned
+	checkevent EVENT_VIRIDIAN_GYM_BLUE
+	iffalse .BlueReturned
 	writetext ViridianPokecenter1FCooltrainerMText
 	waitbutton
 	closetext

@@ -327,8 +327,9 @@ def rainbow_wing_needs_three_beasts(g):
 @test('scenes')
 def mewtwo_battle_and_flag(g):
     """Mewtwo in the Mansion starts a real battle; once fought it never returns."""
-    warp(g, 'POKEMON_MANSION', 4, 12, before=lambda g: set_event(g, 'EVENT_FOUGHT_MEWTWO', False))
-    check(not event(g, 'EVENT_TOHJO_FALLS_MEWTWO'), 'Mewtwo hidden with all badges')
+    warp(g, 'POKEMON_MANSION', 4, 12, before=lambda g: [set_event(g, 'EVENT_FOUGHT_MEWTWO', False),
+                                                        set_event(g, 'EVENT_CLEARED_CERULEAN_CAVE')])
+    check(not event(g, 'EVENT_TOHJO_FALLS_MEWTWO'), 'Mewtwo hidden after the Cerulean Base finale')
     base = g.state()
     interact(g, 'down')
     check(wait_for(g, 'StartBattle', max_presses=60), 'no battle started')
