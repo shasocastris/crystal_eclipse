@@ -27,15 +27,15 @@ _VictoryRoadGateBadgeCheckScript:
 	writetext VictoryRoadGateOfficerText
 	promptbutton
 	readvar VAR_BADGES
-	ifgreater NUM_JOHTO_BADGES - 1, .AllEightBadges
+	ifequal NUM_BADGES, .AllBadges
 	writetext VictoryRoadGateNotEnoughBadgesText
 	waitbutton
 	closetext
 	applymovement PLAYER, VictoryRoadGateStepDownMovement
 	end
 
-.AllEightBadges:
-	writetext VictoryRoadGateEightBadgesText
+.AllBadges:
+	writetext VictoryRoadGateAllBadgesText
 	waitbutton
 	closetext
 	setscene SCENE_VICTORYROADGATE_NOOP
@@ -58,31 +58,25 @@ VictoryRoadGateOfficerText:
 	done
 
 VictoryRoadGateNotEnoughBadgesText:
-	text "You don't have all"
-	line "the GYM BADGES of"
-	cont "JOHTO."
+	text "The ELITE FOUR"
+	line "aren't even here."
+
+	para "They're in KANTO,"
+	line "looking into TEAM"
+	cont "ROCKET's schemes."
 
 	para "I'm sorry, but I"
 	line "can't let you go"
 	cont "through."
 	done
 
-VictoryRoadGateEightBadgesText:
-	text "Oh! The eight"
-	line "BADGES of JOHTO!"
+VictoryRoadGateAllBadgesText:
+	text "Oh! All sixteen"
+	line "BADGES of JOHTO"
+	cont "and KANTO!"
 
-	para "But the LEAGUE is"
-	line "closed for now."
-
-	para "TEAM ROCKET has"
-	line "the CHAMPION busy."
-
-	para "Wait… You're the"
-	line "trainer who freed"
-	cont "the RADIO TOWER!"
-
-	para "I'll contact LANCE"
-	line "right away."
+	para "The ELITE FOUR are"
+	line "back from KANTO."
 
 	para "Please, go right"
 	line "on through!"
@@ -113,21 +107,21 @@ VictoryRoadGate_MapEvents:
 	db 0, 0 ; filler
 
 	def_warp_events
-	warp_event 17,  7, ROUTE_22, 1
-	warp_event 18,  7, ROUTE_22, 1
+	warp_event 17, 13, ROUTE_22, 1
+	warp_event 18, 13, ROUTE_22, 1
 	warp_event  9, 17, ROUTE_26, 1
 	warp_event 10, 17, ROUTE_26, 1
 	warp_event  9,  0, VICTORY_ROAD, 1
 	warp_event 10,  0, VICTORY_ROAD, 1
-	warp_event  1,  7, ROUTE_28, 2
-	warp_event  2,  7, ROUTE_28, 2
+	warp_event  1, 13, ROUTE_28, 2
+	warp_event  2, 13, ROUTE_28, 2
 
 	def_coord_events
-	coord_event 10, 11, SCENE_VICTORYROADGATE_BADGE_CHECK, VictoryRoadGateBadgeCheckScript
+	coord_event 10,  5, SCENE_VICTORYROADGATE_BADGE_CHECK, VictoryRoadGateBadgeCheckScript
 
 	def_bg_events
 
 	def_object_events
-	object_event  8, 11, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateOfficerScript, -1
-	object_event  7,  5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateLeftBlackBeltScript, EVENT_OPENED_MT_SILVER
-	object_event 12,  5, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateRightBlackBeltScript, EVENT_FOUGHT_SNORLAX
+	object_event  8,  5, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateOfficerScript, -1
+	object_event  7, 11, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateLeftBlackBeltScript, EVENT_OPENED_MT_SILVER
+	object_event 12, 11, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, VictoryRoadGateRightBlackBeltScript, EVENT_FOUGHT_SNORLAX
