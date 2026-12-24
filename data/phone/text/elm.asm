@@ -239,28 +239,15 @@ ElmPhoneSuicuneText:
 	line "<PLAY_G>!"
 	done
 
-ElmPhoneGiftText:
-	text "Hello, <PLAY_G>?"
-
-	para "I have something"
-	line "here for you."
-
-	para "Could you swing by"
-	line "my LAB?"
-
-	para "See you later!"
-	done
-
 ElmPhoneSSTicketText:
 	text "Hello, <PLAY_G>?"
 
-	para "PROF.OAK told me"
-	line "what happened at"
-	cont "the LEAGUE."
+	para "I heard you got"
+	line "the RISINGBADGE!"
 
-	para "These rumors about"
-	line "TEAM ROCKET worry"
-	cont "me too."
+	para "There are rumors"
+	line "TEAM ROCKET is"
+	cont "back in KANTO."
 
 	para "Could you come by"
 	line "my LAB? I have"

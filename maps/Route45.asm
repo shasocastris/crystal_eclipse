@@ -244,7 +244,7 @@ TrainerHikerParry:
 .WantsBattle:
 	scall Route45RematchM
 	winlosstext HikerParry3BeatenText, 0
-	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
+	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue .LoadFight3
 ; fallthrough
 	loadtrainer HIKER, PARRY2

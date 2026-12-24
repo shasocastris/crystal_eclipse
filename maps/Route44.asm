@@ -55,7 +55,7 @@ TrainerBirdKeeperVance1:
 .WantsBattle:
 	scall Route44RematchM
 	winlosstext BirdKeeperVance1BeatenText, 0
-	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
+	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue .LoadFight3
 ; fallthrough
 	loadtrainer BIRD_KEEPER, VANCE2
@@ -180,7 +180,7 @@ TrainerFisherWilton1:
 .WantsBattle:
 	scall Route44RematchM
 	winlosstext FisherWilton1BeatenText, 0
-	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
+	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue .LoadFight3
 ; fallthrough
 	loadtrainer FISHER, WILTON2

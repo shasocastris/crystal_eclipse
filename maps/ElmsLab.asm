@@ -94,13 +94,14 @@ ProfElmScript:
 	opentext
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftrue ElmCheckMasterBall
-	checkevent EVENT_BEAT_ELITE_FOUR
+	checkflag ENGINE_RISINGBADGE
 	iftrue ElmGiveTicketScript
 ElmCheckMasterBall:
 	checkevent EVENT_GOT_MASTER_BALL_FROM_ELM
 	iftrue ElmCheckMistStone
-	checkflag ENGINE_RISINGBADGE
-	iftrue ElmGiveMasterBallScript
+	loadmonindex 1, TOGEKISS
+	special FindPartyMonThatSpeciesYourTrainerID
+	iftrue ShowElmTogekissScript
 ElmCheckMistStone:
 	checkevent EVENT_GOT_MIST_STONE_FROM_ELM
 	iftrue ElmScript_CallYou
@@ -396,6 +397,15 @@ ElmScript_NoRoomForMistStone:
 	closetext
 	end
 
+ShowElmTogekissScript:
+	writetext ShowElmTogeticText1
+	waitbutton
+	closetext
+	showemote EMOTE_SHOCK, ELMSLAB_ELM, 15
+	setevent EVENT_SHOWED_TOGETIC_TO_ELM ; Togekiss counts, so the Mist Stone still unlocks
+	opentext
+	writetext ShowElmTogekissText
+	promptbutton
 ElmGiveMasterBallScript:
 	writetext ElmGiveMasterBallText1
 	promptbutton
@@ -1157,6 +1167,18 @@ ShowElmTogeticText3:
 	cont "to be done."
 	done
 
+ShowElmTogekissText:
+	text "Wait… That's a"
+	line "TOGEKISS!?"
+
+	para "TOGEPI's line can"
+	line "evolve even"
+	cont "further!"
+
+	para "Your bond with it"
+	line "must be special."
+	done
+
 ElmGiveMistStoneText1:
 	text "Thanks, <PLAY_G>!"
 	line "You're helping"
@@ -1211,11 +1233,9 @@ AideText_AfterTheft:
 	done
 
 ElmGiveMasterBallText1:
-	text "ELM: Hi, <PLAY_G>!"
-	line "Thanks to you, my"
-
-	para "research is going"
-	line "great!"
+	text "Thanks to you, my"
+	line "research has made"
+	cont "a breakthrough!"
 
 	para "Take this as a"
 	line "token of my"

@@ -575,6 +575,9 @@ PetrelShipAfterText:
 	line "more where that"
 	cont "came from."
 
+	para "This won't delay"
+	line "PROJECT ECLIPSE."
+
 	para "We'll meet again"
 	line "in KANTO, kid."
 	done

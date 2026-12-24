@@ -69,7 +69,6 @@ ElmPhoneCallerScript:
 	ifequal SPECIALCALL_WILDHUNT, .wildhunt
 	ifequal SPECIALCALL_SUICUNE, .suicune
 	ifequal SPECIALCALL_SSTICKET, .ssticket
-	ifequal SPECIALCALL_MASTERBALL, .gift
 	farwritetext ElmPhoneDiscoveredPokerusText
 	specialphonecall SPECIALCALL_NONE
 	end
@@ -99,11 +98,6 @@ ElmPhoneCallerScript:
 
 .suicune
 	farwritetext ElmPhoneSuicuneText
-	specialphonecall SPECIALCALL_NONE
-	end
-
-.gift
-	farwritetext ElmPhoneGiftText
 	specialphonecall SPECIALCALL_NONE
 	end
 

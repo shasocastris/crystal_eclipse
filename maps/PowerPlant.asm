@@ -290,20 +290,20 @@ PowerPlantManager:
 	setevent EVENT_RESTORED_POWER_TO_KANTO
 	clearevent EVENT_GOLDENROD_TRAIN_STATION_GENTLEMAN
 .ReturnedMachinePart:
-	checkevent EVENT_GOT_TM07_ZAP_CANNON
-	iftrue .GotZapCannon
+	checkevent EVENT_GOT_HM07_WATERFALL
+	iftrue .GotWaterfall
 	writetext PowerPlantManagerTakeThisTMText
 	promptbutton
-	verbosegiveitem TM_ZAP_CANNON, 3
+	verbosegiveitem HM_WATERFALL
 	iffalse .NoRoom
-	setevent EVENT_GOT_TM07_ZAP_CANNON
-	writetext PowerPlantManagerTM07IsZapCannonText
+	setevent EVENT_GOT_HM07_WATERFALL
+	writetext PowerPlantManagerTM07IsWaterfallText
 	waitbutton
 .NoRoom:
 	closetext
 	end
 
-.GotZapCannon:
+.GotWaterfall:
 	writetext PowerPlantManagerMyBelovedGeneratorText
 	waitbutton
 	closetext
@@ -362,18 +362,18 @@ PowerPlantManagerTakeThisTMText:
 	line "as a reward!"
 	done
 
-PowerPlantManagerTM07IsZapCannonText:
-	text "MANAGER: TM07 is"
-	line "my ZAP CANNON."
+PowerPlantManagerTM07IsWaterfallText:
+	text "MANAGER: HM07 is"
+	line "my WATERFALL."
 
-	para "It's a powerful"
-	line "technique!"
+	para "It's good for"
+	line "exploring caves!"
 
-	para "It's not what any-"
-	line "one would consider"
+	para "And a reliable"
+	line "WATER move that"
 
-	para "accurate, but it"
-	line "packs a wallop!"
+	para "can make the enemy"
+	line "#MON flinch!"
 	done
 
 PowerPlantManagerMyBelovedGeneratorText:
