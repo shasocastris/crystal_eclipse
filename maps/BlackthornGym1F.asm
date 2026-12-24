@@ -34,8 +34,9 @@ BlackthornGym1FBouldersCallback:
 BlackthornGymClairScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, ClairRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, ClairRematchScript
 	checkflag ENGINE_RISINGBADGE
 	iftrue .AlreadyGotBadge
 	checkevent EVENT_BEAT_CLAIR
@@ -99,40 +100,41 @@ BlackthornGymClairScript:
 	closetext
 	end
 
-ClairRematchScript:
-	checkevent EVENT_CLAIR_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_GOT_DRATINI
-	iffalse .ClairReject
-	loadmonindex 1, DRAGONITE
-	special FindPartyMonThatSpeciesYourTrainerID
-	iffalse .ClairRejectNoDragonite
-	writetext ClairRematchText
-	waitbutton
-	closetext
-	winlosstext ClairRematchWinLossText, ClairLossText
-	loadtrainer CLAIR, CLAIR2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_CLAIR_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenClairAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;ClairRematchScript:
+;	checkevent EVENT_CLAIR_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_GOT_DRATINI
+;	iffalse .ClairReject
+;	loadmonindex 1, DRAGONITE
+;	special FindPartyMonThatSpeciesYourTrainerID
+;	iffalse .ClairRejectNoDragonite
+;	writetext ClairRematchText
+;	waitbutton
+;	closetext
+;	winlosstext ClairRematchWinLossText, ClairLossText
+;	loadtrainer CLAIR, CLAIR2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_CLAIR_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenClairAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.ClairReject
-	writetext ClairRejectText
-	waitbutton
-	closetext
-	end
+;.ClairReject
+;	writetext ClairRejectText
+;	waitbutton
+;	closetext
+;	end
 
-.ClairRejectNoDragonite
-	writetext ClairRejectNoDragoniteText
-	waitbutton
-	closetext
-	end
+;.ClairRejectNoDragonite
+;	writetext ClairRejectNoDragoniteText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerCooltrainermPaul:
 	trainer COOLTRAINERM, PAUL, EVENT_BEAT_COOLTRAINERM_PAUL, CooltrainermPaulSeenText, CooltrainermPaulBeatenText, 0, .Script
@@ -329,87 +331,92 @@ BlackthornGymClairText_League:
 	line "thing you've got."
 	done
 
-ClairRematchText:
-	text "You think your"
-	line "training is enough"
-	cont "to face me again?"
+; Unused: rematches dropped
+;ClairRematchText:
+;	text "You think your"
+;	line "training is enough"
+;	cont "to face me again?"
 
-	para "I won't hold back!"
-	done
+;	para "I won't hold back!"
+;	done
 
-ClairRematchWinLossText:
-	text "Your mastery is"
-	line "undeniable. Even"
-	cont "dragons bow to"
-	cont "you."
-	done
+; Unused: rematches dropped
+;ClairRematchWinLossText:
+;	text "Your mastery is"
+;	line "undeniable. Even"
+;	cont "dragons bow to"
+;	cont "you."
+;	done
 
-BeatenClairAgainText:
-	text "Magnificent! You"
-	line "truly are a master"
-	cont "trainer!"
+; Unused: rematches dropped
+;BeatenClairAgainText:
+;	text "Magnificent! You"
+;	line "truly are a master"
+;	cont "trainer!"
 
-	para "I see why Lance"
-	line "speaks so highly"
-	cont "of you."
-	done
+;	para "I see why Lance"
+;	line "speaks so highly"
+;	cont "of you."
+;	done
 
-ClairRejectText:
-	text "So, you think"
-	line "you're ready for"
-	cont "another battle?"
+; Unused: rematches dropped
+;ClairRejectText:
+;	text "So, you think"
+;	line "you're ready for"
+;	cont "another battle?"
 
-	para "I won't accept"
-	line "just anyone as a"
-	cont "worthy opponent."
+;	para "I won't accept"
+;	line "just anyone as a"
+;	cont "worthy opponent."
 
-	para "Have you received"
-	line "the sacred DRATINI"
-	cont "from the DRAGON"
-	cont "SHRINE?"
+;	para "Have you received"
+;	line "the sacred DRATINI"
+;	cont "from the DRAGON"
+;	cont "SHRINE?"
 
-	para "Only those who"
-	line "have proven their"
-	cont "worth to the"
-	cont "dragon elders…"
+;	para "Only those who"
+;	line "have proven their"
+;	cont "worth to the"
+;	cont "dragon elders…"
 
-	para "And earned the"
-	line "trust of a dragon"
-	cont "#MON…"
+;	para "And earned the"
+;	line "trust of a dragon"
+;	cont "#MON…"
 
-	para "Are qualified to"
-	line "face me at my"
-	cont "full strength."
+;	para "Are qualified to"
+;	line "face me at my"
+;	cont "full strength."
 
-	para "Return when you"
-	line "have that DRATINI."
-	cont "Then we'll see if"
-	cont "you're worthy."
-	done
+;	para "Return when you"
+;	line "have that DRATINI."
+;	cont "Then we'll see if"
+;	cont "you're worthy."
+;	done
 
-ClairRejectNoDragoniteText:
-	text "I see you have the"
-	line "DRATINI from the"
-	cont "DRAGON SHRINE."
+; Unused: rematches dropped
+;ClairRejectNoDragoniteText:
+;	text "I see you have the"
+;	line "DRATINI from the"
+;	cont "DRAGON SHRINE."
 
-	para "But have you truly"
-	line "bonded with it?"
+;	para "But have you truly"
+;	line "bonded with it?"
 
-	para "A dragon master"
-	line "must raise their"
-	cont "dragon to its"
-	cont "full potential."
+;	para "A dragon master"
+;	line "must raise their"
+;	cont "dragon to its"
+;	cont "full potential."
 
-	para "Return when your"
-	line "DRATINI has become"
-	cont "a mighty"
-	cont "DRAGONITE."
+;	para "Return when your"
+;	line "DRATINI has become"
+;	cont "a mighty"
+;	cont "DRAGONITE."
 
-	para "Only then will I"
-	line "recognize you as"
-	cont "a true dragon"
-	cont "trainer."
-	done
+;	para "Only then will I"
+;	line "recognize you as"
+;	cont "a true dragon"
+;	cont "trainer."
+;	done
 
 CooltrainermPaulSeenText:
 	text "Your first battle"

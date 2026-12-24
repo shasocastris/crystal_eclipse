@@ -31,8 +31,9 @@ GoldenrodGymNoop2Scene:
 GoldenrodGymWhitneyScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, WhitneyRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, WhitneyRematchScript
 	checkevent EVENT_BEAT_WHITNEY
 	iftrue .FightDone
 	writetext WhitneyBeforeText
@@ -91,31 +92,32 @@ GoldenrodGymWhitneyScript:
 	closetext
 	end
 
-WhitneyRematchScript:
-	checkevent EVENT_WHITNEY_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_HEALED_MOOMOO
-	iffalse .WhitneyReject
-	opentext
-	writetext WhitneyRematchText
-	waitbutton
-	closetext
-	winlosstext WhitneyRematchWinLossText, WhitneyLossText
-	loadtrainer WHITNEY, WHITNEY2
-	startbattle
-	reloadmapafterbattle
-.RematchDone
-	opentext
-	writetext BeatenWhitneyAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;WhitneyRematchScript:
+;	checkevent EVENT_WHITNEY_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_HEALED_MOOMOO
+;	iffalse .WhitneyReject
+;	opentext
+;	writetext WhitneyRematchText
+;	waitbutton
+;	closetext
+;	winlosstext WhitneyRematchWinLossText, WhitneyLossText
+;	loadtrainer WHITNEY, WHITNEY2
+;	startbattle
+;	reloadmapafterbattle
+;.RematchDone
+;	opentext
+;	writetext BeatenWhitneyAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.WhitneyReject
-	writetext WhitneyRejectText
-	waitbutton
-	closetext
-	end
+;.WhitneyReject
+;	writetext WhitneyRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerLassCarrie:
 	trainer LASS, CARRIE, EVENT_BEAT_LASS_CARRIE, LassCarrieSeenText, LassCarrieBeatenText, 0, .Script
@@ -297,48 +299,52 @@ WhitneyStrenghtSurfFlyText:
 	line "FLY are similar."
 	done
 
-WhitneyRematchText:
-	text "I've been working"
-	line "super hard with"
-	cont "my #MON!"
-	para "This time, I won't"
-	line "cry if I lose!"
-	done
+; Unused: rematches dropped
+;WhitneyRematchText:
+;	text "I've been working"
+;	line "super hard with"
+;	cont "my #MON!"
+;	para "This time, I won't"
+;	line "cry if I lose!"
+;	done
 
-WhitneyRematchWinLossText:
-	text "That was such a"
-	line "fun battle! You're"
-	cont "incredible!"
-	done
+; Unused: rematches dropped
+;WhitneyRematchWinLossText:
+;	text "That was such a"
+;	line "fun battle! You're"
+;	cont "incredible!"
+;	done
 
-BeatenWhitneyAgainText:
-	text "Wow! You beat me"
-	line "again!"
+; Unused: rematches dropped
+;BeatenWhitneyAgainText:
+;	text "Wow! You beat me"
+;	line "again!"
 
-	para "I'm not even sad!"
-	line "That battle was"
-	cont "so exciting!"
-	done
+;	para "I'm not even sad!"
+;	line "That battle was"
+;	cont "so exciting!"
+;	done
 
-WhitneyRejectText:
-	text "Oh my! I'd love"
-	line "to have another"
-	cont "battle with you!"
+; Unused: rematches dropped
+;WhitneyRejectText:
+;	text "Oh my! I'd love"
+;	line "to have another"
+;	cont "battle with you!"
 
-	para "But I heard poor"
-	line "MOOMOO at the"
-	cont "farm is really"
-	cont "sick!"
+;	para "But I heard poor"
+;	line "MOOMOO at the"
+;	cont "farm is really"
+;	cont "sick!"
 
-	para "You should help"
-	line "heal her first."
-	cont "She needs lots of"
-	cont "BERRIES!"
+;	para "You should help"
+;	line "heal her first."
+;	cont "She needs lots of"
+;	cont "BERRIES!"
 
-	para "Come back after"
-	line "you've helped"
-	cont "MOOMOO get better!"
-	done
+;	para "Come back after"
+;	line "you've helped"
+;	cont "MOOMOO get better!"
+;	done
 
 LassCarrieSeenText:
 	text "Don't let my"

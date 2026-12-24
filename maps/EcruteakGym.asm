@@ -33,8 +33,9 @@ EcruteakGymNoopScene:
 EcruteakGymMortyScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, MortyRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, MortyRematchScript
 	checkevent EVENT_BEAT_MORTY
 	iftrue .FightDone
 	writetext MortyIntroText
@@ -80,31 +81,32 @@ EcruteakGymMortyScript:
 	closetext
 	end
 
-MortyRematchScript:
-    checkevent EVENT_MORTY_REMATCH
-    iftrue .RematchDone
-    checkevent EVENT_FOUGHT_HO_OH
-    iffalse .MortyReject
-    writetext MortyRematchText
-    waitbutton
-    closetext
-    winlosstext MortyRematchWinLossText, MortyLossText
-    loadtrainer MORTY, MORTY2
-    startbattle
-    reloadmapafterbattle
-    setevent EVENT_MORTY_REMATCH
-.RematchDone
-    opentext
-    writetext BeatenMortyAgainText
-    waitbutton
-    closetext
-    end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;MortyRematchScript:
+;    checkevent EVENT_MORTY_REMATCH
+;    iftrue .RematchDone
+;    checkevent EVENT_FOUGHT_HO_OH
+;    iffalse .MortyReject
+;    writetext MortyRematchText
+;    waitbutton
+;    closetext
+;    winlosstext MortyRematchWinLossText, MortyLossText
+;    loadtrainer MORTY, MORTY2
+;    startbattle
+;    reloadmapafterbattle
+;    setevent EVENT_MORTY_REMATCH
+;.RematchDone
+;    opentext
+;    writetext BeatenMortyAgainText
+;    waitbutton
+;    closetext
+;    end
 
-.MortyReject
-    writetext MortyRejectText
-    waitbutton
-    closetext
-    end
+;.MortyReject
+;    writetext MortyRejectText
+;    waitbutton
+;    closetext
+;    end
 
 EcruteakGymClosed:
 	applymovement PLAYER, EcruteakGymPlayerStepUpMovement
@@ -299,53 +301,57 @@ MortyFightDoneText:
 	line "that…"
 	done
 
-MortyRematchText:
-    text "The spirits have"
-    line "whispered of your"
-    cont "return."
+; Unused: rematches dropped
+;MortyRematchText:
+;    text "The spirits have"
+;    line "whispered of your"
+;    cont "return."
 
-    para "My ghosts and I"
-    line "have prepared for"
-    cont "this moment."
-    done
+;    para "My ghosts and I"
+;    line "have prepared for"
+;    cont "this moment."
+;    done
 
-MortyRematchWinLossText:
-    text "The spirits speak"
-    line "of your strength"
-    cont "and courage."
-    done
+; Unused: rematches dropped
+;MortyRematchWinLossText:
+;    text "The spirits speak"
+;    line "of your strength"
+;    cont "and courage."
+;    done
 
-BeatenMortyAgainText:
-    text "You have proven"
-    line "your worth again."
+; Unused: rematches dropped
+;BeatenMortyAgainText:
+;    text "You have proven"
+;    line "your worth again."
 
-    para "Your bond with"
-    line "#MON exceeds"
-    cont "this world."
-    done
+;    para "Your bond with"
+;    line "#MON exceeds"
+;    cont "this world."
+;    done
 
-MortyRejectText:
-	text "I sense great"
-	line "power within you,"
-	cont "but something is"
-	cont "missing…"
+; Unused: rematches dropped
+;MortyRejectText:
+;	text "I sense great"
+;	line "power within you,"
+;	cont "but something is"
+;	cont "missing…"
 
-	para "The rainbow-"
-	line "colored #MON"
-	cont "that I spoke of"
-	cont "before…"
+;	para "The rainbow-"
+;	line "colored #MON"
+;	cont "that I spoke of"
+;	cont "before…"
 
-	para "You must encounter"
-	line "it first. Only"
-	cont "then will our"
-	cont "spirits be ready"
-	cont "for battle."
+;	para "You must encounter"
+;	line "it first. Only"
+;	cont "then will our"
+;	cont "spirits be ready"
+;	cont "for battle."
 
-	para "Seek out the"
-	line "legendary HO-OH."
-	cont "When you have met"
-	cont "it, return to me."
-	done
+;	para "Seek out the"
+;	line "legendary HO-OH."
+;	cont "When you have met"
+;	cont "it, return to me."
+;	done
 
 SageJeffreySeenText:
 	text "I spent the spring"

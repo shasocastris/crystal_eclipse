@@ -21,8 +21,9 @@ VioletGym_MapScripts:
 VioletGymFalknerScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, FalknerRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, FalknerRematchScript
 	checkevent EVENT_BEAT_FALKNER
 	iftrue .FightDone
 	writetext FalknerIntroText
@@ -65,35 +66,36 @@ VioletGymFalknerScript:
 	closetext
 	end
 
-FalknerRematchScript:
-	checkevent EVENT_FALKNER_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_FOUGHT_ARTICUNO
-	iffalse .FalknerReject
-	checkevent EVENT_FOUGHT_ZAPDOS
-	iffalse .FalknerReject
-	checkevent EVENT_FOUGHT_MOLTRES
-	iffalse .FalknerReject
-	writetext FalknerRematchText
-	waitbutton
-	closetext
-	winlosstext FalknerRematchWinLossText, FalknerLossText
-	loadtrainer FALKNER, FALKNER2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_FALKNER_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenFalknerAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;FalknerRematchScript:
+;	checkevent EVENT_FALKNER_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_FOUGHT_ARTICUNO
+;	iffalse .FalknerReject
+;	checkevent EVENT_FOUGHT_ZAPDOS
+;	iffalse .FalknerReject
+;	checkevent EVENT_FOUGHT_MOLTRES
+;	iffalse .FalknerReject
+;	writetext FalknerRematchText
+;	waitbutton
+;	closetext
+;	winlosstext FalknerRematchWinLossText, FalknerLossText
+;	loadtrainer FALKNER, FALKNER2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_FALKNER_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenFalknerAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.FalknerReject
-	writetext FalknerRejectText
-	waitbutton
-	closetext
-	end
+;.FalknerReject
+;	writetext FalknerRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerBirdKeeperRod:
 	trainer BIRD_KEEPER, ROD, EVENT_BEAT_BIRD_KEEPER_ROD, BirdKeeperRodSeenText, BirdKeeperRodBeatenText, 0, .Script
@@ -180,36 +182,39 @@ FalknerLossText:
 	line "changes course."
 	done
 
-FalknerRematchText:
-	text "I've been training"
-	line "hard to prove that"
-	cont "my Flying-type"
-	cont "#MON can rise"
-	cont "above any trials,"
+; Unused: rematches dropped
+;FalknerRematchText:
+;	text "I've been training"
+;	line "hard to prove that"
+;	cont "my Flying-type"
+;	cont "#MON can rise"
+;	cont "above any trials,"
 
-	para "so I won't go down"
-	line "easily this time."
+;	para "so I won't go down"
+;	line "easily this time."
 
-	para "Prepare to be"
-	line "grounded!"
-	done
+;	para "Prepare to be"
+;	line "grounded!"
+;	done
 
-FalknerRematchWinLossText:
-	text "Even in defeat, I"
-	line "feel the thrill of"
-	cont "the skies calling"
-	cont "me onward."
-	done
+; Unused: rematches dropped
+;FalknerRematchWinLossText:
+;	text "Even in defeat, I"
+;	line "feel the thrill of"
+;	cont "the skies calling"
+;	cont "me onward."
+;	done
 
-BeatenFalknerAgainText:
-	text "You've bested me"
-	line "once again."
+; Unused: rematches dropped
+;BeatenFalknerAgainText:
+;	text "You've bested me"
+;	line "once again."
 
-	para "I'll keep soaring"
-	line "higher, until the"
-	cont "day I surpass even"
-	cont "you."
-	done
+;	para "I'll keep soaring"
+;	line "higher, until the"
+;	cont "day I surpass even"
+;	cont "you."
+;	done
 
 ReceivedZephyrBadgeText:
 	text "<PLAYER> received"
@@ -268,25 +273,26 @@ FalknerFightDoneText:
 	line "master!"
 	done
 
-FalknerRejectText:
-	text "ARTICUNO, ZAPDOS,"
-	line "MOLTRES…"
+; Unused: rematches dropped
+;FalknerRejectText:
+;	text "ARTICUNO, ZAPDOS,"
+;	line "MOLTRES…"
 
-	para "Until you have"
-	line "witnessed their"
-	cont "majesty firsthand,"
+;	para "Until you have"
+;	line "witnessed their"
+;	cont "majesty firsthand,"
 
-	para "you are not ready"
-	line "to face my full"
-	cont "strength."
+;	para "you are not ready"
+;	line "to face my full"
+;	cont "strength."
 
-	para "Seek them out."
+;	para "Seek them out."
 
-	para "Only then will our"
-	line "battle truly honor"
-	cont "the spirit of bird"
-	cont "#MON!"
-	done
+;	para "Only then will our"
+;	line "battle truly honor"
+;	cont "the spirit of bird"
+;	cont "#MON!"
+;	done
 
 BirdKeeperRodSeenText:
 	text "The keyword is"

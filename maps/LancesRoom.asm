@@ -52,18 +52,23 @@ Script_ApproachLanceFromRight:
 LancesRoomLanceScript:
 	turnobject LANCESROOM_LANCE, LEFT
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, LanceRematchScript
+; Champion repeat visits use the rematch script; LANCE2 is the first-win team
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, LanceRematchScript
+	checkevent EVENT_BEAT_ELITE_FOUR
+	iftrue LanceRematchScript
 	writetext LanceBattleIntroText
 	waitbutton
 	closetext
 	winlosstext LanceBattleWinText, LanceLossText
 	setlasttalked LANCESROOM_LANCE
-	loadtrainer CHAMPION, LANCE1
+;	loadtrainer CHAMPION, LANCE1
+	loadtrainer CHAMPION, LANCE2
 	startbattle
 	dontrestartmapmusic
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CHAMPION_LANCE
+	setevent EVENT_BEAT_ELITE_FOUR_REMATCH ; opens Mt. Silver (Oak) and Shamouti Mew
 	opentext
 	writetext LanceBattleAfterText
 	waitbutton

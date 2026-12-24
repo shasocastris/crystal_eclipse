@@ -11,8 +11,9 @@ PewterGym_MapScripts:
 PewterGymBrockScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, BrockRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, BrockRematchScript
 	checkflag ENGINE_BOULDERBADGE
 	iftrue .FightDone
 	writetext BrockIntroText
@@ -40,31 +41,32 @@ PewterGymBrockScript:
 	closetext
 	end
 
-BrockRematchScript:
-	checkevent EVENT_BROCK_REMATCH
-	iftrue .RematchDone
-	checkflag ENGINE_MT_MOON_SQUARE_CLEFAIRY
-	iffalse .BrockReject
-	writetext BrockRematchText
-	waitbutton
-	closetext
-	winlosstext BrockRematchWinLossText, BrockLossText
-	loadtrainer BROCK, BROCK2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BROCK_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenBrockAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;BrockRematchScript:
+;	checkevent EVENT_BROCK_REMATCH
+;	iftrue .RematchDone
+;	checkflag ENGINE_MT_MOON_SQUARE_CLEFAIRY
+;	iffalse .BrockReject
+;	writetext BrockRematchText
+;	waitbutton
+;	closetext
+;	winlosstext BrockRematchWinLossText, BrockLossText
+;	loadtrainer BROCK, BROCK2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BROCK_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenBrockAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.BrockReject
-	writetext BrockRejectText
-	waitbutton
-	closetext
-	end
+;.BrockReject
+;	writetext BrockRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerCamperJerry:
 	trainer CAMPER, JERRY, EVENT_BEAT_CAMPER_JERRY, CamperJerrySeenText, CamperJerryBeatenText, 0, .Script
@@ -176,80 +178,84 @@ BrockFightDoneText:
 	cont "er too."
 	done
 
-BrockRematchText:
-	text "Wow! So you really"
-	line "saw the CLEFAIRY"
-	cont "dance at MT. MOON!"
+; Unused: rematches dropped
+;BrockRematchText:
+;	text "Wow! So you really"
+;	line "saw the CLEFAIRY"
+;	cont "dance at MT. MOON!"
 
-	para "Anyone who can"
-	line "witness such a"
-	cont "rare sight, must"
-	cont "be a truly"
-	cont "dedicated trainer!"
+;	para "Anyone who can"
+;	line "witness such a"
+;	cont "rare sight, must"
+;	cont "be a truly"
+;	cont "dedicated trainer!"
 
-	para "Let me show you"
-	line "how much stronger"
-	cont "my rock-types"
-	cont "have become!"
-	done
+;	para "Let me show you"
+;	line "how much stronger"
+;	cont "my rock-types"
+;	cont "have become!"
+;	done
 
-BrockRematchWinLossText:
-	text "You have the heart"
-	line "of a true explorer"
-	cont "and trainer!"
-	done
+; Unused: rematches dropped
+;BrockRematchWinLossText:
+;	text "You have the heart"
+;	line "of a true explorer"
+;	cont "and trainer!"
+;	done
 
-BeatenBrockAgainText:
-	text "Thanks for that"
-	line "great battle!"
+; Unused: rematches dropped
+;BeatenBrockAgainText:
+;	text "Thanks for that"
+;	line "great battle!"
 
-	para "Training with you"
-	line "has taught me a"
-	cont "lot about the bond"
-	cont "between a trainer"
-	cont "and their #MON."
+;	para "Training with you"
+;	line "has taught me a"
+;	cont "lot about the bond"
+;	cont "between a trainer"
+;	cont "and their #MON."
 
-	para "Keep exploring and"
-	line "discovering new"
-	cont "things out there!"
+;	para "Keep exploring and"
+;	line "discovering new"
+;	cont "things out there!"
 
-	para "Who knows what"
-	line "other rare sights"
-	cont "you'll find!"
-	done
+;	para "Who knows what"
+;	line "other rare sights"
+;	cont "you'll find!"
+;	done
 
-BrockRejectText:
-	text "Hey there! You"
-	line "want to battle"
-	cont "again?"
+; Unused: rematches dropped
+;BrockRejectText:
+;	text "Hey there! You"
+;	line "want to battle"
+;	cont "again?"
 
-	para "I've been training"
-	line "with rock-types"
-	cont "from all over."
+;	para "I've been training"
+;	line "with rock-types"
+;	cont "from all over."
 
-	para "But I heard about"
-	line "something special"
-	cont "at MT. MOON…"
+;	para "But I heard about"
+;	line "something special"
+;	cont "at MT. MOON…"
 
-	para "There's a legend"
-	line "about CLEFAIRY"
-	cont "dancing under the"
-	cont "moonlight there."
+;	para "There's a legend"
+;	line "about CLEFAIRY"
+;	cont "dancing under the"
+;	cont "moonlight there."
 
-	para "If you've seen"
-	line "that rare sight"
-	cont "at MT. MOON"
-	cont "SQUARE…"
+;	para "If you've seen"
+;	line "that rare sight"
+;	cont "at MT. MOON"
+;	cont "SQUARE…"
 
-	para "Then you'll have"
-	line "proven you're a"
-	cont "true explorer!"
+;	para "Then you'll have"
+;	line "proven you're a"
+;	cont "true explorer!"
 
-	para "Come back after"
-	line "you've witnessed"
-	cont "the CLEFAIRY"
-	cont "dance!"
-	done
+;	para "Come back after"
+;	line "you've witnessed"
+;	cont "the CLEFAIRY"
+;	cont "dance!"
+;	done
 
 CamperJerrySeenText:
 	text "The trainers of"

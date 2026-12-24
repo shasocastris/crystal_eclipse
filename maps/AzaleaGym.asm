@@ -24,8 +24,9 @@ AzaleaGym_MapScripts:
 AzaleaGymBugsyScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, BugsyRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, BugsyRematchScript
 	checkevent EVENT_BEAT_BUGSY
 	iftrue .FightDone
 	writetext BugsyText_INeverLose
@@ -68,31 +69,32 @@ AzaleaGymBugsyScript:
 	closetext
 	end
 
-BugsyRematchScript:
-	checkevent EVENT_BUGSY_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_WON_BUG_CONTEST
-	iffalse .BugsyReject
-	writetext BugsyRematchText
-	waitbutton
-	closetext
-	winlosstext BugsyRematchWinLossText, BugsyLossText
-	loadtrainer BUGSY, BUGSY2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BUGSY_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenBugsyAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;BugsyRematchScript:
+;	checkevent EVENT_BUGSY_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_WON_BUG_CONTEST
+;	iffalse .BugsyReject
+;	writetext BugsyRematchText
+;	waitbutton
+;	closetext
+;	winlosstext BugsyRematchWinLossText, BugsyLossText
+;	loadtrainer BUGSY, BUGSY2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BUGSY_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenBugsyAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.BugsyReject
-	writetext BugsyRejectText
-	waitbutton
-	closetext
-	end
+;.BugsyReject
+;	writetext BugsyRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerTwinsAmyandmay1:
 	trainer TWINS, AMYANDMAY1, EVENT_BEAT_TWINS_AMY_AND_MAY, TwinsAmyandmay1SeenText, TwinsAmyandmay1BeatenText, 0, .AfterScript
@@ -251,49 +253,53 @@ BugsyText_BugMonsAreDeep:
 	line "ites thoroughly."
 	done
 
-BugsyRematchText:
-	text "My bug #MON"
-	line "have trained deep"
-	cont "in Ilex Forest!"
+; Unused: rematches dropped
+;BugsyRematchText:
+;	text "My bug #MON"
+;	line "have trained deep"
+;	cont "in Ilex Forest!"
 
-	para "Time to show their"
-	line "true power!"
-	done
+;	para "Time to show their"
+;	line "true power!"
+;	done
 
-BugsyRematchWinLossText:
-	text "Amazing! Your bond"
-	line "with your #MON"
-	cont "is inspiring!"
-	done
+; Unused: rematches dropped
+;BugsyRematchWinLossText:
+;	text "Amazing! Your bond"
+;	line "with your #MON"
+;	cont "is inspiring!"
+;	done
 
-BeatenBugsyAgainText:
-	text "You beat me again!"
+; Unused: rematches dropped
+;BeatenBugsyAgainText:
+;	text "You beat me again!"
 
-	para "This loss will"
-	line "only make my bug"
-	cont "#MON and I"
-	cont "stronger!"
-	done
+;	para "This loss will"
+;	line "only make my bug"
+;	cont "#MON and I"
+;	cont "stronger!"
+;	done
 
-BugsyRejectText:
-	text "Hey there! I'd"
-	line "love to have a"
-	cont "rematch with you!"
+; Unused: rematches dropped
+;BugsyRejectText:
+;	text "Hey there! I'd"
+;	line "love to have a"
+;	cont "rematch with you!"
 
-	para "But first, you"
-	line "should experience"
-	cont "the thrill of the"
-	cont "Bug Catching"
-	cont "Contest!"
+;	para "But first, you"
+;	line "should experience"
+;	cont "the thrill of the"
+;	cont "Bug Catching"
+;	cont "Contest!"
 
-	para "Win the contest"
-	line "and prove your"
-	cont "skills with Bug"
-	cont "#MON first!"
+;	para "Win the contest"
+;	line "and prove your"
+;	cont "skills with Bug"
+;	cont "#MON first!"
 
-	para "Then we'll our"
-	line "battle together!"
-	done
+;	para "Then we'll our"
+;	line "battle together!"
+;	done
 
 BugCatcherBennySeenText:
 	text "Bug #MON evolve"

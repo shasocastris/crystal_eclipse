@@ -14,8 +14,9 @@ CeladonGym_MapScripts:
 CeladonGymErikaScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, ErikaRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, ErikaRematchScript
 	checkflag ENGINE_RAINBOWBADGE
 	iftrue .FightDone
 	writetext ErikaBeforeBattleText
@@ -49,31 +50,32 @@ CeladonGymErikaScript:
 	closetext
 	end
 
-ErikaRematchScript:
-	checkevent EVENT_ERIKA_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_GOT_POKE_FLUTE
-	iffalse .ErikaReject
-	writetext ErikaRematchText
-	waitbutton
-	closetext
-	winlosstext ErikaRematchWinLossText, ErikaLossText
-	loadtrainer ERIKA, ERIKA2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_ERIKA_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenErikaAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;ErikaRematchScript:
+;	checkevent EVENT_ERIKA_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_GOT_POKE_FLUTE
+;	iffalse .ErikaReject
+;	writetext ErikaRematchText
+;	waitbutton
+;	closetext
+;	winlosstext ErikaRematchWinLossText, ErikaLossText
+;	loadtrainer ERIKA, ERIKA2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_ERIKA_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenErikaAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.ErikaReject
-	writetext ErikaRejectText
-	waitbutton
-	closetext
-	end
+;.ErikaReject
+;	writetext ErikaRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerLassMichelle:
 	trainer LASS, MICHELLE, EVENT_BEAT_LASS_MICHELLE, LassMichelleSeenText, LassMichelleBeatenText, 0, .Script
@@ -215,73 +217,77 @@ ErikaAfterBattleText:
 	line "to do better…"
 	done
 
-ErikaRematchText:
-	text "Oh, how lovely!"
-	line "You have the"
-	cont "POKé FLUTE!"
+; Unused: rematches dropped
+;ErikaRematchText:
+;	text "Oh, how lovely!"
+;	line "You have the"
+;	cont "POKé FLUTE!"
 
-	para "Such a beautiful"
-	line "instrument that"
-	cont "brings life and"
-	cont "awakening!"
+;	para "Such a beautiful"
+;	line "instrument that"
+;	cont "brings life and"
+;	cont "awakening!"
 
-	para "Someone who"
-	line "appreciates such"
-	cont "natural harmony…"
+;	para "Someone who"
+;	line "appreciates such"
+;	cont "natural harmony…"
 
-	para "Is worthy of"
-	line "seeing how my"
-	cont "grass #MON"
-	cont "have blossomed!"
-	done
+;	para "Is worthy of"
+;	line "seeing how my"
+;	cont "grass #MON"
+;	cont "have blossomed!"
+;	done
 
-ErikaRematchWinLossText:
-	text "Like a beautiful"
-	line "dance in my"
-	cont "garden!"
-	done
+; Unused: rematches dropped
+;ErikaRematchWinLossText:
+;	text "Like a beautiful"
+;	line "dance in my"
+;	cont "garden!"
+;	done
 
-BeatenErikaAgainText:
-	text "That was such a"
-	line "beautiful battle!"
+; Unused: rematches dropped
+;BeatenErikaAgainText:
+;	text "That was such a"
+;	line "beautiful battle!"
 
-	para "Your #MON and"
-	line "the POKé FLUTE"
-	cont "both create"
-	cont "wonderful harmony."
+;	para "Your #MON and"
+;	line "the POKé FLUTE"
+;	cont "both create"
+;	cont "wonderful harmony."
 
-	para "Please visit my"
-	line "garden anytime!"
-	done
+;	para "Please visit my"
+;	line "garden anytime!"
+;	done
 
-ErikaRejectText:
-	text "Oh my! You'd like"
-	line "to battle again?"
+; Unused: rematches dropped
+;ErikaRejectText:
+;	text "Oh my! You'd like"
+;	line "to battle again?"
 
-	para "How wonderful!"
-	line "But first…"
+;	para "How wonderful!"
+;	line "But first…"
 
-	para "I've heard about"
-	line "a beautiful melody"
-	cont "that can awaken"
-	cont "sleeping #MON."
+;	para "I've heard about"
+;	line "a beautiful melody"
+;	cont "that can awaken"
+;	cont "sleeping #MON."
 
-	para "The POKé FLUTE"
-	line "creates such"
-	cont "lovely, natural"
-	cont "music…"
+;	para "The POKé FLUTE"
+;	line "creates such"
+;	cont "lovely, natural"
+;	cont "music…"
 
-	para "Someone who has"
-	line "that instrument"
-	cont "understands the"
-	cont "harmony between"
-	cont "trainer and"
-	cont "#MON."
+;	para "Someone who has"
+;	line "that instrument"
+;	cont "understands the"
+;	cont "harmony between"
+;	cont "trainer and"
+;	cont "#MON."
 
-	para "Please return when"
-	line "you have the"
-	cont "POKé FLUTE!"
-	done
+;	para "Please return when"
+;	line "you have the"
+;	cont "POKé FLUTE!"
+;	done
 
 LassMichelleSeenText:
 	text "Do you think a"

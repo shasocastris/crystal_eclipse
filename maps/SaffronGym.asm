@@ -14,8 +14,9 @@ SaffronGym_MapScripts:
 SaffronGymSabrinaScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, SabrinaRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, SabrinaRematchScript
 	checkflag ENGINE_MARSHBADGE
 	iftrue .FightDone
 	writetext SabrinaIntroText
@@ -51,42 +52,43 @@ SaffronGymSabrinaScript:
 	closetext
 	end
 
-SabrinaRematchScript:
-	checkevent EVENT_SABRINA_REMATCH
-	iftrue .RematchDone
-	callasm .CheckPsychicTypeCompletion
-	ifequal 1, .RematchReady
-	writetext SabrinaRejectText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;SabrinaRematchScript:
+;	checkevent EVENT_SABRINA_REMATCH
+;	iftrue .RematchDone
+;	callasm .CheckPsychicTypeCompletion
+;	ifequal 1, .RematchReady
+;	writetext SabrinaRejectText
+;	waitbutton
+;	closetext
+;	end
 
-.RematchReady:
-	writetext SabrinaRematchText
-	waitbutton
-	closetext
-	winlosstext SabrinaRematchWinLossText, SabrinaLossText
-	loadtrainer SABRINA, SABRINA2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_SABRINA_REMATCH
+;.RematchReady:
+;	writetext SabrinaRematchText
+;	waitbutton
+;	closetext
+;	winlosstext SabrinaRematchWinLossText, SabrinaLossText
+;	loadtrainer SABRINA, SABRINA2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_SABRINA_REMATCH
 
-.RematchDone:
-	opentext
-	writetext BeatenSabrinaAgainText
-	waitbutton
-	closetext
-	end
+;.RematchDone:
+;	opentext
+;	writetext BeatenSabrinaAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.CheckPsychicTypeCompletion
-		ld a, PSYCHIC_TYPE
-		farcall CheckAllTypeSpeciesCaught
-		ld a, 0
-		jr nc, .done
-		ld a, 1
-	.done:
-		ld [wScriptVar], a
-		ret
+;.CheckPsychicTypeCompletion
+;		ld a, PSYCHIC_TYPE
+;		farcall CheckAllTypeSpeciesCaught
+;		ld a, 0
+;		jr nc, .done
+;		ld a, 1
+;	.done:
+;		ld [wScriptVar], a
+;		ret
 
 TrainerMediumRebecca:
 	trainer MEDIUM, REBECCA, EVENT_BEAT_MEDIUM_REBECCA, MediumRebeccaSeenText, MediumRebeccaBeatenText, 0, .Script
@@ -249,53 +251,57 @@ SabrinaFightDoneText:
 	line "power…"
 	done
 
-SabrinaRematchText:
-	text "…Remarkable."
+; Unused: rematches dropped
+;SabrinaRematchText:
+;	text "…Remarkable."
 
-	para "I sense them all."
-	line "Every psychic"
-	cont "#MON."
+;	para "I sense them all."
+;	line "Every psychic"
+;	cont "#MON."
 
-	para "That knowledge…"
-	line "is the only thing"
-	cont "I respect enough"
-	cont "to face with my"
-	cont "full power."
-	done
+;	para "That knowledge…"
+;	line "is the only thing"
+;	cont "I respect enough"
+;	cont "to face with my"
+;	cont "full power."
+;	done
 
-SabrinaRematchWinLossText:
-	text "I did not foresee"
-	line "this outcome…"
+; Unused: rematches dropped
+;SabrinaRematchWinLossText:
+;	text "I did not foresee"
+;	line "this outcome…"
 
-	para "Your mind has"
-	line "truly evolved."
-	done
+;	para "Your mind has"
+;	line "truly evolved."
+;	done
 
-BeatenSabrinaAgainText:
-	text "And now you've"
-	line "beaten me twice."
+; Unused: rematches dropped
+;BeatenSabrinaAgainText:
+;	text "And now you've"
+;	line "beaten me twice."
 
-	para "Whatever you face"
-	line "next… I don't"
-	cont "think I need my"
-	cont "powers to know"
-	cont "how it ends."
-	done
+;	para "Whatever you face"
+;	line "next… I don't"
+;	cont "think I need my"
+;	cont "powers to know"
+;	cont "how it ends."
+;	done
 
-SabrinaRejectText:
-	text "I sense great"
-	line "strength in you."
+; Unused: rematches dropped
+;SabrinaRejectText:
+;	text "I sense great"
+;	line "strength in you."
 
-	para "But not yet the"
-	line "attunement I seek."
+;	para "But not yet the"
+;	line "attunement I seek."
 
-	para "Seek out every"
-	line "psychic #MON."
+;	para "Seek out every"
+;	line "psychic #MON."
 
-	para "When you have,"
-	line "you'll know."
-	cont "And so will I."
-	done
+;	para "When you have,"
+;	line "you'll know."
+;	cont "And so will I."
+;	done
 
 MediumRebeccaSeenText:
 	text "The power of all"

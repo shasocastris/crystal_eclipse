@@ -124,8 +124,9 @@ CeruleanGymGruntByeText:
 CeruleanGymMistyScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, MistyRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, MistyRematchScript
 	checkflag ENGINE_CASCADEBADGE
 	iftrue .FightDone
 	writetext MistyIntroText
@@ -150,31 +151,32 @@ CeruleanGymMistyScript:
 	closetext
 	end
 
-MistyRematchScript:
-	checkevent EVENT_MISTY_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_FOUGHT_LUGIA
-	iffalse .MistyReject
-	writetext MistyRematchText
-	waitbutton
-	closetext
-	winlosstext MistyRematchWinLossText, MistyLossText
-	loadtrainer MISTY, MISTY2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_MISTY_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenMistyAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;MistyRematchScript:
+;	checkevent EVENT_MISTY_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_FOUGHT_LUGIA
+;	iffalse .MistyReject
+;	writetext MistyRematchText
+;	waitbutton
+;	closetext
+;	winlosstext MistyRematchWinLossText, MistyLossText
+;	loadtrainer MISTY, MISTY2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_MISTY_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenMistyAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.MistyReject
-	writetext MistyRejectText
-	waitbutton
-	closetext
-	end
+;.MistyReject
+;	writetext MistyRejectText
+;	waitbutton
+;	closetext
+;	end
 
 MistyIntroText:
 	text "MISTY: I was ex-"
@@ -226,102 +228,106 @@ MistyFightDoneText:
 	line "skilled trainers."
 	done
 
-MistyRematchText:
-	text "Wow! You actually"
-	line "encountered LUGIA!"
+; Unused: rematches dropped
+;MistyRematchText:
+;	text "Wow! You actually"
+;	line "encountered LUGIA!"
 
-	para "The guardian of"
-	line "the seas! That's"
-	cont "so incredible!"
+;	para "The guardian of"
+;	line "the seas! That's"
+;	cont "so incredible!"
 
-	para "I've always"
-	line "dreamed of meeting"
-	cont "such a magnificent"
-	cont "water-type!"
+;	para "I've always"
+;	line "dreamed of meeting"
+;	cont "such a magnificent"
+;	cont "water-type!"
 
-	para "Anyone who can"
-	line "face LUGIA must"
-	cont "understand the"
-	cont "true power of"
-	cont "water #MON!"
+;	para "Anyone who can"
+;	line "face LUGIA must"
+;	cont "understand the"
+;	cont "true power of"
+;	cont "water #MON!"
 
-	para "Now I can battle"
-	line "you with my full"
-	cont "strength!"
+;	para "Now I can battle"
+;	line "you with my full"
+;	cont "strength!"
 
-	para "Let's make waves!"
-	done
+;	para "Let's make waves!"
+;	done
 
-MistyRematchWinLossText:
-	text "Fantastic! Your"
-	line "#MON flow like"
-	cont "water in battle!"
+; Unused: rematches dropped
+;MistyRematchWinLossText:
+;	text "Fantastic! Your"
+;	line "#MON flow like"
+;	cont "water in battle!"
 
-	para "I can see why"
-	line "LUGIA would"
-	cont "acknowledge your"
-	cont "strength!"
+;	para "I can see why"
+;	line "LUGIA would"
+;	cont "acknowledge your"
+;	cont "strength!"
 
-	para "You've truly"
-	line "mastered the art"
-	cont "of #MON"
-	cont "training!"
-	done
+;	para "You've truly"
+;	line "mastered the art"
+;	cont "of #MON"
+;	cont "training!"
+;	done
 
-BeatenMistyAgainText:
-	text "That was such an"
-	line "amazing battle!"
+; Unused: rematches dropped
+;BeatenMistyAgainText:
+;	text "That was such an"
+;	line "amazing battle!"
 
-	para "Battling someone"
-	line "who's faced LUGIA"
-	cont "has taught me so"
-	cont "much!"
+;	para "Battling someone"
+;	line "who's faced LUGIA"
+;	cont "has taught me so"
+;	cont "much!"
 
-	para "The ocean is vast"
-	line "and full of"
-	cont "mysteries…"
+;	para "The ocean is vast"
+;	line "and full of"
+;	cont "mysteries…"
 
-	para "Just like the bond"
-	line "between trainers"
-	cont "and their #MON!"
+;	para "Just like the bond"
+;	line "between trainers"
+;	cont "and their #MON!"
 
-	para "Keep riding those"
-	line "waves of"
-	cont "adventure!"
-	done
+;	para "Keep riding those"
+;	line "waves of"
+;	cont "adventure!"
+;	done
 
-MistyRejectText:
-	text "Oh, hi! You want"
-	line "to battle again?"
+; Unused: rematches dropped
+;MistyRejectText:
+;	text "Oh, hi! You want"
+;	line "to battle again?"
 
-	para "I've been training"
-	line "my water #MON"
-	cont "in new ways!"
+;	para "I've been training"
+;	line "my water #MON"
+;	cont "in new ways!"
 
-	para "But I heard about"
-	line "something amazing…"
+;	para "But I heard about"
+;	line "something amazing…"
 
-	para "There's a legend-"
-	line "ary bird #MON"
-	cont "that commands the"
-	cont "seas themselves!"
+;	para "There's a legend-"
+;	line "ary bird #MON"
+;	cont "that commands the"
+;	cont "seas themselves!"
 
-	para "LUGIA, the"
-	line "guardian of the"
-	cont "ocean depths…"
+;	para "LUGIA, the"
+;	line "guardian of the"
+;	cont "ocean depths…"
 
-	para "If you've faced"
-	line "such a powerful"
-	cont "water master…"
+;	para "If you've faced"
+;	line "such a powerful"
+;	cont "water master…"
 
-	para "Then you'll be"
-	line "worthy of my"
-	cont "strongest team!"
+;	para "Then you'll be"
+;	line "worthy of my"
+;	cont "strongest team!"
 
-	para "Come back when"
-	line "you've encountered"
-	cont "LUGIA!"
-	done
+;	para "Come back when"
+;	line "you've encountered"
+;	cont "LUGIA!"
+;	done
 
 TrainerSwimmerfDiana:
 	trainer SWIMMERF, DIANA, EVENT_BEAT_SWIMMERF_DIANA, SwimmerfDianaSeenText, SwimmerfDianaBeatenText, 0, .Script

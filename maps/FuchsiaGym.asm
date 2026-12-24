@@ -17,8 +17,9 @@ FuchsiaGymJanineScript:
 	applymovement FUCHSIAGYM_JANINE, Movement_NinjaSpin
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, JanineRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, JanineRematchScript
 	writetext JanineText_DisappointYou
 	waitbutton
 	closetext
@@ -71,43 +72,44 @@ FuchsiaGymJanineScript:
 	closetext
 	end
 
-JanineRematchScript:
-	checkevent EVENT_JANINE_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_FULL_RESTORE
-	iffalse .JanineReject
-	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_REVIVE
-	iffalse .JanineReject
-	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_POTION
-	iffalse .JanineReject
-	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_ELIXER
-	iffalse .JanineReject
-	checkevent EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
-	iffalse .JanineReject
-	checkevent EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
-	iffalse .JanineReject
-	checkevent EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
-	iffalse .JanineReject
-	writetext JanineRematchText
-	waitbutton
-	closetext
-	winlosstext JanineRematchWinLossText, JanineLossText
-	loadtrainer JANINE, JANINE2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_JANINE_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenJanineAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;JanineRematchScript:
+;	checkevent EVENT_JANINE_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_FULL_RESTORE
+;	iffalse .JanineReject
+;	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_REVIVE
+;	iffalse .JanineReject
+;	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_POTION
+;	iffalse .JanineReject
+;	checkevent EVENT_UNDERGROUND_PATH_HIDDEN_MAX_ELIXER
+;	iffalse .JanineReject
+;	checkevent EVENT_ROCK_TUNNEL_1F_HIDDEN_X_ACCURACY
+;	iffalse .JanineReject
+;	checkevent EVENT_ROCK_TUNNEL_1F_HIDDEN_X_DEFEND
+;	iffalse .JanineReject
+;	checkevent EVENT_ROCK_TUNNEL_B1F_HIDDEN_MAX_POTION
+;	iffalse .JanineReject
+;	writetext JanineRematchText
+;	waitbutton
+;	closetext
+;	winlosstext JanineRematchWinLossText, JanineLossText
+;	loadtrainer JANINE, JANINE2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_JANINE_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenJanineAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.JanineReject
-	writetext JanineRejectText
-	waitbutton
-	closetext
-	end
+;.JanineReject
+;	writetext JanineRejectText
+;	waitbutton
+;	closetext
+;	end
 
 LassAliceScript:
 	checkevent EVENT_BEAT_LASS_ALICE
@@ -360,65 +362,69 @@ JanineText_ApplyMyself:
 	cont "Father and you!"
 	done
 
-JanineRematchText:
-	text "Impressive…"
+; Unused: rematches dropped
+;JanineRematchText:
+;	text "Impressive…"
 
-	para "You found every"
-	line "hidden item in the"
-	cont "UNDERGROUND PATH"
-	cont "and ROCK TUNNEL."
+;	para "You found every"
+;	line "hidden item in the"
+;	cont "UNDERGROUND PATH"
+;	cont "and ROCK TUNNEL."
 
-	para "You have earned"
-	line "the right to face"
-	cont "my secret ninja"
-	cont "techniques!"
+;	para "You have earned"
+;	line "the right to face"
+;	cont "my secret ninja"
+;	cont "techniques!"
 
-	para "Prepare yourself!"
-	done
+;	para "Prepare yourself!"
+;	done
 
-JanineRematchWinLossText:
-	text "I have been"
-	line "defeated by a"
-	cont "worthy opponent."
-	done
+; Unused: rematches dropped
+;JanineRematchWinLossText:
+;	text "I have been"
+;	line "defeated by a"
+;	cont "worthy opponent."
+;	done
 
-BeatenJanineAgainText:
-	text "That battle showed"
-	line "the difference"
-	cont "between us."
+; Unused: rematches dropped
+;BeatenJanineAgainText:
+;	text "That battle showed"
+;	line "the difference"
+;	cont "between us."
 
-	para "Continue honing"
-	line "your powers of"
-	cont "observation."
+;	para "Continue honing"
+;	line "your powers of"
+;	cont "observation."
 
-	para "A true ninja never"
-	line "stops learning the"
-	cont "shadows' secrets."
-	done
+;	para "A true ninja never"
+;	line "stops learning the"
+;	cont "shadows' secrets."
+;	done
 
-JanineRejectText:
-	text "…You wish to test"
-	line "your skills"
-	cont "against me again?"
+; Unused: rematches dropped
+;JanineRejectText:
+;	text "…You wish to test"
+;	line "your skills"
+;	cont "against me again?"
 
-	para "In the shadows of"
-	line "the UNDERGROUND"
-	cont "PATH and the"
-	cont "depths of ROCK"
-	cont "TUNNEL…"
+;	para "In the shadows of"
+;	line "the UNDERGROUND"
+;	cont "PATH and the"
+;	cont "depths of ROCK"
+;	cont "TUNNEL…"
 
-	para "Hidden treasures"
-	line "await those with"
-	cont "keen eyes."
+;	para "Hidden treasures"
+;	line "await those with"
+;	cont "keen eyes."
 
-	para "Find all the"
-	line "secret items in"
-	cont "those dark places."
+;	para "Find all the"
+;	line "secret items in"
+;	cont "those dark places."
 
-	para "Only then will I"
-	line "consider your"
-	cont "request."
-	done
+;	para "Only then will I"
+;	line "consider your"
+;	cont "request."
+;	done
 
 LassAliceBeforeText:
 	text "Fufufu!"

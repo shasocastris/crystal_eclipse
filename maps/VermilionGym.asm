@@ -13,8 +13,9 @@ VermilionGym_MapScripts:
 VermilionGymSurgeScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, LtSurgeRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, LtSurgeRematchScript
 	checkflag ENGINE_THUNDERBADGE
 	iftrue .FightDone
 	writetext LtSurgeIntroText
@@ -44,31 +45,32 @@ VermilionGymSurgeScript:
 	closetext
 	end
 
-LtSurgeRematchScript:
-	checkevent EVENT_SURGE_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_OLIVINE_LIGHTHOUSE_6F_LIGHT_BALL
-	iffalse .LtSurgeReject
-	writetext LtSurgeRematchText
-	waitbutton
-	closetext
-	winlosstext LtSurgeRematchWinLossText, LtSurgeLossText
-	loadtrainer LT_SURGE, LT_SURGE2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_SURGE_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenLtSurgeAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;LtSurgeRematchScript:
+;	checkevent EVENT_SURGE_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_OLIVINE_LIGHTHOUSE_6F_LIGHT_BALL
+;	iffalse .LtSurgeReject
+;	writetext LtSurgeRematchText
+;	waitbutton
+;	closetext
+;	winlosstext LtSurgeRematchWinLossText, LtSurgeLossText
+;	loadtrainer LT_SURGE, LT_SURGE2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_SURGE_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenLtSurgeAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.LtSurgeReject
-	writetext LtSurgeRejectText
-	waitbutton
-	closetext
-	end
+;.LtSurgeReject
+;	writetext LtSurgeRejectText
+;	waitbutton
+;	closetext
+;	end
 
 TrainerGentlemanGregory:
 	trainer GENTLEMAN, GREGORY, EVENT_BEAT_GENTLEMAN_GREGORY, GentlemanGregorySeenText, GentlemanGregoryBeatenText, 0, .Script
@@ -186,73 +188,77 @@ LtSurgeFightDoneText:
 	line "are still at it!"
 	done
 
-LtSurgeRematchText:
-	text "Wahaha! So you"
-	line "found the LIGHT"
-	cont "BALL at OLIVINE"
-	cont "LIGHTHOUSE!"
+; Unused: rematches dropped
+;LtSurgeRematchText:
+;	text "Wahaha! So you"
+;	line "found the LIGHT"
+;	cont "BALL at OLIVINE"
+;	cont "LIGHTHOUSE!"
 
-	para "That takes real"
-	line "dedication! I like"
-	cont "that in a trainer!"
+;	para "That takes real"
+;	line "dedication! I like"
+;	cont "that in a trainer!"
 
-	para "Get ready for a"
-	line "battle that'll"
-	cont "shock you!"
-	done
+;	para "Get ready for a"
+;	line "battle that'll"
+;	cont "shock you!"
+;	done
 
-LtSurgeRematchWinLossText:
-	text "You've got more"
-	line "spark than I"
-	cont "gave you credit"
-	cont "for!"
-	done
+; Unused: rematches dropped
+;LtSurgeRematchWinLossText:
+;	text "You've got more"
+;	line "spark than I"
+;	cont "gave you credit"
+;	cont "for!"
+;	done
 
-BeatenLtSurgeAgainText:
-	text "That was a real"
-	line "shocker of a"
-	cont "battle!"
+; Unused: rematches dropped
+;BeatenLtSurgeAgainText:
+;	text "That was a real"
+;	line "shocker of a"
+;	cont "battle!"
 
-	para "You and your"
-	line "#MON have"
-	cont "serious voltage!"
+;	para "You and your"
+;	line "#MON have"
+;	cont "serious voltage!"
 
-	para "Keep that electric"
-	line "energy flowing,"
-	cont "kid!"
-	done
+;	para "Keep that electric"
+;	line "energy flowing,"
+;	cont "kid!"
+;	done
 
-LtSurgeRejectText:
-	text "Hey there, kid!"
-	line "Looking for a"
-	cont "shocking rematch?"
+; Unused: rematches dropped
+;LtSurgeRejectText:
+;	text "Hey there, kid!"
+;	line "Looking for a"
+;	cont "shocking rematch?"
 
-	para "But first, let me"
-	line "tell you about"
-	cont "something"
-	cont "electric!"
+;	para "But first, let me"
+;	line "tell you about"
+;	cont "something"
+;	cont "electric!"
 
-	para "I heard there's a"
-	line "special item at"
-	cont "the OLIVINE"
-	cont "LIGHTHOUSE…"
+;	para "I heard there's a"
+;	line "special item at"
+;	cont "the OLIVINE"
+;	cont "LIGHTHOUSE…"
 
-	para "A LIGHT BALL that"
-	line "boosts electric"
-	cont "power!"
+;	para "A LIGHT BALL that"
+;	line "boosts electric"
+;	cont "power!"
 
-	para "Any trainer who"
-	line "can find that rare"
-	cont "item…"
+;	para "Any trainer who"
+;	line "can find that rare"
+;	cont "item…"
 
-	para "Shows they've got"
-	line "the spark to face"
-	cont "my full voltage!"
+;	para "Shows they've got"
+;	line "the spark to face"
+;	cont "my full voltage!"
 
-	para "Come back when"
-	line "you've got that"
-	cont "LIGHT BALL!"
-	done
+;	para "Come back when"
+;	line "you've got that"
+;	cont "LIGHT BALL!"
+;	done
 
 GentlemanGregorySeenText:
 	text "You're here to"

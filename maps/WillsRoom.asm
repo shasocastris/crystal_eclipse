@@ -43,29 +43,30 @@ WillsRoomDoorLocksBehindYouScript:
 WillScript_Battle:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .WillRematch
-	checkevent EVENT_BEAT_ELITE_4_WILL
-	iftrue WillScript_AfterBattle
-	writetext WillScript_WillBeforeText
-	waitbutton
-	closetext
-	winlosstext WillScript_WillBeatenText, WillLossText
-	loadtrainer WILL, WILL1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ELITE_4_WILL
-	opentext
-	writetext WillScript_WillDefeatText
-	waitbutton
-	closetext
-	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $16 ; open door
-	refreshmap
-	closetext
-	setevent EVENT_WILLS_ROOM_EXIT_OPEN
-	waitsfx
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, .WillRematch
+;	checkevent EVENT_BEAT_ELITE_4_WILL
+;	iftrue WillScript_AfterBattle
+;	writetext WillScript_WillBeforeText
+;	waitbutton
+;	closetext
+;	winlosstext WillScript_WillBeatenText, WillLossText
+;	loadtrainer WILL, WILL1
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BEAT_ELITE_4_WILL
+;	opentext
+;	writetext WillScript_WillDefeatText
+;	waitbutton
+;	closetext
+;	playsound SFX_ENTER_DOOR
+;	changeblock 4, 2, $16 ; open door
+;	refreshmap
+;	closetext
+;	setevent EVENT_WILLS_ROOM_EXIT_OPEN
+;	waitsfx
+;	end
 
 .WillRematch:
 	checkevent EVENT_BEAT_ELITE_4_WILL
@@ -90,11 +91,12 @@ WillScript_Battle:
 	waitsfx
 	end
 
-WillScript_AfterBattle:
-	writetext WillScript_WillDefeatText
-	waitbutton
-	closetext
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;WillScript_AfterBattle:
+;	writetext WillScript_WillDefeatText
+;	waitbutton
+;	closetext
+;	end
 
 WillScript_AfterBattleRematch:
 	writetext WillScript_WillDefeatRematchText
@@ -110,38 +112,39 @@ WillsRoom_EnterMovement:
 	step UP ; the follower clears the closing door
 	step_end
 
-WillScript_WillBeforeText:
-	text "Welcome to #MON"
-	line "LEAGUE, <PLAYER>."
+; Unused: first team dropped
+;WillScript_WillBeforeText:
+;	text "Welcome to #MON"
+;	line "LEAGUE, <PLAYER>."
 
-	para "The LEAGUE is"
-	line "closed, but LANCE"
-	cont "called us back."
+;	para "The LEAGUE is"
+;	line "closed, but LANCE"
+;	cont "called us back."
 
-	para "He says you drove"
-	line "TEAM ROCKET out of"
-	cont "GOLDENROD."
+;	para "He says you drove"
+;	line "TEAM ROCKET out of"
+;	cont "GOLDENROD."
 
-	para "Allow me to intro-"
-	line "duce myself. I am"
-	cont "WILL."
+;	para "Allow me to intro-"
+;	line "duce myself. I am"
+;	cont "WILL."
 
-	para "I have trained all"
-	line "around the world,"
+;	para "I have trained all"
+;	line "around the world,"
 
-	para "making my psychic"
-	line "#MON powerful."
+;	para "making my psychic"
+;	line "#MON powerful."
 
-	para "And, at last, I've"
-	line "been accepted into"
-	cont "the ELITE FOUR."
+;	para "And, at last, I've"
+;	line "been accepted into"
+;	cont "the ELITE FOUR."
 
-	para "I can only keep"
-	line "getting better!"
+;	para "I can only keep"
+;	line "getting better!"
 
-	para "Losing is not an"
-	line "option!"
-	done
+;	para "Losing is not an"
+;	line "option!"
+;	done
 
 WillScript_WillBeatenText:
 	text "I… I can't…"
@@ -153,23 +156,24 @@ WillLossText:
 	line "yours broke."
 	done
 
-WillScript_WillDefeatText:
-	text "Even though I was"
-	line "defeated, I won't"
-	cont "change my course."
+; Unused: first team dropped
+;WillScript_WillDefeatText:
+;	text "Even though I was"
+;	line "defeated, I won't"
+;	cont "change my course."
 
-	para "I will continue"
-	line "battling until I"
+;	para "I will continue"
+;	line "battling until I"
 
-	para "stand above all"
-	line "trainers!"
+;	para "stand above all"
+;	line "trainers!"
 
-	para "Now, <PLAYER>, move"
-	line "on and experience"
+;	para "Now, <PLAYER>, move"
+;	line "on and experience"
 
-	para "the true ferocity"
-	line "of the ELITE FOUR."
-	done
+;	para "the true ferocity"
+;	line "of the ELITE FOUR."
+;	done
 
 WillScript_WillBeforeRematchText:
 	text "Welcome back to"

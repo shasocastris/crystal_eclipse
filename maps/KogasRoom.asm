@@ -43,29 +43,30 @@ KogasRoomDoorLocksBehindYouScript:
 KogaScript_Battle:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .KogaRematch
-	checkevent EVENT_BEAT_ELITE_4_KOGA
-	iftrue KogaScript_AfterBattle
-	writetext KogaScript_KogaBeforeText
-	waitbutton
-	closetext
-	winlosstext KogaScript_KogaBeatenText, KogaLossText
-	loadtrainer KOGA, KOGA1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ELITE_4_KOGA
-	opentext
-	writetext KogaScript_KogaDefeatText
-	waitbutton
-	closetext
-	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $16 ; open door
-	refreshmap
-	closetext
-	setevent EVENT_KOGAS_ROOM_EXIT_OPEN
-	waitsfx
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, .KogaRematch
+;	checkevent EVENT_BEAT_ELITE_4_KOGA
+;	iftrue KogaScript_AfterBattle
+;	writetext KogaScript_KogaBeforeText
+;	waitbutton
+;	closetext
+;	winlosstext KogaScript_KogaBeatenText, KogaLossText
+;	loadtrainer KOGA, KOGA1
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BEAT_ELITE_4_KOGA
+;	opentext
+;	writetext KogaScript_KogaDefeatText
+;	waitbutton
+;	closetext
+;	playsound SFX_ENTER_DOOR
+;	changeblock 4, 2, $16 ; open door
+;	refreshmap
+;	closetext
+;	setevent EVENT_KOGAS_ROOM_EXIT_OPEN
+;	waitsfx
+;	end
 
 .KogaRematch:
     checkevent EVENT_BEAT_ELITE_4_KOGA
@@ -90,11 +91,12 @@ KogaScript_Battle:
     waitsfx
     end
 
-KogaScript_AfterBattle:
-	writetext KogaScript_KogaDefeatText
-	waitbutton
-	closetext
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;KogaScript_AfterBattle:
+;	writetext KogaScript_KogaDefeatText
+;	waitbutton
+;	closetext
+;	end
 
 KogaScript_AfterBattleRematch:
 	writetext KogaScript_KogaDefeatRematchText
@@ -110,43 +112,44 @@ KogasRoom_EnterMovement:
 	step UP ; the follower clears the closing door
 	step_end
 
-KogaScript_KogaBeforeText:
-	text "Fwahahahaha!"
+; Unused: first team dropped
+;KogaScript_KogaBeforeText:
+;	text "Fwahahahaha!"
 
-	para "I am KOGA of the"
-	line "ELITE FOUR."
+;	para "I am KOGA of the"
+;	line "ELITE FOUR."
 
-	para "I live in shadows,"
-	line "a ninja!"
+;	para "I live in shadows,"
+;	line "a ninja!"
 
-	para "My spies tell me"
-	line "ROCKET is stirring"
-	cont "in KANTO again."
+;	para "My spies tell me"
+;	line "ROCKET is stirring"
+;	cont "in KANTO again."
 
-	para "Before I hunt"
-	line "them, let me test"
-	cont "the one who drove"
-	cont "them from JOHTO!"
+;	para "Before I hunt"
+;	line "them, let me test"
+;	cont "the one who drove"
+;	cont "them from JOHTO!"
 
-	para "My intricate style"
-	line "will confound and"
-	cont "destroy you!"
+;	para "My intricate style"
+;	line "will confound and"
+;	cont "destroy you!"
 
-	para "Confusion, sleep,"
-	line "poison…"
+;	para "Confusion, sleep,"
+;	line "poison…"
 
-	para "Prepare to be the"
-	line "victim of my sin-"
-	cont "ister technique!"
+;	para "Prepare to be the"
+;	line "victim of my sin-"
+;	cont "ister technique!"
 
-	para "Fwahahahaha!"
+;	para "Fwahahahaha!"
 
-	para "#MON is not"
-	line "merely about brute"
+;	para "#MON is not"
+;	line "merely about brute"
 
-	para "force--you shall"
-	line "see soon enough!"
-	done
+;	para "force--you shall"
+;	line "see soon enough!"
+;	done
 
 KogaScript_KogaBeatenText:
 	text "Ah!"
@@ -159,19 +162,20 @@ KogaLossText:
 	line "every weakness."
 	done
 
-KogaScript_KogaDefeatText:
-	text "I subjected you to"
-	line "everything I could"
-	cont "muster."
+; Unused: first team dropped
+;KogaScript_KogaDefeatText:
+;	text "I subjected you to"
+;	line "everything I could"
+;	cont "muster."
 
-	para "But my efforts"
-	line "failed. I must"
-	cont "hone my skills."
+;	para "But my efforts"
+;	line "failed. I must"
+;	cont "hone my skills."
 
-	para "Go on to the next"
-	line "room, and put your"
-	cont "abilities to test!"
-	done
+;	para "Go on to the next"
+;	line "room, and put your"
+;	cont "abilities to test!"
+;	done
 
 KogaScript_KogaBeforeRematchText:
 	text "Fwahahahaha!"

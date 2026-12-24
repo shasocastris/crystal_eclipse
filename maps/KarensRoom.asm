@@ -43,29 +43,30 @@ KarensRoomDoorLocksBehindYouScript:
 KarenScript_Battle:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .KarenRematch
-	checkevent EVENT_BEAT_ELITE_4_KAREN
-	iftrue KarenScript_AfterBattle
-	writetext KarenScript_KarenBeforeText
-	waitbutton
-	closetext
-	winlosstext KarenScript_KarenBeatenText, KarenLossText
-	loadtrainer KAREN, KAREN1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ELITE_4_KAREN
-	opentext
-	writetext KarenScript_KarenDefeatText
-	waitbutton
-	closetext
-	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $16 ; open door
-	refreshmap
-	closetext
-	setevent EVENT_KARENS_ROOM_EXIT_OPEN
-	waitsfx
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, .KarenRematch
+;	checkevent EVENT_BEAT_ELITE_4_KAREN
+;	iftrue KarenScript_AfterBattle
+;	writetext KarenScript_KarenBeforeText
+;	waitbutton
+;	closetext
+;	winlosstext KarenScript_KarenBeatenText, KarenLossText
+;	loadtrainer KAREN, KAREN1
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BEAT_ELITE_4_KAREN
+;	opentext
+;	writetext KarenScript_KarenDefeatText
+;	waitbutton
+;	closetext
+;	playsound SFX_ENTER_DOOR
+;	changeblock 4, 2, $16 ; open door
+;	refreshmap
+;	closetext
+;	setevent EVENT_KARENS_ROOM_EXIT_OPEN
+;	waitsfx
+;	end
 
 .KarenRematch:
 	checkevent EVENT_BEAT_ELITE_4_KAREN
@@ -90,11 +91,12 @@ KarenScript_Battle:
 	waitsfx
 	end
 
-KarenScript_AfterBattle:
-	writetext KarenScript_KarenDefeatText
-	waitbutton
-	closetext
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;KarenScript_AfterBattle:
+;	writetext KarenScript_KarenDefeatText
+;	waitbutton
+;	closetext
+;	end
 
 KarenScript_AfterBattleRematch:
 	writetext KarenScript_KarenDefeatRematchText
@@ -110,36 +112,37 @@ KarensRoom_EnterMovement:
 	step UP ; the follower clears the closing door
 	step_end
 
-KarenScript_KarenBeforeText:
-	text "I am KAREN of the"
-	line "ELITE FOUR."
+; Unused: first team dropped
+;KarenScript_KarenBeforeText:
+;	text "I am KAREN of the"
+;	line "ELITE FOUR."
 
-	para "You're <PLAYER>?"
-	line "How amusing."
+;	para "You're <PLAYER>?"
+;	line "How amusing."
 
-	para "The one who threw"
-	line "TEAM ROCKET out of"
-	cont "the RADIO TOWER."
+;	para "The one who threw"
+;	line "TEAM ROCKET out of"
+;	cont "the RADIO TOWER."
 
-	para "People who treat"
-	line "#MON as tools"
-	cont "deserve to lose."
+;	para "People who treat"
+;	line "#MON as tools"
+;	cont "deserve to lose."
 
-	para "I love dark-type"
-	line "#MON."
+;	para "I love dark-type"
+;	line "#MON."
 
-	para "I find their wild,"
-	line "tough image to be"
+;	para "I find their wild,"
+;	line "tough image to be"
 
-	para "so appealing. And"
-	line "they're so strong."
+;	para "so appealing. And"
+;	line "they're so strong."
 
-	para "Think you can take"
-	line "them? Just try to"
-	cont "entertain me."
+;	para "Think you can take"
+;	line "them? Just try to"
+;	cont "entertain me."
 
-	para "Let's go."
-	done
+;	para "Let's go."
+;	done
 
 KarenScript_KarenBeatenText:
 	text "Well, aren't you"
@@ -152,28 +155,29 @@ KarenLossText:
 	line "the hardest."
 	done
 
-KarenScript_KarenDefeatText:
-	text "Strong #MON."
+; Unused: first team dropped
+;KarenScript_KarenDefeatText:
+;	text "Strong #MON."
 
-	para "Weak #MON."
+;	para "Weak #MON."
 
-	para "That is only the"
-	line "selfish perception"
-	cont "of people."
+;	para "That is only the"
+;	line "selfish perception"
+;	cont "of people."
 
-	para "Truly skilled"
-	line "trainers should"
+;	para "Truly skilled"
+;	line "trainers should"
 
-	para "try to win with"
-	line "their favorites."
+;	para "try to win with"
+;	line "their favorites."
 
-	para "I like your style."
-	line "You understand"
-	cont "what's important."
+;	para "I like your style."
+;	line "You understand"
+;	cont "what's important."
 
-	para "Go on--the CHAM-"
-	line "PION is waiting."
-	done
+;	para "Go on--the CHAM-"
+;	line "PION is waiting."
+;	done
 
 KarenScript_KarenBeforeRematchText:
 	text "Oh my, you're back"

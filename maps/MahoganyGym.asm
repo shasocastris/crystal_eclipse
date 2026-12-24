@@ -24,8 +24,9 @@ MahoganyGym_MapScripts:
 MahoganyGymPryceScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, PryceRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, PryceRematchScript
 	checkevent EVENT_BEAT_PRYCE
 	iftrue .FightDone
 	writetext PryceText_Intro
@@ -64,43 +65,44 @@ MahoganyGymPryceScript:
 	closetext
 	end
 
-PryceRematchScript:
-	checkevent EVENT_PRYCE_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_GOT_SHARP_BEAK_FROM_MONICA
-	iffalse .PryceReject
-	checkevent EVENT_GOT_POLKADOT_BOW_FROM_TUSCANY
-	iffalse .PryceReject
-	checkevent EVENT_GOT_BLACKBELT_FROM_WESLEY
-	iffalse .PryceReject
-	checkevent EVENT_GOT_HARD_STONE_FROM_ARTHUR
-	iffalse .PryceReject
-	checkevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
-	iffalse .PryceReject
-	checkevent EVENT_GOT_SPELL_TAG_FROM_SANTOS
-	iffalse .PryceReject
-	checkevent EVENT_GOT_MAGNET_FROM_SUNNY
-	iffalse .PryceReject
-	writetext PryceRematchText
-	waitbutton
-	closetext
-	winlosstext PryceRematchWinLossText, PryceLossText
-	loadtrainer PRYCE, PRYCE2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_PRYCE_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenPryceAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;PryceRematchScript:
+;	checkevent EVENT_PRYCE_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_GOT_SHARP_BEAK_FROM_MONICA
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_POLKADOT_BOW_FROM_TUSCANY
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_BLACKBELT_FROM_WESLEY
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_HARD_STONE_FROM_ARTHUR
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_POISON_BARB_FROM_FRIEDA
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_SPELL_TAG_FROM_SANTOS
+;	iffalse .PryceReject
+;	checkevent EVENT_GOT_MAGNET_FROM_SUNNY
+;	iffalse .PryceReject
+;	writetext PryceRematchText
+;	waitbutton
+;	closetext
+;	winlosstext PryceRematchWinLossText, PryceLossText
+;	loadtrainer PRYCE, PRYCE2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_PRYCE_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenPryceAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.PryceReject
-	writetext PryceRejectText
-	waitbutton
-	closetext
-	end
+;.PryceReject
+;	writetext PryceRejectText
+;	waitbutton
+;	closetext
+;	end
 
 PryceScript_Defeat:
 	writetext PryceText_CherishYourPokemon
@@ -280,63 +282,67 @@ PryceText_CherishYourPokemon:
 	line "together!"
 	done
 
-PryceRematchText:
-	text "Ice and snow have"
-	line "taught me patience"
-	cont "and endurance."
+; Unused: rematches dropped
+;PryceRematchText:
+;	text "Ice and snow have"
+;	line "taught me patience"
+;	cont "and endurance."
 
-	para "My team has only"
-	line "grown colder and"
-	cont "more powerful!"
-	done
+;	para "My team has only"
+;	line "grown colder and"
+;	cont "more powerful!"
+;	done
 
-PryceRematchWinLossText:
-	text "Like ice in spring"
-	line "I accept this"
-	cont "melting defeat."
-	done
+; Unused: rematches dropped
+;PryceRematchWinLossText:
+;	text "Like ice in spring"
+;	line "I accept this"
+;	cont "melting defeat."
+;	done
 
-BeatenPryceAgainText:
-	text "You have bested"
-	line "this old trainer"
-	cont "once more."
+; Unused: rematches dropped
+;BeatenPryceAgainText:
+;	text "You have bested"
+;	line "this old trainer"
+;	cont "once more."
 
-	para "Your spirit keeps"
-	line "me young at heart."
-	done
+;	para "Your spirit keeps"
+;	line "me young at heart."
+;	done
 
-PryceRejectText:
-	text "Ah, you wish to"
-	line "challenge me once"
-	cont "more?"
+; Unused: rematches dropped
+;PryceRejectText:
+;	text "Ah, you wish to"
+;	line "challenge me once"
+;	cont "more?"
 
-	para "But first, let me"
-	line "test your patience"
-	cont "and dedication."
+;	para "But first, let me"
+;	line "test your patience"
+;	cont "and dedication."
 
-	para "There are seven"
-	line "siblings who give"
-	cont "gifts to worthy"
-	cont "trainers."
+;	para "There are seven"
+;	line "siblings who give"
+;	cont "gifts to worthy"
+;	cont "trainers."
 
-	para "Each appears on a"
-	line "different day of"
-	cont "the week."
+;	para "Each appears on a"
+;	line "different day of"
+;	cont "the week."
 
-	para "If you can show"
-	line "the perseverance"
-	cont "to visit all"
-	cont "seven,"
+;	para "If you can show"
+;	line "the perseverance"
+;	cont "to visit all"
+;	cont "seven,"
 
-	para "then you will have"
-	line "proven you possess"
-	cont "the experience"
-	cont "winter teaches."
+;	para "then you will have"
+;	line "proven you possess"
+;	cont "the experience"
+;	cont "winter teaches."
 
-	para "Return when you"
-	line "have collected"
-	cont "all seven gifts."
-	done
+;	para "Return when you"
+;	line "have collected"
+;	cont "all seven gifts."
+;	done
 
 BoarderRonaldSeenText:
 	text "I'll frostbite"

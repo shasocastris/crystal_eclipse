@@ -43,29 +43,30 @@ BrunosRoomDoorLocksBehindYouScript:
 BrunoScript_Battle:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, .BrunoRematch
-	checkevent EVENT_BEAT_ELITE_4_BRUNO
-	iftrue BrunoScript_AfterBattle
-	writetext BrunoScript_BrunoBeforeText
-	waitbutton
-	closetext
-	winlosstext BrunoScript_BrunoBeatenText, 0
-	loadtrainer BRUNO, BRUNO1
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_ELITE_4_BRUNO
-	opentext
-	writetext BrunoScript_BrunoDefeatText
-	waitbutton
-	closetext
-	playsound SFX_ENTER_DOOR
-	changeblock 4, 2, $16 ; open door
-	refreshmap
-	closetext
-	setevent EVENT_BRUNOS_ROOM_EXIT_OPEN
-	waitsfx
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, .BrunoRematch
+;	checkevent EVENT_BEAT_ELITE_4_BRUNO
+;	iftrue BrunoScript_AfterBattle
+;	writetext BrunoScript_BrunoBeforeText
+;	waitbutton
+;	closetext
+;	winlosstext BrunoScript_BrunoBeatenText, 0
+;	loadtrainer BRUNO, BRUNO1
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_BEAT_ELITE_4_BRUNO
+;	opentext
+;	writetext BrunoScript_BrunoDefeatText
+;	waitbutton
+;	closetext
+;	playsound SFX_ENTER_DOOR
+;	changeblock 4, 2, $16 ; open door
+;	refreshmap
+;	closetext
+;	setevent EVENT_BRUNOS_ROOM_EXIT_OPEN
+;	waitsfx
+;	end
 
 .BrunoRematch:
 	checkevent EVENT_BEAT_ELITE_4_BRUNO
@@ -90,11 +91,12 @@ BrunoScript_Battle:
 	waitsfx
 	end
 
-BrunoScript_AfterBattle:
-	writetext BrunoScript_BrunoDefeatText
-	waitbutton
-	closetext
-	end
+; First team dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;BrunoScript_AfterBattle:
+;	writetext BrunoScript_BrunoDefeatText
+;	waitbutton
+;	closetext
+;	end
 
 BrunoScript_AfterBattleRematch:
 	writetext BrunoScript_BrunoDefeatRematchText
@@ -110,42 +112,43 @@ BrunosRoom_EnterMovement:
 	step UP ; the follower clears the closing door
 	step_end
 
-BrunoScript_BrunoBeforeText:
-	text "I am BRUNO of the"
-	line "ELITE FOUR."
+; Unused: first team dropped
+;BrunoScript_BrunoBeforeText:
+;	text "I am BRUNO of the"
+;	line "ELITE FOUR."
 
-	para "I always train to"
-	line "the extreme be-"
-	cont "cause I believe in"
-	cont "our potential."
+;	para "I always train to"
+;	line "the extreme be-"
+;	cont "cause I believe in"
+;	cont "our potential."
 
-	para "That is how we"
-	line "became strong."
+;	para "That is how we"
+;	line "became strong."
 
-	para "You stood against"
-	line "TEAM ROCKET when"
-	cont "others ran."
+;	para "You stood against"
+;	line "TEAM ROCKET when"
+;	cont "others ran."
 
-	para "That takes power"
-	line "of its own."
+;	para "That takes power"
+;	line "of its own."
 
-	para "Can you withstand"
-	line "our power?"
+;	para "Can you withstand"
+;	line "our power?"
 
-	para "Hm? I see no fear"
-	line "in you. You look"
+;	para "Hm? I see no fear"
+;	line "in you. You look"
 
-	para "determined. Per-"
-	line "fect for battle!"
+;	para "determined. Per-"
+;	line "fect for battle!"
 
-	para "Ready, <PLAYER>?"
-	line "You will bow down"
+;	para "Ready, <PLAYER>?"
+;	line "You will bow down"
 
-	para "to our overwhelm-"
-	line "ing power!"
+;	para "to our overwhelm-"
+;	line "ing power!"
 
-	para "Hoo hah!"
-	done
+;	para "Hoo hah!"
+;	done
 
 BrunoScript_BrunoBeatenText:
 	text "Why? How could we"
@@ -157,14 +160,15 @@ BrunoLossText:
 	line "Respect."
 	done
 
-BrunoScript_BrunoDefeatText:
-	text "Having lost, I"
-	line "have no right to"
-	cont "say anything…"
+; Unused: first team dropped
+;BrunoScript_BrunoDefeatText:
+;	text "Having lost, I"
+;	line "have no right to"
+;	cont "say anything…"
 
-	para "Go face your next"
-	line "challenge!"
-	done
+;	para "Go face your next"
+;	line "challenge!"
+;	done
 
 BrunoScript_BrunoBeforeRematchText:
 	text "Hah! You've come"

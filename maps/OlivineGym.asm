@@ -21,8 +21,9 @@ OlivineGym_MapScripts:
 OlivineGymJasmineScript:
 	faceplayer
 	opentext
-	readvar VAR_BADGES
-	ifequal NUM_BADGES, JasmineRematchScript
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;	readvar VAR_BADGES
+;	ifequal NUM_BADGES, JasmineRematchScript
 	checkevent EVENT_BEAT_JASMINE
 	iftrue .FightDone
 	writetext Jasmine_SteelTypeIntro
@@ -63,31 +64,32 @@ OlivineGymJasmineScript:
 	closetext
 	end
 
-JasmineRematchScript:
-	checkevent EVENT_JASMINE_REMATCH
-	iftrue .RematchDone
-	checkevent EVENT_GOT_THUNDERSTONE_FROM_BILLS_GRANDPA
-	iffalse .JasmineReject
-	writetext JasmineRematchText
-	waitbutton
-	closetext
-	winlosstext JasmineRematchWinLossText, JasmineLossText
-	loadtrainer JASMINE, JASMINE2
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_JASMINE_REMATCH
-.RematchDone
-	opentext
-	writetext BeatenJasmineAgainText
-	waitbutton
-	closetext
-	end
+; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
+;JasmineRematchScript:
+;	checkevent EVENT_JASMINE_REMATCH
+;	iftrue .RematchDone
+;	checkevent EVENT_GOT_THUNDERSTONE_FROM_BILLS_GRANDPA
+;	iffalse .JasmineReject
+;	writetext JasmineRematchText
+;	waitbutton
+;	closetext
+;	winlosstext JasmineRematchWinLossText, JasmineLossText
+;	loadtrainer JASMINE, JASMINE2
+;	startbattle
+;	reloadmapafterbattle
+;	setevent EVENT_JASMINE_REMATCH
+;.RematchDone
+;	opentext
+;	writetext BeatenJasmineAgainText
+;	waitbutton
+;	closetext
+;	end
 
-.JasmineReject
-	writetext JasmineRejectText
-	waitbutton
-	closetext
-	end
+;.JasmineReject
+;	writetext JasmineRejectText
+;	waitbutton
+;	closetext
+;	end
 
 OlivineGymGuideScript:
 	faceplayer
@@ -189,57 +191,61 @@ Jasmine_GoodLuck:
 	cont "but good luck…"
 	done
 
-JasmineRematchText:
-	text "I've studied steel"
-	line "#MON from all"
-	cont "the world."
+; Unused: rematches dropped
+;JasmineRematchText:
+;	text "I've studied steel"
+;	line "#MON from all"
+;	cont "the world."
 
-	para "My team has become"
-	line "much stronger and"
-	cont "more refined."
-	done
+;	para "My team has become"
+;	line "much stronger and"
+;	cont "more refined."
+;	done
 
-JasmineRematchWinLossText:
-	text "Your skill has"
-	line "grown so much"
-	cont "since we met."
-	done
+; Unused: rematches dropped
+;JasmineRematchWinLossText:
+;	text "Your skill has"
+;	line "grown so much"
+;	cont "since we met."
+;	done
 
-BeatenJasmineAgainText:
-	text "You've won again."
+; Unused: rematches dropped
+;BeatenJasmineAgainText:
+;	text "You've won again."
 
-	para "I can see why"
-	line "Amphy was so fond"
-	cont "of you."
-	done
+;	para "I can see why"
+;	line "Amphy was so fond"
+;	cont "of you."
+;	done
 
-JasmineRejectText:
-	text "…Um… I'd like to"
-	line "have a rematch"
-	cont "with you…"
+; Unused: rematches dropped
+;JasmineRejectText:
+;	text "…Um… I'd like to"
+;	line "have a rematch"
+;	cont "with you…"
 
-	para "But first… I"
-	line "heard there's an"
-	cont "old man in KANTO"
-	cont "who loves #MON"
+;	para "But first… I"
+;	line "heard there's an"
+;	cont "old man in KANTO"
+;	cont "who loves #MON"
 
-	para "He lives near"
-	line "CERULEAN CITY and"
-	cont "collects stories"
-	cont "about #MON…"
+;	para "He lives near"
+;	line "CERULEAN CITY and"
+;	cont "collects stories"
+;	cont "about #MON…"
 
-	para "…If you could"
-	line "visit him and"
-	cont "help with his"
-	cont "collection…"
+;	para "…If you could"
+;	line "visit him and"
+;	cont "help with his"
+;	cont "collection…"
 
-	para "I'd love to hear"
-	line "about your"
-	cont "journey there…"
+;	para "I'd love to hear"
+;	line "about your"
+;	cont "journey there…"
 
-	para "…Please come back"
-	line "when you have…"
-	done
+;	para "…Please come back"
+;	line "when you have…"
+;	done
 
 OlivineGymGuideText:
 	text "JASMINE uses the"
