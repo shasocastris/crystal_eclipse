@@ -358,7 +358,7 @@ JanineText_ApplyMyself:
 	line "my skills."
 
 	para "I want to become"
-	line "better than both"
+	line "better than both."
 	cont "Father and you!"
 	done
 
