@@ -32,7 +32,7 @@ comm -13 .opt.old .opt.new
 rm -f .opt.old .opt.new
 ```
 
-PRs must not introduce new `optimize.py` warnings. All `jmp`→`jr` warnings must be resolved.
+PRs must not introduce new `optimize.py` warnings. All `jmp`→`jr` warnings must be resolved, except for jumps from one `SECTION` to another: leave those as `jmp`, since the linker may only have placed them close together by coincidence.
 
 ## Code Architecture
 
@@ -57,9 +57,9 @@ Use `IF DEF(_DEBUG)` / `ENDC` guards for debug-only code.
 
 - **Tabs for indentation, spaces for alignment** (unless existing code uses different style)
 - Follow [pret/pokecrystal STYLE.md](https://github.com/pret/pokecrystal/blob/master/STYLE.md)
-- Use `jmp` macro (not raw `jp`); replace with `jr` when target is within ±128 bytes (the optimizer flags these)
+- Use `jmp` macro (not raw `jp`); replace with `jr` when target is within ±128 bytes (the `jmp` macro warns `jp can be jr` at build time), unless the jump crosses into another `SECTION`
 - Scripting macros are defined in `macros/scripts/` — use these for map events, text, movement, battle animations, etc.
-- **Map text line limit: 18 characters maximum** per `text`/`line`/`cont`/`para` string. Always count every character (including spaces and punctuation) before writing or editing NPC/sign/item text. After editing dialogue, run `python3 utils/dialogue_lint.py --changed core` and fix any errors it reports.
+- **Map text line limit: 18 tiles maximum** per `text`/`line`/`cont`/`para` string. Most characters are one tile, but some tokens print wider (`#` is 4, `<PLAYER>` is 7). After editing dialogue, run `python3 utils/dialogue_lint.py --changed core` and fix any errors it reports.
 
 ## External References
 

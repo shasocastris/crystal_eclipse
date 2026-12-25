@@ -15,10 +15,11 @@ Rules:
   (this machine overheats).
 
 Verify:
-- Before editing: `python3 utils/optimize.py > .opt.old || true`
-- After: `make -j"$(nproc)"`, then `python3 utils/optimize.py > .opt.new` and
-  compare the sorted `::error` lines. Report any new warnings and fix
-  `jmp`→`jr` ones. Delete both files when done.
+- Follow the optimizer recipe in CLAUDE.md: take the baseline before editing,
+  then build and compare after. Report any new warnings.
+- Fix the `jp can be jr` warnings the build prints for your changes, except
+  jumps from one `SECTION` to another: leave those as `jmp` and report them.
+- Delete `.opt.old` and `.opt.new` when done.
 - After text edits: `python3 utils/dialogue_lint.py --changed core` (18-char lines).
 
 Report back: files changed, what you did, every register/WRAM/bank assumption
