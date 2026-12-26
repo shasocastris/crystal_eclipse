@@ -44,6 +44,7 @@ INCLUDE "engine/pokemon/knows_move.asm"
 SECTION "Load Map Part", ROMX
 
 INCLUDE "engine/overworld/player_step.asm"
+INCLUDE "engine/overworld/scroll_map.asm"
 INCLUDE "engine/overworld/load_map_part.asm"
 
 

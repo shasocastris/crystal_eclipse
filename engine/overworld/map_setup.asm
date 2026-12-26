@@ -266,3 +266,144 @@ DecompressMetatiles:
 	pop af
 	ldh [rSVBK], a
 	ret
+
+LoadBlockData:
+	ld hl, wOverworldMapBlocks
+	ld bc, wOverworldMapBlocksEnd - wOverworldMapBlocks
+	xor a
+	rst ByteFill
+	call ChangeMap
+	call FillMapConnections
+	ld a, MAPCALLBACK_TILES
+	jmp RunMapCallback
+
+SaveScreen:
+	ld hl, wOverworldMapAnchor
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld de, wScreenSave
+	ld a, [wMapWidth]
+	add 6
+	ldh [hMapObjectIndex], a
+	ld a, [wPlayerStepDirection]
+	and a
+	jr z, .down
+	cp UP
+	jr z, .up
+	cp LEFT
+	jr z, .left
+	cp RIGHT
+	jr z, .right
+	ret
+
+.up
+	ld de, wScreenSave + SCREEN_META_WIDTH
+	ldh a, [hMapObjectIndex]
+	ld c, a
+	ld b, 0
+	add hl, bc
+	jr .vertical
+
+.down
+	ld de, wScreenSave
+.vertical
+	lb bc, SCREEN_META_WIDTH, SCREEN_META_HEIGHT - 1
+	jr SaveScreen_LoadConnection
+
+.left
+	ld de, wScreenSave + 1
+	inc hl
+	jr .horizontal
+
+.right
+	ld de, wScreenSave
+.horizontal
+	lb bc, SCREEN_META_WIDTH - 1, SCREEN_META_HEIGHT
+	jr SaveScreen_LoadConnection
+
+LoadConnectionBlockData:
+	ld hl, wOverworldMapAnchor
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [wMapWidth]
+	add 6
+	ldh [hConnectionStripLength], a
+	ld de, wScreenSave
+	lb bc, SCREEN_META_WIDTH, SCREEN_META_HEIGHT
+; fallthrough
+
+SaveScreen_LoadConnection:
+.row
+	push bc
+	push hl
+	push de
+.col
+	ld a, [de]
+	inc de
+	ld [hli], a
+	dec b
+	jr nz, .col
+	pop de
+	ld a, e
+	add 6
+	ld e, a
+	adc d
+	sub e
+	ld d, a
+	pop hl
+	ldh a, [hConnectionStripLength]
+	ld c, a
+	ld b, 0
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .row
+	ret
+
+MinVolume:
+	xor a
+	ld [wVolume], a
+	ret
+
+FadeInToMusic:
+	ld a, 4 | (1 << MUSIC_FADE_IN_F)
+	ld [wMusicFade], a
+	ret
+
+FadeToMapMusic:
+	push hl
+	push de
+	push bc
+	push af
+
+	call GetMapMusic_MaybeSpecial
+	ld a, [wMapMusic]
+	cp e
+	jr z, .done
+
+	ld a, 8
+	ld [wMusicFade], a
+	ld a, e
+	ld [wMusicFadeID], a
+	ld a, d
+	ld [wMusicFadeID + 1], a
+	ld a, e
+	ld [wMapMusic], a
+
+.done
+	jmp PopAFBCDEHL
+
+TryRestartMapMusic:
+	ld a, [wDontPlayMapMusicOnReload]
+	and a
+	jmp z, RestartMapMusic
+	xor a
+	ld [wMapMusic], a
+	ld de, MUSIC_NONE
+	call PlayMusic
+	call DelayFrame
+	xor a
+	ld [wDontPlayMapMusicOnReload], a
+	ret

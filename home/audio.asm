@@ -257,16 +257,6 @@ LowVolume::
 	ld [wVolume], a
 	ret
 
-MinVolume::
-	xor a
-	ld [wVolume], a
-	ret
-
-FadeInToMusic::
-	ld a, 4 | (1 << MUSIC_FADE_IN_F)
-	ld [wMusicFade], a
-	ret
-
 SkipMusic::
 ; Skip a frames of music.
 .loop
@@ -275,29 +265,6 @@ SkipMusic::
 	dec a
 	call UpdateSound
 	jr .loop
-
-FadeToMapMusic::
-	push hl
-	push de
-	push bc
-	push af
-
-	call GetMapMusic_MaybeSpecial
-	ld a, [wMapMusic]
-	cp e
-	jr z, .done
-
-	ld a, 8
-	ld [wMusicFade], a
-	ld a, e
-	ld [wMusicFadeID], a
-	ld a, d
-	ld [wMusicFadeID + 1], a
-	ld a, e
-	ld [wMapMusic], a
-
-.done
-	jmp PopAFBCDEHL
 
 PlayMapMusic::
 	push hl
@@ -346,19 +313,6 @@ PlayMapMusicBike::
 	call PlayMusic
 
 	jmp PopAFBCDEHL
-
-TryRestartMapMusic::
-	ld a, [wDontPlayMapMusicOnReload]
-	and a
-	jr z, RestartMapMusic
-	xor a
-	ld [wMapMusic], a
-	ld de, MUSIC_NONE
-	call PlayMusic
-	call DelayFrame
-	xor a
-	ld [wDontPlayMapMusicOnReload], a
-	ret
 
 RestartMapMusic::
 	push hl

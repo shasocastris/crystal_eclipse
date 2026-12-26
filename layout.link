@@ -46,6 +46,7 @@ ROMX $04
 ROMX $05
 	"bank5"
 	"Load Map Part"
+	"Load Map Blocks"
 ROMX $06
 	"Tileset Data 1"
 	"Prism tilemap copy functions"

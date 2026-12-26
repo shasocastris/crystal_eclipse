@@ -236,17 +236,6 @@ SetClock::
 ; cleanup
 	jmp CloseSRAM ; unlatch clock, disable clock r/w
 
-RecordRTCStatus::
-; append flags to sRTCStatusFlags
-	ld hl, sRTCStatusFlags
-	push af
-	ld a, BANK(sRTCStatusFlags)
-	call OpenSRAM
-	pop af
-	or [hl]
-	ld [hl], a
-	jmp CloseSRAM
-
 CheckRTCStatus::
 ; check sRTCStatusFlags
 	ld a, BANK(sRTCStatusFlags)

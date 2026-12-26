@@ -191,43 +191,6 @@ DmgToCgbObjPal0::
 	pop af
 	ret
 
-DmgToCgbObjPal1::
-	ldh [rOBP1], a
-	push af
-
-	ldh a, [hCGB]
-	and a
-	jr z, .dmg
-
-	push hl
-	push de
-	push bc
-
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wOBPals2)
-	ldh [rWBK], a
-
-	ld hl, wOBPals2 palette 1
-	ld de, wOBPals1 palette 1
-	ldh a, [rOBP1]
-	ld b, a
-	ld c, 1
-	call CopyPals
-	ld a, TRUE
-	ldh [hCGBPalUpdate], a
-
-	pop af
-	ldh [rWBK], a
-
-	pop bc
-	pop de
-	pop hl
-
-.dmg
-	pop af
-	ret
-
 CopyPals::
 ; copy c palettes in order b from de to hl
 

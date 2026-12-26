@@ -216,3 +216,14 @@ WinterTimesOfDay:
 	db 18, EVE_F
 	db MAX_HOUR, NITE_F
 	db -1, MORN_F
+
+RecordRTCStatus:
+; append flags to sRTCStatusFlags
+	ld hl, sRTCStatusFlags
+	push af
+	ld a, BANK(sRTCStatusFlags)
+	call OpenSRAM
+	pop af
+	or [hl]
+	ld [hl], a
+	jmp CloseSRAM
