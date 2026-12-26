@@ -465,3 +465,75 @@ GetMapScreenCoords::
 	and 1
 	ld [wPlayerMetatileX], a
 	ret
+
+GetCurrentMapSceneID:
+; Grabs the wram map scene script pointer for the current map and loads it into wCurMapSceneScriptPointer.
+; If there is no scene, both bytes of wCurMapSceneScriptPointer are wiped clean.
+; Copy the current map group and number into bc.  This is needed for GetMapSceneID.
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+; Blank out wCurMapSceneScriptPointer; this is the default scenario.
+	xor a
+	ld [wCurMapSceneScriptPointer], a
+	ld [wCurMapSceneScriptPointer + 1], a
+	call GetMapSceneID
+	ret c ; The map is not in the scene script table
+; Load the scene script pointer from de into wCurMapSceneScriptPointer
+	ld a, e
+	ld [wCurMapSceneScriptPointer], a
+	ld a, d
+	ld [wCurMapSceneScriptPointer + 1], a
+	xor a
+	ret
+
+ResetMapBufferEventFlags:
+	xor a
+	ld hl, wEventFlags
+	ld [hli], a
+	ret
+
+ResetBikeFlags:
+	xor a
+	ld hl, wBikeFlags
+	ld [hli], a
+	ld [hl], a
+	ret
+
+ResetFlashIfOutOfCave:
+	ld a, [wEnvironment]
+	cp ROUTE
+	jr z, .outdoors
+	cp TOWN
+	ret nz
+
+.outdoors
+	ld hl, wStatusFlags
+	res STATUSFLAGS_FLASH_F, [hl]
+	ret
+
+CheckIndoorMap:
+	cp INDOOR
+	ret z
+	cp CAVE
+	ret z
+	cp DUNGEON
+	ret z
+	cp GATE
+	ret
+
+GetAnyMapEnvironment:
+	push hl
+	push de
+	push bc
+	ld de, MAP_ENVIRONMENT
+	call GetAnyMapField
+	ld a, c
+	jmp PopBCDEHL
+
+GetAnyMapTileset:
+	ld de, MAP_TILESET
+	call GetAnyMapField
+	ld a, c
+	ret

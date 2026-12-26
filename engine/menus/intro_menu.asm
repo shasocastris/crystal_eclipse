@@ -1178,3 +1178,13 @@ GameInit::
 	ldh [hWY], a
 	call WaitBGMap
 	jmp IntroSequence
+
+ResetGameTime:
+	xor a
+	ld [wGameTimeCap], a
+	ld [wGameTimeHours], a
+	ld [wGameTimeHours + 1], a
+	ld [wGameTimeMinutes], a
+	ld [wGameTimeSeconds], a
+	ld [wGameTimeFrames], a
+	ret

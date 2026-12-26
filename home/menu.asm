@@ -75,47 +75,6 @@ CloseWindow::
 	pop af
 	ret
 
-RestoreTileBackup::
-	call MenuBoxCoord2Tile
-	call .copy
-	call MenuBoxCoord2Attr
-
-.copy
-	call GetMenuBoxDims
-	inc b
-	inc c
-
-.row
-	push bc
-	push hl
-
-.col
-	ld a, [de]
-	ld [hli], a
-	dec de
-	dec c
-	jr nz, .col
-
-	pop hl
-	ld bc, SCREEN_WIDTH
-	add hl, bc
-	pop bc
-	dec b
-	jr nz, .row
-
-	ret
-
-PopWindow::
-	ld b, wMenuHeaderEnd - wMenuHeader
-	ld de, wMenuHeader
-.loop
-	ld a, [hld]
-	ld [de], a
-	inc de
-	dec b
-	jr nz, .loop
-	ret
-
 GetMenuBoxDims::
 	ld a, [wMenuBorderTopCoord] ; top
 	ld b, a
@@ -142,17 +101,6 @@ CopyMenuData::
 	ld bc, wMenuDataEnd - wMenuData
 	rst CopyBytes
 	jmp PopAFBCDEHL
-
-GetWindowStackTop::
-	ld hl, wWindowStackPointer
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	inc hl
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	ret
 
 PlaceVerticalMenuItems::
 	call CopyMenuData
@@ -219,22 +167,6 @@ GetMenuTextStartCoord::
 	inc c
 	ret
 
-ClearMenuBoxInterior::
-	call MenuBoxCoord2Tile
-	ld bc, SCREEN_WIDTH + 1
-	add hl, bc
-	call GetMenuBoxDims
-	dec b
-	dec c
-	jmp ClearBox
-
-ClearWholeMenuBox::
-	call MenuBoxCoord2Tile
-	call GetMenuBoxDims
-	inc c
-	inc b
-	jmp ClearBox
-
 MenuBoxCoord2Tile::
 	ld a, [wMenuBorderLeftCoord]
 	ld c, a
@@ -260,32 +192,6 @@ Coord2Tile::
 	ld b, a
 	add hl, bc
 	bccoord 0, 0
-	add hl, bc
-	ret
-
-MenuBoxCoord2Attr::
-	ld a, [wMenuBorderLeftCoord]
-	ld c, a
-	ld a, [wMenuBorderTopCoord]
-	ld b, a
-; Coord2Attr
-; Return the address of wAttrmap(c, b) in hl.
-	xor a
-	ld h, a
-	ld l, b
-	ld a, c
-	ld b, h
-	ld c, l
-	add hl, hl
-	add hl, hl
-	add hl, bc
-	add hl, hl
-	add hl, hl
-	ld c, a
-	xor a
-	ld b, a
-	add hl, bc
-	bccoord 0, 0, wAttrmap
 	add hl, bc
 	ret
 
@@ -353,13 +259,6 @@ VerticalMenu::
 
 .okay
 	and a
-	ret
-
-GetMenu2::
-	call LoadMenuHeader
-	call VerticalMenu
-	call CloseWindow
-	ld a, [wMenuCursorY]
 	ret
 
 CopyNameFromMenu::
@@ -442,10 +341,6 @@ YesNoMenuHeader::
 	db 2
 	db "YES@"
 	db "NO@"
-
-OffsetMenuHeader::
-	call _OffsetMenuHeader
-	jmp PushWindow
 
 _OffsetMenuHeader::
 	push de

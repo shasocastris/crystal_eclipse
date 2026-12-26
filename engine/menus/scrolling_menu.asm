@@ -69,7 +69,7 @@ ScrollingMenuJoyAction:
 	bit B_PAD_START, a
 	jr nz, .start
 	bit B_PAD_RIGHT, a
-	jmp nz, .d_right
+	jr nz, .d_right
 	bit B_PAD_LEFT, a
 	jr nz, .d_left
 	bit B_PAD_UP, a
@@ -107,13 +107,13 @@ ScrollingMenuJoyAction:
 .select
 	ld a, [wMenuDataFlags]
 	bit SCROLLINGMENU_ENABLE_SELECT_F, a
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, [wMenuCursorY]
 	dec a
 	call ScrollingMenu_GetListItemCoordAndFunctionArgs
 	ld a, [wMenuSelection]
 	cp -1
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	call ScrollingMenu_GetCursorPosition
 	dec a
 	ld [wScrollingMenuCursorPosition], a
@@ -124,7 +124,7 @@ ScrollingMenuJoyAction:
 .start
 	ld a, [wMenuDataFlags]
 	bit SCROLLINGMENU_ENABLE_START_F, a
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, PAD_START
 	scf
 	ret
@@ -132,10 +132,10 @@ ScrollingMenuJoyAction:
 .d_left
 	ld hl, w2DMenuFlags2
 	bit _2DMENU_DISABLE_JOYPAD_FILTER_F, [hl]
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, [wMenuDataFlags]
 	bit SCROLLINGMENU_ENABLE_LEFT_F, a
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, PAD_LEFT
 	scf
 	ret
@@ -143,10 +143,10 @@ ScrollingMenuJoyAction:
 .d_right
 	ld hl, w2DMenuFlags2
 	bit _2DMENU_DISABLE_JOYPAD_FILTER_F, [hl]
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, [wMenuDataFlags]
 	bit SCROLLINGMENU_ENABLE_RIGHT_F, a
-	jmp z, xor_a_dec_a
+	jr z, .xor_a_dec_a
 	ld a, PAD_RIGHT
 	scf
 	ret
@@ -158,12 +158,14 @@ ScrollingMenuJoyAction:
 	ld hl, wMenuScrollPosition
 	ld a, [hl]
 	and a
-	jr z, .xor_dec_up
+	jr z, .xor_a_dec_a
 	dec [hl]
 	jmp xor_a
 
-.xor_dec_up
-	jmp xor_a_dec_a
+.xor_a_dec_a
+	xor a
+	dec a
+	ret
 
 .d_down
 	ld hl, w2DMenuFlags2
@@ -175,12 +177,9 @@ ScrollingMenuJoyAction:
 	ld b, a
 	ld a, [wScrollingMenuListSize]
 	cp b
-	jr c, .xor_dec_down
+	jr c, .xor_a_dec_a
 	inc [hl]
 	jmp xor_a
-
-.xor_dec_down
-	jmp xor_a_dec_a
 
 ScrollingMenu_GetCursorPosition:
 	ld a, [wMenuScrollPosition]
@@ -577,3 +576,10 @@ CheckItemPocketConversion:
 	pop hl
 	ld [wCurItem], a
 	ret
+
+ClearWholeMenuBox:
+	call MenuBoxCoord2Tile
+	call GetMenuBoxDims
+	inc c
+	inc b
+	jmp ClearBox

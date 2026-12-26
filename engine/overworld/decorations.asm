@@ -1189,3 +1189,10 @@ PadCoords_de:
 	add 4
 	ld e, a
 	jmp GetBlockLocation
+
+GetMenu2:
+	call LoadMenuHeader
+	call VerticalMenu
+	call CloseWindow
+	ld a, [wMenuCursorY]
+	ret

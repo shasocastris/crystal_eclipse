@@ -16,28 +16,6 @@ CheckScenes::
 	pop hl
 	ret
 
-GetCurrentMapSceneID::
-; Grabs the wram map scene script pointer for the current map and loads it into wCurMapSceneScriptPointer.
-; If there is no scene, both bytes of wCurMapSceneScriptPointer are wiped clean.
-; Copy the current map group and number into bc.  This is needed for GetMapSceneID.
-	ld a, [wMapGroup]
-	ld b, a
-	ld a, [wMapNumber]
-	ld c, a
-; Blank out wCurMapSceneScriptPointer; this is the default scenario.
-	xor a
-	ld [wCurMapSceneScriptPointer], a
-	ld [wCurMapSceneScriptPointer + 1], a
-	call GetMapSceneID
-	ret c ; The map is not in the scene script table
-; Load the scene script pointer from de into wCurMapSceneScriptPointer
-	ld a, e
-	ld [wCurMapSceneScriptPointer], a
-	ld a, d
-	ld [wCurMapSceneScriptPointer + 1], a
-	xor a
-	ret
-
 GetMapSceneID::
 ; Searches the scene_var table for the map group and number loaded in bc, and returns the wram pointer in de.
 ; If the map is not in the scene_var table, returns carry.
@@ -225,16 +203,6 @@ CheckOutdoorMap::
 	cp ROUTE
 	ret z
 	cp TOWN
-	ret
-
-CheckIndoorMap::
-	cp INDOOR
-	ret z
-	cp CAVE
-	ret z
-	cp DUNGEON
-	ret z
-	cp GATE
 	ret
 
 LoadMapAttributes::
@@ -1652,21 +1620,6 @@ GetMapEnvironment::
 	call GetMapField
 	ld a, c
 	jmp PopBCDEHL
-
-GetAnyMapEnvironment::
-	push hl
-	push de
-	push bc
-	ld de, MAP_ENVIRONMENT
-	call GetAnyMapField
-	ld a, c
-	jmp PopBCDEHL
-
-GetAnyMapTileset::
-	ld de, MAP_TILESET
-	call GetAnyMapField
-	ld a, c
-	ret
 
 GetWorldMapLocation::
 ; given a map group/id in bc, return its location on the Pokégear map.

@@ -45,3 +45,12 @@ PokepicMenuHeader:
 	menu_coords 6, 4, 14, 13
 	dw NULL
 	db 1 ; default option
+
+ClearMenuBoxInterior:
+	call MenuBoxCoord2Tile
+	ld bc, SCREEN_WIDTH + 1
+	add hl, bc
+	call GetMenuBoxDims
+	dec b
+	dec c
+	jmp ClearBox

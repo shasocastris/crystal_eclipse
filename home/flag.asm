@@ -1,28 +1,3 @@
-ResetMapBufferEventFlags::
-	xor a
-	ld hl, wEventFlags
-	ld [hli], a
-	ret
-
-ResetBikeFlags::
-	xor a
-	ld hl, wBikeFlags
-	ld [hli], a
-	ld [hl], a
-	ret
-
-ResetFlashIfOutOfCave::
-	ld a, [wEnvironment]
-	cp ROUTE
-	jr z, .outdoors
-	cp TOWN
-	ret nz
-
-.outdoors
-	ld hl, wStatusFlags
-	res STATUSFLAGS_FLASH_F, [hl]
-	ret
-
 EventFlagAction::
 	ld hl, wEventFlags
 ; fallthrough
@@ -102,9 +77,3 @@ CheckReceivedDex::
 xor_a::
 	xor a
 	ret
-
-xor_a_dec_a::
-	xor a
-	dec a
-	ret
-

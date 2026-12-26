@@ -110,21 +110,6 @@ GetTilePermission::
 	pop de
 	ret
 
-CheckGrassTile::
-	ld d, a
-	and $f0
-	cp HI_NYBBLE_TALL_GRASS
-	jr z, .check
-	cp HI_NYBBLE_WATER
-	jr nz, .nope
-.check
-	ld a, d
-	and LO_NYBBLE_GRASS
-	ret z
-.nope
-	scf
-	ret
-
 CheckSuperTallGrassTile::
 	cp COLL_LONG_GRASS
 	ret z
@@ -141,12 +126,6 @@ CheckHeadbuttTreeTile::
 	cp COLL_HEADBUTT_TREE
 	ret z
 	cp COLL_HEADBUTT_TREE_1D
-	ret
-
-CheckCounterTile::
-	cp COLL_COUNTER
-	ret z
-	cp COLL_COUNTER_98
 	ret
 
 CheckPitTile::
@@ -214,62 +193,6 @@ CheckObjectVisibility::
 .not_visible
 	scf
 	ret
-
-CheckObjectTime::
-; The mask byte is a season mask in the high nibble and a time-of-day mask in
-; the low nibble. -1 is "always", which is what nearly every object passes.
-	ld hl, MAPOBJECT_TIMEOFDAY
-	add hl, bc
-	ld a, [hl]
-	cp -1
-	jr z, .visible
-	ld e, a
-
-	ld hl, .Seasons
-	ld a, [wSeason]
-	maskbits NUM_SEASONS ; wSeason is poked by hand when testing
-	add l
-	ld l, a
-	adc h
-	sub l
-	ld h, a
-	ld a, [hl]
-	swap a
-	and e
-	jr z, .hidden
-
-	ld hl, .TimesOfDay
-	ld a, [wTimeOfDay]
-	add l
-	ld l, a
-	adc h
-	sub l
-	ld h, a
-	ld a, [hl]
-	and e
-	jr z, .hidden
-
-.visible
-	and a
-	ret
-
-.hidden
-	scf
-	ret
-
-.TimesOfDay:
-; entries correspond to TimeOfDay values
-	db MORN
-	db DAY
-	db NITE
-	db EVE
-
-.Seasons:
-; entries correspond to wSeason values
-	db SPRING
-	db SUMMER
-	db AUTUMN
-	db WINTER
 
 UnmaskCopyMapObjectStruct::
 	ldh [hMapObjectIndex], a
@@ -347,71 +270,6 @@ LoadMovementDataPointer::
 	ld hl, wStateFlags
 	set SCRIPTED_MOVEMENT_STATE_F, [hl]
 	and a
-	ret
-
-FindFirstEmptyObjectStruct::
-; Returns the index of the first empty object struct in A and its address in HL, then sets carry.
-; If all object structs are occupied, A = 0 and Z is set.
-; Preserves BC and DE.
-	push bc
-	push de
-	ld hl, wObjectStructs
-	ld de, OBJECT_LENGTH
-	ld c, NUM_OBJECT_STRUCTS
-.loop
-	ld a, [hl]
-	and a
-	jr z, .break
-	add hl, de
-	dec c
-	jr nz, .loop
-	xor a
-	jr .done
-
-.break
-	ld a, NUM_OBJECT_STRUCTS
-	sub c
-	scf
-
-.done
-	pop de
-	pop bc
-	ret
-
-GetSpriteMovementFunction::
-	ld hl, OBJECT_MOVEMENT_TYPE
-	add hl, bc
-	ld a, [hl]
-	cp NUM_SPRITEMOVEDATA
-	jr c, .ok
-	xor a
-
-.ok
-	ld hl, SpriteMovementData + SPRITEMOVEATTR_MOVEMENT
-	ld e, a
-	ld d, 0
-rept NUM_SPRITEMOVEDATA_FIELDS
-	add hl, de
-endr
-	ld a, [hl]
-	ret
-
-GetInitialFacing::
-	push bc
-	push de
-	ld e, a
-	ld d, 0
-	ld hl, SpriteMovementData + SPRITEMOVEATTR_FACING
-rept NUM_SPRITEMOVEDATA_FIELDS
-	add hl, de
-endr
-	ld a, BANK(SpriteMovementData)
-	call GetFarByte
-	add a
-	add a
-	maskbits NUM_DIRECTIONS, 2
-	pop de
-	pop bc
 	ret
 
 CopySpriteMovementData::

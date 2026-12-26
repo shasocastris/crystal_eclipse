@@ -278,4 +278,8 @@ FindApricornsInBag:
 	pop hl
 	ret
 
+OffsetMenuHeader:
+	call _OffsetMenuHeader
+	jmp PushWindow
+
 INCLUDE "data/items/apricorn_balls.asm"

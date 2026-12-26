@@ -3335,3 +3335,83 @@ InitSprites:
 	dw wObject10Struct
 	dw wObject11Struct
 	dw wObject12Struct
+
+FindFirstEmptyObjectStruct:
+; Returns the index of the first empty object struct in A and its address in HL, then sets carry.
+; If all object structs are occupied, A = 0 and Z is set.
+; Preserves BC and DE.
+	push bc
+	push de
+	ld hl, wObjectStructs
+	ld de, OBJECT_LENGTH
+	ld c, NUM_OBJECT_STRUCTS
+.loop
+	ld a, [hl]
+	and a
+	jr z, .break
+	add hl, de
+	dec c
+	jr nz, .loop
+	xor a
+	jr .done
+
+.break
+	ld a, NUM_OBJECT_STRUCTS
+	sub c
+	scf
+
+.done
+	pop de
+	pop bc
+	ret
+
+GetSpriteMovementFunction:
+	ld hl, OBJECT_MOVEMENT_TYPE
+	add hl, bc
+	ld a, [hl]
+	cp NUM_SPRITEMOVEDATA
+	jr c, .ok
+	xor a
+
+.ok
+	ld hl, SpriteMovementData + SPRITEMOVEATTR_MOVEMENT
+	ld e, a
+	ld d, 0
+rept NUM_SPRITEMOVEDATA_FIELDS
+	add hl, de
+endr
+	ld a, [hl]
+	ret
+
+GetInitialFacing:
+	push bc
+	push de
+	ld e, a
+	ld d, 0
+	ld hl, SpriteMovementData + SPRITEMOVEATTR_FACING
+rept NUM_SPRITEMOVEDATA_FIELDS
+	add hl, de
+endr
+	ld a, BANK(SpriteMovementData)
+	call GetFarByte
+	add a
+	add a
+	maskbits NUM_DIRECTIONS, 2
+	pop de
+	pop bc
+	ret
+
+CheckGrassTile:
+	ld d, a
+	and $f0
+	cp HI_NYBBLE_TALL_GRASS
+	jr z, .check
+	cp HI_NYBBLE_WATER
+	jr nz, .nope
+.check
+	ld a, d
+	and LO_NYBBLE_GRASS
+	ret z
+.nope
+	scf
+	ret
