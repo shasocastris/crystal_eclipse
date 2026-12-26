@@ -1105,11 +1105,11 @@ BattleCommand_Critical:
 	ld a, BATTLE_VARS_MOVE_ANIM
 	call GetBattleVar
 	call GetMoveIndexFromID
-	ld de, 2
-	ld hl, CriticalHitMoves
 	push bc
 	ld b, h
 	ld c, l
+	ld de, 2
+	ld hl, CriticalHitMoves
 	call IsInWordArray
 	pop bc
 	jr nc, .ScopeLens
@@ -2554,24 +2554,20 @@ DittoMetalPowder:
 	pop bc
 	ret nz
 
-	ld h, b
-	ld l, c
-	srl b
-	rr c
-	add hl, bc
-	ld b, h
-	ld c, l
-
-	ld a, HIGH(MAX_STAT_VALUE)
-	cp b
-	jr c, .cap
-	ret nz
-	ld a, LOW(MAX_STAT_VALUE)
-	cp c
+; b = attack, c = defense, both 8-bit after TruncateHL_BC.
+; Boost c by 1.5x; if it overflows, halve both to keep the ratio.
+	ld a, c
+	srl a
+	add c
+	ld c, a
 	ret nc
 
-.cap
-	ld bc, MAX_STAT_VALUE
+	srl b
+	jr nz, .attack_ok
+	inc b
+.attack_ok
+	scf
+	rr c
 	ret
 
 BattleCommand_DamageStats:
