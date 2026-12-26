@@ -685,6 +685,9 @@ AI_Switch:
 	res SUBSTATUS_IN_LOVE, [hl]
 	farcall EnemySwitch
 	farcall ResetBattleParticipants
+	ld a, 1
+	ldh [hBattleTurn], a
+	farcall SpikesDamage ; the caller handles a faint
 	xor a
 	ld [wBattleHasJustStarted], a
 	scf

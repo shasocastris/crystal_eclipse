@@ -842,6 +842,12 @@ Battle_PlayerFirst:
 	call SetEnemyTurn
 	farcall AI_SwitchOrTryItem
 	push af
+	call HasEnemyFainted ; Spikes can knock out the switch-in
+	jr nz, .player_turn
+	pop af
+	jmp HandleEnemyMonFaint
+
+.player_turn
 	call PlayerTurn_EndOpponentProtectEndureDestinyBond
 	pop bc
 	ld a, [wForcedSwitch]
@@ -3656,7 +3662,7 @@ PursuitSwitch:
 	call GetMoveEffect
 	ld a, b
 	cp EFFECT_PURSUIT
-	jr nz, .done
+	jmp nz, .done
 
 	ld a, [wCurBattleMon]
 	push af
@@ -3719,6 +3725,12 @@ PursuitSwitch:
 	call WaitSFX
 	call EnemyMonFaintedAnimation
 	ld hl, BattleText_EnemyMonFainted
+	call StdBattleTextbox
+	ld a, 1 ; a fainted player mon is handled later in the turn
+	ld [wWhichMonFaintedFirst], a
+	call UpdateBattleStateAndExperienceAfterEnemyFaint
+	scf
+	ret
 
 .done_fainted
 	call StdBattleTextbox

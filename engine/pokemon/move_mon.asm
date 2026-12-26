@@ -1153,6 +1153,11 @@ GivePoke::
 	ld a, [wCurPartySpecies]
 	ld [wTempEnemyMonSpecies], a
 	farcall LoadEnemyMon
+	; Outside battle LoadEnemyMon doesn't roll DVs.
+	call Random
+	ld [wEnemyMonDVs], a
+	call Random
+	ld [wEnemyMonDVs + 1], a
 	call SendMonIntoBox
 	jmp nc, .FailedToGiveMon
 	ld a, BOXMON
