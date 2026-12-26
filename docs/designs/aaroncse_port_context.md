@@ -4,7 +4,7 @@ Context for deciding on or starting a port. Nothing here is built or approved.
 
 - **Source:** [aaronjeter/CrystalShireEngine](https://github.com/aaronjeter/CrystalShireEngine), local at `../AaronCSE`.
 - **Read the right branch.** The checked-out `core` is close to stock CrystalShireEngine (CSE). Aaron's own game, **Low Budget Crystal (LBC)**, is on `origin/LevelScaling`, read here at `2300e5d96` (2026-12-23). Paths below are on that branch unless marked Eclipse. To view a file: `git -C ../AaronCSE show origin/LevelScaling:<path>`.
-- **Method:** the README, the commit log, and the headers and key routines of the files named here. Nothing was built or play-tested.
+- **Method:** the README, the commit log, and the headers and key routines of the files named here. No LBC build was made or play-tested; the shared bugs were tested in Eclipse.
 - **Permission:** no license file or copying statement was found in the repo. **Ask Aaron before importing code or art.**
 
 ## What the README offers
@@ -20,19 +20,21 @@ The README lists only stock CSE features: 16-bit indexes, Newbox, the new bag, E
 
 ## Do first: bugs Eclipse shares
 
-LBC fixed several bugs in inherited CSE code. Eclipse already has the fixes for Substitute, the item index table's SRAM bank, the registered item, Fly/Dig targeting, the Magnet Train and residual-damage animations. These remain:
+LBC fixed several bugs in inherited CSE code. Eclipse already has the fixes for Substitute, the item index table's SRAM bank, the registered item, Fly/Dig targeting, the Magnet Train and residual-damage animations. The rest were tested in the debug ROM on 2026-12-26:
 
-| Bug | Where in Eclipse | LBC fix | Confidence |
+| Bug | Where in Eclipse | LBC fix | Status |
 |---|---|---|---|
-| **High-crit moves get no crit bonus.** `.CheckCritical` loads `CriticalHitMoves` into `hl` over the move index, then copies `hl` to `bc`, so it searches the list for the list's own address. Slash, Razor Leaf, Crabhammer etc. are affected | `BattleCommand_Critical`, `engine/battle/effect_commands.asm` | `c2cb403c9` | Confirmed in source and in the built ROM's bytes. Also in `upstream/core` |
-| **Metal Powder breaks the damage stats.** It runs after `TruncateHL_BC`, when `b` is Attack and `c` is Defense, but treats `bc` as one 16-bit stat. Once Attack is 3 or more the cap applies: Attack becomes 3 and Defense 231 | `DittoMetalPowder`, same file | `ccc964d0e` | Confirmed in source. Also in `upstream/core` |
-| **A gift sent to the PC doesn't get random DVs.** Outside battle, `LoadEnemyMon` uses `GetTrainerDVs` with whatever trainer class is left in RAM | `GivePoke` `.failed`, `engine/pokemon/move_mon.asm` | `e93bc4100` | Likely, from source |
-| **An AI trainer's mid-turn switch skips Spikes.** `AI_Switch` never reaches `SpikesDamage` | `engine/battle/ai/items.asm` | `8561ed571` | Likely, from source |
-| **Pursuit doesn't hit an AI trainer switching out**, according to the same commit | `PursuitSwitch`, `engine/battle/core.asm` | `8561ed571` | Not checked in Eclipse |
+| **High-crit moves got no crit bonus.** `CriticalHitMoves` was loaded over the move index, so the list was searched for its own address | `BattleCommand_Critical`, `engine/battle/effect_commands.asm` | `c2cb403c9` | **Fixed** in `b93615f62` |
+| **Metal Powder broke the damage stats.** It treated 8-bit Attack and Defense as one 16-bit stat | `DittoMetalPowder`, same file | `ccc964d0e` | **Fixed** in `b93615f62` |
+| **A gift sent to the PC always has the same DVs:** 7 Attack, 10 Defense, 6 Speed, 4 Special. `LoadEnemyMon` looks up trainer class 0, which reads past the end of `TrainerClassDVs` | `GivePoke` `.failed`, `engine/pokemon/move_mon.asm` | `e93bc4100` | **Confirmed, open.** 6 of 6 boxed gifts got `$7a64`; 6 party gifts all differed |
+| **An AI trainer's mid-turn switch skips Spikes.** `AI_Switch` never calls `SpikesDamage` | `engine/battle/ai/items.asm` | `8561ed571` | **Confirmed, open.** The switch-in kept 233/233 HP; the same Pokémon sent in after a faint dropped to 204 |
+| **Pursuit doesn't hit an AI trainer switching out** | `PursuitSwitch`, `engine/battle/core.asm` | `8561ed571` | **Not present.** It hits first, for double damage (16 against 8), whichever side is faster |
+| **Knocking out a switching Pokémon with Pursuit gives no EXP.** The switch goes ahead without `HandleEnemyMonFaint` | `AI_Switch` and `PursuitSwitch` | `8561ed571` | **Confirmed, open.** Found while testing the row above. A normal Pursuit knockout gives EXP |
 
-- **Crit fix:** move `ld hl, CriticalHitMoves` to just before `call IsInWordArray`. Keep `ld de, 2`; Eclipse's `IsInWordArray` needs it. No size change.
-- **Metal Powder fix:** the bank has 49 bytes to spare, but LBC's version replaces the old maths and is about the same size.
-- Fixing these from the description needs no code from LBC. Credit Aaron for finding them.
+- **Gift fix:** roll two random bytes into `wEnemyMonDVs` between `LoadEnemyMon` and `SendMonIntoBox`. The fixed DVs change if data after `TrainerClassDVs` moves. Gifts already in a save keep theirs.
+- **Spikes fix:** needs more than a `SpikesDamage` call. The switch-in can faint, so the turn code must then handle that faint.
+- **Pursuit EXP fix:** touches the same code as Spikes, so do both together.
+- LBC's versions of these last two include doubles code. Fixing them from the description needs no code from LBC; credit Aaron for finding them.
 
 ## Porting rules
 
@@ -103,7 +105,7 @@ Contact, punch, bite and slicing flags are in `data/moves/move_attributes.asm`, 
 - **Move planning** (`ai/move_plan.asm`, 467 lines): favors knockouts, sets up only when safe, and heals only when it helps.
 - Together these are stronger than GrateCrystal's AI layers. **Choose one approach, not both.**
 - To port: remove abilities, doubles and hazards beyond Spikes, and keep the tuning constants. It assumes burn halves Attack and frostbite halves Sp. Atk, so check those against Eclipse.
-- Fix the two AI switching bugs above first.
+- Fix the two open AI switching bugs above (Spikes and Pursuit EXP) first.
 
 ### 2. Wandering wild Pokémon
 
@@ -156,7 +158,7 @@ Natures and mints, layered hazards, terrain, challenge facilities with BP, train
 
 ## Suggested order
 
-1. Fix the two confirmed bugs, then test the three others.
+1. Fix the three open bugs above.
 2. Run `rom0_report.py` on Eclipse.
 3. Ask Aaron about reuse.
 4. Port conditional warps or the VS Seeker as a small first import.
