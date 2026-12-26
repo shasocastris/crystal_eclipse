@@ -18,23 +18,20 @@ The README lists only stock CSE features: 16-bit indexes, Newbox, the new bag, E
 | `gen3`, `gen3-abilities` | CSE's Gen 3 work, mostly 8bitZeta, vulcandth and Monstarules. Eclipse's `upstream` remote has branches with these names |
 | `weather-test` | vulcandth's overworld weather prototype. Eclipse already has weather |
 
-## Do first: bugs Eclipse shares
+## Bugs Eclipse shared
 
-LBC fixed several bugs in inherited CSE code. Eclipse already has the fixes for Substitute, the item index table's SRAM bank, the registered item, Fly/Dig targeting, the Magnet Train and residual-damage animations. The rest were tested in the debug ROM on 2026-12-26:
+LBC fixed several bugs in inherited CSE code. Eclipse already has the fixes for Substitute, the item index table's SRAM bank, the registered item, Fly/Dig targeting, the Magnet Train and residual-damage animations. The rest were tested in the debug ROM on 2026-12-26, and none are still open:
 
 | Bug | Where in Eclipse | LBC fix | Status |
 |---|---|---|---|
 | **High-crit moves got no crit bonus.** `CriticalHitMoves` was loaded over the move index, so the list was searched for its own address | `BattleCommand_Critical`, `engine/battle/effect_commands.asm` | `c2cb403c9` | **Fixed** in `b93615f62` |
 | **Metal Powder broke the damage stats.** It treated 8-bit Attack and Defense as one 16-bit stat | `DittoMetalPowder`, same file | `ccc964d0e` | **Fixed** in `b93615f62` |
-| **A gift sent to the PC always has the same DVs:** 7 Attack, 10 Defense, 6 Speed, 4 Special. `LoadEnemyMon` looks up trainer class 0, which reads past the end of `TrainerClassDVs` | `GivePoke` `.failed`, `engine/pokemon/move_mon.asm` | `e93bc4100` | **Confirmed, open.** 6 of 6 boxed gifts got `$7a64`; 6 party gifts all differed |
-| **An AI trainer's mid-turn switch skips Spikes.** `AI_Switch` never calls `SpikesDamage` | `engine/battle/ai/items.asm` | `8561ed571` | **Confirmed, open.** The switch-in kept 233/233 HP; the same Pokémon sent in after a faint dropped to 204 |
+| **A gift sent to the PC always had the same DVs:** 7 Attack, 10 Defense, 6 Speed, 4 Special. `LoadEnemyMon` looks up trainer class 0, which reads past the end of `TrainerClassDVs` | `GivePoke` `.failed`, `engine/pokemon/move_mon.asm` | `e93bc4100` | **Fixed** in `edf8d5fe3`. Gifts already in a save keep their DVs |
+| **An AI trainer's mid-turn switch skipped Spikes.** `AI_Switch` never called `SpikesDamage` | `engine/battle/ai/items.asm` | `8561ed571` | **Fixed** in `edf8d5fe3` |
 | **Pursuit doesn't hit an AI trainer switching out** | `PursuitSwitch`, `engine/battle/core.asm` | `8561ed571` | **Not present.** It hits first, for double damage (16 against 8), whichever side is faster |
-| **Knocking out a switching Pokémon with Pursuit gives no EXP.** The switch goes ahead without `HandleEnemyMonFaint` | `AI_Switch` and `PursuitSwitch` | `8561ed571` | **Confirmed, open.** Found while testing the row above. A normal Pursuit knockout gives EXP |
+| **Knocking out a switching Pokémon with Pursuit gave no EXP.** The switch went ahead without `HandleEnemyMonFaint` | `AI_Switch` and `PursuitSwitch` | `8561ed571` | **Fixed** in `edf8d5fe3` |
 
-- **Gift fix:** roll two random bytes into `wEnemyMonDVs` between `LoadEnemyMon` and `SendMonIntoBox`. The fixed DVs change if data after `TrainerClassDVs` moves. Gifts already in a save keep theirs.
-- **Spikes fix:** needs more than a `SpikesDamage` call. The switch-in can faint, so the turn code must then handle that faint.
-- **Pursuit EXP fix:** touches the same code as Spikes, so do both together.
-- LBC's versions of these last two include doubles code. Fixing them from the description needs no code from LBC; credit Aaron for finding them.
+These fixes were written for Eclipse and use no LBC code. Credit Aaron for finding the bugs.
 
 ## Porting rules
 
@@ -105,7 +102,6 @@ Contact, punch, bite and slicing flags are in `data/moves/move_attributes.asm`, 
 - **Move planning** (`ai/move_plan.asm`, 467 lines): favors knockouts, sets up only when safe, and heals only when it helps.
 - Together these are stronger than GrateCrystal's AI layers. **Choose one approach, not both.**
 - To port: remove abilities, doubles and hazards beyond Spikes, and keep the tuning constants. It assumes burn halves Attack and frostbite halves Sp. Atk, so check those against Eclipse.
-- Fix the two open AI switching bugs above (Spikes and Pursuit EXP) first.
 
 ### 2. Wandering wild Pokémon
 
@@ -158,11 +154,10 @@ Natures and mints, layered hazards, terrain, challenge facilities with BP, train
 
 ## Suggested order
 
-1. Fix the three open bugs above.
-2. Run `rom0_report.py` on Eclipse.
-3. Ask Aaron about reuse.
-4. Port conditional warps or the VS Seeker as a small first import.
-5. Decide between LBC's AI and GrateCrystal's.
+1. Run `rom0_report.py` on Eclipse.
+2. Ask Aaron about reuse.
+3. Port conditional warps or the VS Seeker as a small first import.
+4. Decide between LBC's AI and GrateCrystal's.
 
 ## Credits
 
