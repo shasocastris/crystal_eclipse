@@ -68,6 +68,21 @@ BillsMomScript:
 BillsYoungerSisterScript:
 	faceplayer
 	opentext
+	checkevent EVENT_MET_BILL
+	iftrue .CheckNumber ; BILL isn't home yet
+	checkevent EVENT_GOT_BILLS_SISTERS_MAIL
+	iftrue .CheckNumber
+	writetext BillsYoungerSisterGivesMailText
+	promptbutton
+	setval STORYMAIL_BILLS_SISTER
+	callstd StoryMailScript
+	setevent EVENT_GOT_BILLS_SISTERS_MAIL
+	writetext BillsYoungerSisterFuchsiaText
+	waitbutton
+	closetext
+	end
+
+.CheckNumber:
 	checkcellnum PHONE_BILL
 	iftrue .GotBillsNumber
 	writetext BillsYoungerSisterUsefulNumberText
@@ -204,6 +219,26 @@ BillsMomText_AfterEcruteak:
 
 	para "taken after his"
 	line "father."
+	done
+
+BillsYoungerSisterGivesMailText:
+	text "My brother BILL is"
+	line "home! He brought"
+	cont "an EEVEE with him!"
+
+	para "I drew a picture"
+	line "of it for my big"
+	cont "sister."
+
+	para "Can you take it to"
+	line "her for me?"
+	done
+
+BillsYoungerSisterFuchsiaText:
+	text "She lives far away"
+	line "in FUCHSIA CITY."
+
+	para "Don't bend it, OK?"
 	done
 
 BillsYoungerSisterUsefulNumberText:

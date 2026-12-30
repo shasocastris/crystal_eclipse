@@ -31,6 +31,8 @@ RandyScript:
 	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowName, GiftSpearowOTName
 	givepokemail GiftSpearowMail
 	setevent EVENT_GOT_KENYA
+	promptbutton
+	callstd GiftMonMailScript
 .alreadyhavekenya
 	writetext Route35GoldenrodGateRandyWeirdTreeBlockingRoadText
 	waitbutton
@@ -64,8 +66,8 @@ RandyScript:
 
 GiftSpearowMail:
 	dw FLOWER_MAIL
-	db   "DARK CAVE leads"
-	next "to another road@"
+	db   "DARK CAVE has a"
+	next "lower level!@"
 
 GiftSpearowName:
 	db "KENYA@"

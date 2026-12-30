@@ -8,10 +8,51 @@ BillsOlderSistersHouse_MapScripts:
 	def_callbacks
 
 BillsOlderSisterScript:
+	checkevent EVENT_GOT_EVIOLITE_FROM_BILLS_OLDER_SISTER
+	iftrue .NoMail
+	checkevent EVENT_GOT_BILLS_SISTERS_MAIL
+	iftrue .Mail
+.NoMail:
 	jumptextfaceplayer BillsOlderSisterText
+
+.Mail:
+	faceplayer
+	opentext
+	writetext BillsOlderSisterMailText
+	promptbutton
+	verbosegiveitem EVIOLITE
+	iffalse .NoRoom
+	setevent EVENT_GOT_EVIOLITE_FROM_BILLS_OLDER_SISTER
+	writetext BillsOlderSisterEvioliteText
+	waitbutton
+.NoRoom:
+	closetext
+	end
 
 BillsOlderSistersHouseYoungsterScript:
 	jumptextfaceplayer BillsOlderSistersHouseYoungsterText
+
+BillsOlderSisterMailText:
+	text "MAIL from my baby"
+	line "sister?"
+
+	para "Aww, she drew an"
+	line "EEVEE! And BILL's"
+	cont "home safe."
+
+	para "You came all the"
+	line "way from GOLDENROD"
+	cont "for this? Here!"
+	done
+
+BillsOlderSisterEvioliteText:
+	text "It protects #-"
+	line "MON that can still"
+	cont "evolve."
+
+	para "Like that little"
+	line "EEVEE!"
+	done
 
 BillsOlderSisterText:
 	text "My grandpa is at"

@@ -33,7 +33,8 @@ SpecialsPointers::
 	add_special OverworldTownMap
 	add_special MapRadio
 	add_special UnownPuzzle
-	add_special GiveSamuelsMail ; CHANGED
+	add_special GiveStoryMail ; CHANGED
+	add_special ShowGiftMonMail
 	add_special SlotMachine
 	add_special CardFlip
 	add_special MemoryGame
@@ -94,6 +95,7 @@ SpecialsPointers::
 	add_special OlderHaircutBrother
 	add_special YoungerHaircutBrother
 	add_special DaisysGrooming
+	add_special DaisysBestGrooming
 	add_special PlayCurMonCry
 	add_special ProfOaksPCBoot
 	add_special GameboyCheck

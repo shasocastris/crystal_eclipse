@@ -25,14 +25,14 @@ endr
 
 sMailboxCount:: db
 sMailboxes::
-; sMailbox1 - sMailbox10
+; sMailbox1 - sMailbox12
 for n, 1, MAILBOX_CAPACITY + 1
 sMailbox{d:n}:: mailmsg sMailbox{d:n}
 endr
 
 sMailboxCountBackup:: db
 sMailboxesBackup::
-; sMailbox1Backup - sMailbox10Backup
+; sMailbox1Backup - sMailbox12Backup
 for n, 1, MAILBOX_CAPACITY + 1
 sMailbox{d:n}Backup:: mailmsg sMailbox{d:n}Backup
 endr

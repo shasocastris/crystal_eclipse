@@ -94,6 +94,11 @@ Kurt1:
 	verbosegiveitem EXP_SHARE
 	iffalse .NoRoomForBall
 	setevent EVENT_KURT_GAVE_YOU_EXP_SHARE
+	writetext KurtsHouseKurtGivesMailText
+	promptbutton
+	setval STORYMAIL_KURT
+	callstd StoryMailScript
+	setevent EVENT_GOT_KURTS_MAIL
 .GotExpShare:
 	checkevent EVENT_GAVE_KURT_RED_APRICORN
 	iftrue .GiveLevelBall
@@ -483,11 +488,9 @@ KurtSamuelsMailScript: ; CHANGED: SAMUEL's Dragonite delivers the MAIL to the PC
 	opentext
 	writetext KurtsHouseDragoniteHandsMailText
 	promptbutton
-	special GiveSamuelsMail
-	iffalse .MailboxFull
+	setval STORYMAIL_SAMUEL
+	callstd StoryMailScript
 	setevent EVENT_GOT_SAMUELS_MAIL
-	writetext KurtsHouseMailSentToPCText
-	promptbutton
 	writetext KurtsHouseKurtAfterSamuelsMailText
 	waitbutton
 	closetext
@@ -496,14 +499,6 @@ KurtSamuelsMailScript: ; CHANGED: SAMUEL's Dragonite delivers the MAIL to the PC
 	playsound SFX_EXIT_BUILDING
 	disappear KURTSHOUSE_DRAGONITE
 	waitsfx
-	appearfolloweronestep
-	end
-
-.MailboxFull:
-	writetext KurtsHouseMailboxFullText
-	waitbutton
-	closetext
-	applymovement KURTSHOUSE_DRAGONITE, KurtsHouseDragoniteWalkBackMovement ; CHANGED: retry starts at (2,2)
 	appearfolloweronestep
 	end
 
@@ -526,11 +521,6 @@ KurtsHousePlayerToDragoniteMovement: ; CHANGED: (4,2) to (3,3), in front of Kurt
 
 KurtsHouseDragoniteWalkToPlayerMovement:
 	step DOWN
-	step_end
-
-KurtsHouseDragoniteWalkBackMovement: ; CHANGED: (2,3) back to (2,2)
-	step UP
-	turn_head RIGHT
 	step_end
 
 KurtsHouseDragoniteWalkOutMovement: ; CHANGED: (2,3) to the door at (3,7)
@@ -616,6 +606,24 @@ KurtsHouseKurtHonoredToMakeBallsText:
 
 	para "This is all I have"
 	line "now, but take it."
+	done
+
+KurtsHouseKurtGivesMailText:
+	text "KURT: One more"
+	line "thing."
+
+	para "TEAM ROCKET got"
+	line "away. Who knows"
+	cont "what they'll steal"
+	cont "next?"
+
+	para "My old friends run"
+	line "the DAY-CARE past"
+	cont "ILEX FOREST."
+
+	para "They never pick up"
+	line "the phone! Take"
+	cont "them this MAIL."
 	done
 
 KurtsHouseKurtBallsFromApricornsText:
@@ -798,12 +806,6 @@ KurtsHouseDragoniteHandsMailText: ; CHANGED
 	cont "MAIL."
 	done
 
-KurtsHouseMailSentToPCText: ; CHANGED
-	text "The MAIL was put"
-	line "in your PC's"
-	cont "MAILBOX."
-	done
-
 KurtsHouseKurtAfterSamuelsMailText: ; CHANGED
 	text "KURT: Not even"
 	line "SAMUEL knows, eh?"
@@ -816,15 +818,6 @@ KurtsHouseKurtAfterSamuelsMailText: ; CHANGED
 	line "DRAGONITE. SAMUEL"
 	cont "will want you"
 	cont "back!"
-	done
-
-KurtsHouseMailboxFullText: ; CHANGED
-	text "Your PC's MAILBOX"
-	line "is full!"
-
-	para "DRAGONITE will"
-	line "wait while you"
-	cont "make room."
 	done
 
 KurtsHouseCelebiStatueText:

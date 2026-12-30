@@ -128,54 +128,6 @@ UnownPuzzle:
 	ld [wScriptVar], a
 	jmp ExitAllMenus
 
-GiveSamuelsMail:
-; CHANGED: put SAMUEL's letter in the PC mailbox and show it once.
-; wScriptVar = FALSE if the mailbox is full.
-	xor a
-	ld [wScriptVar], a
-	ld hl, MIRAGE_MAIL
-	call GetItemIDFromIndex
-	ld b, a
-	ld a, BANK(sMailboxCount)
-	call OpenSRAM
-	ld a, [sMailboxCount]
-	cp MAILBOX_CAPACITY
-	jmp nc, CloseSRAM
-	push bc
-	ld hl, sMailboxes
-	ld bc, MAIL_STRUCT_LENGTH
-	rst AddNTimes
-	push hl
-	ld d, h
-	ld e, l
-	ld hl, SamuelsMail
-	ld bc, MAIL_STRUCT_LENGTH - 1
-	rst CopyBytes
-	pop hl
-	pop bc
-	ld a, b
-	ld [de], a ; mail type
-	push hl
-	ld hl, sMailboxCount
-	inc [hl]
-	call CloseSRAM
-	ld a, TRUE
-	ld [wScriptVar], a
-	call FadeToMenu
-	pop de
-	farcall ReadAnyMail
-	jmp ExitAllMenus
-
-SamuelsMail:
-	db "Catch all 26 and<NEXT>who knows what?@"
-	assert @ - SamuelsMail == MAIL_MSG_LENGTH + 1
-	db "SAMUEL@@" ; author
-	assert @ - SamuelsMail == MAIL_MSG_LENGTH + 1 + PLAYER_NAME_LENGTH
-	dw 0 ; nationality
-	dw 0 ; author ID
-	db 0 ; species
-	assert @ - SamuelsMail == MAIL_STRUCT_LENGTH - 1
-
 SlotMachine:
 	call CheckCoinsAndCoinCase
 	ret c

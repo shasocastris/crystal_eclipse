@@ -187,8 +187,8 @@ Route31MailRecipientScript:
 	end
 
 ReceivedSpearowMailText:
-	db   "DARK CAVE leads"
-	next "to another road@"
+	db   "DARK CAVE has a"
+	next "lower level!@"
 
 Route31YoungsterScript:
 	jumptextfaceplayer Route31YoungsterText
@@ -297,8 +297,8 @@ Text_Route31HandOverMailMon:
 Text_Route31ReadingMail:
 	text "Let's see…"
 
-	para "…DARK CAVE leads"
-	line "to another road…"
+	para "…DARK CAVE has a"
+	line "lower level…"
 
 	para "That's good to"
 	line "know."

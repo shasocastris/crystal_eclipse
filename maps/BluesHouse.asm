@@ -9,6 +9,8 @@ BluesHouse_MapScripts:
 DaisyScript:
 	faceplayer
 	opentext
+	checkevent EVENT_GOT_DAISYS_MAIL
+	iffalse .GiveMail
 	readvar VAR_HOUR
 	ifequal 15, .ThreePM
 	writetext DaisyHelloText
@@ -16,15 +18,29 @@ DaisyScript:
 	closetext
 	end
 
+.GiveMail:
+	writetext DaisyGivesMailText
+	promptbutton
+	setval STORYMAIL_DAISY
+	callstd StoryMailScript
+	setevent EVENT_GOT_DAISYS_MAIL
+	writetext DaisyTeaAtThreeText
+	waitbutton
+	closetext
+	end
+
 .ThreePM:
 	checkflag ENGINE_DAISYS_GROOMING
 	iftrue .AlreadyGroomedMon
+	checkevent EVENT_GAVE_BLUE_DAISYS_MAIL
+	iftrue .BestGrooming
 	writetext DaisyOfferGroomingText
 	yesorno
 	iffalse .Refused
 	writetext DaisyWhichMonText
 	waitbutton
 	special DaisysGrooming
+.Groom:
 	ifequal $0, .Refused
 	ifequal $1, .CantGroomEgg
 	setflag ENGINE_DAISYS_GROOMING
@@ -46,6 +62,15 @@ DaisyScript:
 	closetext
 	end
 
+.BestGrooming:
+	writetext DaisyOfferBestGroomingText
+	yesorno
+	iffalse .Refused
+	writetext DaisyWhichMonText
+	waitbutton
+	special DaisysBestGrooming
+	sjump .Groom
+
 .AlreadyGroomedMon:
 	writetext DaisyAlreadyGroomedText
 	waitbutton
@@ -63,6 +88,28 @@ DaisyScript:
 	waitbutton
 	closetext
 	end
+
+DaisyGivesMailText:
+	text "DAISY: Hi! My kid"
+	line "brother BLUE is"
+
+	para "the GYM LEADER in"
+	line "VIRIDIAN CITY."
+
+	para "He never picks up"
+	line "when I call him!"
+
+	para "Would you give him"
+	line "this MAIL for me?"
+	done
+
+DaisyTeaAtThreeText:
+	text "DAISY: I have tea"
+	line "every day at 3 PM."
+
+	para "You're welcome to"
+	line "join me, too!"
+	done
 
 DaisyHelloText:
 	text "DAISY: Hi! My kid"
@@ -91,6 +138,21 @@ DaisyOfferGroomingText:
 
 	para "Would you like me"
 	line "to groom one?"
+	done
+
+DaisyOfferBestGroomingText:
+	text "DAISY: Hi! BLUE"
+	line "came for tea!"
+
+	para "He won't say so,"
+	line "but he had fun."
+	cont "Thank you!"
+
+	para "Would you like me"
+	line "to groom a #MON"
+
+	para "for you? I'll take"
+	line "extra care!"
 	done
 
 DaisyWhichMonText:

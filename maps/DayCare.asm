@@ -11,10 +11,15 @@ DayCareManScript_Inside:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_LUCKY_EGG
-	iftrue .AlreadyHaveLuckyEgg
+	iftrue .DayCare
+	checkevent EVENT_GOT_KURTS_MAIL
+	iffalse .DayCare
+	writetext DayCareManText_KurtsMail
+	promptbutton
 	writetext DayCareManText_GiveLuckyEgg
 	promptbutton
 	verbosegiveitem LUCKY_EGG
+	iffalse .NoRoom
 	playsound SFX_KEY_ITEM
 	waitsfx
 	writetext DayCareText_DescribeLuckyEgg
@@ -23,7 +28,11 @@ DayCareManScript_Inside:
 	setevent EVENT_GOT_LUCKY_EGG
 	end
 
-.AlreadyHaveLuckyEgg:
+.NoRoom:
+	closetext
+	end
+
+.DayCare:
 	special DayCareMan
 	waitbutton
 	closetext
@@ -32,15 +41,7 @@ DayCareManScript_Inside:
 DayCareLadyScript:
 	faceplayer
 	opentext
-	checkevent EVENT_GOT_LUCKY_EGG
-	iffalse .AskGrampsForLuckyEgg
 	special DayCareLady
-	waitbutton
-	closetext
-	end
-
-.AskGrampsForLuckyEgg
-	writetext AskGrampsForLuckyEggText
 	waitbutton
 	closetext
 	end
@@ -51,11 +52,21 @@ GrammsGuide1Script:
 GrammsGuide2Script:
 	jumptext GrammsGuide2Text
 
-DayCareManText_GiveLuckyEgg:
-	text "I'm the DAY-CARE"
-	line "MAN."
+DayCareManText_KurtsMail:
+	text "MAIL from KURT?"
+	line "Let me see…"
 
-	para "Do you know what"
+	para "ROCKETS, near"
+	line "here? We'll guard"
+	cont "every last EGG!"
+
+	para "You came all this"
+	line "way to warn us."
+	cont "Let me thank you."
+	done
+
+DayCareManText_GiveLuckyEgg:
+	text "Do you know what"
 	line "a LUCKY EGG is?"
 
 	para "If you give it to"
@@ -67,7 +78,7 @@ DayCareManText_GiveLuckyEgg:
 	line "that?"
 
 	para "Well, wouldn't you"
-	line "like a one for"
+	line "like one for"
 	cont "yourself?"
 
 	para "Then fine, this is"
@@ -91,18 +102,6 @@ DayCareText_DescribeLuckyEgg:
 	line "some use for a"
 	cont "trainer like"
 	cont "yourself."
-	done
-
-AskGrampsForLuckyEggText:
-	text "I can raise a"
-	line "#MON for you."
-
-	para "But first you"
-	line "should talk to"
-	cont "Gramps."
-
-	para "He has a nice gift"
-	line "for you."
 	done
 
 GrammsGuide1Text:

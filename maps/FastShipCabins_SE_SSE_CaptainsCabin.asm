@@ -82,7 +82,11 @@ SSAquaCaptainsCabinPetrelScript:
 	special RestartMapMusic
 	opentext
 	writetext PetrelShipSmokeBallText
-	waitbutton
+	promptbutton
+	writetext PetrelShipDroppedMailText
+	promptbutton
+	setval STORYMAIL_ROCKET
+	callstd StoryMailScript
 	writetext SSAquaCaptainRescuedText
 	waitbutton
 	closetext
@@ -580,6 +584,14 @@ PetrelShipAfterText:
 
 	para "We'll meet again"
 	line "in KANTO, kid."
+	done
+
+PetrelShipDroppedMailText:
+	text "He dropped a piece"
+	line "of MAIL!"
+
+	para "It looks like his"
+	line "orders…"
 	done
 
 PetrelShipSmokeBallText:

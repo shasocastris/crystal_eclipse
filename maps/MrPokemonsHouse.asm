@@ -25,6 +25,8 @@ MrPokemonsHouseMrPokemonEventScript:
 	closetext
 	applymovement PLAYER, MrPokemonsHouse_PlayerWalksToMrPokemon
 	opentext
+	writetext MrPokemonReadsElmsMailText
+	promptbutton
 	writetext MrPokemonIntroText2
 	promptbutton
 	waitsfx
@@ -184,6 +186,21 @@ MrPokemonIntroText1:
 
 	para "PROF.ELM said that"
 	line "you would visit."
+	done
+
+MrPokemonReadsElmsMailText:
+	text "<PLAYER> handed"
+	line "over the MAIL."
+
+	para "MR.#MON: EEVEE"
+	line "evolves in new"
+	cont "places? Amazing!"
+
+	para "I must add it to"
+	line "my journals."
+
+	para "Now, about what I"
+	line "found…"
 	done
 
 MrPokemonIntroText2:

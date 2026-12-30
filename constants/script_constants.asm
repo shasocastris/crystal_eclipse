@@ -355,3 +355,18 @@ DEF NUM_UNOWN_PUZZLES EQU const_value
 	const UNOWNWORDS_HO_OH  ; 3
 DEF NUM_UNOWN_WALLS EQU const_value
 DEF UNOWN_WALL_MENU_HEADER_SIZE EQU 5
+
+; GiveStoryMail setval arguments
+; StoryMail indexes (see data/events/story_mail.asm)
+	const_def
+	const STORYMAIL_ELM          ; 0
+	const STORYMAIL_SAMUEL       ; 1
+	const STORYMAIL_KURT         ; 2
+	const STORYMAIL_GRANNY       ; 3
+	const STORYMAIL_ROCKET       ; 4
+	const STORYMAIL_BILLS_SISTER ; 5
+	const STORYMAIL_MR_FUJI      ; 6
+	const STORYMAIL_DRAGONS_DEN  ; 7
+	const STORYMAIL_DAISY        ; 8
+DEF NUM_STORYMAIL EQU const_value
+DEF STORYMAIL_LENGTH EQU 2 + 2 + MAIL_MSG_LENGTH + 1 + PLAYER_NAME_LENGTH

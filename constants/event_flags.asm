@@ -364,7 +364,18 @@
 	const EVENT_KURTS_HOUSE_DRAGONITE ; CHANGED: SAMUEL's Dragonite; shown by the Route 42 Suicune scene
 	const EVENT_GOT_SAMUELS_MAIL ; CHANGED: stops the Suicune loop re-arming the Dragonite and Kurt's call
 	const EVENT_GOT_SURF_PIKACHU ; Goldenrod roof fisher's doll reward
-; Unused: next 203 events
+	const EVENT_GOT_KURTS_MAIL
+	const EVENT_GOT_MAHOGANY_GRANNYS_MAIL
+	const EVENT_GOT_MIST_STONE_FROM_DANCE_THEATER_GRANNY
+	const EVENT_GOT_BILLS_SISTERS_MAIL
+	const EVENT_GOT_EVIOLITE_FROM_BILLS_OLDER_SISTER
+	const EVENT_MAHOGANY_MART_ROCKETS
+	const EVENT_GOT_MR_FUJIS_MAIL
+	const EVENT_GOT_DRAGONS_DEN_MAIL
+	const EVENT_HOLLOW_TUTOR_READ_MAIL
+	const EVENT_GOT_DAISYS_MAIL
+	const EVENT_GAVE_BLUE_DAISYS_MAIL
+; Unused: next 192 events
 
 	const_next 600
 ; Kurt Apricorn events

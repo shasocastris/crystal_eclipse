@@ -106,7 +106,20 @@ MahoganyMart1FLanceUncoversStaircaseScript:
 MahoganyMart1FGrannyScript:
 	faceplayer
 	opentext
+	checkevent EVENT_GOT_MAHOGANY_GRANNYS_MAIL
+	iffalse .GiveMail
 	pokemart MARTTYPE_STANDARD, MART_MAHOGANY_2
+	closetext
+	end
+
+.GiveMail:
+	writetext MahoganyMart1FGrannyGivesMailText
+	promptbutton
+	setval STORYMAIL_GRANNY
+	callstd StoryMailScript
+	setevent EVENT_GOT_MAHOGANY_GRANNYS_MAIL
+	writetext MahoganyMart1FGrannyThanksText
+	waitbutton
 	closetext
 	end
 
@@ -216,6 +229,32 @@ MahoganyMart1FLanceSplitUpText:
 	cont "TEAM ROCKET!"
 	done
 
+MahoganyMart1FGrannyGivesMailText:
+	text "Those ROCKETS took"
+	line "over my shop! But"
+	cont "I'm back now."
+
+	para "My dear friend in"
+	line "ECRUTEAK must be"
+	cont "worried sick."
+
+	para "We've written to"
+	line "each other for"
+	cont "fifty years."
+
+	para "Would you take her"
+	line "this MAIL?"
+	done
+
+MahoganyMart1FGrannyThanksText:
+	text "She's always at"
+	line "the DANCE THEATER."
+
+	para "Thank you, dear!"
+	line "My shop's open if"
+	cont "you need anything."
+	done
+
 MahoganyMart1F_MapEvents:
 	db 0, 0 ; filler
 
@@ -229,8 +268,8 @@ MahoganyMart1F_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  4,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FPharmacistScript, EVENT_TEAM_ROCKET_BASE_POPULATION
-	object_event  1,  6, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FBlackBeltScript, EVENT_TEAM_ROCKET_BASE_POPULATION
+	object_event  4,  3, SPRITE_PHARMACIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FPharmacistScript, EVENT_MAHOGANY_MART_ROCKETS
+	object_event  1,  6, SPRITE_BLACK_BELT, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FBlackBeltScript, EVENT_MAHOGANY_MART_ROCKETS
 	object_event  4,  6, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
 	object_event  3,  6, SPRITE_DRAGON, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_MAHOGANY_MART_LANCE_AND_DRAGONITE
 	object_event  1,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, MahoganyMart1FGrannyScript, EVENT_MAHOGANY_MART_OWNERS
