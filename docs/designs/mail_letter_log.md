@@ -10,7 +10,7 @@
 - No new key item. The PC mailbox is the log.
 - **A flag records each letter, and scenes check the flag**, never the mail or a Pokémon.
 - The player always sees a letter in full when they get it.
-- KENYA stays a real Pokémon delivery.
+- KENYA stays a real Pokémon delivery: her MAIL is shown when Randy hands her over and copied to the mailbox, and she keeps the original.
 - Messages stay at 32 characters for now. No phone calls are replaced.
 - If the mailbox is full, the letter is still shown and its flag set; the player is told the copy wasn't kept.
 - v1.1 saves don't have to carry over.
@@ -27,7 +27,7 @@ The code is `GiveStoryMail` in `engine/events/story_mail.asm`. Letters are in `d
 
 Because only flags are checked, deleting a letter or putting it in the Pack can't break anything.
 
-**Full mailbox:** it holds ten. Nine story letters (all but KENYA's) leave one slot for the player's own mail. Samuel's letter used to make the player come back when it was full. SRAM bank 0 has room for only two more slots.
+**Full mailbox:** it holds ten. The ten story letters fill it exactly, so any mail the player stores there costs them the copy of a later letter. Samuel's letter used to make the player come back when it was full. SRAM bank 0 has room for only two more slots.
 
 ## The letters
 
@@ -37,7 +37,7 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 |---|---|---|---|---|---|
 | 1 | EON | Elm → Mr. Pokémon | **Built** (Elm, with the starter) | Thanks only; the starter keeps its BERRY | `EEVEE evolves in` / `new places!` |
 | 2 | LOVELY | Kurt → Day-Care couple | **Built** (Kurt, after Slowpoke Well) | LUCKY_EGG | `ROCKETS are near` / `Guard your EGGS` |
-| 3 | FLOWER | Randy → friend on Route 31 | **Built** (KENYA) | TM_SHADOW_CLAW, EON_MAIL | `DARK CAVE leads` / `to another road` |
+| 3 | FLOWER | Randy → friend on Route 31 | **Built** (KENYA) | TM_SHADOW_CLAW, EON_MAIL | `DARK CAVE has a` / `lower level!` |
 | 4 | LITEBLUE | Mahogany Granny → Dance Theater Granny | **Built** (Mahogany shop, after Pryce) | MIST_STONE | `ROCKETS used my` / `shop! I'm safe.` |
 | 5 | MIRAGE | Oak (SAMUEL) → Kurt, about Unown | **Built** (Kurt's house) | None | `Catch all 26 and` / `who knows what?` |
 | 6 | MORPH | Petrel's dropped orders | **Built** (S.S. Aqua, after beating Petrel) | None; it's a clue | `Cargo goes under` / `SAFFRON CITY.` |
@@ -52,6 +52,7 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 
 - **1:** Mr. Pokémon's scene is automatic and the letter can't be missed, so his thanks are plain dialogue. It has no flag of its own; `EVENT_GOT_A_POKEMON_FROM_ELM` covers it.
 - **2:** without Kurt's letter there is no LUCKY_EGG. The couple raise Pokémon either way.
+- **3:** the man on Route 31 compares the MAIL byte for byte, so `GiftSpearowMail` (`Route35GoldenrodGate`) and `ReceivedSpearowMailText` (`Route31`) must match.
 - **4:** Granny and the lass in Mahogany Town now return after Pryce, not Clair. The two Rockets in the shop used to stay forever; `EVENT_MAHOGANY_MART_ROCKETS` removes them when she returns. The hideout's trainers are unchanged.
 - **6:** can't be missed, so it has no flag of its own; `EVENT_SAVED_SS_AQUA` covers it.
 - **7:** Bill is home when `EVENT_MET_BILL` is *clear* (it is his object flag). The Fuchsia woman calls Bill "my brother", so the letter is to her sister, not an aunt. The Ruins finale also gives an EVIOLITE for all 26 Unown; a second one is fine.

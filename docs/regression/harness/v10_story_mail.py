@@ -1,6 +1,6 @@
 """Story mail: GiveStoryMail shows a letter, then files it in the PC mailbox.
 
-Covers each letter from its giver to its reward (Elm, Kurt, Mahogany Granny, Petrel, Bill's little
+Covers each letter from its giver to its reward (Elm, Kurt, Randy, Mahogany Granny, Petrel, Bill's little
 sister, Mr. Fuji, the Dragon's Den Gramps, Daisy). With a full mailbox the letter is still shown, no stored mail changes, and the scene carries on.
 
 Run: runner.py v10_story_mail -k v10_story_mail --jobs 1 (without -k, imported suites run too)
@@ -9,7 +9,7 @@ Screenshots go to docs/regression/v10/story_mail/.
 import os
 
 import gb
-from game import event, mon_read, mon_write, set_engine, set_event, species_id
+from game import event, mon_read, mon_write, set_engine, set_event, species_id, rom_byte
 from overworld import answer, face, in_control, interact, item_qty, has_key_item, pick_party, set_item, set_key_item, warp
 from registry import check, test
 from v10_kurt_chain import filler, write_mailbox
@@ -389,3 +389,53 @@ def daisy_to_blue(g):
     check('LeaderBlueDaisysMailText' in rec['texts'] and event(g, 'EVENT_GAVE_BLUE_DAISYS_MAIL'),
           'Blue ignores the letter after the battle', texts=rec['texts'])
     return r
+
+
+@test('v10_story_mail')
+def kenya_delivery(g):
+    """Randy's letter is shown and copied, and KENYA keeps it; the man on Route 31 accepts it; Randy pays up."""
+    g.render(True)
+    mail, spearow = item_id(g, 'FLOWER_MAIL'), species_id(g, 'SPEAROW')
+    done = 'EVENT_GOT_TM50_SHADOW_CLAW'
+    for n in ('EVENT_GOT_KENYA', 'EVENT_GAVE_KENYA', 'EVENT_GOT_EON_MAIL_FROM_RANDY', done):
+        set_event(g, n, False)
+    solo_party(g)
+    boxed = _mailbox(g)
+
+    def talk(where, tag):
+        warp(g, *where[:3])
+        interact(g, where[3])
+        return _play(g, tag)
+    randy, man = ('ROUTE_35_GOLDENROD_GATE', 1, 4, 'left'), ('ROUTE_31', 17, 8, 'up')
+    check(screen_has(talk(man, 'kenya_asleep')[0], 'Zzzz'), 'the man should be asleep')
+    # with a full mailbox: still shown, KENYA still holds it, nothing stored changes
+    base = g.state()
+    write_mailbox(g, [filler(i, mail) for i in range(CAPACITY)])
+    full = _mailbox(g)
+    scr, letters = talk(randy, 'kenya_full')
+    check(letters == 1 and screen_has(scr, 'is full') and _mailbox(g) == full, 'full mailbox went wrong', letters=letters)
+    check(mon_read(g, 1, 'MON_ITEM')[0] == mail, 'KENYA lost her MAIL')
+    g.load(base)
+    scr, letters = talk(randy, 'kenya')
+    check(letters == 1 and event(g, 'EVENT_GOT_KENYA'), 'the letter was not shown once', letters=letters)
+    check(g.read('wPartyCount') == 2 and mon_read(g, 1, 'MON_ITEM')[0] == mail, 'no KENYA with FLOWER MAIL')
+    held = g.read('sPartyMail+%d' % MAIL_LEN, MAIL_LEN)
+    check(_mailbox(g) == (boxed[0] + 1, boxed[1] + [held]), 'the mailbox copy differs from KENYA\'s MAIL')
+    check(screen_has(scr, 'A copy was put in'), 'no mailbox message')
+    # `next` packs letter pairs, so compare with the ROM's bytes and read the words off the screen
+    want = rom_byte(g, 'GiftSpearowMail', 2, 33)
+    want = list(want[:want.index(0x50) + 1])
+    check(held[:len(want)] == want and held[0x21:0x26] == enc('RANDY') and held[-2:] == [spearow, mail],
+          'KENYA holds the wrong letter', held=held, want=want)
+    shown = [s for s in scr if s.startswith('LETTER')]
+    check(screen_has(shown, 'DARK CAVE has a', 'lower level', 'RANDY'), 'the letter reads wrong', shown=shown)
+    check(talk(randy, 'kenya_again')[1] == 0 and _mailbox(g)[0] == boxed[0] + 1, 'the letter was given again')
+    check(g.read('wPartyCount') == 2, 'a second KENYA')
+    scr, _ = talk(man, 'kenya_man')         # hands over party slot 2
+    check(event(g, 'EVENT_GAVE_KENYA') and event(g, done) and g.read('wPartyCount') == 1,
+          'the man did not take KENYA', party=g.read('wPartyCount'), screens=scr[-3:])
+    set_item(g, 'EON_MAIL', 0)
+    talk(randy, 'kenya_reward')
+    check(item_qty(g, 'EON_MAIL') == 1 and event(g, 'EVENT_GOT_EON_MAIL_FROM_RANDY'), 'no EON MAIL from Randy')
+    talk(randy, 'kenya_done')
+    check(item_qty(g, 'EON_MAIL') == 1, 'EON MAIL given twice')

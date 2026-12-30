@@ -31,6 +31,8 @@ RandyScript:
 	givepoke SPEAROW, 10, NO_ITEM, GiftSpearowName, GiftSpearowOTName
 	givepokemail GiftSpearowMail
 	setevent EVENT_GOT_KENYA
+	promptbutton
+	callstd GiftMonMailScript
 .alreadyhavekenya
 	writetext Route35GoldenrodGateRandyWeirdTreeBlockingRoadText
 	waitbutton

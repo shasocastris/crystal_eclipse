@@ -31,22 +31,7 @@ GiveStoryMail:
 	assert BANK(sScratch) == BANK(sPartyMail) ; for ReadAnyMail
 	ld a, BANK(sMailboxCount)
 	call OpenSRAM
-	xor a
-	ld [wScriptVar], a
-	ld de, sScratch ; used if the mailbox is full
-	ld hl, sMailboxCount
-	ld a, [hl]
-	cp MAILBOX_CAPACITY
-	jr nc, .got_address
-	inc [hl]
-	ld hl, sMailboxes
-	ld bc, MAIL_STRUCT_LENGTH
-	rst AddNTimes
-	ld d, h
-	ld e, l
-	ld a, TRUE
-	ld [wScriptVar], a
-.got_address
+	call AddMailboxSlot
 	pop hl
 	push de
 	ld bc, MAIL_MSG_LENGTH + 1 + PLAYER_NAME_LENGTH
@@ -69,6 +54,47 @@ GiveStoryMail:
 	call FadeToMenu
 	pop de
 	farcall ReadAnyMail
+	jmp ExitAllMenus
+
+AddMailboxSlot:
+; Set de to a new mailbox entry and wScriptVar to TRUE.
+; If the mailbox is full, set de to sScratch and wScriptVar to FALSE.
+; SRAM must be open.
+	xor a
+	ld [wScriptVar], a
+	ld de, sScratch
+	ld hl, sMailboxCount
+	ld a, [hl]
+	cp MAILBOX_CAPACITY
+	ret nc
+	inc [hl]
+	ld hl, sMailboxes
+	ld bc, MAIL_STRUCT_LENGTH
+	rst AddNTimes
+	ld d, h
+	ld e, l
+	ld a, TRUE
+	ld [wScriptVar], a
+	ret
+
+ShowGiftMonMail:
+; Show the MAIL held by the last party Pokémon and copy it to the PC mailbox.
+; Return FALSE in wScriptVar if the mailbox was full, so no copy was kept.
+	ld a, [wPartyCount]
+	dec a
+	ld [wCurPartyMon], a
+	ld a, BANK(sMailboxCount)
+	call OpenSRAM
+	call AddMailboxSlot
+	ld a, [wCurPartyMon]
+	ld hl, sPartyMail
+	ld bc, MAIL_STRUCT_LENGTH
+	rst AddNTimes
+	ld bc, MAIL_STRUCT_LENGTH
+	rst CopyBytes
+	call CloseSRAM
+	call FadeToMenu
+	farcall ReadPartyMonMail
 	jmp ExitAllMenus
 
 INCLUDE "data/events/story_mail.asm"

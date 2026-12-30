@@ -403,6 +403,19 @@ StoryMailMailboxFullText:
 	line "be kept."
 	done
 
+GiftMonMailCopiedText:
+	text "A copy was put in"
+	line "your PC's MAILBOX."
+	done
+
+GiftMonMailMailboxFullText:
+	text "Your PC's MAILBOX"
+	line "is full!"
+
+	para "A copy couldn't be"
+	line "kept."
+	done
+
 RegisteredNumber1Text:
 	text "<PLAYER> registered"
 	line "@"
