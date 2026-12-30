@@ -123,7 +123,7 @@ Copycat:
 .GivePass:
 	writetext CopycatText_GivePass
 	promptbutton
-	verbosegiveitem PASS
+	verbosegiveitem RAIL_PASS
 	iffalse .Cancel
 	setevent EVENT_GOT_PASS_FROM_COPYCAT
 	writetext CopycatText_ExplainPass

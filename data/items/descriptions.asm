@@ -197,7 +197,7 @@ ItemDescriptionsKeyItems:
 	dw MacheteDesc      ; 0110
 	dw LostItemDesc     ; 0111
 	dw BasementKeyDesc  ; 0112
-	dw PassDesc         ; 0113
+	dw RailPassDesc     ; 0113
 	dw SquirtBottleDesc ; 0114
 	dw RainbowWingDesc  ; 0115
 	dw PokeFluteDesc    ; 0116
@@ -854,7 +854,7 @@ LostItemDesc:
 BasementKeyDesc:
 	dtxt "Opens doors.@"
 
-PassDesc:
+RailPassDesc:
 	dtxt "A ticket for the"
 	next "MAGNET TRAIN.@"
 

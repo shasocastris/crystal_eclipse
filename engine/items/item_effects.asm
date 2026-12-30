@@ -217,7 +217,7 @@ ItemEffectsKeyItems:
 	dw MacheteEffect      ; MACHETE
 	dw NoEffect           ; LOST_ITEM
 	dw NoEffect           ; BASEMENT_KEY
-	dw NoEffect           ; PASS
+	dw NoEffect           ; RAIL_PASS
 	dw NoEffect           ; SQUIRTBOTTLE
 	dw NoEffect           ; RAINBOW_WING
 	dw PokeFluteEffect    ; POKE_FLUTE

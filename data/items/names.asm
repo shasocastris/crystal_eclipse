@@ -186,7 +186,7 @@ KeyItemNames::
 	li "MACHETE"      ; 0110
 	li "LOST ITEM"    ; 0111
 	li "BASEMENT KEY" ; 0112
-	li "PASS"         ; 0113
+	li "RAIL PASS"    ; 0113
 	li "SQUIRTBOTTLE" ; 0114
 	li "RAINBOW WING" ; 0115
 	li "POKé FLUTE"   ; 0116

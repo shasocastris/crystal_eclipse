@@ -27,7 +27,7 @@ SaffronMagnetTrainStationOfficerScript:
 	writetext SaffronMagnetTrainStationOfficerAreYouComingOnBoardText
 	yesorno
 	iffalse .DecidedNotToRide
-	checkitem PASS
+	checkitem RAIL_PASS
 	iffalse .PassNotInBag
 	writetext SaffronMagnetTrainStationOfficerRightThisWayText
 	waitbutton
