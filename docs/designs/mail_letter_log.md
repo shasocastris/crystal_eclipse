@@ -1,88 +1,79 @@
-# Letter log: initial notes
+# Story mail: ten letters
 
-**Status:** design notes, nothing built. Written 2026-12-30 against `core` at `7a9b9ca47`.
-**Target:** v1.2, the last planned Eclipse feature. Players beta test the idea here before the next hack uses it.
-**Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (the brainstorm). This file replaces its open questions 1, 2, 3 and 5.
+**Status:** design; the letter code is not built. Updated 2026-12-30.
+**Target:** v1.2, the last planned Eclipse feature.
+**Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (older brainstorm). This file wins where they differ.
 
-## Goal
+## Decided (shasocastris, 2026-12-30)
 
-Characters send the player letters at story moments, and the player can reread them to remember what to do next.
-It is not meant to be a permanent or complete quest log like those in other games. That is accepted, not a gap to fix.
+- Ten letters over the adventure, one of each mail type, using the game's MAIL code.
+- No new key item. The PC mailbox is the log.
+- **A flag records each letter, and scenes check the flag**, never the mail or a Pokémon.
+- The player always sees a letter in full when they get it.
+- KENYA stays a real Pokémon delivery.
+- Messages stay at 32 characters for now. No phone calls are replaced.
+- If the mailbox is full, the letter is still shown and its flag set; the player is told the copy wasn't kept.
+- v1.1 saves don't have to carry over.
 
-## Recommended approach
+## How a letter works
 
-Keep story letters in ROM as a table, and work out which ones the player has from flags. The mail designs supply the look.
+1. A script gives the letter: `setval` a letter number, then one shared special.
+2. The letter opens on screen in its own mail design.
+3. A copy goes to the PC mailbox.
+4. The script sets the letter's flag.
+5. The recipient checks that flag and gives the reward, setting a second flag.
 
-| Field | Example |
-|---|---|
-| Mail design | `EON_MAIL` |
-| Sender | LANCE |
-| Text | Far pointer, one or more pages |
-| Received flag | `EVENT_LANCE_CALLED_ROUTE_2` |
-| Done flag (optional) | Hides or marks the letter |
+`GiveSamuelsMail` (`engine/events/specials.asm`) already does steps 2 and 3 for one letter. The new special is that routine reading from a table of letters: type, text, sender, species.
 
-**Why not real mail:** a real letter holds 32 characters (two lines of 16), and the PC mailbox holds 10, shared with the player's own mail. Lance's phone message is about 20 lines. If a letter can be cut to 32 characters, `GiveSamuelsMail` shows real mail works, so this is a trade-off, not a rule.
+Because only flags are checked, deleting a letter or putting it in the Pack can't break anything.
 
-**Also gained:** the letters themselves need no save space, and existing flags let some letters appear in v1.1 saves.
+**Full mailbox:** it holds ten. Nine story letters (all but KENYA's) leave one slot for the player's own mail. Samuel's letter used to make the player come back when it was full. SRAM bank 0 has room for only two more slots.
 
-## What exists
+## The letters
 
-| Piece | Where | Notes |
-|---|---|---|
-| Scripted letter | `GiveSamuelsMail`, `engine/events/specials.asm` | Writes a prefilled letter to the PC mailbox, then opens it |
-| Dragonite delivery | `KurtSamuelsMailScript`, `maps/KurtsHouse.asm` | Movement, cry and follower handling to copy. `SPRITE_DRAGONITE` exists |
-| Mail viewer | `ReadAnyMail`, `engine/pokemon/mail_2.asm` (section `bank2E`) | Ten designs in `MailGFXPointers`. Reads the letter struct from SRAM, one page only |
-| Mail palettes | `LoadMailPalettes`, `engine/gfx/color.asm` | Selected by mail index |
-| Mailbox menu | `MailboxPC`, `engine/pokemon/mail.asm` | A scrolling list of senders. A model for the letter list |
-| Lance's call | `Route2LanceCallback`, `maps/Route2.asm`; `engine/phone/scripts/lance.asm`; `data/phone/text/lance.asm` | Triggers on **Route 2**, not Route 3 as the brainstorm says |
+Not in story order. Types and draft texts are suggestions, except for letters 3 and 5.
 
-## First set of letters
+| # | Type | From → to | Given | Reward | Draft text |
+|---|---|---|---|---|---|
+| 1 | EON | Elm → Mr. Pokémon | Elm, with the starter | Thanks only; the starter keeps its BERRY | `EEVEE evolves in` / `new places!` |
+| 2 | LOVELY | Kurt → Day-Care couple | Kurt, after Slowpoke Well | LUCKY_EGG | `ROCKETS are near` / `Guard your EGGS` |
+| 3 | FLOWER | Randy → friend on Route 31 | **Built** (KENYA) | TM_SHADOW_CLAW, EON_MAIL | `DARK CAVE leads` / `to another road` |
+| 4 | LITEBLUE | Mahogany Granny → Dance Theater Granny | Mahogany shop, after Pryce | MIST_STONE | `ROCKETS used my` / `shop! I'm safe.` |
+| 5 | MIRAGE | Oak (SAMUEL) → Kurt, about Unown | **Built** (Kurt's house) | None | `Catch all 26 and` / `who knows what?` |
+| 6 | MORPH | Petrel's dropped orders | S.S. Aqua, after beating Petrel | None; it's a clue | `Cargo goes under` / `SAFFRON CITY.` |
+| 7 | PORTRAIT | Bill's little sister → his older sister, Fuchsia | Goldenrod, once Bill is home from Ecruteak | EVIOLITE | `BILL is home! He` / `brought EEVEE!` |
+| 8 | SURF | Mr. Fuji → Oak | Soul House, after the Lavender Radio Tower | ORANGE_PASS | `LAVENDER is safe` / `Thank this kid!` |
+| 9 | BLUESKY | Dragon's Den Gramps → Ice Path Hollow Gramps | Blackthorn, once he lets you into the Den | Opens the Dragon move tutor | `Come home. I was` / `wrong that day.` |
+| 10 | MUSIC | Daisy → Blue | Daisy's house, any hour | Better grooming from Daisy | `BLUE! Tea at 3PM` / `Don't be late!` |
 
-| # | Letter | Received | Done | To settle |
-|---|---|---|---|---|
-| 1 | Elm to Mr. Pokémon | `EVENT_GOT_A_POKEMON_FROM_ELM` | `EVENT_GOT_MYSTERY_EGG_FROM_MR_POKEMON` | It's addressed to someone else: can the player read it? Is it handed over? |
-| 2 | Lance: go to Mt. Moon | `EVENT_LANCE_CALLED_ROUTE_2` | `EVENT_BEAT_RIVAL_IN_MT_MOON` or `EVENT_CLEARED_CERULEAN_CAVE` | Does Dragonite replace the call? If so, set the flag in the new scene |
-| 3 | Elm: come for the S.S.TICKET | `ENGINE_RISINGBADGE` (an engine flag) | `EVENT_GOT_SS_TICKET_FROM_ELM` | Does it replace or follow the phone call? |
-| 4 | Samuel | `EVENT_GOT_SAMUELS_MAIL` | Not chosen | Move to the log or leave as real mail? v1.1 saves may already hold the real letter |
-| 5 | League, at 16 badges | No flag yet | `EVENT_BEAT_ELITE_FOUR` | Needs a trigger. The Victory Road gate reads `VAR_BADGES` |
+**Why letters and not calls:** 2, 4 and 9 are between old people with old habits. 5 answers Kurt's own MAIL. 6 is kept off the phone on purpose. 7 is from a child and carries a picture. 8 comes just after Rockets held the Radio Tower. 9 is an apology he can't say aloud. 10 is for someone who never answers.
 
-Letter 3 means the table needs to accept engine flags, or that letter needs its own event flag. There are 203 unused event slots after `EVENT_GOT_SURF_PIKACHU` (before `const_next 600`).
+## Scene notes
 
-## Opening the log
+- **1:** Mr. Pokémon's scene is automatic and the letter can't be missed, so his thanks are plain dialogue with no flag check.
+- **2:** Gramps now gives the LUCKY_EGG to anyone, and `DayCareLadyScript` won't raise Pokémon until he has. Remove her check.
+- **4:** clear `EVENT_MAHOGANY_MART_OWNERS` after Pryce, not Clair. The lass in Mahogany Town shares it and returns too.
+- **6:** add the drop after `PetrelShipSmokeBallText`.
+- **7:** Bill is home when `EVENT_MET_BILL` is *clear* (it is his object flag). The Fuchsia woman calls Bill "my brother", so the letter is to her sister, not an aunt. The Ruins finale also gives an EVIOLITE for all 26 Unown; a second one is fine.
+- **8:** `EVENT_RADIO_TOWER_ROCKET_TAKEOVER` is set when the tower is *cleared*. Oak's assistant now gives the ORANGE_PASS to anyone. Move it to Oak behind Fuji's flag, and make the assistant's line a hint. The `ow_orange_pass` regression test needs the same change.
+- **9:** the giver is the second Gramps, who appears after Clair is beaten. The tutor says he left the Shrine after forty years, which fits. He still charges a DRAGON_SCALE or DRAGON_FANG. The FREEZE_GUARD this Gramps used to give is now the item ball in `IcePath1F`, replacing the FULL_RESTORE.
+- **10:** Blue takes it in Viridian Gym after his battle; his Cinnabar scene is too short. Grooming now gives +10/+10/+4 happiness (below 100, below 200, 200 and up). The boost: +20/+20/+10, as a new `HAPPINESS_*` entry.
 
-1. **Key item, such as a MAIL CASE** (recommended): readable anywhere. See the space problem below.
-2. **The PC**, beside the mailbox: least new interface, but the player must find a PC.
+New flags needed: about a dozen. 203 are free after `EVENT_GOT_SURF_PIKACHU`.
 
-**Key item space:** there are already 25 key items (`BICYCLE` to `ORANGE_PASS`) and `MAX_KEY_ITEMS` is 25. A 26th fits only if the player can never hold all of them at once. Work that out first. Raising the limit grows `wKeyItems` in saved WRAM and shifts the save layout. shasocastris accepts save breaks, but v1.1 beta testers would then have to start over, so decide on purpose.
+## Order
 
-An existing save also needs a way to receive the item, since its early scenes have already run.
+1. **First step:** the shared special and its table, with letter 1. Elm gives it, it opens, it's in the mailbox, and Mr. Pokémon mentions it. Move Samuel's letter onto the same code.
+2. Letters 2, 4, 6 and 7.
+3. Letters 8, 9 and 10, which change existing gifts.
+4. Decide on longer messages.
 
-## Decisions for shasocastris
+## Longer messages (later, if needed)
 
-1. ROM letter log as above, or short real mail in the PC mailbox?
-2. Key item or PC?
-3. Does a finished letter disappear, get a mark, or just stay?
-4. Do letters replace the Lance and Elm phone calls, or back them up?
-5. Must v1.1 saves carry over to v1.2?
-6. Is the five-letter set right, and who writes the text?
+A message is 32 bytes: 16 letters, a line break, then 15 letters. A third line adds 17 bytes to each of 32 stored letters, or 544 bytes. SRAM bank 0 has 210 free, so all mail would have to move to bank 5. The mail editor and two WRAM buffers would also change.
 
 ## Constraints
 
-- **ROM0:** put new code in ROMX. ROM0 is the tightest space.
-- **Item IDs:** mail types are 16-bit item indexes. Convert with `GetItemIDFromIndex`, and never save an 8-bit ID where the garbage collector can't see it.
-- **SRAM:** `ReadAnyMail` opens and closes SRAM around the struct. A ROM letter needs its own entry point, not a pretend SRAM pointer.
-- **Text area:** the ten designs differ. Measure the free rows in each before setting a page size, and start with one or two designs.
-- **`PORTRAITMAIL`** draws a species, so it needs one supplied.
-- **Dialogue:** 18 tiles per line, checked with `utils/dialogue_lint.py`. The viewer may need less.
-
-## Suggested order
-
-1. Settle the decisions and the key item count.
-2. Letter table, flag check and viewer, with one test letter.
-3. List menu and the way to open it.
-4. The five letters and their scenes, with Lance's Dragonite last, since it is the largest scene.
-5. SameBoy tests: empty list, one letter, all letters, multi-page, every design used, and a v1.1 save if saves must carry over. Use one worker; the laptop overheats.
-
-## Not in v1.2
-
-Delivery errands, found notes, clue mail, crafting with mail, and the brainstorm's exotic ideas. Keep them for the next hack.
+- **ROM0:** put new code in ROMX. Bank `$2E` (`mail_2.asm`) has 33 bytes free.
+- **Mail types and species** are stored as runtime IDs: convert with `GetItemIDFromIndex` and `GetPokemonIDFromIndex`.
+- **Dialogue:** 18 tiles per line; run `utils/dialogue_lint.py`.
