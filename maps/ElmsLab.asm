@@ -268,6 +268,10 @@ endc
 	closetext
 	turnobject ELMSLAB_ELM, DOWN
 	opentext
+	writetext ElmGivesMailText
+	promptbutton
+	setval STORYMAIL_ELM
+	callstd StoryMailScript
 	writetext ElmDirectionsText3
 	waitbutton
 	closetext
@@ -991,6 +995,18 @@ ElmDirectionsText2:
 
 	para "Feel free to use"
 	line "it anytime."
+	done
+
+ElmGivesMailText:
+	text "Oh, and please"
+	line "give MR.#MON"
+	cont "this MAIL."
+
+	para "It's about my new"
+	line "EEVEE research."
+
+	para "Go ahead, have a"
+	line "look!"
 	done
 
 ElmDirectionsText3:

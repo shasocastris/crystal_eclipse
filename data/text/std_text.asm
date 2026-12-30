@@ -389,6 +389,20 @@ HappinessText1:
 	line "nice, it'll pout."
 	done
 
+StoryMailSentToPCText:
+	text "The MAIL was put"
+	line "in your PC's"
+	cont "MAILBOX."
+	done
+
+StoryMailMailboxFullText:
+	text "Your PC's MAILBOX"
+	line "is full!"
+
+	para "The MAIL couldn't"
+	line "be kept."
+	done
+
 RegisteredNumber1Text:
 	text "<PLAYER> registered"
 	line "@"

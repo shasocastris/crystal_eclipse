@@ -1,6 +1,6 @@
 # Story mail: ten letters
 
-**Status:** design; the letter code is not built. Updated 2026-12-30.
+**Status:** the shared letter code and letter 1 are built; the rest is design. Updated 2026-12-30.
 **Target:** v1.2, the last planned Eclipse feature.
 **Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (older brainstorm). This file wins where they differ.
 
@@ -17,13 +17,13 @@
 
 ## How a letter works
 
-1. A script gives the letter: `setval` a letter number, then one shared special.
+1. With a text box open, a script does `setval STORYMAIL_*`, then `callstd StoryMailScript`.
 2. The letter opens on screen in its own mail design.
 3. A copy goes to the PC mailbox.
 4. The script sets the letter's flag.
 5. The recipient checks that flag and gives the reward, setting a second flag.
 
-`GiveSamuelsMail` (`engine/events/specials.asm`) already does steps 2 and 3 for one letter. The new special is that routine reading from a table of letters: type, text, sender, species.
+The code is `GiveStoryMail` in `engine/events/story_mail.asm`. Letters are in `data/events/story_mail.asm`, one `story_mail` line each: type, species, sender, two lines of text. The build fails if a letter's text or sender is too long.
 
 Because only flags are checked, deleting a letter or putting it in the Pack can't break anything.
 
@@ -35,7 +35,7 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 
 | # | Type | From → to | Given | Reward | Draft text |
 |---|---|---|---|---|---|
-| 1 | EON | Elm → Mr. Pokémon | Elm, with the starter | Thanks only; the starter keeps its BERRY | `EEVEE evolves in` / `new places!` |
+| 1 | EON | Elm → Mr. Pokémon | **Built** (Elm, with the starter) | Thanks only; the starter keeps its BERRY | `EEVEE evolves in` / `new places!` |
 | 2 | LOVELY | Kurt → Day-Care couple | Kurt, after Slowpoke Well | LUCKY_EGG | `ROCKETS are near` / `Guard your EGGS` |
 | 3 | FLOWER | Randy → friend on Route 31 | **Built** (KENYA) | TM_SHADOW_CLAW, EON_MAIL | `DARK CAVE leads` / `to another road` |
 | 4 | LITEBLUE | Mahogany Granny → Dance Theater Granny | Mahogany shop, after Pryce | MIST_STONE | `ROCKETS used my` / `shop! I'm safe.` |
@@ -50,7 +50,7 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 
 ## Scene notes
 
-- **1:** Mr. Pokémon's scene is automatic and the letter can't be missed, so his thanks are plain dialogue with no flag check.
+- **1:** Mr. Pokémon's scene is automatic and the letter can't be missed, so his thanks are plain dialogue. It has no flag of its own; `EVENT_GOT_A_POKEMON_FROM_ELM` covers it.
 - **2:** Gramps now gives the LUCKY_EGG to anyone, and `DayCareLadyScript` won't raise Pokémon until he has. Remove her check.
 - **4:** clear `EVENT_MAHOGANY_MART_OWNERS` after Pryce, not Clair. The lass in Mahogany Town shares it and returns too.
 - **6:** add the drop after `PetrelShipSmokeBallText`.
@@ -63,7 +63,7 @@ New flags needed: about a dozen. 203 are free after `EVENT_GOT_SURF_PIKACHU`.
 
 ## Order
 
-1. **First step:** the shared special and its table, with letter 1. Elm gives it, it opens, it's in the mailbox, and Mr. Pokémon mentions it. Move Samuel's letter onto the same code.
+1. **Done:** the shared code, letter 1, and Samuel's letter moved onto it.
 2. Letters 2, 4, 6 and 7.
 3. Letters 8, 9 and 10, which change existing gifts.
 4. Decide on longer messages.

@@ -293,7 +293,7 @@ def kurt_chain_route42_call_house(g):
 
 
 # ======================================================================================
-# (b) Full mailbox: the Dragonite waits, nothing is lost, the follower comes back
+# (b) Full mailbox: the letter is shown and flagged, stored mail is untouched, the follower comes back
 # ======================================================================================
 def _full_setup(g):
     _common_flags(g)
@@ -322,12 +322,12 @@ def kurt_chain_mailbox_full(g):
              dragonite_obj=dragonite(g), pos=pos(g), follower_at_end=follower_out(g))
     shot(g, 'b2_full_after')
     out['full_1'] = r
-    check(not r['mail_screen'], 'mail screen opened with a full mailbox', **r)
+    check(r['mail_screen'], 'the letter was not shown with a full mailbox', **r)
     check(r['saw_full_text'], 'no "MAILBOX is full" text', **r)
     check(r['unchanged'] and n == len(letters), 'mailbox changed', **r)
-    check(not r['dragonite_flag'] and r['dragonite_obj'] is not None, 'Dragonite should wait', **r)
+    check(event(g, 'EVENT_GOT_SAMUELS_MAIL'), 'the letter flag was not set', **r)
+    check(r['dragonite_flag'] and r['dragonite_obj'] is None, 'Dragonite did not leave', **r)
     check(r['stowed_seen'], 'follower was never stowed', **r)
-    after_full = g.state()
 
     # follower: one step and it is back
     g.press('down', hold=16, after=4)
@@ -335,53 +335,6 @@ def kurt_chain_mailbox_full(g):
     out['follower_after_step'] = follower_out(g)
     shot(g, 'b3_follower_back')
     check(out['follower_after_step'], 'follower did not come back after the full-mailbox path')
-
-    # --- retry in the same visit, mailbox still full: where does the Dragonite go? ---
-    g.load(after_full)
-    drift = [dragonite(g)]
-    for k in range(3):
-        rr = talk_kurt(g, 'b4_retry%d' % k)
-        drift.append(dragonite(g))
-        shot(g, 'b4_retry%d_after' % k)
-        check(not rr['mail_screen'] and mailbox(g)[1] == letters, 'retry changed the mailbox', **rr)
-    out['retry_dragonite_positions'] = drift
-    out['retry_drift'] = len(set(drift)) > 1
-    check(drift == [(2, 2)] * 4, 'Dragonite drifts on mailbox-full retries', positions=drift)
-
-    # --- make room in the same visit (no map reload), then talk again ---
-    g.load(after_full)
-    g.call('DeleteMailFromPC', bc=0 << 8)
-    rr = talk_kurt(g, 'b5_room_same_visit')
-    n, got = mailbox(g)
-    rr.update(mailbox=n, kept=got[:9] == letters[1:], last_author=got[-1][0x21:0x29] == enc('SAMUEL@@'),
-              dragonite_flag=event(g, 'EVENT_KURTS_HOUSE_DRAGONITE'), dragonite_obj=dragonite(g), pos=pos(g))
-    shot(g, 'b5_room_same_visit_after')
-    out['room_same_visit'] = rr
-    check(rr['mail_screen'] and rr['kept'] and rr['last_author'] and rr['dragonite_flag'],
-          'making room in the same visit did not give the letter', **rr)
-    check(rr['dragonite_obj'] is None, 'Dragonite did not walk out after a same-visit retry', **rr)
-
-    # --- make room the real way round: leave, delete one letter, come back ---
-    g.load(after_full)
-    warp(g, 'AZALEA_TOWN', 9, 6)
-    g.call('DeleteMailFromPC', bc=0 << 8)
-    n, got = mailbox(g)
-    check(n == 9 and got == letters[1:], 'DeleteMailFromPC did not shift the mailbox', n=n)
-    _azalea_into_kurts(g, log)
-    out['dragonite_on_return'] = dragonite(g)
-    check(out['dragonite_on_return'] == (2, 2), 'Dragonite not back at (2,2)', objs=objects(g))
-    rr = talk_kurt(g, 'b6_after_room')
-    n, got = mailbox(g)
-    rr.update(mailbox=n, kept=got[:9] == letters[1:], last=got[-1][:0x21] == enc('Catch all 26 and|who knows what?@'),
-              dragonite_flag=event(g, 'EVENT_KURTS_HOUSE_DRAGONITE'), dragonite_obj=dragonite(g), pos=pos(g))
-    shot(g, 'b6_after_room_after')
-    out['after_room'] = rr
-    check(rr['mail_screen'] and n == 10 and rr['kept'] and rr['last'], 'letter not delivered after making room', **rr)
-    check(rr['dragonite_flag'] and rr['dragonite_obj'] is None, 'Dragonite did not leave', **rr)
-    g.press('down', hold=16, after=4)
-    check(resolve_events(g, log), 'stuck')
-    out['follower_after_room'] = follower_out(g)
-    check(out['follower_after_room'], 'follower did not come back after the letter')
     return out
 
 

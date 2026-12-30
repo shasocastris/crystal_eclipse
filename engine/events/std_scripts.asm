@@ -57,6 +57,7 @@ StdScripts::
 	add_stdscript DeityTutorScript
 	add_stdscript RelockUnownSetsScript ; CHANGED
 	add_stdscript GoldenrodMoveTutorOutsideScript
+	add_stdscript StoryMailScript
 
 PokecenterNurseScript:
 ; EVENT_WELCOMED_TO_POKECOM_CENTER is never set
@@ -2076,4 +2077,17 @@ GoldenrodMoveTutorOutsideScript:
 
 .inside:
 	setval FALSE
+	end
+
+StoryMailScript:
+; Call with a textbox open and setval STORYMAIL_*. Set the letter's event after.
+	special GiveStoryMail
+	iffalse .MailboxFull
+	farwritetext StoryMailSentToPCText
+	promptbutton
+	end
+
+.MailboxFull:
+	farwritetext StoryMailMailboxFullText
+	promptbutton
 	end

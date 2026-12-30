@@ -515,6 +515,7 @@ INCLUDE "engine/events/mom_phone.asm"
 INCLUDE "engine/events/safari_move_tutor.asm"
 INCLUDE "engine/events/perfect_mon.asm"
 INCLUDE "engine/events/quick_save.asm"
+INCLUDE "engine/events/story_mail.asm"
 
 
 SECTION "Trade Animation", ROMX

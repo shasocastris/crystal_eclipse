@@ -33,7 +33,7 @@ SpecialsPointers::
 	add_special OverworldTownMap
 	add_special MapRadio
 	add_special UnownPuzzle
-	add_special GiveSamuelsMail ; CHANGED
+	add_special GiveStoryMail ; CHANGED
 	add_special SlotMachine
 	add_special CardFlip
 	add_special MemoryGame
