@@ -211,19 +211,3 @@ FacingPlayerDistance::
 .NotFacing:
 	and a
 	ret
-
-PrintWinLossText::
-	ld a, [wBattleResult]
-	ld hl, wWinTextPointer
-	and $f ; WIN?
-	jr z, .ok
-	ld hl, wLossTextPointer
-
-.ok
-	ld a, [hli]
-	ld h, [hl]
-	ld l, a
-	call GetMapScriptsBank
-	call FarPrintText
-	call WaitBGMap
-	jmp WaitPressAorB_BlinkCursor

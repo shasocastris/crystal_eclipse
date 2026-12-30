@@ -157,6 +157,23 @@ Pokegear_LoadGFX:
 	ld bc, 8 tiles
 	jmp CopyBytes
 
+ClearVBank1:
+	ldh a, [hCGB]
+	and a
+	ret z
+
+	ld a, 1
+	ldh [rVBK], a
+
+	ld hl, STARTOF(VRAM)
+	ld bc, SIZEOF(VRAM)
+	xor a
+	rst ByteFill
+
+	xor a
+	ldh [rVBK], a
+	ret
+
 FastShipGFX:
 INCBIN "gfx/pokegear/fast_ship.2bpp"
 

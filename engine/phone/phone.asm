@@ -127,6 +127,17 @@ CheckPhoneCall::
 .timecheck
 	farjp CheckReceiveCallTimer
 
+CheckStandingOnEntrance:
+	ld a, [wPlayerTileCollision]
+	cp COLL_DOOR
+	ret z
+	cp COLL_WARP_SURF_RIGHT
+	ret z
+	cp COLL_STAIRCASE
+	ret z
+	cp COLL_CAVE
+	ret
+
 CheckPhoneContactTimeOfDay:
 	push hl
 	push bc

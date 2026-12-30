@@ -632,3 +632,25 @@ AdjustHourForAMorPM:
 .midnight
 	ld a, NOON_HOUR
 	ret
+
+InitTimeOfDay:
+; New game, Oak's "set the time" prompt.
+	xor a
+	ld [wStringBuffer2], a
+	ld [wStringBuffer2 + 3], a
+	farcall _InitTime
+	farjp AlignStartDayToStartSeason
+
+InitDayOfWeek:
+; New game, the weekday Mom asks for in the Pokegear scene. This re-anchors
+; wStartDay from scratch, so it must re-align the season too -- otherwise it
+; undoes InitTimeOfDay's alignment and the game starts in an arbitrary season.
+	call UpdateTime
+	ldh a, [hHours]
+	ld [wStringBuffer2 + 1], a
+	ldh a, [hMinutes]
+	ld [wStringBuffer2 + 2], a
+	ldh a, [hSeconds]
+	ld [wStringBuffer2 + 3], a
+	farcall _InitTime
+	farjp AlignStartDayToStartSeason

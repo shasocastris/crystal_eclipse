@@ -98,14 +98,6 @@ _PrepMonFrontpic::
 	ld [wCurPartySpecies], a
 	ret
 
-PlayStereoCry::
-	push af
-	ld a, 1
-	ld [wStereoPanningMask], a
-	pop af
-	call _PlayMonCry
-	jmp WaitSFX
-
 PlayStereoCry2::
 ; Don't wait for the cry to end.
 ; Used during pic animations.

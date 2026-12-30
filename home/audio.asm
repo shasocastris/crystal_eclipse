@@ -388,17 +388,6 @@ CheckSFX::
 	scf
 	ret
 
-TerminateExpBarSound::
-	xor a
-	ld [wChannel5Flags1], a
-	ld [wPitchSweep], a
-	ldh [rAUD1SWEEP], a
-	ldh [rAUD1LEN], a
-	ldh [rAUD1ENV], a
-	ldh [rAUD1LOW], a
-	ldh [rAUD1HIGH], a
-	ret
-
 ChannelsOff::
 ; Quickly turn off music channels
 	xor a

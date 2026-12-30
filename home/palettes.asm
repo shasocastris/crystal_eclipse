@@ -241,23 +241,6 @@ endr
 	jr nz, CopyPals
 	ret
 
-ClearVBank1::
-	ldh a, [hCGB]
-	and a
-	ret z
-
-	ld a, 1
-	ldh [rVBK], a
-
-	ld hl, STARTOF(VRAM)
-	ld bc, SIZEOF(VRAM)
-	xor a
-	rst ByteFill
-
-	xor a
-	ldh [rVBK], a
-	ret
-
 ReloadSpritesNoPalettes::
 	ldh a, [hCGB]
 	and a

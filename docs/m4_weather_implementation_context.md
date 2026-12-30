@@ -164,7 +164,7 @@ These are the whole reason Phase 0 existed. Do not port §10 literally.
 - **`rSVBK` and `rWBK` are the same register** (`hardware.inc:688`, `:1108`). Either spelling
   assembles; the tree uses both.
 - **`ClearSprites` zeroes shadow OAM** — it byte-fills `$00`, *not* `OAM_YCOORD_HIDDEN`
-  (`home/clear_sprites.asm:1`; `HideSprites` just below it is the one that writes 160).
+  (`home/clear_sprites.asm:1`; `HideSprites` in `engine/battle/core.asm` is the one that writes 160).
   Every map load runs it via `ReloadTilesetAndPalettes`, so the reserved window comes back
   with `y = 0`, and `_UpdateSprites.fill` cannot repair it while the reservation is held.
   `ScanForEmptyOAM` therefore treats a slot as free when it is hidden **or** when its

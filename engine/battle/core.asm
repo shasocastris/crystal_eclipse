@@ -8171,4 +8171,52 @@ GetAutomaticBattleWeather:
 	xor a ; no sun after dark
 	ret
 
+PrintWinLossText:
+	ld a, [wBattleResult]
+	ld hl, wWinTextPointer
+	and $f ; WIN?
+	jr z, .ok
+	ld hl, wLossTextPointer
+
+.ok
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call GetMapScriptsBank
+	call FarPrintText
+	call WaitBGMap
+	jmp WaitPressAorB_BlinkCursor
+
+TerminateExpBarSound:
+	xor a
+	ld [wChannel5Flags1], a
+	ld [wPitchSweep], a
+	ldh [rAUD1SWEEP], a
+	ldh [rAUD1LEN], a
+	ldh [rAUD1ENV], a
+	ldh [rAUD1LOW], a
+	ldh [rAUD1HIGH], a
+	ret
+
+HideSprites:
+; Set all OAM y-positions to 160 to hide them offscreen
+	ld hl, wShadowOAMSprite00YCoord
+	ld de, OBJ_SIZE
+	ld b, OAM_COUNT
+	ld a, OAM_YCOORD_HIDDEN
+.loop
+	ld [hl], a ; y
+	add hl, de
+	dec b
+	jr nz, .loop
+	ret
+
+PlayStereoCry:
+	push af
+	ld a, 1
+	ld [wStereoPanningMask], a
+	pop af
+	call _PlayMonCry
+	jmp WaitSFX
+
 INCLUDE "data/battle/automatic_weather.asm"
