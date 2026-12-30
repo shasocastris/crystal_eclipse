@@ -162,6 +162,9 @@ def _azalea_into_kurts(g, log):
 def _common_flags(g):
     set_event(g, 'EVENT_CLEARED_SLOWPOKE_WELL', True)
     set_engine(g, 'ENGINE_KURT_MAKING_BALLS', False)
+    # Kurt's own gifts are long done by the Route 42 scene
+    set_event(g, 'EVENT_KURT_GAVE_YOU_EXP_SHARE', True)
+    set_event(g, 'EVENT_GOT_KURTS_MAIL', True)
 
 
 # ======================================================================================

@@ -45,6 +45,8 @@ MahoganyGymPryceScript:
 	readvar VAR_BADGES
 	scall MahoganyGymWildHuntCallScript
 	setevent EVENT_QUELLED_WILD_HUNT
+	setevent EVENT_MAHOGANY_MART_ROCKETS
+	clearevent EVENT_MAHOGANY_MART_OWNERS
 .FightDone:
 	changeblock 4, 17, $1C ; door
 	changeblock 5, 17, $1C ; door

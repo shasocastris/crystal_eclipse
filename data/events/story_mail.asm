@@ -20,4 +20,16 @@ StoryMail:
 	story_mail MIRAGE_MAIL, 0, "SAMUEL", \
 		"Catch all 26 and", \
 		"who knows what?"
+	story_mail LOVELY_MAIL, 0, "KURT", \
+		"ROCKETS are near", \
+		"Guard your EGGS"
+	story_mail LITEBLUEMAIL, 0, "GRANNY", \
+		"ROCKETS used my", \
+		"shop! I'm safe."
+	story_mail MORPH_MAIL, 0, "ROCKET", \
+		"Cargo goes under", \
+		"SAFFRON CITY."
+	story_mail PORTRAITMAIL, EEVEE, "SIS", \
+		"BILL is home! He", \
+		"brought EEVEE!"
 	assert_table_length NUM_STORYMAIL

@@ -188,12 +188,31 @@ DanceTheaterCooltrainerMScript:
 	jumptextfaceplayer DanceTheaterCooltrainerMText_WildHunt
 
 DanceTheaterGrannyScript:
+	checkevent EVENT_GOT_MIST_STONE_FROM_DANCE_THEATER_GRANNY
+	iftrue .NoMail
+	checkevent EVENT_GOT_MAHOGANY_GRANNYS_MAIL
+	iftrue .Mail
+.NoMail:
 	checkevent EVENT_QUELLED_WILD_HUNT
 	iftrue .WildHunt
 	jumptextfaceplayer DanceTheaterGrannyText
 
 .WildHunt:
 	jumptextfaceplayer DanceTheaterGrannyText_WildHunt
+
+.Mail:
+	faceplayer
+	opentext
+	writetext DanceTheaterGrannyMailText
+	promptbutton
+	verbosegiveitem MIST_STONE
+	iffalse .NoRoom
+	setevent EVENT_GOT_MIST_STONE_FROM_DANCE_THEATER_GRANNY
+	writetext DanceTheaterGrannyMistStoneText
+	waitbutton
+.NoRoom:
+	closetext
+	end
 
 DanceTheaterFancyPanel:
 	jumptext DanceTheaterFancyPanelText
@@ -495,6 +514,29 @@ DanceTheaterCooltrainerMText_WildHunt:
 	line "his RHYDON wanted"
 	cont "to help, but MORTY"
 	cont "said to stay put."
+	done
+
+DanceTheaterGrannyMailText:
+	text "Oh! MAIL from my"
+	line "old friend!"
+
+	para "ROCKETS, in her"
+	line "little shop?"
+
+	para "But she's safe."
+	line "Thank goodness!"
+
+	para "You've eased an"
+	line "old heart. Please,"
+	cont "take this."
+	done
+
+DanceTheaterGrannyMistStoneText:
+	text "A dancer left that"
+	line "to me long ago."
+
+	para "I'll write back to"
+	line "her tonight!"
 	done
 
 DanceTheaterGrannyText_WildHunt:

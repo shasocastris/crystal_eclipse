@@ -1,7 +1,7 @@
 """Story mail: GiveStoryMail shows a letter, then files it in the PC mailbox.
 
-Elm's letter comes with the starter; Mr. Pokemon mentions it. With a full mailbox the letter is
-still shown, no stored mail changes, and the scene carries on.
+Covers each letter from its giver to its reward (Elm, Kurt, Mahogany Granny, Petrel, Bill's little
+sister). With a full mailbox the letter is still shown, no stored mail changes, and the scene carries on.
 
 Run: runner.py v10_story_mail -k v10_story_mail --jobs 1 (without -k, imported suites run too)
 Screenshots go to docs/regression/v10/story_mail/.
@@ -9,15 +9,17 @@ Screenshots go to docs/regression/v10/story_mail/.
 import os
 
 import gb
-from game import event, set_event
-from overworld import answer, face, in_control, warp
+from game import event, set_event, species_id
+from overworld import answer, face, in_control, interact, item_qty, set_item, warp
 from registry import check, test
 from v10_kurt_chain import filler, write_mailbox
 from v10_kurt_mail import MAIL_LEN, _mailbox, enc
 from v10_overworld import item_id, raw_warp, screen_has, text_rows
+from v10_story import run_script, solo_party, step
 
 EVID = os.path.join(gb.HERE, '..', 'v10', 'story_mail')
 CAPACITY = 10
+PRYCE = (5, 3)
 
 
 def shot(g, name):
@@ -123,3 +125,149 @@ def mr_pokemon_reads_it(g):
     check(letters == 0, 'he should not open the letter screen')
     check(screen_has(screens, 'EEVEE'), 'he never mentions the letter', screens=screens)
     return {'screens': len(screens)}
+
+
+def _stored(g, mail, sender, line1, line2, species=0):
+    """The newest mailbox entry must be exactly this letter."""
+    marks = {'!': 0xe7, '.': 0xe8, "'m": 0xd2}
+    msg = []
+    for i, line in enumerate((line1, line2)):
+        msg += [0x4e] if i else []
+        while line:
+            k = next((k for k in marks if line.startswith(k)), None)
+            msg += [marks[k]] if k else enc(line[0])
+            line = line[len(k) if k else 1:]
+    want = msg + [0x50] * (33 - len(msg)) + enc(sender) + [0x50] * (8 - len(sender))
+    want += [0, 0, 0, 0, species, mail]
+    got = _mailbox(g)[1][-1]
+    check(got == want, 'stored letter differs', got=got, want=want)
+
+
+def _talk(g, name, x, y, direction, tag, letters=0, before=None):
+    warp(g, name, x, y, before=before)
+    n = _mailbox(g)[0]
+    interact(g, direction)
+    screens, seen = _play(g, tag)
+    check(screens, 'nobody there', map=name)
+    check(seen == letters and _mailbox(g)[0] == n + letters, 'wrong number of letters', map=name,
+          seen=seen, want=letters, added=_mailbox(g)[0] - n)
+    return screens
+
+
+def _reward_once(g, item, flag, where, tag):
+    """The recipient gives `item` once, sets `flag`, and gives nothing the next time."""
+    set_item(g, item, 0)
+    _talk(g, *where, tag + '_reward')
+    check(item_qty(g, item) == 1 and event(g, flag), 'no reward', item=item, qty=item_qty(g, item))
+    _talk(g, *where, tag + '_again')
+    check(item_qty(g, item) == 1, 'reward given twice', item=item)
+
+
+def _no_reward(g, item, flag, where, tag):
+    set_item(g, item, 0)
+    set_event(g, flag, False)
+    _talk(g, *where, tag + '_no_letter')
+    check(item_qty(g, item) == 0 and not event(g, flag), 'reward without the letter', item=item)
+
+
+@test('v10_story_mail')
+def kurt_to_day_care(g):
+    g.render(True)
+    mail = item_id(g, 'LOVELY_MAIL')
+    gramps = ('DAY_CARE', 3, 3, 'left')
+    set_event(g, 'EVENT_GOT_KURTS_MAIL', False)
+    _no_reward(g, 'LUCKY_EGG', 'EVENT_GOT_LUCKY_EGG', gramps, 'kurt')
+    # Granny looks after Pokemon without the LUCKY EGG
+    warp(g, 'DAY_CARE', 4, 3)
+    interact(g, 'right')
+    check(g.run_until('DayCareLady', 60), 'Granny did not offer the Day-Care')
+    screens, _ = _play(g, 'kurt_granny')
+
+    def before(g):
+        set_event(g, 'EVENT_CLEARED_SLOWPOKE_WELL')
+        set_event(g, 'EVENT_KURTS_HOUSE_DRAGONITE')
+        set_event(g, 'EVENT_KURT_GAVE_YOU_EXP_SHARE', False)
+    _talk(g, 'KURTS_HOUSE', 3, 3, 'up', 'kurt', letters=1, before=before)
+    check(event(g, 'EVENT_GOT_KURTS_MAIL') and event(g, 'EVENT_KURT_GAVE_YOU_EXP_SHARE'), 'Kurt flags')
+    _stored(g, mail, 'KURT', 'ROCKETS are near', 'Guard your EGGS')
+    _talk(g, 'KURTS_HOUSE', 3, 3, 'up', 'kurt_again')
+    _reward_once(g, 'LUCKY_EGG', 'EVENT_GOT_LUCKY_EGG', gramps, 'kurt')
+
+
+@test('v10_story_mail')
+def mahogany_granny_to_theater(g):
+    g.render(True)
+    mail = item_id(g, 'LITEBLUEMAIL')
+    theater = ('DANCE_THEATER', 3, 7, 'up')
+    for n in ('EVENT_GOT_MAHOGANY_GRANNYS_MAIL', 'EVENT_BEAT_PRYCE', 'EVENT_MAHOGANY_MART_ROCKETS'):
+        set_event(g, n, False)
+    set_event(g, 'EVENT_MAHOGANY_MART_OWNERS')
+    _no_reward(g, 'MIST_STONE', 'EVENT_GOT_MIST_STONE_FROM_DANCE_THEATER_GRANNY', theater, 'granny')
+    # before Pryce the Rocket still stands at the counter
+    check(screen_has(_talk(g, 'MAHOGANY_MART_1F', 4, 4, 'up', 'granny_rocket',
+                           before=lambda g: set_event(g, 'EVENT_DECIDED_TO_HELP_LANCE')), 'Arrgh'), 'no Rocket')
+    solo_party(g)
+    warp(g, 'MAHOGANY_GYM', PRYCE[0], PRYCE[1] + 1)
+    interact(g, 'up')
+    rec = run_script(g, battle='win')
+    check(len(rec['battles']) == 1 and event(g, 'EVENT_BEAT_PRYCE'), 'Pryce not beaten', **rec)
+    check(event(g, 'EVENT_MAHOGANY_MART_ROCKETS') and not event(g, 'EVENT_MAHOGANY_MART_OWNERS'),
+          'the shop did not change hands')
+    _talk(g, 'MAHOGANY_MART_1F', 2, 3, 'left', 'granny', letters=1)
+    check(event(g, 'EVENT_GOT_MAHOGANY_GRANNYS_MAIL'), 'letter flag not set')
+    _stored(g, mail, 'GRANNY', 'ROCKETS used my', "shop! I'm safe.")
+    # the Rocket is gone and her shop opens
+    warp(g, 'MAHOGANY_MART_1F', 4, 4)
+    interact(g, 'up')
+    check(in_control(g, 20), 'the Rocket is still at the counter')
+    warp(g, 'MAHOGANY_MART_1F', 2, 3)
+    interact(g, 'left')
+    check(g.run_until('OpenMartDialog', 60), 'her shop does not open')
+    _play(g, 'granny_shop')
+    _reward_once(g, 'MIST_STONE', 'EVENT_GOT_MIST_STONE_FROM_DANCE_THEATER_GRANNY', theater, 'granny')
+
+
+@test('v10_story_mail')
+def bills_sister_to_fuchsia(g):
+    g.render(True)
+    mail, eevee = item_id(g, 'PORTRAITMAIL'), species_id(g, 'EEVEE')
+    fuchsia = ('BILLS_OLDER_SISTERS_HOUSE', 3, 3, 'left')
+    set_event(g, 'EVENT_GOT_BILLS_SISTERS_MAIL', False)
+    _no_reward(g, 'EVIOLITE', 'EVENT_GOT_EVIOLITE_FROM_BILLS_OLDER_SISTER', fuchsia, 'sister')
+
+    def talk(tag, letters, away):
+        # she wanders one step around (5,4): try from below until the talk lands
+        warp(g, 'BILLS_FAMILYS_HOUSE', 5, 5, before=lambda g: set_event(g, 'EVENT_MET_BILL', away))
+        n = _mailbox(g)[0]
+        for _ in range(60):
+            interact(g, 'up')
+            if g.read('wScriptRunning'):
+                break
+            g.frames(20)
+        screens, seen = _play(g, tag)
+        check(screen_has(screens, 'BILL') or screen_has(screens, 'number') or seen, 'talked to nobody')
+        check(seen == letters and _mailbox(g)[0] == n + letters, 'wrong number of letters', seen=seen, want=letters)
+    talk('sister_away', 0, True)
+    check(not event(g, 'EVENT_GOT_BILLS_SISTERS_MAIL'), 'letter given before Bill is home')
+    talk('sister', 1, False)
+    check(event(g, 'EVENT_GOT_BILLS_SISTERS_MAIL'), 'letter flag not set')
+    _stored(g, mail, 'SIS', 'BILL is home! He', 'brought EEVEE!', species=eevee)
+    talk('sister_again', 0, False)
+    _reward_once(g, 'EVIOLITE', 'EVENT_GOT_EVIOLITE_FROM_BILLS_OLDER_SISTER', fuchsia, 'sister')
+
+
+@test('v10_story_mail', 'story_raid')
+def petrels_orders(g):
+    g.render(True)
+    mail = item_id(g, 'MORPH_MAIL')
+    n = _mailbox(g)[0]
+    solo_party(g)
+    warp(g, 'FAST_SHIP_CABINS_SE_SSE_CAPTAINS_CABIN', 5, 30)
+    check(step(g, 'up'), 'Petrel did not start')
+    rec = run_script(g, battle='win')
+    check('PetrelShipDroppedMailText' in rec['texts'], 'no dropped mail', texts=rec['texts'])
+    check(_mailbox(g)[0] == n + 1, 'letter not filed', before=n, after=_mailbox(g)[0])
+    _stored(g, mail, 'ROCKET', 'Cargo goes under', 'SAFFRON CITY.')
+    check(event(g, 'EVENT_FAST_SHIP_HAS_ARRIVED') and rec['pos'] == (2, 19), 'the ship scene did not finish', **rec)
+    shot(g, 'petrel_after')
+    return rec['texts']

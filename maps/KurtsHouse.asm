@@ -94,6 +94,11 @@ Kurt1:
 	verbosegiveitem EXP_SHARE
 	iffalse .NoRoomForBall
 	setevent EVENT_KURT_GAVE_YOU_EXP_SHARE
+	writetext KurtsHouseKurtGivesMailText
+	promptbutton
+	setval STORYMAIL_KURT
+	callstd StoryMailScript
+	setevent EVENT_GOT_KURTS_MAIL
 .GotExpShare:
 	checkevent EVENT_GAVE_KURT_RED_APRICORN
 	iftrue .GiveLevelBall
@@ -601,6 +606,24 @@ KurtsHouseKurtHonoredToMakeBallsText:
 
 	para "This is all I have"
 	line "now, but take it."
+	done
+
+KurtsHouseKurtGivesMailText:
+	text "KURT: One more"
+	line "thing."
+
+	para "TEAM ROCKET got"
+	line "away. Who knows"
+	cont "what they'll steal"
+	cont "next?"
+
+	para "My old friends run"
+	line "the DAY-CARE past"
+	cont "ILEX FOREST."
+
+	para "They never pick up"
+	line "the phone! Take"
+	cont "them this MAIL."
 	done
 
 KurtsHouseKurtBallsFromApricornsText:

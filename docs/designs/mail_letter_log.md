@@ -1,6 +1,6 @@
 # Story mail: ten letters
 
-**Status:** the shared letter code and letter 1 are built; the rest is design. Updated 2026-12-30.
+**Status:** letters 1–7 are built; 8, 9 and 10 are design. Updated 2026-12-30.
 **Target:** v1.2, the last planned Eclipse feature.
 **Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (older brainstorm). This file wins where they differ.
 
@@ -36,12 +36,12 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 | # | Type | From → to | Given | Reward | Draft text |
 |---|---|---|---|---|---|
 | 1 | EON | Elm → Mr. Pokémon | **Built** (Elm, with the starter) | Thanks only; the starter keeps its BERRY | `EEVEE evolves in` / `new places!` |
-| 2 | LOVELY | Kurt → Day-Care couple | Kurt, after Slowpoke Well | LUCKY_EGG | `ROCKETS are near` / `Guard your EGGS` |
+| 2 | LOVELY | Kurt → Day-Care couple | **Built** (Kurt, after Slowpoke Well) | LUCKY_EGG | `ROCKETS are near` / `Guard your EGGS` |
 | 3 | FLOWER | Randy → friend on Route 31 | **Built** (KENYA) | TM_SHADOW_CLAW, EON_MAIL | `DARK CAVE leads` / `to another road` |
-| 4 | LITEBLUE | Mahogany Granny → Dance Theater Granny | Mahogany shop, after Pryce | MIST_STONE | `ROCKETS used my` / `shop! I'm safe.` |
+| 4 | LITEBLUE | Mahogany Granny → Dance Theater Granny | **Built** (Mahogany shop, after Pryce) | MIST_STONE | `ROCKETS used my` / `shop! I'm safe.` |
 | 5 | MIRAGE | Oak (SAMUEL) → Kurt, about Unown | **Built** (Kurt's house) | None | `Catch all 26 and` / `who knows what?` |
-| 6 | MORPH | Petrel's dropped orders | S.S. Aqua, after beating Petrel | None; it's a clue | `Cargo goes under` / `SAFFRON CITY.` |
-| 7 | PORTRAIT | Bill's little sister → his older sister, Fuchsia | Goldenrod, once Bill is home from Ecruteak | EVIOLITE | `BILL is home! He` / `brought EEVEE!` |
+| 6 | MORPH | Petrel's dropped orders | **Built** (S.S. Aqua, after beating Petrel) | None; it's a clue | `Cargo goes under` / `SAFFRON CITY.` |
+| 7 | PORTRAIT | Bill's little sister → his older sister, Fuchsia | **Built** (Goldenrod, once Bill is home from Ecruteak) | EVIOLITE | `BILL is home! He` / `brought EEVEE!` |
 | 8 | SURF | Mr. Fuji → Oak | Soul House, after the Lavender Radio Tower | ORANGE_PASS | `LAVENDER is safe` / `Thank this kid!` |
 | 9 | BLUESKY | Dragon's Den Gramps → Ice Path Hollow Gramps | Blackthorn, once he lets you into the Den | Opens the Dragon move tutor | `Come home. I was` / `wrong that day.` |
 | 10 | MUSIC | Daisy → Blue | Daisy's house, any hour | Better grooming from Daisy | `BLUE! Tea at 3PM` / `Don't be late!` |
@@ -51,20 +51,20 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 ## Scene notes
 
 - **1:** Mr. Pokémon's scene is automatic and the letter can't be missed, so his thanks are plain dialogue. It has no flag of its own; `EVENT_GOT_A_POKEMON_FROM_ELM` covers it.
-- **2:** Gramps now gives the LUCKY_EGG to anyone, and `DayCareLadyScript` won't raise Pokémon until he has. Remove her check.
-- **4:** clear `EVENT_MAHOGANY_MART_OWNERS` after Pryce, not Clair. The lass in Mahogany Town shares it and returns too.
-- **6:** add the drop after `PetrelShipSmokeBallText`.
+- **2:** without Kurt's letter there is no LUCKY_EGG. The couple raise Pokémon either way.
+- **4:** Granny and the lass in Mahogany Town now return after Pryce, not Clair. The two Rockets in the shop used to stay forever; `EVENT_MAHOGANY_MART_ROCKETS` removes them when she returns. The hideout's trainers are unchanged.
+- **6:** can't be missed, so it has no flag of its own; `EVENT_SAVED_SS_AQUA` covers it.
 - **7:** Bill is home when `EVENT_MET_BILL` is *clear* (it is his object flag). The Fuchsia woman calls Bill "my brother", so the letter is to her sister, not an aunt. The Ruins finale also gives an EVIOLITE for all 26 Unown; a second one is fine.
 - **8:** `EVENT_RADIO_TOWER_ROCKET_TAKEOVER` is set when the tower is *cleared*. Oak's assistant now gives the ORANGE_PASS to anyone. Move it to Oak behind Fuji's flag, and make the assistant's line a hint. The `ow_orange_pass` regression test needs the same change.
 - **9:** the giver is the second Gramps, who appears after Clair is beaten. The tutor says he left the Shrine after forty years, which fits. He still charges a DRAGON_SCALE or DRAGON_FANG. The FREEZE_GUARD this Gramps used to give is now the item ball in `IcePath1F`, replacing the FULL_RESTORE.
 - **10:** Blue takes it in Viridian Gym after his battle; his Cinnabar scene is too short. Grooming now gives +10/+10/+4 happiness (below 100, below 200, 200 and up). The boost: +20/+20/+10, as a new `HAPPINESS_*` entry.
 
-New flags needed: about a dozen. 203 are free after `EVENT_GOT_SURF_PIKACHU`.
+Letter flags follow `EVENT_GOT_SURF_PIKACHU`; 197 are free after them.
 
 ## Order
 
 1. **Done:** the shared code, letter 1, and Samuel's letter moved onto it.
-2. Letters 2, 4, 6 and 7.
+2. **Done:** letters 2, 4, 6 and 7.
 3. Letters 8, 9 and 10, which change existing gifts.
 4. Decide on longer messages.
 
