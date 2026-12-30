@@ -24,4 +24,5 @@ HappinessChanges:
 	db  +1,  +1,  +0 ; Added every step cycle
 	db  +5,  +3,  +2 ; Took a photograph
 	db +10,  +6,  +4 ; Ate at restaurant
+	db +20, +20, +10 ; Grooming by Daisy after her tea with Blue
 	assert_table_length NUM_HAPPINESS_CHANGES

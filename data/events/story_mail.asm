@@ -32,4 +32,13 @@ StoryMail:
 	story_mail PORTRAITMAIL, EEVEE, "SIS", \
 		"BILL is home! He", \
 		"brought EEVEE!"
+	story_mail SURF_MAIL, 0, "MR.FUJI", \
+		"LAVENDER is safe", \
+		"Thank this kid!"
+	story_mail BLUESKY_MAIL, 0, "GRAMPS", \
+		"Come home. I was", \
+		"wrong that day."
+	story_mail MUSIC_MAIL, 0, "DAISY", \
+		"BLUE! Tea at 3PM", \
+		"Don't be late!"
 	assert_table_length NUM_STORYMAIL

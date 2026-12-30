@@ -24,6 +24,10 @@ CianwoodPhotograph:
 	ld hl, HappinessData_CianwoodPhotograph
 	jr HaircutOrGrooming
 
+DaisysBestGrooming:
+	ld hl, HappinessData_DaisysBestGrooming
+	jr HaircutOrGrooming
+
 DaisysGrooming:
 	ld hl, HappinessData_DaisysGrooming
 	; fallthrough

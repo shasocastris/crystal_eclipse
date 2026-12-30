@@ -947,7 +947,7 @@ def _talk(g, direction):
 
 @test('v10_overworld')
 def ow_orange_pass(g):
-    """Oak's aide gives the ORANGE PASS. With it, the Vermilion Port sailor offers the express on a Monday
+    """Oak gives the ORANGE PASS for Mr. Fuji's letter; his aide only hints at it. With it, the Vermilion Port sailor offers the express on a Monday
     and the player arrives at Valencia Port; the Valencia sailor takes it back. Without it: turned away
     at both ports."""
     if not has_sym(g, 'VermilionPortCheckInScript'):
@@ -956,16 +956,20 @@ def ow_orange_pass(g):
     out = {}
     # the aide wanders on row 8: stand below and retry until the talk lands
     warp(g, 'OAKS_LAB', 1, 9)
-    got = False
+    from overworld import has_key_item
+    hint = False
     for _ in range(20):
         _talk(g, 'up')
         if g.read('wScriptRunning'):
-            scr = _run_dialogue(g)
-            got = screen_has(scr, 'ORANGE')
+            hint = screen_has(_run_dialogue(g), 'FUJI')
             break
         g.frames(30)
-    from overworld import has_key_item
-    out['aide_text_mentions_pass'] = got
+    check(hint and not has_key_item(g, 'ORANGE_PASS'), 'the aide should only hint at the pass', hint=hint)
+    set_event(g, 'EVENT_GOT_MR_FUJIS_MAIL')
+    warp(g, 'OAKS_LAB', 4, 3)
+    _talk(g, 'up')
+    _run_dialogue(g)
+    check(has_key_item(g, 'ORANGE_PASS'), 'Oak did not give the ORANGE PASS')
     with_pass = g.state()
     # Vermilion, Monday, with the pass
     warp(g, 'VERMILION_PORT', 7, 11)

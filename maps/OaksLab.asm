@@ -12,14 +12,19 @@ OaksLab_MapScripts:
 Oak:
 	faceplayer
 	opentext
-	checkevent EVENT_OPENED_MT_SILVER
-	iftrue .CheckPokedex
 	checkevent EVENT_TALKED_TO_OAK_IN_KANTO
-	iftrue .CheckBadges
+	iftrue .CheckMail
 	writetext OakWelcomeKantoText
 	promptbutton
 	setevent EVENT_TALKED_TO_OAK_IN_KANTO
-.CheckBadges:
+.CheckMail:
+	checkitem ORANGE_PASS
+	iftrue .NoMail
+	checkevent EVENT_GOT_MR_FUJIS_MAIL
+	iftrue .FujisMail
+.NoMail:
+	checkevent EVENT_OPENED_MT_SILVER
+	iftrue .CheckPokedex
 	checkevent EVENT_GOT_GS_BALL_FROM_OAK
 	iftrue .SkipGSBall
 	writetext OakGSBallText
@@ -36,6 +41,17 @@ Oak:
 	readvar VAR_BADGES
 	ifequal NUM_JOHTO_BADGES, .Complain
 	sjump .AhGood
+
+.FujisMail:
+	writetext OakFujisMailText
+	promptbutton
+	verbosegiveitem ORANGE_PASS
+	iffalse .NoRoom
+	writetext OakOrangePassText
+	waitbutton
+.NoRoom:
+	closetext
+	end
 
 .CheckPokedex:
 	writetext OakLabDexCheckText
@@ -67,14 +83,14 @@ OaksAssistant1Script:
 	opentext
 	checkitem ORANGE_PASS
 	iftrue .GotPass
-	writetext OaksAssistant1OrangePassText
-	promptbutton
-	verbosegiveitem ORANGE_PASS
-	iffalse .NoRoom
+	writetext OaksAssistant1FujiText
+	waitbutton
+	closetext
+	end
+
 .GotPass:
 	writetext OaksAssistant1ExpressText
 	waitbutton
-.NoRoom:
 	closetext
 	end
 
@@ -151,6 +167,31 @@ OakWelcomeKantoText:
 
 	para "out here?"
 	line "Pretty tough, huh?"
+	done
+
+OakFujisMailText:
+	text "OAK: MAIL from my"
+	line "friend MR.FUJI?"
+
+	para "…So LAVENDER is"
+	line "safe, and it was"
+	cont "you, <PLAY_G>!"
+
+	para "I need a trainer I"
+	line "can trust to visit"
+	cont "the ORANGE ISLANDS"
+	cont "for my research."
+
+	para "Now I know who to"
+	line "ask. Take this!"
+	done
+
+OakOrangePassText:
+	text "OAK: Show it at"
+	line "VERMILION PORT."
+
+	para "Tell me about the"
+	line "#MON you see!"
 	done
 
 OakLabDexCheckText:
@@ -287,14 +328,17 @@ OakGSBallText:
 	done
 
 
-OaksAssistant1OrangePassText:
+OaksAssistant1FujiText:
 	text "The PROF is study-"
 	line "ing #MON on the"
 	cont "ORANGE ISLANDS."
 
-	para "He'd like you to"
-	line "see them, too."
-	cont "Here, take this!"
+	para "He wants to send a"
+	line "trainer he trusts."
+
+	para "MR.FUJI's word in"
+	line "LAVENDER TOWN goes"
+	cont "a long way here."
 	done
 
 OaksAssistant1ExpressText:

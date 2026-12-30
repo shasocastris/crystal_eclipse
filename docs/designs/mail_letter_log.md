@@ -1,6 +1,6 @@
 # Story mail: ten letters
 
-**Status:** letters 1–7 are built; 8, 9 and 10 are design. Updated 2026-12-30.
+**Status:** all ten letters are built. Updated 2026-12-30.
 **Target:** v1.2, the last planned Eclipse feature.
 **Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (older brainstorm). This file wins where they differ.
 
@@ -42,9 +42,9 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 | 5 | MIRAGE | Oak (SAMUEL) → Kurt, about Unown | **Built** (Kurt's house) | None | `Catch all 26 and` / `who knows what?` |
 | 6 | MORPH | Petrel's dropped orders | **Built** (S.S. Aqua, after beating Petrel) | None; it's a clue | `Cargo goes under` / `SAFFRON CITY.` |
 | 7 | PORTRAIT | Bill's little sister → his older sister, Fuchsia | **Built** (Goldenrod, once Bill is home from Ecruteak) | EVIOLITE | `BILL is home! He` / `brought EEVEE!` |
-| 8 | SURF | Mr. Fuji → Oak | Soul House, after the Lavender Radio Tower | ORANGE_PASS | `LAVENDER is safe` / `Thank this kid!` |
-| 9 | BLUESKY | Dragon's Den Gramps → Ice Path Hollow Gramps | Blackthorn, once he lets you into the Den | Opens the Dragon move tutor | `Come home. I was` / `wrong that day.` |
-| 10 | MUSIC | Daisy → Blue | Daisy's house, any hour | Better grooming from Daisy | `BLUE! Tea at 3PM` / `Don't be late!` |
+| 8 | SURF | Mr. Fuji → Oak | **Built** (Soul House, after the Lavender Radio Tower) | ORANGE_PASS | `LAVENDER is safe` / `Thank this kid!` |
+| 9 | BLUESKY | Dragon's Den Gramps → Ice Path Hollow Gramps | **Built** (Blackthorn, once he lets you into the Den) | Opens the Dragon move tutor | `Come home. I was` / `wrong that day.` |
+| 10 | MUSIC | Daisy → Blue | **Built** (Daisy's house, any hour) | Better grooming from Daisy | `BLUE! Tea at 3PM` / `Don't be late!` |
 
 **Why letters and not calls:** 2, 4 and 9 are between old people with old habits. 5 answers Kurt's own MAIL. 6 is kept off the phone on purpose. 7 is from a child and carries a picture. 8 comes just after Rockets held the Radio Tower. 9 is an apology he can't say aloud. 10 is for someone who never answers.
 
@@ -55,17 +55,17 @@ Not in story order. Types and draft texts are suggestions, except for letters 3 
 - **4:** Granny and the lass in Mahogany Town now return after Pryce, not Clair. The two Rockets in the shop used to stay forever; `EVENT_MAHOGANY_MART_ROCKETS` removes them when she returns. The hideout's trainers are unchanged.
 - **6:** can't be missed, so it has no flag of its own; `EVENT_SAVED_SS_AQUA` covers it.
 - **7:** Bill is home when `EVENT_MET_BILL` is *clear* (it is his object flag). The Fuchsia woman calls Bill "my brother", so the letter is to her sister, not an aunt. The Ruins finale also gives an EVIOLITE for all 26 Unown; a second one is fine.
-- **8:** `EVENT_RADIO_TOWER_ROCKET_TAKEOVER` is set when the tower is *cleared*. Oak's assistant now gives the ORANGE_PASS to anyone. Move it to Oak behind Fuji's flag, and make the assistant's line a hint. The `ow_orange_pass` regression test needs the same change.
-- **9:** the giver is the second Gramps, who appears after Clair is beaten. The tutor says he left the Shrine after forty years, which fits. He still charges a DRAGON_SCALE or DRAGON_FANG. The FREEZE_GUARD this Gramps used to give is now the item ball in `IcePath1F`, replacing the FULL_RESTORE.
-- **10:** Blue takes it in Viridian Gym after his battle; his Cinnabar scene is too short. Grooming now gives +10/+10/+4 happiness (below 100, below 200, 200 and up). The boost: +20/+20/+10, as a new `HAPPINESS_*` entry.
+- **8:** Fuji checks `EVENT_BEAT_ROCKET_EXECUTIVEM_2` (Proton). Oak gives the ORANGE_PASS after his Kanto welcome, at any later point in the game. His assistant only hints at Fuji.
+- **9:** the giver is the second Gramps, who appears after Clair is beaten. The tutor teaches nobody until he has read the letter, and still charges a DRAGON_SCALE or DRAGON_FANG. The FREEZE_GUARD this Gramps used to give is the item ball in `IcePath1F`.
+- **10:** Blue takes the letter right after his Viridian Gym battle, or on a later visit. Daisy's grooming then uses `HAPPINESS_BESTGROOMING`: +20/+20/+10 instead of +10/+10/+4 (below 100, below 200, 200 and up). The follower still gains double.
 
-Letter flags follow `EVENT_GOT_SURF_PIKACHU`; 197 are free after them.
+Letter flags follow `EVENT_GOT_SURF_PIKACHU`; 192 are free after them.
 
 ## Order
 
 1. **Done:** the shared code, letter 1, and Samuel's letter moved onto it.
 2. **Done:** letters 2, 4, 6 and 7.
-3. Letters 8, 9 and 10, which change existing gifts.
+3. **Done:** letters 8, 9 and 10, which changed existing gifts.
 4. Decide on longer messages.
 
 ## Longer messages (later, if needed)

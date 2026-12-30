@@ -10,7 +10,25 @@ SoulHouse_MapScripts:
 	def_callbacks
 
 MrFuji:
+	checkevent EVENT_GOT_MR_FUJIS_MAIL
+	iftrue .NoMail
+	checkevent EVENT_BEAT_ROCKET_EXECUTIVEM_2
+	iftrue .GiveMail
+.NoMail:
 	jumptextfaceplayer MrFujiText
+
+.GiveMail:
+	faceplayer
+	opentext
+	writetext MrFujiGivesMailText
+	promptbutton
+	setval STORYMAIL_MR_FUJI
+	callstd StoryMailScript
+	setevent EVENT_GOT_MR_FUJIS_MAIL
+	writetext MrFujiOakWillThankYouText
+	waitbutton
+	closetext
+	end
 
 SoulHouseTeacherScript:
 	jumptextfaceplayer SoulHouseTeacherText
@@ -20,6 +38,31 @@ SoulHouseLassScript:
 
 SoulHouseGrannyScript:
 	jumptextfaceplayer SoulHouseGrannyText
+
+MrFujiGivesMailText:
+	text "MR.FUJI: You drove"
+	line "TEAM ROCKET out of"
+	cont "the RADIO TOWER!"
+
+	para "The souls resting"
+	line "here have peace"
+	cont "again."
+
+	para "PROF.OAK must be"
+	line "worried, but our"
+	cont "phones are down."
+
+	para "Could you take him"
+	line "this MAIL?"
+	done
+
+MrFujiOakWillThankYouText:
+	text "MR.FUJI: He's in"
+	line "PALLET TOWN. He'll"
+
+	para "want to thank you"
+	line "himself."
+	done
 
 MrFujiText:
 	text "MR.FUJI: Welcome."

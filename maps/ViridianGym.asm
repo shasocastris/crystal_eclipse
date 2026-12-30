@@ -30,13 +30,27 @@ ViridianGymBlueScript:
 	setflag ENGINE_EARTHBADGE
 	writetext LeaderBlueAfterText
 	waitbutton
+	checkevent EVENT_GOT_DAISYS_MAIL
+	iftrue .DaisysMail
 	closetext
 	end
 
 .FightDone:
+	checkevent EVENT_GAVE_BLUE_DAISYS_MAIL
+	iftrue .NoMail
+	checkevent EVENT_GOT_DAISYS_MAIL
+	iftrue .DaisysMail
+.NoMail:
 	writetext LeaderBlueEpilogueText
 	waitbutton
 	closetext
+	end
+
+.DaisysMail:
+	writetext LeaderBlueDaisysMailText
+	waitbutton
+	closetext
+	setevent EVENT_GAVE_BLUE_DAISYS_MAIL
 	end
 
 ; Rematches dropped: the League now needs 16 badges (see docs/designs/gym_rematch_quests.md)
@@ -161,6 +175,21 @@ LeaderBlueAfterText:
 
 	para "Don't you forget"
 	line "it!"
+	done
+
+LeaderBlueDaisysMailText:
+	text "BLUE: Huh? MAIL"
+	line "from my sis?"
+
+	para "…Tea. At three."
+	line "She's always on"
+	cont "about her tea."
+
+	para "Fine! I'll go."
+	line "But only because"
+	cont "she'd nag me."
+
+	para "Don't you laugh!"
 	done
 
 LeaderBlueEpilogueText:

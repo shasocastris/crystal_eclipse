@@ -73,7 +73,24 @@ BlackthornGramps1Script:
 	jumptextfaceplayer BlackthornGrampsRefusesEntryText
 
 BlackthornGramps2Script:
+	checkevent EVENT_GOT_DRAGONS_DEN_MAIL
+	iffalse .GiveMail
 	jumptextfaceplayer BlackthornGrampsGrantsEntryText
+
+.GiveMail:
+	faceplayer
+	opentext
+	writetext BlackthornGrampsGrantsEntryText
+	promptbutton
+	writetext BlackthornGrampsGivesMailText
+	promptbutton
+	setval STORYMAIL_DRAGONS_DEN
+	callstd StoryMailScript
+	setevent EVENT_GOT_DRAGONS_DEN_MAIL
+	writetext BlackthornGrampsIcePathText
+	waitbutton
+	closetext
+	end
 
 BlackthornBlackBeltScript:
 	faceplayer
@@ -182,6 +199,27 @@ BlackthornGrampsRefusesEntryText:
 
 	para "here."
 	line "Please leave."
+	done
+
+BlackthornGrampsGivesMailText:
+	text "…One more thing."
+
+	para "An old friend once"
+	line "served the SHRINE"
+	cont "beside me."
+
+	para "We quarreled, and"
+	line "he left for good."
+
+	para "I can't say this"
+	line "to his face. Give"
+	cont "him this MAIL."
+	done
+
+BlackthornGrampsIcePathText:
+	text "He lives in a"
+	line "hollow deep inside"
+	cont "ICE PATH."
 	done
 
 BlackthornGrampsGrantsEntryText:

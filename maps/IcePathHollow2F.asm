@@ -174,6 +174,14 @@ IcePathHollowKaidoScript:
 IcePathHollowTutorScript:
 	faceplayer
 	opentext
+	checkevent EVENT_HOLLOW_TUTOR_READ_MAIL
+	iftrue .ReadMail
+	checkevent EVENT_GOT_DRAGONS_DEN_MAIL
+	iffalse .WontTeach
+	writetext IcePathHollowTutorMailText
+	promptbutton
+	setevent EVENT_HOLLOW_TUTOR_READ_MAIL
+.ReadMail:
 	writetext IcePathHollowTutorIntroText
 	promptbutton
 	checkitem DRAGON_SCALE
@@ -181,6 +189,12 @@ IcePathHollowTutorScript:
 	checkitem DRAGON_FANG
 	iftrue .CanPay
 	writetext IcePathHollowTutorNoPaymentText
+	waitbutton
+	closetext
+	end
+
+.WontTeach:
+	writetext IcePathHollowTutorWontTeachText
 	waitbutton
 	closetext
 	end
@@ -539,6 +553,39 @@ IcePathHollowKaidoTomorrowText:
 IcePathHollowKaidoDeclinedText:
 	text "Then stop wasting"
 	line "my ice."
+	done
+
+IcePathHollowTutorWontTeachText:
+	text "Leave me be."
+
+	para "I taught dragons"
+	line "at the SHRINE till"
+
+	para "that gatekeeper"
+	line "called me a fool."
+
+	para "I won't teach"
+	line "again till I hear"
+	cont "he's sorry. Hmph!"
+	done
+
+IcePathHollowTutorMailText:
+	text "MAIL, from the"
+	line "DRAGON'S DEN?"
+
+	para "…"
+
+	para "He says he was"
+	line "wrong. After all"
+	cont "these years!"
+
+	para "Stubborn old fool."
+	line "…So am I. I'll go"
+	cont "see him soon."
+
+	para "You carried this"
+	line "all the way here?"
+	cont "Then I'll teach."
 	done
 
 IcePathHollowTutorIntroText:

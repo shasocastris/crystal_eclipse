@@ -1,7 +1,7 @@
 """Story mail: GiveStoryMail shows a letter, then files it in the PC mailbox.
 
 Covers each letter from its giver to its reward (Elm, Kurt, Mahogany Granny, Petrel, Bill's little
-sister). With a full mailbox the letter is still shown, no stored mail changes, and the scene carries on.
+sister, Mr. Fuji, the Dragon's Den Gramps, Daisy). With a full mailbox the letter is still shown, no stored mail changes, and the scene carries on.
 
 Run: runner.py v10_story_mail -k v10_story_mail --jobs 1 (without -k, imported suites run too)
 Screenshots go to docs/regression/v10/story_mail/.
@@ -9,8 +9,8 @@ Screenshots go to docs/regression/v10/story_mail/.
 import os
 
 import gb
-from game import event, set_event, species_id
-from overworld import answer, face, in_control, interact, item_qty, set_item, warp
+from game import event, mon_read, mon_write, set_engine, set_event, species_id
+from overworld import answer, face, in_control, interact, item_qty, has_key_item, pick_party, set_item, set_key_item, warp
 from registry import check, test
 from v10_kurt_chain import filler, write_mailbox
 from v10_kurt_mail import MAIL_LEN, _mailbox, enc
@@ -27,31 +27,46 @@ def shot(g, name):
     g.screenshot(os.path.join(EVID, name + '.png'))
 
 
-def _play(g, tag, limit=500):
-    """Advance a scene, saying YES, until control returns. Returns (screens, letters shown)."""
+def _play(g, tag, answers=(), limit=1500):
+    """Advance a scene, giving `answers` in order and then YES, until control returns. Picks party slot 2 and backs out of other
+    menus. Returns (screens, letters shown)."""
+    labels = ['ReadAnyMail.loop', 'YesNoBox', 'PartyMenuSelect', 'Script_verticalmenu']
+    answers = list(answers)
     screens, letters = [], 0
     for _ in range(limit):
-        if in_control(g, 4):
+        # in_control runs frames without watching for menus, so only ask between scripts
+        if not g.read('wScriptRunning') and in_control(g, 4):
             return screens, letters
-        hit = g.run_until_any(['ReadAnyMail.loop', 'YesNoBox'], 4)
+        hit = g.run_until_any(labels, 4)
+        if hit is None:
+            s = '\n'.join(text_rows(g))
+            if not screens or screens[-1] != s:
+                screens.append(s)
+                if 'MAILBOX' in s:
+                    shot(g, tag + '_mailbox_text')
+            # watch every frame, even while B is held, or the next B cancels a menu we missed
+            g.hold('b', True)
+            hit = g.run_until_any(labels, 3)
+            g.hold('b', False)
+            if hit is None:
+                continue
         if hit == 'ReadAnyMail.loop':
             letters += 1
             g.frames(30)
             screens.append('LETTER\n' + '\n'.join(text_rows(g)))
             shot(g, tag + '_letter')
             g.press('b', hold=4, after=20)
-            continue
-        s = '\n'.join(text_rows(g))
-        if not screens or screens[-1] != s:
-            screens.append(s)
-            if 'MAILBOX' in s:
-                shot(g, tag + '_mailbox_text')
-        if hit == 'YesNoBox':
-            answer(g, yes=True)
-            continue
-        if 'MAIL.' in s or 'EEVEE' in s:
-            shot(g, '%s_text_%d' % (tag, len(screens)))
-        g.press('b', hold=3, after=3)
+        elif hit == 'PartyMenuSelect':
+            pick_party(g, 1)
+        elif hit == 'Script_verticalmenu':
+            g.frames(30)
+            screens.append('\n'.join(text_rows(g)))
+            shot(g, tag + '_menu')
+            g.press('b', hold=4, after=10)
+        else:
+            screens.append('\n'.join(text_rows(g)))
+            g.frames(8)     # the box ignores keys for its first few frames
+            answer(g, yes=answers.pop(0) if answers else True)
     shot(g, tag + '_stuck')
     raise AssertionError('scene never returned control: ' + screens[-1])
 
@@ -70,7 +85,7 @@ def _starter(g, tag):
     face(g, 'up')
     g.frames(2)
     g.press('a', hold=4, after=10)
-    out = _play(g, tag)
+    out = _play(g, tag, answers=(True, False))      # take it, no nickname
     shot(g, tag + '_after')
     check(event(g, 'EVENT_GOT_A_POKEMON_FROM_ELM'), 'the starter scene did not finish')
     check(g.read('wPartyCount') == 2, 'no starter', count=g.read('wPartyCount'))
@@ -129,7 +144,7 @@ def mr_pokemon_reads_it(g):
 
 def _stored(g, mail, sender, line1, line2, species=0):
     """The newest mailbox entry must be exactly this letter."""
-    marks = {'!': 0xe7, '.': 0xe8, "'m": 0xd2}
+    marks = {'!': 0xe7, '.': 0xe8, "'m": 0xd2, "'t": 0xd5}
     msg = []
     for i, line in enumerate((line1, line2)):
         msg += [0x4e] if i else []
@@ -137,7 +152,7 @@ def _stored(g, mail, sender, line1, line2, species=0):
             k = next((k for k in marks if line.startswith(k)), None)
             msg += [marks[k]] if k else enc(line[0])
             line = line[len(k) if k else 1:]
-    want = msg + [0x50] * (33 - len(msg)) + enc(sender) + [0x50] * (8 - len(sender))
+    want = msg + [0x50] * (33 - len(msg)) + [marks.get(c) or enc(c)[0] for c in sender] + [0x50] * (8 - len(sender))
     want += [0, 0, 0, 0, species, mail]
     got = _mailbox(g)[1][-1]
     check(got == want, 'stored letter differs', got=got, want=want)
@@ -271,3 +286,106 @@ def petrels_orders(g):
     check(event(g, 'EVENT_FAST_SHIP_HAS_ARRIVED') and rec['pos'] == (2, 19), 'the ship scene did not finish', **rec)
     shot(g, 'petrel_after')
     return rec['texts']
+
+
+@test('v10_story_mail')
+def mr_fuji_to_oak(g):
+    g.render(True)
+    mail = item_id(g, 'SURF_MAIL')
+    oak, fuji = ('OAKS_LAB', 4, 3, 'up'), ('SOUL_HOUSE', 4, 3, 'up')
+    set_key_item(g, 'ORANGE_PASS', False)
+    set_event(g, 'EVENT_GOT_MR_FUJIS_MAIL', False)
+    set_event(g, 'EVENT_BEAT_ROCKET_EXECUTIVEM_2', False)
+    _talk(g, *fuji, 'fuji_early')
+    check(not event(g, 'EVENT_GOT_MR_FUJIS_MAIL'), 'letter before the Radio Tower is cleared')
+    set_event(g, 'EVENT_BEAT_ROCKET_EXECUTIVEM_2')
+    _talk(g, *fuji, 'fuji', letters=1)
+    check(event(g, 'EVENT_GOT_MR_FUJIS_MAIL'), 'letter flag not set')
+    _stored(g, mail, 'MR.FUJI', 'LAVENDER is safe', 'Thank this kid!')
+    _talk(g, *fuji, 'fuji_again')
+    base = g.state()
+    # a first visit, and one long after Mt. Silver opened
+    for tag, late in (('fuji_first', False), ('fuji_late', True)):
+        g.load(base)
+        for n in ('EVENT_TALKED_TO_OAK_IN_KANTO', 'EVENT_OPENED_MT_SILVER', 'EVENT_GOT_GS_BALL_FROM_OAK'):
+            set_event(g, n, late)
+        check(screen_has(_talk(g, *oak, tag), 'ORANGE'), 'Oak never mentions the pass', late=late)
+        check(has_key_item(g, 'ORANGE_PASS'), 'no ORANGE PASS', late=late)
+        check(not screen_has(_talk(g, *oak, tag + '_again'), 'MR.FUJI'), 'Oak reads the letter twice', late=late)
+
+
+@test('v10_story_mail')
+def dragons_den_to_hollow(g):
+    g.render(True)
+    mail = item_id(g, 'BLUESKY_MAIL')
+    tutor = ('ICE_PATH_HOLLOW_2F', 13, 4, 'left')
+    for n in ('EVENT_GOT_DRAGONS_DEN_MAIL', 'EVENT_HOLLOW_TUTOR_READ_MAIL',
+              'EVENT_BLACKTHORN_CITY_GRAMPS_NOT_BLOCKING_DRAGONS_DEN'):
+        set_event(g, n, False)
+    set_event(g, 'EVENT_BLACKTHORN_CITY_GRAMPS_BLOCKS_DRAGONS_DEN')
+    set_item(g, 'DRAGON_SCALE', 1)
+    scr = _talk(g, *tutor, 'den_no_letter')
+    check(screen_has(scr, 'Leave me be') and not screen_has(scr, 'OUTRAGE'), 'he teaches without the letter', screens=scr)
+    gramps = ('BLACKTHORN_CITY', 21, 3, 'up')
+    _talk(g, *gramps, 'den', letters=1)
+    check(event(g, 'EVENT_GOT_DRAGONS_DEN_MAIL'), 'letter flag not set')
+    _stored(g, mail, 'GRAMPS', 'Come home. I was', 'wrong that day.')
+    check(screen_has(_talk(g, *gramps, 'den_again'), 'You may enter'), 'he should still let the player in')
+    scr = _talk(g, *tutor, 'den_read')
+    check(screen_has(scr, 'Stubborn') and screen_has(scr, 'EXTREMESPEED'), 'no lesson after the letter', screens=scr)
+    scr = _talk(g, *tutor, 'den_later')
+    check(not screen_has(scr, 'Stubborn') and screen_has(scr, 'EXTREMESPEED'), 'later visits are wrong', screens=scr)
+    check(item_qty(g, 'DRAGON_SCALE') == 1, 'backing out cost a DRAGON SCALE')
+
+
+def _hour(g, h):
+    g.write('wStartHour', (g.read('wStartHour') + h - g.read('hHours')) % 24)
+    g.frames(70)
+    check(g.read('hHours') == h, 'hour did not stick', want=h, got=g.read('hHours'))
+
+
+def _groom(g, daisy, tag):
+    """Happiness gained by party slot 2 (not the follower) from low, middle and high."""
+    out = []
+    for start in (50, 150, 210):
+        set_engine(g, 'ENGINE_DAISYS_GROOMING', False)
+        mon_write(g, 1, 'MON_HAPPINESS', start)
+        _talk(g, *daisy, tag)
+        out.append(mon_read(g, 1, 'MON_HAPPINESS')[0] - start)
+    return out
+
+
+@test('v10_story_mail')
+def daisy_to_blue(g):
+    g.render(True)
+    mail = item_id(g, 'MUSIC_MAIL')
+    daisy = ('BLUES_HOUSE', 2, 4, 'up')
+    blue = ('VIRIDIAN_GYM', 5, 4, 'up')
+    for n in ('EVENT_GOT_DAISYS_MAIL', 'EVENT_GAVE_BLUE_DAISYS_MAIL', 'EVENT_VIRIDIAN_GYM_BLUE'):
+        set_event(g, n, False)
+    set_engine(g, 'ENGINE_EARTHBADGE')
+    check(screen_has(_talk(g, *blue, 'blue_no_letter'), 'better not'), 'Blue without the letter')
+    _hour(g, 10)
+    _talk(g, *daisy, 'daisy', letters=1)
+    check(event(g, 'EVENT_GOT_DAISYS_MAIL'), 'letter flag not set')
+    _stored(g, mail, 'DAISY', 'BLUE! Tea at 3PM', "Don't be late!")
+    _talk(g, *daisy, 'daisy_again')
+    _hour(g, 15)
+    r = {'before': _groom(g, daisy, 'daisy_groom')}
+    base = g.state()
+    # delivered on a later visit
+    check(screen_has(_talk(g, *blue, 'blue_later'), 'from my sis'), 'Blue ignores the letter')
+    check(event(g, 'EVENT_GAVE_BLUE_DAISYS_MAIL'), 'delivery flag not set')
+    check(not screen_has(_talk(g, *blue, 'blue_again'), 'from my sis'), 'Blue reads it twice')
+    r['after'] = _groom(g, daisy, 'daisy_best')
+    check(r == {'before': [10, 10, 4], 'after': [20, 20, 10]}, 'grooming gains are wrong', **r)
+    # delivered straight after the battle
+    g.load(base)
+    set_engine(g, 'ENGINE_EARTHBADGE', False)
+    solo_party(g)
+    warp(g, *blue[:3])
+    interact(g, 'up')
+    rec = run_script(g, battle='win')
+    check('LeaderBlueDaisysMailText' in rec['texts'] and event(g, 'EVENT_GAVE_BLUE_DAISYS_MAIL'),
+          'Blue ignores the letter after the battle', texts=rec['texts'])
+    return r
