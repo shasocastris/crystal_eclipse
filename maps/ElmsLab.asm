@@ -1440,11 +1440,11 @@ ElmsLabTravelTip1Text:
 
 	para "Travel Tip 1:"
 
-	para "Trainers can fight"
-	line "gym leaders again"
-	cont "after they collect"
-	cont "all the badges in"
-	cont "JOHTO and KANTO."
+	para "Be on guard!"
+
+	para "#MON-related"
+	line "crime seems to be"
+	cont "on the rise."
 	done
 
 ElmsLabTravelTip2Text:
@@ -1487,9 +1487,9 @@ ElmsLabTravelTip4Text:
 
 	para "Travel Tip 4:"
 
-	para "The clock can be"
-	line "reset using the"
-	cont "#GEAR."
+	para "Different #MON"
+	line "are encountered in"
+	cont "each SEASON."
 	done
 
 ElmsLabTravelTip5Text:
