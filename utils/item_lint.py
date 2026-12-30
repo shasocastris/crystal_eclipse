@@ -52,9 +52,11 @@ def load_items():
 		m = re.match(r'\s*li\s+"([^"]*)"', line)
 		if m:
 			shown.add(m.group(1).strip())
-	# a removed constant whose display name lives on (BLACKBELT -> BLACKBELT_I) is fine in text
+	# a removed constant whose display name lives on (BLACKBELT -> BLACKBELT_I), or was
+	# renamed to end a longer one (PASS -> RAIL PASS), is fine in text
 	gone_text = {n.replace('_', ' '): n for n in removed
-		if not n.startswith(('TM_', 'HM_')) and n.replace('_', ' ') not in shown}
+		if not n.startswith(('TM_', 'HM_'))
+		and not any(f' {s}'.endswith(' ' + n.replace('_', ' ')) for s in shown)}
 	return current, removed, gone_text
 
 
