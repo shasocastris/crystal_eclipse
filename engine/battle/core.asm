@@ -6490,7 +6490,8 @@ GiveExperiencePoints:
 	call Divide
 
 	; Now apply level scaling to the result
-	; Scaling factor = ((2 * EnemyLevel + 10) ÷ (PlayerLevel + EnemyLevel + 10))
+	; Scaling factor = ((2 × EnemyLevel + 10 - PlayerLevel) ÷ (EnemyLevel + 10))
+	; Linear in the level gap: 100% when even, numerator floored at 1.
 
 	; Get player mon's level
 	ld a, [wCurPartyMon]
@@ -6501,17 +6502,20 @@ GiveExperiencePoints:
 	ld a, [hl]               ; a = player level
 	ld b, a
 
-	; Calculate scaling numerator: (2 × EnemyLevel + 10)
+	; Calculate scaling numerator: (2 × EnemyLevel + 10 - PlayerLevel), min 1
 	ld a, [wEnemyMonLevel]
-	sla a
+	add a
 	add 10
+	sub b
+	jr z, .exp_floor
+	jr nc, .got_exp_numerator
+.exp_floor
+	ld a, 1
+.got_exp_numerator
 	ld c, a                  ; c = numerator
 
-	; Calculate scaling denominator: (PlayerLevel + EnemyLevel + 10)
-	ld a, b                  ; player level
-	ld d, a
+	; Calculate scaling denominator: (EnemyLevel + 10)
 	ld a, [wEnemyMonLevel]
-	add d
 	add 10
 	ld d, a                  ; d = denominator
 
@@ -6533,6 +6537,14 @@ GiveExperiencePoints:
 	ldh [hDivisor], a
 	ld b, 4
 	call Divide
+
+	; Always award at least 1 point
+	ld hl, hQuotient + 2
+	ld a, [hli]
+	or [hl]
+	jr nz, .got_scaled_exp
+	inc [hl]
+.got_scaled_exp
 
 ; Boost Experience for traded Pokemon
 	pop bc
