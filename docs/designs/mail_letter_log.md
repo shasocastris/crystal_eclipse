@@ -27,7 +27,7 @@ The code is `GiveStoryMail` in `engine/events/story_mail.asm`. Letters are in `d
 
 Because only flags are checked, deleting a letter or putting it in the Pack can't break anything.
 
-**Full mailbox:** it holds ten. The ten story letters fill it exactly, so any mail the player stores there costs them the copy of a later letter. Samuel's letter used to make the player come back when it was full. SRAM bank 0 has room for only two more slots.
+**Full mailbox:** it holds twelve (`MAILBOX_CAPACITY`, raised from ten): the ten story letters and two of the player's own. Twelve is the limit; the PC's list has no more room in WRAM. Samuel's letter used to make the player come back when it was full.
 
 ## The letters
 
@@ -71,7 +71,7 @@ Letter flags follow `EVENT_GOT_SURF_PIKACHU`; 192 are free after them.
 
 ## Longer messages (later, if needed)
 
-A message is 32 bytes: 16 letters, a line break, then 15 letters. A third line adds 17 bytes to each of 32 stored letters, or 544 bytes. SRAM bank 0 has 210 free, so all mail would have to move to bank 5. The mail editor and two WRAM buffers would also change.
+A message is 32 bytes: 16 letters, a line break, then 15 letters. A third line adds 17 bytes to each of 36 stored letters, or 612 bytes. SRAM bank 0 has 22 free, so all mail would have to move to bank 5. The mail editor and two WRAM buffers would also change.
 
 ## Constraints
 

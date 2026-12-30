@@ -7,18 +7,21 @@ Run: runner.py v10_story_mail -k v10_story_mail --jobs 1 (without -k, imported s
 Screenshots go to docs/regression/v10/story_mail/.
 """
 import os
+import tempfile
 
 import gb
+from consts import value
 from game import event, mon_read, mon_write, set_engine, set_event, species_id, rom_byte
 from overworld import answer, face, in_control, interact, item_qty, has_key_item, pick_party, set_item, set_key_item, warp
 from registry import check, test
+from suite_save import boot_to_main_menu, continue_game, save_via_menu
 from v10_kurt_chain import filler, write_mailbox
 from v10_kurt_mail import MAIL_LEN, _mailbox, enc
 from v10_overworld import item_id, raw_warp, screen_has, text_rows
 from v10_story import run_script, solo_party, step
 
 EVID = os.path.join(gb.HERE, '..', 'v10', 'story_mail')
-CAPACITY = 10
+CAPACITY = value('MAILBOX_CAPACITY')
 PRYCE = (5, 3)
 
 
@@ -439,3 +442,32 @@ def kenya_delivery(g):
     check(item_qty(g, 'EON_MAIL') == 1 and event(g, 'EVENT_GOT_EON_MAIL_FROM_RANDY'), 'no EON MAIL from Randy')
     talk(randy, 'kenya_done')
     check(item_qty(g, 'EON_MAIL') == 1, 'EON MAIL given twice')
+
+
+@test('v10_story_mail')
+def mailbox_holds_twelve(g):
+    """Twelve letters fit, the PC's list stays inside its buffer, and all survive a save and reload."""
+    g.render(True)
+    check(CAPACITY == 12, 'capacity changed', capacity=CAPACITY)
+    mail = item_id(g, 'FLOWER_MAIL')
+    letters = [filler(i, mail) for i in range(CAPACITY)]
+    write_mailbox(g, letters)
+    end = g.syms['wListPointer'][1]
+    list_end = g.syms['wMailboxItems'][1] + CAPACITY + 1
+    check(list_end <= end, 'the PC list runs past its buffer', list_end=hex(list_end), next=hex(end))
+    after = g.read('wListPointer', 4)
+    g.call('InitMail')
+    check(g.read('wMailboxItems', CAPACITY + 1) == list(range(1, CAPACITY + 1)) + [0xff], 'PC list is wrong')
+    check(g.read('wListPointer', 4) == after, 'the PC list overwrote its neighbours')
+    save_via_menu(g)
+    with tempfile.TemporaryDirectory() as d:
+        bat = os.path.join(d, 'a.sav')
+        g.save_battery(bat)
+        g2 = boot_to_main_menu(bat)
+        continue_game(g2)
+        g2.frames(2)
+        check(_mailbox(g2) == (CAPACITY, letters), 'the mailbox changed over a save and reload', got=_mailbox(g2)[0])
+        check(g2.call('GetItemIndexFromID', a=mail)['hl'] == value('FLOWER_MAIL'), 'the mail type was lost')
+        g2.call('DeleteMailFromPC', bc=0)
+        check(_mailbox(g2) == (CAPACITY - 1, letters[1:]), 'deleting the first letter broke the rest')
+        g2.close()
