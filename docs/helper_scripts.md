@@ -111,3 +111,5 @@ Scripts find the repo from their own location (`_REPO_ROOT`; sibling repos such 
 | docs/movepool/matrix.py | Coverage matrix (best move per type/category + channel), gap report, who-learns-what; applies docs/movepool/proposal.py unless `--now` |
 | docs/movepool/proposal.py | TM swaps / tutor changes / compat grants as data for matrix.py |
 | docs/movepool/apply_tmhm.py | One-shot: rewrote every base_stats tmhm line from proposal.py (already applied on 99-party-review; do not rerun) |
+| `docs/retro_redrawn/tools/rr_analyze.py` | Tile, colour and palette counts for Retro Redrawn map images; made `docs/retro_redrawn/survey.csv` |
+| `docs/retro_redrawn/tools/rr_stamps.py` | Finds repeated 16x16 patches in a Retro Redrawn map image |
