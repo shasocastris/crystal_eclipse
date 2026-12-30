@@ -1,7 +1,7 @@
 # Context: Giving the *MAIL items a purpose (ideas only, no code yet)
 
 Project: pokecrystal-based ROM hack (RGBDS / Game Boy assembly, MBC3).
-Status of this document: brainstorm summary. Nothing here has been implemented. Do not write code from this document unless the user asks; the conversation it came from was explicitly "strictly for ideas."
+Status of this document: older brainstorm, kept for its unused ideas. Ideas 1 and 3 were since built for v1.2 as the ten story letters; `docs/designs/mail_letter_log.md` is current and wins where they differ. Nothing else here has been implemented. Do not write code from this document unless the user asks; the conversation it came from was explicitly "strictly for ideas."
 
 ## The problem
 The ten mail items (FLOWER_MAIL, SURF_MAIL, LITEBLUEMAIL, PORTRAITMAIL, LOVELY_MAIL, EON_MAIL, MORPH_MAIL, BLUESKY_MAIL, MUSIC_MAIL, MIRAGE_MAIL) are almost purely cosmetic. The only functional use in the hack is EON_MAIL being traded to an NPC for a Revive. The user wants real uses for the mail system.
@@ -10,7 +10,7 @@ The ten mail items (FLOWER_MAIL, SURF_MAIL, LITEBLUEMAIL, PORTRAITMAIL, LOVELY_M
 - `data/items/attributes.asm`: every mail item is price 50, `HELD_NONE`, param 0, `CANT_SELECT`, pocket ITEM, `ITEMMENU_NOUSE` for both menus. They are inert.
 - `data/items/mail_items.asm`: `MailItems` is a -1-terminated list of the ten items.
 - `constants/item_constants.asm`: mail items sit at 006F to 0078 in the ITEM pocket, between GORGEOUS_BOX and POISON_GUARD.
-- `constants/item_data_constants.asm`: `MAIL_LINE_LENGTH = $10`, `MAIL_MSG_LENGTH = $20` (two 16-char lines), `MAILBOX_CAPACITY = 10`, `MAIL_STRUCT_LENGTH = $2f`, `MAIL_STRUCT_LENGTH_JP = $2a`, and `MAIL_LANG_*` constants.
+- `constants/item_data_constants.asm`: `MAIL_LINE_LENGTH = $10`, `MAIL_MSG_LENGTH = $20` (two 16-char lines), `MAILBOX_CAPACITY = 10` (12 since v1.2), `MAIL_STRUCT_LENGTH = $2f`, `MAIL_STRUCT_LENGTH_JP = $2a`, and `MAIL_LANG_*` constants.
 - Engine already treats mail as special via `ItemIsMail` (called with `farcall`): `engine/battle/move_effects/thief.asm` (cannot steal mail) and `engine/events/daycare.asm` (cannot deposit a mon holding mail).
 - `macros/scripts/events.asm` defines a `checkpokemail` script command.
 - `data/text/common_2.asm` holds the existing mail UI strings (remove-mail prompts, "MAIL detached", "Send the removed MAIL to your PC?", "Your PC's MAILBOX is full.", "The MAIL was sent to your PC.", "Can't place MAIL in storage.").

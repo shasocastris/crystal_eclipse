@@ -21,9 +21,11 @@ Crystal Eclipse has been developed with assistance from [Claude Code](https://cl
 - **Karen replaces Eusine** as the rival trainer who suspects you, in Burned Tower, Cianwood and Tin Tower.
 - **The Rocket takeover moves to Lavender's Radio Tower** (five new floors) and ends with Proton. Goldenrod's Underground switch rooms become the **Saffron Underground**, where you find the Machine Part.
 - **Kanto Rocket arc.** Lance warns you about Rockets at a rebuilt **Mt. Moon** (with Mt. Moon Square), leading to a hidden **Cerulean Cave** entrance, a Rocket base beneath it, and a final battle with Archer and an Unown-powered Mewtwo.
-- **S.S. AQUA Rocket raid** after the League: Petrel holds the cabin hostage, Koga cleans up in Vermilion, and Janine comments on it.
+- **S.S. AQUA Rocket raid** on your first crossing to Kanto: Petrel holds the captain's cabin, Koga cleans up in Vermilion, and Janine comments on it.
+- **Kanto comes before the League.** Clair's badge leads to the S.S. TICKET, and the Victory Road Gate needs all 16 badges.
+- **Ten story letters**, one for each type of MAIL. People ask you to carry their letters or leave them behind; you see each one in full, a copy goes to your PC mailbox (which now holds 12), and most deliveries earn a reward. Senders include Elm, Kurt, Mr. Fuji, Daisy and a careless Rocket.
 - **Legendary events.** Seafoam Caves for Articuno, events for Zapdos, Moltres and Mew, a buried lab under Cinnabar's **Pokémon Mansion** holding Mewtwo, and Oak gives you the GS Ball. Entei and Raikou are static encounters. The legendaries have their own signature moves.
-- **Gym leader and Elite Four rematches** based on the Pokémon Stadium 2 teams. Some have conditions: Clair wants you to bring a Dragonite, and Sabrina wants every Psychic-type caught.
+- **Elite Four teams** based on Pokémon Stadium 2, used from your first challenge. Gym leader rematches are currently disabled.
 - **Day-of-the-week siblings** battle you for their item on any other day.
 - **Silver Cave** blocks Repel, Dig and Escape Rope and has no radio signal, Red can be rematched after a whiteout, and the **Mt. Silver Underbelly** is a Strength-gated dungeon. A coach in Silver Cave can perfect one of your Pokémon.
 - **Ice Path Hollow**, a secret cave behind Blackthorn's waterfall: an ice-slide puzzle, six trainers who failed the Dragon Shrine test, and their leader Kaido. It also has an Outrage tutor and a medic.
@@ -32,7 +34,7 @@ Crystal Eclipse has been developed with assistance from [Claude Code](https://cl
 
 ### Regions and maps
 
-- **The Orange Islands**: a third region. Valencia (reached by express from Vermilion, or any day with the ORANGE PASS), Shamouti Passage, Shamouti Island and Shamouti Cave. It has its own Town Map page, fly points, wild Pokémon, Pokédex AREA page, night battle music and tropical seasons.
+- **The Orange Islands**: a third region. Valencia (reached by express from Vermilion any day with the ORANGE PASS, Oak's thanks for delivering Mr. Fuji's letter), Shamouti Passage, Shamouti Island and Shamouti Cave. It has its own Town Map page, fly points, wild Pokémon, Pokédex AREA page, night battle music and tropical seasons.
 - **Expanded maps:** Cherrygrove's berry grove (Cut and Surf), Dark Cave, Ruins of Alph, Goldenrod Underground, Mt. Mortar, Union Cave, Violet City, Tohjo Falls (with proper waterfall graphics), and a reworked **Blackthorn Pass / Route 45 / Route 46** with a bridge you can walk over or surf under.
 - **New buildings:** Cherrygrove Mart and Café, Goldenrod **PokéCom Center** (Wonder-Trade-style trades, a daily Bulletin Board, a type-completion lab), Goldenrod beauty academy, Violet Cemetery, Charcoal Kiln, Azalea Lumber Yard, Ecruteak Game House (memory game), Olivine Restaurant (a team happiness boost), Blackthorn Ranger Station, Celadon Greenhouse (plant berries and Apricorns), Cerulean Aquarium, Saffron Game Stop, Saffron Hotel, Pewter Museum (two floors), Pewter Forge, Lavender Oddities Shop, a Safari Zone, the Safari Zone research lab and tutor, the Viridian retired champion's tutor house, and the Lake of Rage Move Reminder.
 - **Water warps**, which keep your facing direction, and surf warps that can land you on dry ground.
@@ -74,7 +76,7 @@ Crystal Eclipse has been developed with assistance from [Claude Code](https://cl
 - **Ten legendary signature moves:** Sheer Cold, Inner Light, Eruption, Storm Call, Life Dew, Fae Blade, Sky Attack, Aeroblast, Sacred Fire and Aura Sphere.
 - **Trapping moves** always hit and there are more of them. OHKO moves became Steel, Rock and Ground "ultimate" moves. Hidden Power has 70 base power, Sandstorm boosts Special Defense, and Hail does 1/8 damage.
 - **New and ported move animations** for most moves.
-- **Experience scales** with the level gap between your Pokémon and the opponent, and you gain experience for catching.
+- **Experience scales linearly** with the level gap between your Pokémon and the opponent: full at equal levels, more when you are behind and much less when you are far ahead. You also gain experience for catching.
 - **Type completion bonuses:** seeing every Pokémon of a type boosts that type in battle.
 - **No more badge stat boosts or the AI's 25% status-move miss chance.** Battles always use Set style, and the B button jumps to Run.
 - **Held items:** items that extend weather, screens and binding moves, status guards, Radiant Orb, Mystic Dew, Unown Aura, Eviolite, Iron Plate, Grip Claw, a Berserk Gene that works, and species items that boost whole evolution lines. Type-boosting items give 20%.
@@ -86,6 +88,7 @@ Crystal Eclipse has been developed with assistance from [Claude Code](https://cl
 - **Key items for field moves:** MACHETE (Cut), JACKHAMMER (Rock Smash), ORANGE PASS, the Poké Flute restored, and Detect works as a field move that finds items.
 - **Auto-Repel**, instant Poké Balls from Kurt, Kurt as a move tutor, a Move Reminder that charges per move, more move tutors, and gifts and TM item balls that give three copies.
 - Marts show how many of an item you already have and won't let you buy more than you can afford. There are new marts for mail, plants and oddities.
+- **Decorations are sold in marts:** posters at the Vermilion Fan Club, carpets at the Celadon Dept. Store, and dolls at a weekday shop on the Goldenrod roof. Collecting every doll earns a Surf Pikachu.
 - Headbutt, Rock Smash and fishing can find items. Thief takes an item even when your Pokémon is holding one. You can Headbutt trees from the bicycle.
 - Phone contacts call more often with items and rematches, with encounter music.
 
@@ -139,8 +142,9 @@ Crystal Eclipse keeps everything CSE provides:
 - **Anniversary Crystal**: the `SnorlaxAwake` code behind Kanto's Snorlax roadblocks.
 - **Crystal-Trove**: the original Pokégear clock reset (since replaced by the Saffron Hotel).
 - **Red++ v3**: Mt. Moon Square.
+- **Low Budget Crystal** (Aaron, [aaronjeter](https://github.com/aaronjeter)): battle fixes shared with this engine, and the `rom0_report.py` script used to free ROM0.
 - **Crystal Clear**: the boxed **F** follower marker in the party menu.
-- **Pokémon Stadium 2**: the basis for the gym leader and Elite Four rematch teams.
+- **Pokémon Stadium 2**: the basis for the Elite Four teams and the gym leader rematch teams (currently disabled).
 - **naryu62**'s betadex: the inspiration for type-completion bonuses.
 - **timkun55**: the Pokédex visual redesign.
 - **SatoMew**: help with the build system.
@@ -174,10 +178,10 @@ Per-species art sources are in [`docs/art_credits.md`](docs/art_credits.md), and
 Crystal Eclipse needs [RGBDS 1.0.0](https://github.com/gbdev/rgbds).
 
 ```bash
-make                # crystal_eclipse.gbc
+make crystal        # crystal_eclipse.gbc
 make crystal_debug  # crystal_eclipse_debug.gbc
 ```
 
-See [`CLAUDE.md`](CLAUDE.md) for the full set of build targets and the pre-PR optimiser check.
+`make` on its own builds both. See [`INSTALL.md`](INSTALL.md) for installing the build tools (its last section still describes pokecrystal) and [`CLAUDE.md`](CLAUDE.md) for the pre-PR optimiser check.
 
 Pokémon is © Nintendo, Creatures Inc. and GAME FREAK inc. This is a non-commercial fan project.

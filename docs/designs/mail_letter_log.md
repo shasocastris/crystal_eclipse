@@ -1,6 +1,6 @@
 # Story mail: ten letters
 
-**Status:** all ten letters are built. Updated 2026-12-30.
+**Status:** all ten letters are built and merged into `core` (2026-12-30, branch `151-story-mail`).
 **Target:** v1.2, the last planned Eclipse feature.
 **Background:** `docs/MAIL_SYSTEM_IDEAS_CONTEXT.md` (older brainstorm). This file wins where they differ.
 
@@ -67,7 +67,7 @@ Letter flags follow `EVENT_GOT_SURF_PIKACHU`; 192 are free after them.
 1. **Done:** the shared code, letter 1, and Samuel's letter moved onto it.
 2. **Done:** letters 2, 4, 6 and 7.
 3. **Done:** letters 8, 9 and 10, which changed existing gifts.
-4. Decide on longer messages.
+4. **Open:** longer messages (below). v1.2 ships with 32 characters.
 
 ## Longer messages (later, if needed)
 

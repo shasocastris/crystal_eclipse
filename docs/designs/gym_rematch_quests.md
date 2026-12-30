@@ -1,4 +1,6 @@
-# Gym Rematch Quests (record before rematches are commented out)
+# Gym Rematch Quests
+
+**Status:** the rematches were commented out in `95dd8b369` (v1.1), because the League now needs all 16 badges. This records their quests for reuse; line numbers and "current `core`" mean the tree before that commit.
 
 Each gym leader's rematch is offered from the gym's `readvar VAR_BADGES` / `ifequal NUM_BADGES, <Leader>RematchScript` (all 16 badges). The rematch script then gates the fight on a quest condition; if it fails, the `*Reject` text plays. Line numbers are from the current `core` tree. Quest-setting locations are listed as `file:line` of the `setevent`/`setflag`/`hiddenitem`/`object_event` that satisfies the condition.
 
