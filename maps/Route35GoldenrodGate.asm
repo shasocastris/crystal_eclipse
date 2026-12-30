@@ -64,8 +64,8 @@ RandyScript:
 
 GiftSpearowMail:
 	dw FLOWER_MAIL
-	db   "DARK CAVE leads"
-	next "to another road@"
+	db   "DARK CAVE has a"
+	next "lower level!@"
 
 GiftSpearowName:
 	db "KENYA@"
